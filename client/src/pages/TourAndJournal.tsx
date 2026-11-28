@@ -4,6 +4,7 @@ import { ArrowLeft, BookOpen, Plane, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EducationalTour } from "@/components/sections/EducationalTour";
 import { Journal } from "@/components/sections/Journal";
+import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
 import { useTheme } from "@/components/theme-provider";
 
 export default function TourAndJournal() {
@@ -53,8 +54,12 @@ export default function TourAndJournal() {
       </header>
 
       <main className="flex flex-col w-full overflow-x-clip">
-        <EducationalTour />
-        <Journal />
+        <ParallaxLayer offset={28}>
+          <EducationalTour />
+        </ParallaxLayer>
+        <ParallaxLayer offset={34}>
+          <Journal />
+        </ParallaxLayer>
       </main>
     </div>
   );

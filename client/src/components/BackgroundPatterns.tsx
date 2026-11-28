@@ -12,8 +12,13 @@ export function BackgroundPatterns() {
         <defs>
           <linearGradient id="katto-horn-dark" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#000000" />
-            <stop offset="0.55" stopColor="#1d4ed8" />
+            <stop offset="0.52" stopColor="#1d4ed8" />
             <stop offset="1" stopColor="#38bdf8" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="katto-center-dark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#000000" />
+            <stop offset="0.55" stopColor="#020817" />
+            <stop offset="1" stopColor="#071738" />
           </linearGradient>
           <linearGradient id="katto-horn-light" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#1e3a8a" />
@@ -28,20 +33,23 @@ export function BackgroundPatterns() {
       </svg>
 
       {isDark ? (
-        /* DARK MODE: Pure All-Black (#000000) with crisp Electric-Blue curved side rails */
+        /* DARK MODE: Black & Electric-Blue Gradient with curved blue gradient side rails */
         <div
           aria-hidden="true"
           className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
-          style={{ background: "#1d4ed8" }}
+          style={{
+            background: "linear-gradient(180deg, #020617 0%, #1d4ed8 42%, #2563eb 72%, #030b24 100%)",
+          }}
         >
           <svg
             viewBox="0 0 1200 760"
             preserveAspectRatio="none"
             className="w-full h-full"
-            style={{ filter: "blur(1.5px)" }}
           >
             <path
-              fill="#000000"
+              fill="url(#katto-center-dark)"
+              stroke="rgba(56, 189, 248, 0.35)"
+              strokeWidth="1.5"
               d="M70,0H1130C1150,170 1100,270 920,358C1100,430 1150,520 1200,700V760H0V700C50,520 100,430 280,358C100,270 50,170 70,0Z"
             />
           </svg>
@@ -63,14 +71,19 @@ export function BackgroundPatterns() {
         </div>
       )}
 
-      {/* Four static mirrored corner accent patterns */}
+      {/* Four static mirrored corner accent patterns (black-to-blue gradient in Dark Mode, royal blue in Light Mode) */}
       <div
         aria-hidden="true"
         className="fixed top-0 left-0 pointer-events-none z-[5]"
         style={{ width: "clamp(54px, 13vw, 210px)" }}
       >
         <svg viewBox="0 0 100 110" className="w-full h-auto">
-          <use href="#katto-horn" fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"} />
+          <use
+            href="#katto-horn"
+            fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"}
+            stroke={isDark ? "rgba(56, 189, 248, 0.28)" : "none"}
+            strokeWidth={isDark ? "0.8" : "0"}
+          />
         </svg>
       </div>
 
@@ -80,7 +93,12 @@ export function BackgroundPatterns() {
         style={{ width: "clamp(54px, 13vw, 210px)", transform: "scaleX(-1)" }}
       >
         <svg viewBox="0 0 100 110" className="w-full h-auto">
-          <use href="#katto-horn" fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"} />
+          <use
+            href="#katto-horn"
+            fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"}
+            stroke={isDark ? "rgba(56, 189, 248, 0.28)" : "none"}
+            strokeWidth={isDark ? "0.8" : "0"}
+          />
         </svg>
       </div>
 
@@ -90,7 +108,12 @@ export function BackgroundPatterns() {
         style={{ width: "clamp(54px, 13vw, 210px)", transform: "scaleY(-1)" }}
       >
         <svg viewBox="0 0 100 110" className="w-full h-auto">
-          <use href="#katto-horn" fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"} />
+          <use
+            href="#katto-horn"
+            fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"}
+            stroke={isDark ? "rgba(56, 189, 248, 0.28)" : "none"}
+            strokeWidth={isDark ? "0.8" : "0"}
+          />
         </svg>
       </div>
 
@@ -100,7 +123,12 @@ export function BackgroundPatterns() {
         style={{ width: "clamp(54px, 13vw, 210px)", transform: "scale(-1, -1)" }}
       >
         <svg viewBox="0 0 100 110" className="w-full h-auto">
-          <use href="#katto-horn" fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"} />
+          <use
+            href="#katto-horn"
+            fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"}
+            stroke={isDark ? "rgba(56, 189, 248, 0.28)" : "none"}
+            strokeWidth={isDark ? "0.8" : "0"}
+          />
         </svg>
       </div>
     </>

@@ -441,18 +441,26 @@ export function Logo3D({
         const dampSlow = 1 - Math.exp(-4.2 * delta);
 
         // Phase 1: Slow-start breakup across the 2-scroll sticky Hero runway
-        // 1st scroll = gentle slow break-away (~20% left), 2nd scroll = completes separation to mid-left
+        // 1st scroll = gentle slow break-away, 2nd scroll = clears left so CATHERINE ARNADO reveals in center
         const homeEl = document.getElementById("home");
+        const personalEl = document.getElementById("personal");
         const stickyRunway = homeEl
-            ? Math.max(window.innerHeight * 0.45, homeEl.offsetHeight - window.innerHeight)
-            : window.innerHeight * 0.65;
-        const rawBreakup = Math.min(Math.max(window.scrollY / stickyRunway, 0), 1);
-        const breakup = Math.pow(rawBreakup, 2.25);
+            ? Math.max(window.innerHeight * 0.8, homeEl.offsetHeight - window.innerHeight)
+            : window.innerHeight * 1.4;
+        // Finish clearing left at 62% of stickyRunway so the remaining 38% holds the full Hero showcase for 1 extra scroll
+        const rawBreakup = Math.min(Math.max(window.scrollY / (stickyRunway * 0.62), 0), 1);
+        const breakup = Math.pow(rawBreakup, 2.15);
 
-        // Phase 2: As you scroll past Hero into Personal Profile and beyond,
-        // the chip gradually rises from mid-left into top-left and STAYS WITH YOU for the rest of the page!
-        const settleDistance = Math.max(window.innerHeight * 0.9, 520);
-        const rawSettle = Math.min(Math.max((window.scrollY - stickyRunway) / settleDistance, 0), 1);
+        // Phase 2: Travel DOWN with you on the left side through Personal Profile —
+        // ONLY rise into top-left AFTER Personal Profile has been reached and starts scrolling past!
+        let rawSettle = 0;
+        if (personalEl && window.innerHeight > 0) {
+            const pRect = personalEl.getBoundingClientRect();
+            // Stay traveling at mid-left until Personal Profile reaches the upper viewport, then glide up to top-left
+            if (pRect.top < window.innerHeight * 0.12) {
+                rawSettle = Math.min(Math.max((window.innerHeight * 0.12 - pRect.top) / (window.innerHeight * 0.75), 0), 1);
+            }
+        }
         const settle = rawSettle * rawSettle * (3 - 2 * rawSettle);
 
         const isCompact = viewport.width < 4.8;
@@ -463,8 +471,9 @@ export function Logo3D({
         const topLeftY = (viewport.height / 2 - marginY) / parentScale;
 
         const heroY = (viewport.height * heroSlotNdcYRef.current) / parentScale;
-        const midLeftX = (-viewport.width * (isCompact ? 0.22 : 0.26)) / parentScale;
-        const midLeftY = heroY + (viewport.height * 0.05) / parentScale;
+        // Clear comfortably to the left edge during breakup, staying at mid-height as it travels down with you to Personal Profile
+        const midLeftX = (-viewport.width * (isCompact ? 0.3 : 0.36)) / parentScale;
+        const midLeftY = heroY - (viewport.height * 0.04) / parentScale;
 
         const totalScrollFactor = Math.min(rawBreakup * 0.5 + rawSettle * 0.5, 1);
         const mouseEffect = 1 - Math.min(totalScrollFactor * 1.2, 0.85);
@@ -472,9 +481,9 @@ export function Logo3D({
         const mouseY = mouseRef.current.y * 0.35 * mouseEffect;
 
         const targetScale = hovered ? 1.07 : 1;
-        // Start smaller in the hero stack, grow gently on breakup, then settle at a clean floating size as it travels with you
-        const heroScale = isCompact ? 0.27 : 0.36;
-        const midScale = isCompact ? 0.32 : 0.44;
+        // Larger presence in the Hero stack, smoothly settling to pinned size after Personal Profile
+        const heroScale = isCompact ? 0.32 : 0.44;
+        const midScale = isCompact ? 0.34 : 0.46;
         const pinnedScale = isCompact ? 0.35 : 0.48;
         const scrollScale =
             rawSettle > 0
@@ -485,15 +494,14 @@ export function Logo3D({
         const isFooter = sp > 0.93;
 
         if (isFooter) {
-            // Stay cleanly docked in top-left and spin gently (never fly over the center of Footer content/buttons)
-            group.position.x = THREE.MathUtils.lerp(group.position.x, topLeftX, dampSlow);
-            group.position.y = THREE.MathUtils.lerp(group.position.y, topLeftY, dampSlow);
-            TARGET_SCALE_VEC.set(pinnedScale * targetScale, pinnedScale * targetScale, pinnedScale * targetScale);
+            group.position.x = THREE.MathUtils.lerp(group.position.x, 0, dampSlow);
+            group.position.y = THREE.MathUtils.lerp(group.position.y, 0, dampSlow);
+            TARGET_SCALE_VEC.set(targetScale * 0.85, targetScale * 0.85, targetScale * 0.85);
             group.scale.lerp(TARGET_SCALE_VEC, dampFast);
 
-            group.rotation.z = THREE.MathUtils.lerp(group.rotation.z, 0, dampSlow);
+            group.rotation.z = THREE.MathUtils.lerp(group.rotation.z, -0.2, dampSlow);
             group.rotation.x = THREE.MathUtils.lerp(group.rotation.x, 0, dampFast);
-            group.rotation.y += 1.1 * delta;
+            group.rotation.y += 1.2 * delta;
         } else {
             // 1) Center -> Mid-Left during Hero breakup, 2) Mid-Left -> Top-Left as you scroll into & past Personal Profile
             const breakupX = THREE.MathUtils.lerp(0, midLeftX, breakup);

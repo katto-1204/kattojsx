@@ -777,11 +777,13 @@ const paintStrap = (
   const ctx = canvas.getContext("2d");
   if (!ctx) return along / across;
 
-  // Deep royal-blue woven base
+  // Woven strap base derived from strapColor (pure stealth monochrome black in Dark Mode, royal blue in Light Mode)
+  const isMono = Math.max(Math.abs(color[0] - color[1]), Math.abs(color[1] - color[2])) < 0.06;
+  const edgeShade: [number, number, number] = [color[0] * 0.55, color[1] * 0.55, color[2] * 0.55];
   const grad = ctx.createLinearGradient(0, 0, across, 0);
-  grad.addColorStop(0, "#172554");
+  grad.addColorStop(0, toCss(edgeShade));
   grad.addColorStop(0.5, toCss(color));
-  grad.addColorStop(1, "#172554");
+  grad.addColorStop(1, toCss(edgeShade));
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, across, along);
 
@@ -794,8 +796,8 @@ const paintStrap = (
     return along / across;
   }
 
-  // Crisp stitched sky-blue side rails
-  ctx.fillStyle = "rgba(125, 211, 252, 0.55)";
+  // Crisp stitched side rails (silver-white in monochrome Dark Mode, sky-blue in Light Mode)
+  ctx.fillStyle = isMono ? "rgba(255, 255, 255, 0.32)" : "rgba(125, 211, 252, 0.55)";
   ctx.fillRect(14, 0, 5, along);
   ctx.fillRect(across - 19, 0, 5, along);
 
@@ -1639,11 +1641,12 @@ const Lanyard = ({
       const slotEl = document.getElementById("personal-lanyard-slot");
 
       const stickyRunway = homeEl
-        ? Math.max(window.innerHeight * 0.45, homeEl.offsetHeight - window.innerHeight)
-        : window.innerHeight * 0.65;
-      const rawStage = clamp(window.scrollY / stickyRunway, 0, 1);
-      // Slow-start curve: 1st scroll = gentle slow break-away (~20%), 2nd scroll = full separation to the right
-      const eased = Math.pow(rawStage, 2.25);
+        ? Math.max(window.innerHeight * 0.8, homeEl.offsetHeight - window.innerHeight)
+        : window.innerHeight * 1.4;
+      // Finish clearing right at 62% of stickyRunway so the remaining 38% is a clean 1-scroll Hero showcase hold
+      const rawStage = clamp(window.scrollY / (stickyRunway * 0.62), 0, 1);
+      // Slow-start curve: 1st scroll = gentle slow break-away, 2nd scroll = clears right so CATHERINE ARNADO reveals
+      const eased = Math.pow(rawStage, 2.15);
 
       let dockedOffsetX = view.worldWidth * 0.32;
       let targetAnchorY = view.baseAnchorY;

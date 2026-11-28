@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
 import { useTheme } from "@/components/theme-provider";
 
 const CEBU_GALLERY_BY_DAY: Record<1 | 2 | 3, { title: string; date: string; highlight: string; images: string[] }> = {
@@ -184,14 +185,14 @@ export default function CebuPage() {
 
       {/* Visual Photo Banner Hero */}
       <section className="relative overflow-hidden border-b border-border/50">
-        <div className="absolute inset-0">
+        <ParallaxLayer offset={44} className="absolute -inset-y-12 inset-x-0">
           <img
             src="/assets/cebubohol/day1/image copy 2.webp"
             alt="Cebu Educational Tour"
             className="w-full h-full object-cover opacity-30 dark:opacity-25 scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/85 to-background" />
-        </div>
+        </ParallaxLayer>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 py-16 md:py-24">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">

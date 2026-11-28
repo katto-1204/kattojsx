@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
-import { Sun, Moon, Compass, Search } from "lucide-react";
+import { Sun, Moon, Compass } from "lucide-react";
 import { Link } from "wouter";
 import { useTheme } from "@/components/theme-provider";
 
-export function TopHeader({ onOpenCommand }: { onOpenCommand?: () => void }) {
+export function TopHeader({ onOpenCommand: _onOpenCommand }: { onOpenCommand?: () => void }) {
   const { theme, setTheme } = useTheme();
 
   return (
@@ -16,18 +16,6 @@ export function TopHeader({ onOpenCommand }: { onOpenCommand?: () => void }) {
       <div className="pointer-events-none" />
 
       <div className="pointer-events-auto flex items-center gap-2 sm:gap-2.5">
-        {onOpenCommand && (
-          <button
-            type="button"
-            onClick={onOpenCommand}
-            aria-label="Open command menu (Ctrl+K)"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-full text-[11px] font-mono font-bold glass-card border border-border/60 dark:border-white/15 text-muted-foreground hover:text-blue-500 hover:border-blue-500/60 transition-all shadow-sm"
-          >
-            <Search className="w-3.5 h-3.5 text-blue-500" />
-            <span>⌘K</span>
-          </button>
-        )}
-
         <Link
           href="/tour-journal"
           className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider glass-card border border-border/60 dark:border-white/15 text-foreground hover:border-blue-500/60 hover:text-blue-500 transition-all hover:scale-[1.03] shadow-sm whitespace-nowrap"

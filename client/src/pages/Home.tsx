@@ -3,7 +3,6 @@ import Lenis from "lenis";
 import { useScroll } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { TopHeader } from "@/components/layout/TopHeader";
-import { WelcomeScreen } from "@/components/ui/WelcomeScreen";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { BackgroundPatterns } from "@/components/BackgroundPatterns";
 import { Hero } from "@/components/sections/Hero";
@@ -17,6 +16,7 @@ import { Certifications } from "@/components/sections/Certifications";
 import { ArtifactWall } from "@/components/sections/ArtifactWall";
 import { GatewaySection } from "@/components/sections/InCodeBeyondCode";
 import { Footer } from "@/components/sections/Footer";
+import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
 
 const HeroScene = lazy(() =>
   import("@/components/3d/HeroScene").then((m) => ({ default: m.HeroScene }))
@@ -55,8 +55,6 @@ export default function Home() {
       {/* Clean static SVG background patterns */}
       <BackgroundPatterns />
 
-      <WelcomeScreen />
-
       {/* Quiet keyboard-first Command Palette (Ctrl+K / Cmd+K) */}
       <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} />
 
@@ -70,15 +68,29 @@ export default function Home() {
 
       <main className="flex flex-col w-full overflow-x-clip relative z-[10]">
         <Hero scrollProgress={scrollYProgress} />
-        <Personal />
+        <ParallaxLayer offset={26}>
+          <Personal />
+        </ParallaxLayer>
         <MarqueeSection />
-        <Experience />
-        <SelectedWorks />
+        <ParallaxLayer offset={34}>
+          <Experience />
+        </ParallaxLayer>
+        <ParallaxLayer offset={30}>
+          <SelectedWorks />
+        </ParallaxLayer>
         <MacbookShowcase />
-        <VisualPortfolio />
-        <Certifications />
-        <ArtifactWall />
-        <GatewaySection />
+        <ParallaxLayer offset={32}>
+          <VisualPortfolio />
+        </ParallaxLayer>
+        <ParallaxLayer offset={28}>
+          <Certifications />
+        </ParallaxLayer>
+        <ParallaxLayer offset={36}>
+          <ArtifactWall />
+        </ParallaxLayer>
+        <ParallaxLayer offset={24}>
+          <GatewaySection />
+        </ParallaxLayer>
       </main>
 
       <div className="relative z-[10]">

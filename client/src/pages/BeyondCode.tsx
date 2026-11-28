@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
 import { useTheme } from "@/components/theme-provider";
 
 type CreativeKey = "pubmats" | "merch" | "logos" | "rosters" | "motion";
@@ -205,7 +206,8 @@ export default function BeyondCode() {
           </div>
 
           {/* Editorial Header */}
-          <header className="container mx-auto px-6 md:px-10 pt-12 pb-12 border-b border-border/60 flex flex-col md:flex-row md:justify-between md:items-end gap-8">
+          <ParallaxLayer offset={24}>
+            <header className="container mx-auto px-6 md:px-10 pt-12 pb-12 border-b border-border/60 flex flex-col md:flex-row md:justify-between md:items-end gap-8">
             <div>
               <span className="text-xs font-mono tracking-[0.3em] text-blue-500 uppercase mb-3 block">
                 Creative Direction // 2023 – 2026
@@ -237,6 +239,7 @@ export default function BeyondCode() {
                     </div>
                   </div>
                 </header>
+          </ParallaxLayer>
 
                       <main className="container mx-auto px-6 md:px-10 py-14 space-y-16">
                         {/* Top Layout: Category Cards + Compact Sticky Hotwheels Collector Card */}
