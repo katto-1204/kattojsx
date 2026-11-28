@@ -218,43 +218,6 @@ A curated look at graphic design works across campaigns, apparel, branding, and 
 
 ---
 
-## Educational Tour 2025 — Cebu & Bohol Journal
-
-Interactive draggable card stack & dedicated `/cebu` and `/bohol` tour gallery pages documenting company visits across **WorldTech Information Solutions**, **CodeChum**, **Rivan IT Cebu**, **Mata Technologies Inc**, and **Tagbilaran 911**.
-
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <img src="client/public/assets/journal/1.webp" alt="Day 1 — WorldTech" width="100%" /><br />
-      <sub><strong>Day 1 • WorldTech</strong></sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="client/public/assets/journal/2worldtech.webp" alt="Day 2 — CodeChum" width="100%" /><br />
-      <sub><strong>Day 2 • CodeChum</strong></sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="client/public/assets/journal/3codechum.webp" alt="Day 3 — Rivan IT Cebu" width="100%" /><br />
-      <sub><strong>Day 3 • Rivan IT Cebu</strong></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
-      <img src="client/public/assets/journal/4rivanit.webp" alt="Day 4 — Mata Technologies" width="100%" /><br />
-      <sub><strong>Day 4 • Mata Technologies</strong></sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="client/public/assets/journal/5tarsier.webp" alt="Day 5 — Tagbilaran 911" width="100%" /><br />
-      <sub><strong>Day 5 • Tagbilaran 911</strong></sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="client/public/assets/journal/6mata.webp" alt="Day 6 — Final Reflections" width="100%" /><br />
-      <sub><strong>Day 6 • Final Reflections</strong></sub>
-    </td>
-  </tr>
-</table>
-
----
-
 ## Engineering & Performance Highlights
 
 Built to feel rich and interactive **without sacrificing 60 FPS smoothness**:

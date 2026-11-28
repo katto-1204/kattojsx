@@ -11,6 +11,7 @@ const Cebu = lazy(() => import("@/pages/Cebu"));
 const Bohol = lazy(() => import("@/pages/Bohol"));
 const InCode = lazy(() => import("@/pages/InCode"));
 const BeyondCode = lazy(() => import("@/pages/BeyondCode"));
+const TourAndJournal = lazy(() => import("@/pages/TourAndJournal"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 function PageFallback() {
@@ -26,6 +27,7 @@ function Router() {
     <Suspense fallback={<PageFallback />}>
       <Switch>
         <Route path="/" component={Home} />
+        <Route path="/tour-journal" component={TourAndJournal} />
         <Route path="/cebu" component={Cebu} />
         <Route path="/bohol" component={Bohol} />
         <Route path="/incode" component={InCode} />

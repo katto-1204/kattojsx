@@ -1,189 +1,570 @@
-import { useMemo } from "react";
-import { motion } from "framer-motion";
-import { ArrowLeft, Palette, Camera, Heart, Zap } from "lucide-react";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Palette,
+  Camera,
+  Heart,
+  Sparkles,
+  Sun,
+  Moon,
+  X,
+  Film,
+  Compass,
+} from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import Stack from "@/components/ui/Stack";
+import { useTheme } from "@/components/theme-provider";
 
-const creatives = [
-  { id: 1, title: "LogoFolio", type: "Branding", color: "bg-red-500/20" },
-  { id: 2, title: "Pubmats", type: "Social Media", color: "bg-orange-500/20" },
-  { id: 3, title: "Shirt Layouts", type: "Apparel", color: "bg-blue-500/20" },
-  { id: 4, title: "Team Rosters", type: "Gaming", color: "bg-green-500/20" },
-];
+type CreativeKey = "pubmats" | "merch" | "logos" | "rosters" | "motion";
 
-const journalImages = [
-  "/assets/journal/6mata.webp",
-  "/assets/journal/5tarsier.webp",
-  "/assets/journal/4rivanit.webp",
-  "/assets/journal/3codechum.webp",
-  "/assets/journal/2worldtech.webp",
-  "/assets/journal/1.webp",
-];
+const CREATIVE_CATEGORIES: {
+    key: CreativeKey;
+    title: string;
+    type: string;
+    desc: string;
+    cover: string;
+    accent: string;
+    items: string[];
+  }[] = [
+    {
+      key: "logos",
+      title: "LogoFolio",
+      type: "Branding",
+      desc: "Brand identity marks, emblems, and custom logotypes.",
+      cover: "/assets/logos/logo1.webp",
+      accent: "from-red-600/80 via-red-900/60 to-black/90",
+      items: [
+        "/assets/logos/logo1.webp",
+        "/assets/logos/logo2.webp",
+        "/assets/logos/logo3.webp",
+        "/assets/logos/logo4.webp",
+        "/assets/logos/image.webp",
+        "/assets/logos/image copy.webp",
+        "/assets/logos/image copy 2.webp",
+      ],
+    },
+    {
+      key: "pubmats",
+      title: "Pubmats",
+      type: "Social Media",
+      desc: "Digital campaigns, event announcements, and organizational visuals.",
+      cover: "/assets/pubmats/FINAL PROJECT PITCHING CET.webp",
+      accent: "from-orange-600/80 via-orange-950/60 to-black/90",
+      items: [
+        "/assets/pubmats/FINAL PROJECT PITCHING CET.webp",
+        "/assets/pubmats/dp blast.webp",
+        "/assets/pubmats/ITS TEACHERS DAY.webp",
+        "/assets/pubmats/its.head.webp",
+        "/assets/pubmats/its.pub.webp",
+        "/assets/pubmats/cetso birthday pubmat.webp",
+        "/assets/pubmats/cetso media team.webp",
+        "/assets/pubmats/front.webp",
+        "/assets/pubmats/gee pub.webp",
+        "/assets/pubmats/gigi 23rd.webp",
+        "/assets/pubmats/hello world.webp",
+        "/assets/pubmats/cbj.webp",
+        "/assets/pubmats/image.webp",
+        "/assets/pubmats/_nipah virus_k.santos p dvm 5b.webp",
+        "/assets/pubmats/equine rotaviral diarrhea_k.santos.webp",
+      ],
+    },
+    {
+      key: "merch",
+      title: "Shirt Layouts",
+      type: "Apparel & Merch",
+      desc: "Streetwear graphics, organization jerseys, and apparel mockups.",
+      cover: "/assets/merch/CIPHERS.webp",
+      accent: "from-sky-600/70 via-slate-900/70 to-black/90",
+      items: [
+        "/assets/merch/CIPHERS.webp",
+        "/assets/merch/entry 5 (red).webp",
+        "/assets/merch/entry 6 (black).webp",
+        "/assets/merch/entry 7 (black center).webp",
+        "/assets/merch/merch1.webp",
+        "/assets/merch/merch2.webp",
+        "/assets/merch/merch3.webp",
+        "/assets/merch/merch4.webp",
+        "/assets/merch/merch5.webp",
+        "/assets/merch/merch7.webp",
+        "/assets/merch/merch8.webp",
+        "/assets/merch/merch9.webp",
+        "/assets/merch/merch10.webp",
+        "/assets/merch/merch12.webp",
+        "/assets/merch/merch13.webp",
+        "/assets/merch/merch14.webp",
+        "/assets/merch/image.webp",
+        "/assets/merch/image copy.webp",
+        "/assets/merch/image copy 2.webp",
+        "/assets/merch/image copy 3.webp",
+        "/assets/merch/image copy 4.webp",
+      ],
+    },
+    {
+      key: "rosters",
+      title: "Team Rosters",
+      type: "Esports & Gaming",
+      desc: "Competitive roster reveals, social headers, and matchday banners.",
+      cover: "/assets/teamrosters/ban1.webp",
+      accent: "from-emerald-600/70 via-emerald-950/70 to-black/90",
+      items: [
+        "/assets/teamrosters/ban1.webp",
+        "/assets/teamrosters/ban2.webp",
+        "/assets/teamrosters/ban3.webp",
+        "/assets/teamrosters/ban4.webp",
+        "/assets/teamrosters/ban5.webp",
+        "/assets/teamrosters/redzone (banner).webp",
+        "/assets/teamrosters/redzone (anothr banner).webp",
+        "/assets/teamrosters/ros1.webp",
+        "/assets/teamrosters/ros2.webp",
+        "/assets/teamrosters/ros3.webp",
+      ],
+    },
+    {
+      key: "motion",
+      title: "Motion Loops",
+      type: "Background Animation",
+      desc: "Stage backdrops, orientation loops, and animated motion visuals.",
+      cover: "/assets/pubmats/its.pub.webp",
+      accent: "from-rose-600/80 via-zinc-900/70 to-black/90",
+      items: [
+        "/assets/backanim/backanim1.mp4",
+        "/assets/backanim/backanim2.mp4",
+        "/assets/backanim/backanim3.mp4",
+        "/assets/backanim/BSIT ORIENTATION.mp4",
+      ],
+    },
+  ];
 
-const hotwheelsPreview = [
-  "/assets/merch/merch1.webp",
-  "/assets/merch/merch2.webp",
-  "/assets/merch/merch3.webp",
+const HOTWHEELS_HIGHLIGHTS = [
+  { label: "Die-Cast Models", value: "100+" },
+  { label: "Design Influence", value: "JDM & GT" },
+  { label: "Focus", value: "Livery & Form" },
 ];
 
 export default function BeyondCode() {
-  const stackCards = useMemo(
-    () =>
-      journalImages.map((src, i) => (
-        <div key={src} className="w-full h-full relative group">
-          <img
-            src={src}
-            alt={`journal-${i}`}
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
-            <p className="text-white text-xs font-mono uppercase tracking-widest">Entry #{6 - i}</p>
-          </div>
-        </div>
-      )),
-    []
-  );
+  const { theme, setTheme } = useTheme();
+  const [activeKey, setActiveKey] = useState<CreativeKey>("pubmats");
+  const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+  const [vaultOpen, setVaultOpen] = useState(false);
+
+  const activeCategory =
+    CREATIVE_CATEGORIES.find((c) => c.key === activeKey) ?? CREATIVE_CATEGORIES[0];
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, []);
+
+  useEffect(() => {
+    if (!lightboxSrc && !vaultOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setLightboxSrc(null);
+        setVaultOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxSrc, vaultOpen]);
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-red-600/30">
-      {/* Editorial Header */}
-      <header className="p-8 md:p-16 border-b border-border flex justify-between items-end">
-        <div>
-          <Link href="/">
-            <Button variant="ghost" className="mb-8 p-0 hover:bg-transparent group">
-              <ArrowLeft className="mr-2 group-hover:-translate-x-1 transition-transform" /> BACK TO BASE
-            </Button>
-          </Link>
-          <motion.h1
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            className="text-7xl md:text-9xl font-display font-black tracking-tighter uppercase"
-          >
-            Beyond<br />Code<span className="text-red-600">.</span>
-          </motion.h1>
-        </div>
-        <div className="hidden md:block text-right">
-          <p className="text-xs font-mono tracking-widest text-muted-foreground uppercase mb-2">
-            Creative Direction // 2025
-          </p>
-          <div className="flex gap-4 justify-end">
-            <Palette className="text-red-600" />
-            <Camera />
-            <Heart className="fill-red-600 text-red-600" />
-          </div>
-        </div>
-      </header>
+          {/* Top Bar */}
+          <div className="sticky top-0 z-40 border-b border-border/50 bg-background/85 backdrop-blur-md">
+            <div className="container mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-4">
+              <Link href="/">
+                  <Button variant="ghost" size="sm" className="rounded-full gap-2 font-bold">
+                    <ArrowLeft className="w-4 h-4" /> BACK TO BASE
+                  </Button>
+              </Link>
 
-      <main className="container mx-auto px-8 py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          {/* Creative Philosophy */}
-          <div className="lg:col-span-2 space-y-12">
-            <h2 className="text-2xl font-display font-bold uppercase tracking-widest border-l-4 border-red-600 pl-4">
-              Creative Soul
-            </h2>
-            <p className="text-3xl font-medium leading-tight">
-              Design is more than just visuals; it's about{" "}
-              <span className="text-red-600 italic">emotional resonance</span> and{" "}
-              <span className="text-red-600 italic">narrative flow</span>. Whether it's a logo or a
-              gaming roster, every pixel serves a purpose.
-            </p>
-
-            <div className="grid grid-cols-2 gap-6">
-              {creatives.map((item, i) => (
-                <motion.div
-                  key={item.id}
-                  initial={{ scale: 0.94, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                  className={`${item.color} aspect-video rounded-2xl p-8 flex flex-col justify-end border border-white/5 group cursor-pointer overflow-hidden relative`}
+              <div className="flex items-center gap-2.5">
+                <Link
+                  href="/incode"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-border/60 hover:border-orange-500/60 hover:text-orange-500 transition-colors"
                 >
-                  <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Zap className="text-red-600 fill-red-600" />
+                  In Code <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  href="/tour-journal"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-border/60 hover:border-orange-500/60 hover:text-orange-500 transition-colors"
+                >
+                  <Compass className="w-3.5 h-3.5 text-orange-500" />
+                  Tour &amp; Journal
+                </Link>
+                <button
+                  aria-label="Toggle theme"
+                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                  className="w-9 h-9 rounded-full border border-border/60 flex items-center justify-center hover:bg-muted transition-colors"
+                >
+                  {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Editorial Header */}
+          <header className="container mx-auto px-6 md:px-10 pt-12 pb-12 border-b border-border/60 flex flex-col md:flex-row md:justify-between md:items-end gap-8">
+            <div>
+              <span className="text-xs font-mono tracking-[0.3em] text-red-500 uppercase mb-3 block">
+                Creative Direction // 2023 – 2026
+              </span>
+              <motion.h1
+                initial={{ y: 24, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.5 }}
+                className="text-6xl md:text-8xl font-display font-black tracking-tighter uppercase leading-[0.88]"
+              >
+                Beyond<br />
+                Code<span className="text-red-600">.</span>
+              </motion.h1>
+            </div>
+                <div className="max-w-md space-y-4">
+                  <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+                    Design is more than visuals — it's{" "}
+                    <span className="text-red-500 font-semibold italic">emotional resonance</span> and{" "}
+                    <span className="text-red-500 font-semibold italic">narrative flow</span>. From brand
+                    marks to apparel and esports graphics, every pixel serves a purpose.
+                  </p>
+                    <div className="flex items-center gap-4 text-muted-foreground">
+                      <Palette className="w-5 h-5 text-red-600" />
+                      <Camera className="w-5 h-5" />
+                      <Heart className="w-5 h-5 fill-red-600 text-red-600" />
+                      <span className="text-xs font-mono uppercase tracking-widest">
+                        65+ Visual Works &amp; Motion Loops
+                      </span>
+                    </div>
                   </div>
-                  <span className="text-xs uppercase tracking-widest mb-1 opacity-60">{item.type}</span>
-                  <h3 className="text-2xl font-black uppercase">{item.title}</h3>
-                </motion.div>
+                </header>
+
+                      <main className="container mx-auto px-6 md:px-10 py-14 space-y-16">
+                        {/* Top Layout: Category Cards + Compact Sticky Hotwheels Collector Card */}
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                          {/* Creative Disciplines Grid */}
+                          <div className="lg:col-span-8 space-y-6">
+                            <div className="flex items-center justify-between">
+                              <h2 className="text-xl font-display font-bold uppercase tracking-widest border-l-4 border-red-600 pl-4">
+                                Creative Disciplines
+                              </h2>
+                              <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest">
+                                Click any card to browse
+                              </span>
+                            </div>
+
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                {CREATIVE_CATEGORIES.slice(0, 4).map((item) => {
+                                  const isSelected = activeKey === item.key;
+                                  return (
+                                    <button
+                                      key={item.key}
+                                      type="button"
+                                      onClick={() => setActiveKey(item.key)}
+                                      className={`group relative aspect-[16/10] rounded-2xl overflow-hidden text-left border transition-all duration-300 ${isSelected
+                                          ? "border-red-500 ring-2 ring-red-500/40 scale-[1.01] shadow-xl shadow-red-600/15"
+                                          : "border-border/60 hover:border-red-500/50"
+                                        }`}
+                                    >
+                                      <img
+                                        src={item.cover}
+                                        alt={item.title}
+                                        loading="lazy"
+                                        decoding="async"
+                                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                      />
+                                      <div className={`absolute inset-0 bg-gradient-to-t ${item.accent}`} />
+
+                                      <div className="relative z-10 h-full p-6 flex flex-col justify-between text-white">
+                                        <div className="flex items-center justify-between">
+                                          <span className="px-3 py-1 rounded-full bg-black/50 backdrop-blur-sm border border-white/15 text-[10px] font-mono uppercase tracking-widest">
+                                            {item.items.length} Works
+                                          </span>
+                                          <span
+                                            className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${isSelected ? "bg-red-600 text-white" : "bg-white/10 text-white/80 group-hover:bg-red-600"
+                                              }`}
+                                          >
+                                            <ArrowUpRight className="w-4 h-4" />
+                                          </span>
+                                        </div>
+                                        <div>
+                                          <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-white/75 block mb-1">
+                                            {item.type}
+                                          </span>
+                                          <h3 className="text-2xl font-display font-black uppercase tracking-tight">
+                                            {item.title}
+                                          </h3>
+                                          <p className="text-xs text-white/75 mt-1 line-clamp-1">{item.desc}</p>
+                                        </div>
+                                      </div>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+
+                                {/* Hotwheels Collector Card — compact, crisp, never stretched */}
+                                <div className="lg:col-span-4 lg:sticky lg:top-24">
+                                  <div className="bg-gradient-to-br from-red-600 via-red-600 to-orange-600 rounded-3xl p-7 text-white shadow-2xl shadow-red-600/20 relative overflow-hidden">
+                                    <div
+                                      className="absolute -top-12 -right-12 w-56 h-56 rounded-full pointer-events-none"
+                                      style={{ background: "radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%)" }}
+                                    />
+
+                                    <div className="relative z-10 space-y-5">
+                                      <div className="flex items-center justify-between">
+                                        <span className="text-[10px] font-mono tracking-[0.3em] uppercase bg-black/20 px-3 py-1 rounded-full">
+                                          The Collector
+                                        </span>
+                                        <Sparkles className="w-4 h-4 text-white/80" />
+                                      </div>
+
+                                      <div>
+                                          <h2 className="text-3xl font-display font-black leading-[0.95] tracking-tight uppercase">
+                                            HOTWHEELS
+                                            <br />
+                                            COLLECTION
+                                          </h2>
+                                            <p className="text-xs sm:text-sm text-white/85 leading-relaxed mt-3">
+                                              A pursuit of miniature perfection. Over 100+ die-cast legends that shape my eye
+                                              for racing liveries, bold typography, and automotive-inspired visual craft.
+                                            </p>
+                                          </div>
+
+                                            <div className="grid grid-cols-3 gap-2 pt-1">
+                                              {HOTWHEELS_HIGHLIGHTS.map((stat) => (
+                                                <div
+                                                  key={stat.label}
+                                                  className="rounded-xl bg-black/20 border border-white/15 p-3 text-center"
+                                                >
+                                                  <div className="text-sm font-black">{stat.value}</div>
+                                                  <div className="text-[9px] uppercase tracking-wider text-white/75 mt-0.5">
+                                                    {stat.label}
+                                                  </div>
+                                                </div>
+                                              ))}
+                                            </div>
+
+                                              <div className="pt-2 flex items-center justify-between border-t border-white/20">
+                                                <div className="flex -space-x-3">
+                                                  {["/assets/merch/merch1.webp", "/assets/merch/merch2.webp", "/assets/merch/merch3.webp"].map(
+                                                    (src, i) => (
+                                                      <div
+                                                        key={src}
+                                                        className="w-10 h-10 rounded-full border-2 border-red-600 bg-black/30 overflow-hidden"
+                                                      >
+                                                        <img
+                                                          src={src}
+                                                          alt={`Collector detail ${i + 1}`}
+                                                          loading="lazy"
+                                                          decoding="async"
+                                                          className="w-full h-full object-cover"
+                                                        />
+                                                      </div>
+                                                    )
+                                                  )}
+                                                </div>
+                                                <Button
+                                                  variant="ghost"
+                                                  size="sm"
+                                                  onClick={() => setVaultOpen(true)}
+                                                  className="rounded-full bg-white/15 hover:bg-white/25 text-white hover:text-white uppercase font-black tracking-widest text-[11px] px-4"
+                                                >
+                                                  View Vault
+                                                </Button>
+                                              </div>
+                                            </div>
+                                          </div>
+                                      </div>
+                                    </div>
+
+                                          {/* Interactive Gallery Showcase */}
+                                          <section className="space-y-8 pt-6 border-t border-border/60">
+                                            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                                              <div>
+                                                <span className="text-xs font-mono uppercase tracking-[0.3em] text-red-500">
+                                                  Selected Archive
+                                                </span>
+                                                  <h2 className="text-3xl md:text-5xl font-display font-black uppercase tracking-tight mt-1">
+                                                    {activeCategory.title}
+                                                  </h2>
+                                                  <p className="text-sm text-muted-foreground mt-1">{activeCategory.desc}</p>
+                                              </div>
+
+            <div className="flex flex-wrap gap-2">
+              {CREATIVE_CATEGORIES.map((cat) => (
+                <button
+                  key={cat.key}
+                  type="button"
+                  onClick={() => setActiveKey(cat.key)}
+                  className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition-all ${
+                    activeKey === cat.key
+                      ? "bg-red-600 text-white border-red-600 shadow-lg shadow-red-600/25"
+                      : "bg-card border-border/60 text-muted-foreground hover:text-foreground hover:border-red-500/40"
+                  }`}
+                >
+                  {cat.key === "motion" && <Film className="w-3.5 h-3.5 inline mr-1.5 -mt-0.5" />}
+                  {cat.title} ({cat.items.length})
+                </button>
               ))}
             </div>
-
-            {/* The Journal Section with Stack */}
-            <div className="pt-20">
-              <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-                <div>
-                  <h2 className="text-4xl md:text-6xl font-display font-black uppercase tracking-tighter mb-4">
-                    THE JOURNAL<span className="text-red-600">.</span>
-                  </h2>
-                  <p className="text-muted-foreground uppercase tracking-widest text-xs font-mono">
-                    Visual moments, milestones, and snapshots of the journey.
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold uppercase text-red-600 animate-pulse">
-                  <div className="w-2 h-2 rounded-full bg-red-600" />
-                  Tap/Drag to shuffle
-                </div>
-              </div>
-
-              <div className="flex justify-center md:justify-start">
-                <div className="w-[320px] h-[400px] md:w-[450px] md:h-[550px]">
-                  <Stack
-                    randomRotation={true}
-                    sensitivity={140}
-                    sendToBackOnClick={true}
-                    cards={stackCards}
-                  />
-                </div>
-              </div>
-            </div>
           </div>
 
-          {/* Hotwheels Collection Shoutout */}
-          <div className="bg-red-600 rounded-3xl p-8 md:p-12 text-white flex flex-col h-[500px] lg:h-full shadow-2xl relative overflow-hidden sticky top-8">
-            <div
-              className="absolute -top-10 -right-10 w-64 h-64 rounded-full pointer-events-none"
-              style={{ background: "radial-gradient(circle, rgba(255,255,255,0.18) 0%, transparent 70%)" }}
-            />
-
-            <div className="mb-auto">
-              <span className="text-[10px] font-mono tracking-[0.3em] uppercase opacity-70 mb-4 block">
-                The Collector
-              </span>
-              <h2 className="text-4xl font-display font-black leading-none mb-6">
-                HOTWHEELS<br />COLLECTION
-              </h2>
-              <p className="text-sm opacity-80 leading-relaxed uppercase tracking-wider">
-                A pursuit of miniature perfection. Over 100+ die-cast legends that inspire my eye for detail and automotive-influenced design aesthetic.
-              </p>
-            </div>
-
-            <div className="mt-12 flex items-center justify-between">
-              <div className="flex -space-x-4">
-                {hotwheelsPreview.map((src, i) => (
-                  <div
-                    key={src}
-                    className="w-12 h-12 rounded-full border-4 border-red-600 bg-white/20 overflow-hidden"
-                  >
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            {activeCategory.items.map((src, i) => {
+              const isVideo = src.endsWith(".mp4");
+              return (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setLightboxSrc(src)}
+                  className={`group relative rounded-2xl overflow-hidden border border-border/60 bg-zinc-900/60 hover:border-red-500/60 transition-all hover:scale-[1.02] ${
+                    activeKey === "pubmats"
+                      ? "aspect-[3/4]"
+                      : activeKey === "logos"
+                      ? "aspect-square"
+                      : "aspect-video"
+                  }`}
+                >
+                  {isVideo ? (
+                    <video
+                      src={src}
+                      className="w-full h-full object-cover"
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                    />
+                  ) : (
                     <img
                       src={src}
-                      alt={`Hotwheels ${i + 1}`}
+                      alt={`${activeCategory.title} ${i + 1}`}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-4 text-white">
+                    <span className="text-[11px] font-mono uppercase tracking-widest">
+                      {isVideo ? "Motion" : activeCategory.title} #{i + 1}
+                    </span>
+                    <ArrowUpRight className="w-4 h-4 text-red-400" />
                   </div>
-                ))}
-              </div>
-              <Button variant="ghost" className="text-white hover:text-white hover:bg-white/10 uppercase font-black tracking-widest text-xs">
-                View Vault
-              </Button>
-            </div>
-          </div>
-        </div>
-      </main>
-    </div>
-  );
+                </button>
+                                                );
+            })}
+                                              </div>
+                                          </section>
+                                        </main>
+
+                                        {/* Lightbox Modal */}
+                                        <AnimatePresence>
+                                          {lightboxSrc && (
+                                            <motion.div
+                                              initial={{ opacity: 0 }}
+                                              animate={{ opacity: 1 }}
+                                              exit={{ opacity: 0 }}
+                                              onClick={() => setLightboxSrc(null)}
+                                              className="fixed inset-0 z-[200] bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+                                            >
+                                              <motion.div
+                                                initial={{ scale: 0.94, opacity: 0 }}
+                                                animate={{ scale: 1, opacity: 1 }}
+                                                exit={{ scale: 0.94, opacity: 0 }}
+                                                onClick={(e) => e.stopPropagation()}
+                                                className="relative max-w-5xl w-full"
+                                              >
+                                                <button
+                                                  onClick={() => setLightboxSrc(null)}
+                                                  aria-label="Close preview"
+                                                  className="absolute -top-12 right-0 inline-flex items-center gap-1.5 text-white/80 hover:text-white text-xs font-mono uppercase tracking-widest"
+                                                >
+                                                  Close <X className="w-4 h-4" />
+                                                </button>
+                                                <div className="rounded-3xl overflow-hidden border border-white/15 bg-black shadow-2xl">
+                                                  {lightboxSrc.endsWith(".mp4") ? (
+                                                    <video
+                                                      src={lightboxSrc}
+                                                      className="w-full max-h-[82vh] object-contain"
+                                                      autoPlay
+                                                      loop
+                                                      controls
+                                                      playsInline
+                                                    />
+                                                  ) : (
+                                                    <img
+                                                      src={lightboxSrc}
+                                                      alt="Artwork detail"
+                                                      className="w-full max-h-[82vh] object-contain"
+                                                    />
+                                                  )}
+                                                </div>
+                                              </motion.div>
+                                            </motion.div>
+                                          )}
+                                        </AnimatePresence>
+
+                                        {/* Hotwheels Vault Modal */}
+                                        <AnimatePresence>
+                                          {vaultOpen && (
+                                            <motion.div
+                                              initial={{ opacity: 0 }}
+                                              animate={{ opacity: 1 }}
+                                              exit={{ opacity: 0 }}
+                                              onClick={() => setVaultOpen(false)}
+                                              className="fixed inset-0 z-[200] bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+                                            >
+                                              <motion.div
+                                                initial={{ scale: 0.94, opacity: 0, y: 16 }}
+                                                animate={{ scale: 1, opacity: 1, y: 0 }}
+                                                exit={{ scale: 0.94, opacity: 0, y: 16 }}
+                                                onClick={(e) => e.stopPropagation()}
+                                                className="relative w-full max-w-2xl rounded-3xl bg-zinc-950 border border-red-500/30 p-8 md:p-10 text-white shadow-2xl"
+                                              >
+                                                <button
+                                                  onClick={() => setVaultOpen(false)}
+                                                  aria-label="Close vault"
+                                                  className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/5 hover:bg-red-600/30 border border-white/10 flex items-center justify-center transition-colors"
+                                                >
+                                                  <X className="w-5 h-5" />
+                                                </button>
+
+                                                <span className="text-[10px] font-mono tracking-[0.35em] text-red-500 uppercase">
+                                                  Personal Vault // Collector Notes
+                                                </span>
+                                                <h3 className="text-3xl md:text-4xl font-display font-black uppercase mt-2">
+                                                  Hotwheels Collection
+                                                </h3>
+                                                <p className="text-zinc-400 text-sm md:text-base leading-relaxed mt-4">
+                                                  Collecting 1:64 scale die-cast models is where my obsession with color blocking,
+                                                  racing typography, metallic finishes, and aggressive silhouettes comes from. It
+                                                  directly inspires the visual energy of <strong className="text-white">katto.jsx</strong>.
+                                                </p>
+
+                                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+                                                  <div className="rounded-2xl bg-white/5 border border-white/10 p-4">
+                                                    <p className="text-2xl font-black text-red-500">100+</p>
+                                                    <p className="text-xs text-zinc-400 uppercase tracking-wider mt-1">
+                                                      Cars Collected
+                                                    </p>
+                                                  </div>
+                                                  <div className="rounded-2xl bg-white/5 border border-white/10 p-4">
+                                                    <p className="text-2xl font-black text-orange-400">JDM / GT</p>
+                                                    <p className="text-xs text-zinc-400 uppercase tracking-wider mt-1">
+                                                      Favorite Castings
+                                                    </p>
+                                                  </div>
+                                                  <div className="rounded-2xl bg-white/5 border border-white/10 p-4">
+                                                    <p className="text-2xl font-black text-white">1:64</p>
+                                                    <p className="text-xs text-zinc-400 uppercase tracking-wider mt-1">
+                                                      Scale Precision
+                                                    </p>
+                                                  </div>
+                                                </div>
+                                              </motion.div>
+                                            </motion.div>
+                                          )}
+                                        </AnimatePresence>
+                                      </div>
+                                      );
 }

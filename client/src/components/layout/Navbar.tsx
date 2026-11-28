@@ -3,8 +3,6 @@ import {
   Home,
   User,
   Award,
-  Plane,
-  Book,
   Sun,
   Moon,
   Briefcase,
@@ -24,8 +22,6 @@ const navItems = [
   { name: "VISUAL", icon: ImageIcon, href: "#visual" },
   { name: "CERT", icon: Award, href: "#certification" },
   { name: "GATEWAY", icon: Zap, href: "#gateway" },
-  { name: "TOUR", icon: Plane, href: "#tour" },
-  { name: "JOURNAL", icon: Book, href: "#journal" },
 ];
 
 export function Navbar() {

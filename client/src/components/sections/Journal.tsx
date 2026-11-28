@@ -76,7 +76,7 @@ export function Journal() {
       journalEntries.map((entry, i) => (
         <div
           key={entry.id}
-          className="card shadow-2xl border border-white/10 group/card relative overflow-hidden bg-zinc-900 rounded-[2.5rem]"
+          className="w-full h-full group/card relative overflow-hidden bg-zinc-900 rounded-[2rem]"
         >
           <img
             src={entry.image}
@@ -86,11 +86,11 @@ export function Journal() {
             draggable={false}
             className="card-image group-hover/card:scale-105 transition-transform duration-700 object-cover w-full h-full"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-end p-10 text-center">
-            <span className="text-[10px] font-black tracking-[0.5em] text-orange-500 mb-3 uppercase">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-end p-8 text-center">
+            <span className="text-[10px] font-black tracking-[0.4em] text-orange-500 mb-2 uppercase">
               {entry.date}
             </span>
-            <h4 className="text-white font-black text-3xl mb-6 leading-tight uppercase tracking-tight">
+            <h4 className="text-white font-black text-2xl mb-5 leading-tight uppercase tracking-tight">
               {entry.company}
             </h4>
             <button
@@ -99,7 +99,7 @@ export function Journal() {
                 e.stopPropagation();
                 setIsModalOpen(true);
               }}
-              className="flex items-center gap-3 px-8 py-4 rounded-full bg-primary-gradient text-white font-black text-xs tracking-widest shadow-2xl hover:scale-105 transition-transform"
+              className="flex items-center gap-3 px-7 py-3.5 rounded-full bg-primary-gradient text-white font-black text-xs tracking-widest shadow-2xl hover:scale-105 transition-transform"
             >
               <BookOpen className="w-4 h-4" /> OPEN JOURNAL
             </button>

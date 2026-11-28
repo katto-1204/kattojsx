@@ -2,17 +2,10 @@ import { Canvas } from "@react-three/fiber";
 import { Environment, Lightformer, PerspectiveCamera } from "@react-three/drei";
 import { Logo3D } from "./Logo3D";
 import { Suspense, useEffect, useState } from "react";
-import { type MotionValue, useMotionValueEvent } from "framer-motion";
+import type { MotionValue } from "framer-motion";
 
 export function HeroScene({ scrollProgress }: { scrollProgress: MotionValue<number> }) {
-    // Only run the 3D render loop when the logo is actually visible (Hero or Footer)
-    const [isActive, setIsActive] = useState(true);
     const [isTabVisible, setIsTabVisible] = useState(true);
-
-    useMotionValueEvent(scrollProgress, "change", (latest: number) => {
-        const shouldBeActive = latest <= 0.22 || latest >= 0.87;
-        setIsActive((prev) => (prev === shouldBeActive ? prev : shouldBeActive));
-    });
 
     useEffect(() => {
         const onVis = () => setIsTabVisible(!document.hidden);
@@ -20,18 +13,16 @@ export function HeroScene({ scrollProgress }: { scrollProgress: MotionValue<numb
         return () => document.removeEventListener("visibilitychange", onVis);
     }, []);
 
-    const running = isActive && isTabVisible;
-
     return (
         <div
-            className="w-full h-full fixed inset-0 z-30 pointer-events-none touch-none"
-            style={{ pointerEvents: "none", visibility: isActive ? "visible" : "hidden" }}
+            className="w-full h-full fixed inset-0 z-40 pointer-events-none touch-none"
+            style={{ pointerEvents: "none" }}
         >
             <Canvas
                 className="pointer-events-none touch-none"
                 style={{ pointerEvents: "none" }}
                 dpr={[1, 1.5]}
-                frameloop={running ? "always" : "never"}
+                frameloop={isTabVisible ? "always" : "never"}
                 gl={{
                     antialias: true,
                     alpha: true,

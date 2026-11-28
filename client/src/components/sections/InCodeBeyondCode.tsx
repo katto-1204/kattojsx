@@ -27,7 +27,7 @@ export function GatewaySection() {
   };
 
   return (
-    <section id="gateway" className="py-32 relative bg-background min-h-[900px] flex items-center z-[20] overflow-hidden">
+    <section id="gateway" className="py-32 relative bg-background min-h-[900px] flex items-center z-[20]">
       <AnimatePresence>
         {transitioning === "code" && (
           <LoadingOverlay text="IN CODE" color="#dc2626" textColor="white" />

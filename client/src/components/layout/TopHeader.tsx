@@ -1,25 +1,37 @@
 import { motion } from "framer-motion";
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon, Compass } from "lucide-react";
+import { Link } from "wouter";
 import { useTheme } from "@/components/theme-provider";
 
 export function TopHeader() {
   const { theme, setTheme } = useTheme();
 
   return (
-    <motion.header 
-      className="fixed top-0 left-0 w-full z-40 px-6 py-6 flex justify-between items-center mix-blend-difference text-white pointer-events-none"
-      initial={{ opacity: 0, y: -20 }}
+    <motion.header
+      className="fixed top-0 left-0 w-full z-40 px-4 sm:px-6 py-4 sm:py-6 flex justify-between items-center pointer-events-none"
+      initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 1 }}
+      transition={{ delay: 0.6 }}
     >
       <div className="pointer-events-none" />
 
-      <button
-        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-        className="pointer-events-auto w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-colors"
-      >
-        {theme === "dark" ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-      </button>
+      <div className="pointer-events-auto flex items-center gap-2.5">
+        <Link
+          href="/tour-journal"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider glass-card border border-border/60 dark:border-white/15 text-foreground hover:border-orange-500/60 hover:text-orange-500 transition-all hover:scale-[1.03] shadow-sm"
+        >
+          <Compass className="w-3.5 h-3.5 text-orange-500 shrink-0" />
+          <span>Educ Tour &amp; Journal</span>
+        </Link>
+
+        <button
+          aria-label="Toggle theme"
+          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          className="w-9 h-9 rounded-full glass-card border border-border/60 dark:border-white/15 text-foreground flex items-center justify-center hover:border-orange-500/60 hover:text-orange-500 transition-colors"
+        >
+          {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+        </button>
+      </div>
     </motion.header>
   );
 }

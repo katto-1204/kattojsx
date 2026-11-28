@@ -156,7 +156,7 @@ export default function Stack({
             disableDrag={shouldDisableDrag}
           >
             <motion.div
-              className="card"
+              className="stack-card"
               onClick={() => shouldEnableClick && sendToBack(cardIdx)}
               animate={{
                 rotateZ: (order.length - stackPos - 1) * 4 + (randomOffsets[cardIdx] ?? 0),

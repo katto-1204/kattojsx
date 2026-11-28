@@ -12,8 +12,6 @@ import { SelectedWorks } from "@/components/sections/SelectedWorks";
 import { VisualPortfolio } from "@/components/sections/VisualPortfolio";
 import { Certifications } from "@/components/sections/Certifications";
 import { GatewaySection } from "@/components/sections/InCodeBeyondCode";
-import { EducationalTour } from "@/components/sections/EducationalTour";
-import { Journal } from "@/components/sections/Journal";
 import { Footer } from "@/components/sections/Footer";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 
@@ -99,8 +97,6 @@ export default function Home() {
         <VisualPortfolio />
         <Certifications />
         <GatewaySection />
-        <EducationalTour />
-        <Journal />
       </main>
 
       <Footer />

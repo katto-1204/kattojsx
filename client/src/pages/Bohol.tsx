@@ -214,16 +214,28 @@ const BoholPage = () => {
           >
             November 22, 2025
           </motion.p>
-          <motion.button
-            onClick={() => setLocation("/")}
-            className="mt-8 px-6 py-3 glass rounded-full hover:bg-primary/20 transition-colors"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            whileHover={{ scale: 1.05 }}
-          >
-            Back to Home
-          </motion.button>
+          <div className="mt-8 flex items-center justify-center gap-3 flex-wrap">
+            <motion.button
+              onClick={() => setLocation("/tour-journal")}
+              className="px-6 py-3 glass rounded-full hover:bg-primary/20 transition-colors"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              whileHover={{ scale: 1.05 }}
+            >
+              Back to Tour &amp; Journal
+            </motion.button>
+            <motion.button
+              onClick={() => setLocation("/")}
+              className="px-6 py-3 glass rounded-full hover:bg-primary/20 transition-colors"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.35 }}
+              whileHover={{ scale: 1.05 }}
+            >
+              Portfolio Home
+            </motion.button>
+          </div>
         </div>
       </section>
 
