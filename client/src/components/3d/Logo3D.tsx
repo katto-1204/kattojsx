@@ -1,10 +1,298 @@
 import { useRef, useState, useEffect, useMemo } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Float, Text, useTexture } from "@react-three/drei";
+import { Float } from "@react-three/drei";
 import type { MotionValue } from "framer-motion";
 import * as THREE from "three";
 
 const TARGET_SCALE_VEC = new THREE.Vector3();
+
+function createRoundedPill(width: number, height: number) {
+    const shape = new THREE.Shape();
+    const r = height / 2;
+    const x = -width / 2;
+    const y = -height / 2;
+
+    shape.moveTo(x + r, y);
+    shape.lineTo(x + width - r, y);
+    shape.absarc(x + width - r, 0, r, -Math.PI / 2, Math.PI / 2, false);
+    shape.lineTo(x + r, y + height);
+    shape.absarc(x + r, 0, r, Math.PI / 2, (Math.PI * 3) / 2, false);
+    shape.closePath();
+    return shape;
+}
+
+function createRoundedPillRing(width: number, height: number, thickness: number) {
+    const outer = createRoundedPill(width, height);
+    const iw = width - thickness * 2;
+    const ih = height - thickness * 2;
+    const ir = ih / 2;
+    const ix = -iw / 2;
+    const iy = -ih / 2;
+
+    const hole = new THREE.Path();
+    hole.moveTo(ix + ir, iy);
+    hole.lineTo(ix + iw - ir, iy);
+    hole.absarc(ix + iw - ir, 0, ir, -Math.PI / 2, Math.PI / 2, false);
+    hole.lineTo(ix + ir, iy + ih);
+    hole.absarc(ix + ir, 0, ir, Math.PI / 2, (Math.PI * 3) / 2, false);
+    hole.closePath();
+
+    outer.holes.push(hole);
+    return outer;
+}
+
+function drawRoundedRectPath(
+    ctx: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    r: number
+) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+}
+
+function createFrontFaceTexture(): THREE.CanvasTexture {
+    const W = 2048;
+    const H = 512;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d")!;
+
+    // Clip to rounded pill
+    ctx.save();
+    drawRoundedRectPath(ctx, 0, 0, W, H, H / 2);
+    ctx.clip();
+
+    // 1. Deep sapphire-obsidian metallic base gradient
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#040a1a");
+    bg.addColorStop(0.48, "#0a1938");
+    bg.addColorStop(1, "#030816");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Soft electric-blue ambient glow behind left emblem
+    const glow = ctx.createRadialGradient(340, H / 2, 20, 340, H / 2, 420);
+    glow.addColorStop(0, "rgba(56, 189, 248, 0.36)");
+    glow.addColorStop(0.55, "rgba(37, 99, 235, 0.14)");
+    glow.addColorStop(1, "rgba(37, 99, 235, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    // 3. Subtle diagonal glass specular reflection
+    const sheen = ctx.createLinearGradient(0, 0, W * 0.65, H);
+    sheen.addColorStop(0, "rgba(255, 255, 255, 0.09)");
+    sheen.addColorStop(0.35, "rgba(147, 197, 253, 0.03)");
+    sheen.addColorStop(0.5, "rgba(255, 255, 255, 0)");
+    ctx.fillStyle = sheen;
+    ctx.fillRect(0, 0, W, H);
+
+    // 4. Subtle top edge specular highlight line
+    const topSpec = ctx.createLinearGradient(260, 0, W - 260, 0);
+    topSpec.addColorStop(0, "rgba(56, 189, 248, 0)");
+    topSpec.addColorStop(0.5, "rgba(186, 230, 253, 0.55)");
+    topSpec.addColorStop(1, "rgba(56, 189, 248, 0)");
+    ctx.fillStyle = topSpec;
+    ctx.fillRect(260, 14, W - 520, 4);
+
+    // 5. Brand-New Geometric Blue-Chrome K Monogram Badge (replaces orange circle!)
+    const cx = 290;
+    const cy = H / 2;
+    const r = 152;
+
+    // Outer luminous cyan ring
+    ctx.beginPath();
+    ctx.arc(cx, cy, r + 10, 0, Math.PI * 2);
+    const ringGrad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+    ringGrad.addColorStop(0, "#7dd3fc");
+    ringGrad.addColorStop(0.5, "#3b82f6");
+    ringGrad.addColorStop(1, "#38bdf8");
+    ctx.strokeStyle = ringGrad;
+    ctx.lineWidth = 8;
+    ctx.stroke();
+
+    // Inner glossy electric-blue badge fill
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    const badgeGrad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+    badgeGrad.addColorStop(0, "#38bdf8");
+    badgeGrad.addColorStop(0.45, "#2563eb");
+    badgeGrad.addColorStop(1, "#1e3a8a");
+    ctx.fillStyle = badgeGrad;
+    ctx.fill();
+
+    // Glossy inner top crescent highlight on the badge
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - 4, 0, Math.PI * 2);
+    ctx.clip();
+    const gloss = ctx.createLinearGradient(cx, cy - r, cx, cy);
+    gloss.addColorStop(0, "rgba(255,255,255,0.42)");
+    gloss.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = gloss;
+    ctx.fillRect(cx - r, cy - r, r * 2, r);
+    ctx.restore();
+
+    // Custom sharp geometric chrome-white "K" monogram inside badge
+    ctx.save();
+    ctx.translate(cx, cy);
+    const kGrad = ctx.createLinearGradient(0, -90, 0, 90);
+    kGrad.addColorStop(0, "#ffffff");
+    kGrad.addColorStop(0.6, "#e0f2fe");
+    kGrad.addColorStop(1, "#bae6fd");
+    ctx.fillStyle = kGrad;
+    ctx.shadowColor = "rgba(2, 6, 23, 0.45)";
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 6;
+
+    // Vertical stem of K (with sleek slanted top/bottom cuts)
+    ctx.beginPath();
+    ctx.moveTo(-64, -84);
+    ctx.lineTo(-22, -84);
+    ctx.lineTo(-22, 84);
+    ctx.lineTo(-64, 84);
+    ctx.closePath();
+    ctx.fill();
+
+    // Upper diagonal blade of K
+    ctx.beginPath();
+    ctx.moveTo(-16, -6);
+    ctx.lineTo(44, -84);
+    ctx.lineTo(86, -84);
+    ctx.lineTo(18, 2);
+    ctx.closePath();
+    ctx.fill();
+
+    // Lower diagonal blade of K
+    ctx.beginPath();
+    ctx.moveTo(-10, -2);
+    ctx.lineTo(24, -18);
+    ctx.lineTo(88, 84);
+    ctx.lineTo(40, 84);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // 6. Clean Vertical Divider
+    const divGrad = ctx.createLinearGradient(0, 120, 0, H - 120);
+    divGrad.addColorStop(0, "rgba(56, 189, 248, 0)");
+    divGrad.addColorStop(0.5, "rgba(125, 211, 252, 0.55)");
+    divGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+    ctx.fillStyle = divGrad;
+    ctx.fillRect(520, 110, 4, H - 220);
+
+    // 7. Editorial Typography Lockup: Eyebrow + KATTO + .JSX Pill
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+
+    // Subtle eyebrow
+    ctx.font = '700 34px "Space Grotesk", "Inter", system-ui, sans-serif';
+    ctx.fillStyle = "rgba(125, 211, 252, 0.85)";
+    ctx.fillText("CREATIVE FULL-STACK", 590, 162);
+
+    // Bold metallic-white KATTO wordmark
+    ctx.font = '900 172px "Syne", "Space Grotesk", system-ui, sans-serif';
+    const textGrad = ctx.createLinearGradient(0, 220, 0, 390);
+    textGrad.addColorStop(0, "#ffffff");
+    textGrad.addColorStop(0.65, "#f1f5f9");
+    textGrad.addColorStop(1, "#cbd5e1");
+    ctx.fillStyle = textGrad;
+    ctx.shadowColor = "rgba(56, 189, 248, 0.25)";
+    ctx.shadowBlur = 18;
+    ctx.fillText("KATTO", 582, 314);
+    ctx.shadowBlur = 0;
+
+    // Measure KATTO width dynamically so .JSX pill NEVER overlaps!
+    const kattoWidth = ctx.measureText("KATTO").width;
+    const tagX = 582 + kattoWidth + 34;
+    const tagY = 256;
+    const tagW = 290;
+    const tagH = 112;
+
+    // Electric-blue glowing .JSX capsule tag
+    drawRoundedRectPath(ctx, tagX, tagY, tagW, tagH, tagH / 2);
+    const pillGrad = ctx.createLinearGradient(tagX, tagY, tagX + tagW, tagY + tagH);
+    pillGrad.addColorStop(0, "#2563eb");
+    pillGrad.addColorStop(1, "#0ea5e9");
+    ctx.fillStyle = pillGrad;
+    ctx.fill();
+
+    ctx.strokeStyle = "rgba(186, 230, 253, 0.65)";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    ctx.font = '800 62px "Space Grotesk", monospace';
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.fillText(".JSX", tagX + tagW / 2, tagY + tagH / 2 + 3);
+
+    ctx.restore();
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    tex.needsUpdate = true;
+    return tex;
+}
+
+function createBackFaceTexture(): THREE.CanvasTexture {
+    const W = 2048;
+    const H = 512;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d")!;
+
+    ctx.save();
+    drawRoundedRectPath(ctx, 0, 0, W, H, H / 2);
+    ctx.clip();
+
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#040a1a");
+    bg.addColorStop(0.5, "#0b1e42");
+    bg.addColorStop(1, "#040a1a");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const glow = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, 540);
+    glow.addColorStop(0, "rgba(56, 189, 248, 0.30)");
+    glow.addColorStop(1, "rgba(37, 99, 235, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    ctx.font = '700 38px "Space Grotesk", "Inter", system-ui, sans-serif';
+    ctx.fillStyle = "#7dd3fc";
+    ctx.fillText("AVAILABLE FOR PROJECTS", W / 2, 165);
+
+    ctx.font = '900 164px "Syne", "Space Grotesk", system-ui, sans-serif';
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = "rgba(56, 189, 248, 0.35)";
+    ctx.shadowBlur = 22;
+    ctx.fillText("HIRE ME →", W / 2, 315);
+
+    ctx.restore();
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    tex.needsUpdate = true;
+    return tex;
+}
 
 export function Logo3D({
     scrollProgress,
@@ -24,18 +312,59 @@ export function Logo3D({
     const [hovered, setHover] = useState(false);
     const { viewport } = useThree();
 
-    const fontUrl = "https://fonts.gstatic.com/s/syne/v24/8vIS7w4qzmVxsWxjBZRjr0FKM_24vj6k.ttf";
-    const texture = useTexture("/favicon.png");
+    const W = 5.2;
+    const H = 1.3;
 
-    // Measure the exact #hero-logo-slot under CATHERINE ARNADO so the 3D pill sits dead-center in it
+    const { pillBody, chromeBezel, blueCoreRing, frontFaceGeo } = useMemo(() => {
+        const body = createRoundedPill(W, H);
+        const faceShape = createRoundedPill(W - 0.04, H - 0.04);
+        const geo = new THREE.ShapeGeometry(faceShape, 36);
+
+        // Normalize UVs cleanly across [0..1] so the 2048x512 canvas maps pixel-perfectly to the pill face
+        const pos = geo.attributes.position;
+        const uv = geo.attributes.uv;
+        for (let i = 0; i < pos.count; i++) {
+            const x = pos.getX(i);
+            const y = pos.getY(i);
+            uv.setXY(i, (x + W / 2) / W, (y + H / 2) / H);
+        }
+        uv.needsUpdate = true;
+
+        return {
+            pillBody: body,
+            chromeBezel: createRoundedPillRing(W + 0.1, H + 0.1, 0.06),
+            blueCoreRing: createRoundedPillRing(W + 0.02, H + 0.02, 0.03),
+            frontFaceGeo: geo,
+        };
+    }, []);
+
+    const { frontTex, backTex } = useMemo(() => {
+        return {
+            frontTex: createFrontFaceTexture(),
+            backTex: createBackFaceTexture(),
+        };
+    }, []);
+
+    useEffect(() => {
+        return () => {
+            frontTex.dispose();
+            backTex.dispose();
+            frontFaceGeo.dispose();
+        };
+    }, [frontTex, backTex, frontFaceGeo]);
+
+    // Measure #hero-logo-slot inside the sticky Hero viewport
     useEffect(() => {
         if (isStatic) return;
         const measureSlot = () => {
             const slot = document.getElementById("hero-logo-slot");
             if (!slot || window.innerHeight <= 0) return;
             const rect = slot.getBoundingClientRect();
-            const docCenterY = rect.top + window.scrollY + rect.height / 2;
-            heroSlotNdcYRef.current = 0.5 - docCenterY / window.innerHeight;
+            // Because Hero is sticky at top:0 during scrollY=0, rect.top is already viewport-relative
+            if (window.scrollY < 40) {
+                const centerY = rect.top + rect.height / 2;
+                heroSlotNdcYRef.current = 0.5 - centerY / window.innerHeight;
+            }
         };
 
         measureSlot();
@@ -44,20 +373,23 @@ export function Logo3D({
 
         const homeEl = document.getElementById("home");
         const slotEl = document.getElementById("hero-logo-slot");
+        const titleImg = document.getElementById("hero-title-img");
         const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measureSlot) : null;
         if (ro && homeEl) ro.observe(homeEl);
         if (ro && slotEl) ro.observe(slotEl);
+        if (titleImg) titleImg.addEventListener("load", measureSlot);
 
         window.addEventListener("resize", measureSlot, { passive: true });
         return () => {
             cancelAnimationFrame(rafId);
             clearTimeout(timerId);
             ro?.disconnect();
+            if (titleImg) titleImg.removeEventListener("load", measureSlot);
             window.removeEventListener("resize", measureSlot);
         };
     }, [isStatic]);
 
-    // Passive mouse tracking without full-body WebGL raycasting overhead
+    // Passive mouse tracking for 3D tilt
     useEffect(() => {
         if (isStatic) return;
         const onPointerMove = (e: PointerEvent) => {
@@ -81,45 +413,22 @@ export function Logo3D({
                 audioCtxRef.current = new AudioCtx();
             }
             const ctx = audioCtxRef.current;
-            if (ctx.state === "suspended") {
-                ctx.resume().catch(() => { });
-            }
+            if (ctx.state === "suspended") ctx.resume().catch(() => { });
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.type = "sine";
-            osc.frequency.setValueAtTime(400, ctx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(800, ctx.currentTime + 0.1);
-            gain.gain.setValueAtTime(0.08, ctx.currentTime);
+            osc.frequency.setValueAtTime(460, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.09);
+            gain.gain.setValueAtTime(0.06, ctx.currentTime);
             gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
             osc.start();
-            osc.stop(ctx.currentTime + 0.12);
+            osc.stop(ctx.currentTime + 0.11);
         } catch {
             // Ignore auto-play restrictions
         }
     };
-
-    const pillShape = useMemo(() => {
-        const shape = new THREE.Shape();
-        const width = 5.2;
-        const height = 1.4;
-        const radius = height / 2;
-        const x = -width / 2;
-        const y = -height / 2;
-
-        shape.moveTo(x + radius, y);
-        shape.lineTo(x + width - radius, y);
-        shape.quadraticCurveTo(x + width, y, x + width, y + radius);
-        shape.lineTo(x + width, y + height - radius);
-        shape.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-        shape.lineTo(x + radius, y + height);
-        shape.quadraticCurveTo(x, y + height, x, y + height - radius);
-        shape.lineTo(x, y + radius);
-        shape.quadraticCurveTo(x, y, x + radius, y);
-
-        return shape;
-    }, []);
 
     useFrame((_, rawDelta) => {
         const group = meshRef.current;
@@ -128,33 +437,51 @@ export function Logo3D({
         const delta = Math.min(rawDelta, 0.05);
         const sp = scrollProgress ? scrollProgress.get() : 0;
 
-        const dampFast = 1 - Math.exp(-8 * delta);
-        const dampSlow = 1 - Math.exp(-4.5 * delta);
+        const dampFast = 1 - Math.exp(-6 * delta);
+        const dampSlow = 1 - Math.exp(-4.2 * delta);
 
-        // Smooth transition from Hero center -> Top-Left header position (0% to 12% scroll)
-        const rawProgress = Math.min(Math.max(sp / 0.12, 0), 1);
-        // Smoothstep easing for a fluid glide into the top-left corner
-        const progress = rawProgress * rawProgress * (3 - 2 * rawProgress);
+        // Phase 1: Slow-start breakup across the 2-scroll sticky Hero runway
+        // 1st scroll = gentle slow break-away (~20% left), 2nd scroll = completes separation to mid-left
+        const homeEl = document.getElementById("home");
+        const stickyRunway = homeEl
+            ? Math.max(window.innerHeight * 0.45, homeEl.offsetHeight - window.innerHeight)
+            : window.innerHeight * 0.65;
+        const rawBreakup = Math.min(Math.max(window.scrollY / stickyRunway, 0), 1);
+        const breakup = Math.pow(rawBreakup, 2.25);
 
-        // Responsive top-left target derived from actual 3D viewport bounds so it aligns cleanly on phones & desktops
+        // Phase 2: As you scroll past Hero into Personal Profile and beyond,
+        // the chip gradually rises from mid-left into top-left and STAYS WITH YOU for the rest of the page!
+        const settleDistance = Math.max(window.innerHeight * 0.9, 520);
+        const rawSettle = Math.min(Math.max((window.scrollY - stickyRunway) / settleDistance, 0), 1);
+        const settle = rawSettle * rawSettle * (3 - 2 * rawSettle);
+
         const isCompact = viewport.width < 4.8;
         const parentScale = typeof scale === "number" ? scale : 0.4;
         const marginX = isCompact ? Math.min(0.68, viewport.width * 0.23) : Math.min(1.15, viewport.width * 0.22);
-        const marginY = isCompact ? 0.30 : 0.36;
+        const marginY = isCompact ? 0.3 : 0.36;
         const topLeftX = (-viewport.width / 2 + marginX) / parentScale;
         const topLeftY = (viewport.height / 2 - marginY) / parentScale;
 
-        const mouseEffect = 1 - Math.min(rawProgress * 1.4, 0.85);
-        const mouseX = mouseRef.current.x * 0.35 * mouseEffect;
+        const heroY = (viewport.height * heroSlotNdcYRef.current) / parentScale;
+        const midLeftX = (-viewport.width * (isCompact ? 0.22 : 0.26)) / parentScale;
+        const midLeftY = heroY + (viewport.height * 0.05) / parentScale;
+
+        const totalScrollFactor = Math.min(rawBreakup * 0.5 + rawSettle * 0.5, 1);
+        const mouseEffect = 1 - Math.min(totalScrollFactor * 1.2, 0.85);
+        const mouseX = mouseRef.current.x * 0.4 * mouseEffect;
         const mouseY = mouseRef.current.y * 0.35 * mouseEffect;
 
-        const targetScale = hovered ? 1.06 : 1;
-        const heroScale = isCompact ? 0.48 : 0.7;
-        const pinnedScale = isCompact ? 0.28 : 0.42;
-        const scrollScale = THREE.MathUtils.lerp(heroScale, pinnedScale, progress);
+        const targetScale = hovered ? 1.07 : 1;
+        // Start smaller in the hero stack, grow gently on breakup, then settle at a clean floating size as it travels with you
+        const heroScale = isCompact ? 0.27 : 0.36;
+        const midScale = isCompact ? 0.32 : 0.44;
+        const pinnedScale = isCompact ? 0.35 : 0.48;
+        const scrollScale =
+            rawSettle > 0
+                ? THREE.MathUtils.lerp(midScale, pinnedScale, settle)
+                : THREE.MathUtils.lerp(heroScale, midScale, breakup);
         const finalScale = targetScale * scrollScale;
 
-        // Footer mode when scrolled all the way to the bottom
         const isFooter = sp > 0.93;
 
         if (isFooter) {
@@ -163,13 +490,15 @@ export function Logo3D({
             TARGET_SCALE_VEC.set(targetScale * 0.85, targetScale * 0.85, targetScale * 0.85);
             group.scale.lerp(TARGET_SCALE_VEC, dampFast);
 
-            group.rotation.z = THREE.MathUtils.lerp(group.rotation.z, -0.22, dampSlow);
+            group.rotation.z = THREE.MathUtils.lerp(group.rotation.z, -0.2, dampSlow);
             group.rotation.x = THREE.MathUtils.lerp(group.rotation.x, 0, dampFast);
             group.rotation.y += 1.2 * delta;
         } else {
-            const heroY = (viewport.height * heroSlotNdcYRef.current) / parentScale;
-            const targetX = THREE.MathUtils.lerp(0, topLeftX, progress);
-            const targetY = THREE.MathUtils.lerp(heroY, topLeftY, progress);
+            // 1) Center -> Mid-Left during Hero breakup, 2) Mid-Left -> Top-Left as you scroll into & past Personal Profile
+            const breakupX = THREE.MathUtils.lerp(0, midLeftX, breakup);
+            const breakupY = THREE.MathUtils.lerp(heroY, midLeftY, breakup);
+            const targetX = THREE.MathUtils.lerp(breakupX, topLeftX, settle);
+            const targetY = THREE.MathUtils.lerp(breakupY, topLeftY, settle);
 
             group.position.x = THREE.MathUtils.lerp(group.position.x, targetX, dampFast);
             group.position.y = THREE.MathUtils.lerp(group.position.y, targetY, dampFast);
@@ -179,8 +508,7 @@ export function Logo3D({
             group.scale.lerp(TARGET_SCALE_VEC, dampFast);
 
             group.rotation.x = THREE.MathUtils.lerp(group.rotation.x, -mouseY, dampFast);
-            // Smooth single full 360° flip into the top-left corner, landing face-forward (KATTO.JSX)
-            const targetRotationY = mouseX + Math.PI * 2 * progress;
+            const targetRotationY = mouseX + Math.PI * 2 * (breakup * 0.5 + settle * 0.5);
             group.rotation.y = THREE.MathUtils.lerp(group.rotation.y, targetRotationY, dampFast);
             group.rotation.z = THREE.MathUtils.lerp(group.rotation.z, 0, dampFast);
         }
@@ -188,7 +516,7 @@ export function Logo3D({
 
     return (
         <group scale={scale} {...props} dispose={null}>
-            <Float speed={1.8} rotationIntensity={0.08} floatIntensity={0.14}>
+            <Float speed={1.9} rotationIntensity={0.08} floatIntensity={0.14}>
                 <group
                     ref={meshRef}
                     onPointerOver={() => {
@@ -197,74 +525,73 @@ export function Logo3D({
                     }}
                     onPointerOut={() => setHover(false)}
                 >
-                    {/* Solid opaque pill body — never fades or bleeds text through */}
-                    <mesh position={[0, 0, -0.075]}>
+                    {/* 1. Smooth Rounded Rectangle Pill Body */}
+                    <mesh position={[0, 0, -0.085]}>
                         <extrudeGeometry
-                            args={[pillShape, {
-                                depth: 0.15,
-                                bevelEnabled: false,
-                                steps: 1,
-                                curveSegments: 16,
+                            args={[pillBody, {
+                                depth: 0.17,
+                                bevelEnabled: true,
+                                bevelThickness: 0.04,
+                                bevelSize: 0.035,
+                                bevelSegments: 6,
+                                curveSegments: 32,
                             }]}
                         />
                         <meshStandardMaterial
-                            color="#111111"
-                            metalness={0.8}
-                            roughness={0.2}
-                            envMapIntensity={1}
+                            color="#050b1c"
+                            metalness={0.85}
+                            roughness={0.14}
+                            envMapIntensity={1.6}
                         />
                     </mesh>
 
-                    <group position={[-0.2, 0, 0.08]}>
-                        <group position={[-1.6, 0, 0.01]}>
-                            <mesh rotation={[Math.PI / 2, 0, 0]}>
-                                <cylinderGeometry args={[0.5, 0.5, 0.04, 32]} />
-                                <meshStandardMaterial color="#2563eb" />
-                            </mesh>
-                            <mesh position={[0, 0, 0.025]}>
-                                <circleGeometry args={[0.48, 32]} />
-                                <meshBasicMaterial map={texture} transparent />
-                            </mesh>
-                        </group>
+                    {/* 2. Polished Liquid-Chrome Outer Frame */}
+                    <mesh position={[0, 0, -0.06]}>
+                        <extrudeGeometry
+                            args={[chromeBezel, {
+                                depth: 0.12,
+                                bevelEnabled: true,
+                                bevelThickness: 0.025,
+                                bevelSize: 0.02,
+                                bevelSegments: 4,
+                                curveSegments: 32,
+                            }]}
+                        />
+                        <meshStandardMaterial
+                            color="#e2e8f0"
+                            metalness={1.0}
+                            roughness={0.07}
+                            envMapIntensity={2.1}
+                        />
+                    </mesh>
 
-                        <group position={[-0.6, 0, 0.01]}>
-                            <Text
-                                font={fontUrl}
-                                position={[0, -0.05, 0]}
-                                fontSize={0.45}
-                                anchorX="left"
-                                anchorY="middle"
-                                color="white"
-                                letterSpacing={-0.02}
-                            >
-                                KATTO
-                            </Text>
-                            <Text
-                                font={fontUrl}
-                                position={[1.75, -0.35, 0]}
-                                fontSize={0.16}
-                                anchorX="center"
-                                anchorY="middle"
-                                color="#38bdf8"
-                            >
-                                .JSX
-                            </Text>
-                        </group>
-                    </group>
+                    {/* 3. Electric-Blue Side-Wall Energy Rim */}
+                    <mesh position={[0, 0, -0.095]}>
+                        <extrudeGeometry
+                            args={[blueCoreRing, {
+                                depth: 0.19,
+                                bevelEnabled: false,
+                                curveSegments: 32,
+                            }]}
+                        />
+                        <meshStandardMaterial
+                            color="#38bdf8"
+                            emissive="#2563eb"
+                            emissiveIntensity={hovered ? 2.1 : 1.15}
+                            metalness={0.4}
+                            roughness={0.2}
+                        />
+                    </mesh>
 
-                    <group position={[0, 0, -0.09]} rotation={[0, Math.PI, 0]}>
-                        <Text
-                            font={fontUrl}
-                            position={[0, 0, 0]}
-                            fontSize={0.4}
-                            anchorX="center"
-                            anchorY="middle"
-                            color="white"
-                            letterSpacing={0.05}
-                        >
-                            HIRE ME
-                        </Text>
-                    </group>
+                    {/* 4. Redesigned High-Res Front Artwork (2048x512 CanvasTexture — zero orange, zero overlap!) */}
+                    <mesh geometry={frontFaceGeo} position={[0, 0, 0.132]}>
+                        <meshBasicMaterial map={frontTex} toneMapped={false} />
+                    </mesh>
+
+                    {/* 5. Redesigned High-Res Back Artwork */}
+                    <mesh geometry={frontFaceGeo} position={[0, 0, -0.132]} rotation={[0, Math.PI, 0]}>
+                        <meshBasicMaterial map={backTex} toneMapped={false} />
+                    </mesh>
                 </group>
             </Float>
         </group>

@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import CardSwap, { Card } from "./CardSwap";
+import TechText from "@/components/ui/TechText";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 const certifications = [
   { id: "bitdegree", title: "BITDEGREE", year: "2023", image: "/assets/certificates/bitdegree.webp", verificationUrl: "https://www.bitdegree.org/certificate/check" },
@@ -42,23 +44,41 @@ export function Certifications() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         {/* Left Side: List */}
         <div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-black mb-8 sm:mb-12 text-primary-gradient uppercase tracking-tighter">
-            CERTIFICATIONS
-          </h2>
+          <h1 className="w-full h-[72px] sm:h-[90px] md:h-[104px] mb-6 sm:mb-10 text-foreground">
+            <TechText
+              text="CERTIFICATIONS"
+              fontFamily="'Syne', sans-serif"
+              fontWeight={800}
+              fontSize={68}
+              align="left"
+              accentColor="#38bdf8"
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={15}
+              intro="none"
+              clickKick
+              guides={false}
+            />
+          </h1>
           <div className="flex flex-col gap-3 sm:gap-4">
             {certifications.map((cert) => (
-              <div
+              <SpotlightCard
                 key={cert.id}
-                className={`group cursor-pointer p-4 sm:p-6 rounded-2xl border transition-all duration-300 flex justify-between items-center gap-3 ${
+                spotlightColor="rgba(56, 189, 248, 0.22)"
+                className={`group cursor-pointer rounded-2xl border transition-all duration-300 ${
                   activeId === cert.id
                     ? "bg-primary-gradient text-white border-none shadow-xl shadow-blue-500/20 scale-[1.01]"
-                    : "bg-card/70 dark:bg-zinc-900/60 backdrop-blur-sm border-border/40 dark:border-white/10 hover:border-blue-500/30"
+                    : "bg-card/70 dark:bg-zinc-900/60 backdrop-blur-sm border-border/40 dark:border-white/10 hover:border-blue-500/40"
                 }`}
-                onClick={() => {
-                  setActiveId(cert.id);
-                  setIsModalOpen(true);
-                }}
               >
+                <div
+                  className="p-4 sm:p-6 flex justify-between items-center gap-3"
+                  onClick={() => {
+                    setActiveId(cert.id);
+                    setIsModalOpen(true);
+                  }}
+                >
                 <h3 className="text-base sm:text-xl font-black uppercase tracking-tight leading-snug">
                   {cert.title}
                 </h3>
@@ -69,7 +89,8 @@ export function Certifications() {
                 >
                   {cert.year}
                 </span>
-              </div>
+                </div>
+              </SpotlightCard>
             ))}
           </div>
         </div>
@@ -78,7 +99,7 @@ export function Certifications() {
         <div className="lg:hidden">
           <div
             onClick={() => setIsModalOpen(true)}
-            className="rounded-3xl overflow-hidden border border-border/60 shadow-2xl bg-slate-950 cursor-pointer"
+            className="rounded-3xl overflow-hidden border border-border/60 shadow-2xl bg-black cursor-pointer"
           >
             <div className="relative aspect-[16/11]">
               <img

@@ -1,5 +1,6 @@
 import { motion, useScroll } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import TechText from "@/components/ui/TechText";
 
 const experiences = [
   {
@@ -79,18 +80,6 @@ export function Experience() {
 
   return (
     <section id="experience" className="py-24 relative overflow-hidden">
-      {/* Subtle grid overlay — lets fixed background patterns show through */}
-      <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div
-          className="absolute inset-0"
-          style={{
-            opacity: 0.06,
-            backgroundImage: `linear-gradient(hsl(var(--primary)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary)) 1px, transparent 1px)`,
-            backgroundSize: "60px 60px",
-          }}
-        />
-      </div>
-
       <div className="container mx-auto px-4" ref={containerRef}>
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -98,9 +87,23 @@ export function Experience() {
           viewport={{ once: true }}
           className="mb-16 text-center"
         >
-          <h2 className="text-4xl md:text-5xl font-display font-black mb-4 text-primary-gradient uppercase tracking-tighter">
-            PROFESSIONAL EXPERIENCE
-          </h2>
+          <h1 className="w-full h-[76px] sm:h-[96px] md:h-[112px] mb-2 text-foreground">
+            <TechText
+              text="PROFESSIONAL EXPERIENCE"
+              fontFamily="'Syne', sans-serif"
+              fontWeight={800}
+              fontSize={72}
+              align="center"
+              accentColor="#38bdf8"
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={15}
+              intro="none"
+              clickKick
+              guides={false}
+            />
+          </h1>
           <p className="text-muted-foreground max-w-2xl mx-auto font-medium">
             A dynamic and engaging way to showcase my professional journey.
           </p>

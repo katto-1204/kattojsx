@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, type ReactNode } from "react";
 import { Code2, Layers, Database, Smartphone, Terminal, Wrench } from "lucide-react";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 type TechCategory = "all" | "frontend" | "backend" | "mobile";
 
@@ -225,13 +226,17 @@ const BentoItem = ({ children, className = "", delay = 0 }: BentoItemProps) => {
   return (
     <motion.div
       ref={ref}
-      className={`glass relative rounded-[1.75rem] p-5 sm:p-6 group overflow-hidden border border-blue-500/15 hover:border-blue-500/35 transition-colors duration-300 ${className}`}
+      className={className}
       initial={{ opacity: 0, y: 24 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.45, delay }}
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/[0.08] via-transparent to-sky-400/[0.06] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-      <div className="relative z-10 h-full flex flex-col">{children}</div>
+      <SpotlightCard
+        spotlightColor="rgba(56, 189, 248, 0.22)"
+        className="glass h-full rounded-[1.75rem] p-5 sm:p-6 group border border-blue-500/20 hover:border-blue-400/50 transition-colors duration-300"
+      >
+        <div className="h-full flex flex-col">{children}</div>
+      </SpotlightCard>
     </motion.div>
   );
 };

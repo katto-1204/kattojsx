@@ -1,5 +1,7 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import TechText from "@/components/ui/TechText";
+import { BlurText } from "@/components/ui/BlurText";
 
 type Variant = "square" | "landscape" | "portrait";
 
@@ -273,10 +275,26 @@ export function VisualPortfolio() {
         </span>
       </div>
 
-      <div className="container mx-auto px-6 md:px-12 mb-24 text-center relative z-10">
-        <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">VISUAL PORTFOLIO</h2>
+      <div className="container mx-auto px-6 md:px-12 mb-20 text-center relative z-10">
+        <h1 className="w-full h-[76px] sm:h-[96px] md:h-[112px] mb-2 text-foreground">
+          <TechText
+            text="VISUAL PORTFOLIO"
+            fontFamily="'Syne', sans-serif"
+            fontWeight={800}
+            fontSize={72}
+            align="center"
+            accentColor="#38bdf8"
+            reveal="letter"
+            dashLength={4}
+            dashGap={2}
+            specks={15}
+            intro="none"
+            clickKick
+            guides={false}
+          />
+        </h1>
         <p className="text-muted-foreground max-w-2xl mx-auto">
-          A curated collection of my graphic design works, ranging from digital marketing materials to brand identities.
+          <BlurText text="A curated collection of my graphic design works, ranging from digital marketing materials to brand identities." />
         </p>
       </div>
 

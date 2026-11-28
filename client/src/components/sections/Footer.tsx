@@ -1,8 +1,13 @@
 import { useState } from "react";
-import { Github, Facebook, Instagram, Check, Copy } from "lucide-react";
+import { Github, Facebook, Instagram, Check, Copy, RotateCcw, Calendar } from "lucide-react";
+import TechText from "@/components/ui/TechText";
+import { Magnet } from "@/components/ui/Magnet";
+import { DecryptedText } from "@/components/ui/DecryptedText";
+import TearTicket from "@/components/ui/TearTicket";
 
 export function Footer() {
   const [copied, setCopied] = useState(false);
+  const [ticketClaimed, setTicketClaimed] = useState(false);
 
   const handleCopyEmail = () => {
     navigator.clipboard?.writeText("g11arnadoc@gmail.com").catch(() => {});
@@ -10,24 +15,110 @@ export function Footer() {
     window.setTimeout(() => setCopied(false), 1800);
   };
 
+  const handleTearTicket = () => {
+    setTicketClaimed(true);
+    navigator.clipboard?.writeText("g11arnadoc@gmail.com").catch(() => {});
+  };
+
   return (
-    <footer id="contact" className="bg-slate-950/95 text-white pt-20 pb-28 sm:py-32 relative overflow-hidden border-t border-blue-500/15">
+    <footer id="contact" className="bg-blue-700/85 backdrop-blur-md dark:bg-transparent dark:backdrop-blur-none text-white pt-20 pb-28 sm:py-32 relative overflow-hidden border-t border-blue-400/30 dark:border-blue-500/20">
       <div className="container max-w-7xl px-5 sm:px-6 mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16 items-center mb-16 sm:mb-24">
           {/* Left: Monumental Headline */}
           <div className="space-y-6 sm:space-y-8 text-center lg:text-left">
-            <span className="inline-block text-[11px] font-mono uppercase tracking-[0.3em] text-sky-400">
-              [ contact ]
+            <span className="inline-block text-[11px] font-mono uppercase tracking-[0.3em] text-sky-300">
+              <DecryptedText text="[ contact ]" />
             </span>
-            <h2 className="text-5xl sm:text-6xl md:text-8xl xl:text-9xl font-display font-black tracking-tighter leading-[0.85] uppercase">
-              LET'S <span className="text-primary-gradient">TALK</span>
-              <br />
-              SHOP
-            </h2>
-            <p className="text-base sm:text-xl text-zinc-400 max-w-md mx-auto lg:mx-0 font-medium leading-relaxed">
+            <h1 className="w-full h-[96px] sm:h-[120px] md:h-[140px] text-white">
+              <TechText
+                text="LET'S TALK SHOP"
+                fontFamily="'Syne', sans-serif"
+                fontWeight={800}
+                fontSize={92}
+                align="left"
+                color="#ffffff"
+                accentColor="#38bdf8"
+                reveal="letter"
+                dashLength={4}
+                dashGap={2}
+                specks={15}
+                intro="none"
+                clickKick
+                guides={false}
+              />
+            </h1>
+            <p className="text-base sm:text-xl text-blue-100/90 dark:text-zinc-400 max-w-md mx-auto lg:mx-0 font-medium leading-relaxed">
               Available for full-time opportunities or selective freelance projects.
               Let's build something that breaks the internet.
             </p>
+
+            {/* Interactive TearTicket VIP Project Pass */}
+            <div className="pt-4 flex flex-col items-center lg:items-start gap-3">
+              <TearTicket
+                image="/profile-dark.webp"
+                imageAlt="Catherine Arnado VIP Project Pass"
+                torn={ticketClaimed}
+                onTear={handleTearTicket}
+                width={420}
+                height={210}
+                stubSize={138}
+                radius={16}
+                imageRadius={8}
+                rotate={-1.5}
+                background="#070d1f"
+                stubBackground="#1d4ed8"
+                color="#ffffff"
+                borderColor="rgba(56, 189, 248, 0.4)"
+                stub={
+                  <div className="h-full flex flex-col justify-between p-4 text-left">
+                    <div>
+                      <span className="text-[9px] font-mono uppercase tracking-[0.22em] text-sky-200 block">
+                        TEAR TO CLAIM
+                      </span>
+                      <h3 className="text-sm font-display font-black uppercase tracking-tight text-white mt-1">
+                        ADMIT ONE
+                      </h3>
+                      <p className="text-[11px] text-blue-100/85 mt-1 leading-snug">
+                        1-on-1 Discovery Call · 2025
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-mono tracking-widest text-sky-200/90">
+                      NO. 2025-JSX
+                    </span>
+                  </div>
+                }
+              >
+                <div className="h-full flex flex-col justify-end p-5 text-left">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.26em] text-sky-400">
+                    KATTO.JSX // STUDIO PASS
+                  </span>
+                  <span className="text-xl font-display font-black uppercase tracking-tight text-white leading-tight mt-0.5">
+                    {ticketClaimed ? "PASS CLAIMED ✓" : "BOOK A PROJECT"}
+                  </span>
+                </div>
+              </TearTicket>
+
+              {ticketClaimed && (
+                <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                  <a
+                    href="https://cal.com/catherine-arnado-qjp0c2"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-blue-700 dark:bg-blue-600 dark:text-white font-bold uppercase tracking-wider hover:opacity-90 transition-opacity"
+                  >
+                    <Calendar className="w-3.5 h-3.5" /> Open Cal.com
+                  </a>
+                  <span className="text-sky-200 font-mono text-[11px]">Email copied!</span>
+                  <button
+                    type="button"
+                    onClick={() => setTicketClaimed(false)}
+                    className="inline-flex items-center gap-1 text-[11px] font-mono text-white/70 hover:text-white transition-colors"
+                  >
+                    <RotateCcw className="w-3 h-3" /> Reset
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Right: Figma Selection-Box CTA + Direct Line */}
@@ -46,18 +137,20 @@ export function Footer() {
               <span className="absolute -left-[8px] -bottom-[8px] w-3.5 h-3.5 bg-white border-2 border-blue-500 rounded-[3px]" />
               <span className="absolute -right-[8px] -bottom-[8px] w-3.5 h-3.5 bg-white border-2 border-blue-500 rounded-[3px]" />
 
-              {/* Glossy 3D Get in touch Button */}
-              <a
-                href="mailto:g11arnadoc@gmail.com"
-                data-cursor="email me"
-                className="inline-flex items-center justify-center gap-2 font-extrabold text-xl sm:text-3xl text-white px-7 py-4 sm:px-9 sm:py-5 rounded-2xl bg-gradient-to-b from-sky-400 via-blue-600 to-blue-700 transition-all duration-300 hover:scale-105 whitespace-nowrap"
-                style={{
-                  boxShadow:
-                    "inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -4px 6px rgba(0,0,0,0.35), 0 10px 30px rgba(37,99,235,0.45)",
-                }}
-              >
-                Get in touch →
-              </a>
+              {/* Glossy 3D Get in touch Button wrapped in Magnet */}
+              <Magnet>
+                <a
+                  href="mailto:g11arnadoc@gmail.com"
+                  data-cursor="email me"
+                  className="inline-flex items-center justify-center gap-2 font-extrabold text-xl sm:text-3xl text-white px-7 py-4 sm:px-9 sm:py-5 rounded-2xl bg-gradient-to-b from-sky-400 via-blue-600 to-blue-700 transition-all duration-300 hover:scale-105 whitespace-nowrap"
+                  style={{
+                    boxShadow:
+                      "inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -4px 6px rgba(0,0,0,0.35), 0 10px 30px rgba(37,99,235,0.45)",
+                  }}
+                >
+                  Get in touch →
+                </a>
+              </Magnet>
 
               {/* Bottom Tag: START HERE */}
               <span className="absolute left-1/2 -translate-x-1/2 -bottom-7 px-3.5 py-1 rounded-lg bg-gradient-to-b from-blue-500 to-blue-700 border border-sky-400/60 text-white text-[10px] font-extrabold tracking-[0.14em] uppercase whitespace-nowrap shadow-md shadow-blue-600/30">
@@ -78,7 +171,7 @@ export function Footer() {
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span className="mt-7 -ml-1 px-3.5 py-1.5 rounded-full bg-slate-950 border border-white/25 text-white text-xs font-medium whitespace-nowrap shadow-xl">
+                <span className="mt-7 -ml-1 px-3.5 py-1.5 rounded-full bg-black border border-white/25 text-white text-xs font-medium whitespace-nowrap shadow-xl">
                   Catherine Arnado
                 </span>
               </div>

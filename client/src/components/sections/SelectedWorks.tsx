@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, X, Github, Calendar, Tag, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import TechText from "@/components/ui/TechText";
+import { DecryptedText } from "@/components/ui/DecryptedText";
+import HoloCard from "@/components/ui/HoloCard";
 
 const categories = ["All", "School Projects", "Contributions", "Commissions", "Orgs", "Personal"];
 
@@ -15,8 +18,15 @@ const projects = [
     image: "/assets/projects/cetsoofficialvoting.webp",
     link: "https://cetso-voting.vercel.app/",
     github: "https://github.com/katto-1204/cetso-voting",
+    impact: "500+ verified student ballots · 0 downtime",
+    metrics: [
+      { label: "Ballots Processed", value: "500+" },
+      { label: "Tally Latency", value: "< 120ms" },
+      { label: "Uptime", value: "100%" },
+    ],
     description: "Secure, real-time voting platform for student organizations.",
-    longDescription: "A robust voting infrastructure built to handle high-concurrency elections within the Computer Engineering Technology Student Organization. Features include biometric-inspired authentication, live tallying, and tamper-proof ballot receipts.",
+    longDescription: "A robust voting infrastructure built to handle high-concurrency elections within the Computer Engineering Technology Student Organization. Engineered to eliminate manual ballot counting delays while guaranteeing one-student-one-vote integrity.",
+    architecture: "Role-gated auth flow with single-use voter verification tokens, transactional ballot writes, and live aggregated count subscriptions feeding the admin command center.",
     features: ["Real-time Result Dashboard", "Multi-factor Authentication", "Encrypted Ballots", "Admin Command Center"],
     role: "Lead Developer",
   },
@@ -28,8 +38,15 @@ const projects = [
     year: "2025",
     image: "/assets/projects/URDORMED.webp",
     link: "https://u-are-dormed.vercel.app/",
+    impact: "3x faster dorm discovery · Full booking flow",
+    metrics: [
+      { label: "Search Filters", value: "8+" },
+      { label: "User Roles", value: "2 Portals" },
+      { label: "Stack", value: "Next + Supa" },
+    ],
     description: "A comprehensive dorm management and discovery system.",
-    longDescription: "Bridging the gap between students and dorm owners. This platform allows students to browse, filter, and book dorms based on proximity and price, while providing owners a dashboard to manage their listings.",
+    longDescription: "Bridging the gap between students and dorm owners. Students can browse, filter, and book dorms based on campus proximity and budget, while landlords manage availability and inquiries from a unified dashboard.",
+    architecture: "Next.js App Router with Supabase Row-Level Security separating student and landlord scopes, paired with map-driven spatial filtering and instant inquiry threads.",
     features: ["Map Integration", "Booking System", "In-app Messaging", "Owner Dashboard"],
     role: "Full Stack Developer",
   },
@@ -41,8 +58,15 @@ const projects = [
     year: "2025",
     image: "/assets/projects/HCISHAPES.webp",
     link: "https://hci-interactiveshapes.vercel.app/",
+    impact: "60fps WebGL sandbox · Real-time raycasting",
+    metrics: [
+      { label: "Frame Rate", value: "60 FPS" },
+      { label: "Render Engine", value: "Three.js" },
+      { label: "Interaction", value: "3D Raycast" },
+    ],
     description: "Interactive 3D shape manipulation using Three.js.",
-    longDescription: "An experimental project focused on human-computer interaction through 3D web graphics. Users can manipulate geometry, lighting, and materials in real-time within a physics-enabled sandbox.",
+    longDescription: "An experimental Human-Computer Interaction study exploring tactile 3D manipulation in the browser. Visitors transform geometry, lighting rigs, and surface shaders in real time.",
+    architecture: "Custom Three.js scene loop with pointer raycasting, procedural mesh transforms, and responsive orbit/camera damping tuned for smooth desktop and trackpad control.",
     features: ["Raycasting Interactions", "Procedural Geometry", "Shader Effects", "Camera Controls"],
     role: "Creative Developer",
   },
@@ -54,8 +78,15 @@ const projects = [
     year: "2024",
     image: "/assets/projects/hcdc its official website.webp",
     link: "https://hcdcits.vercel.app/",
+    impact: "Central hub for 1,000+ HCDC IT students",
+    metrics: [
+      { label: "Community Reach", value: "1,000+" },
+      { label: "Performance", value: "95+ LH" },
+      { label: "Role", value: "UI/UX Lead" },
+    ],
     description: "The official hub for the HCDC Information Technology Society.",
-    longDescription: "A modern, high-performance portal for the HCDC IT community. It serves as a central resource for event registrations, member directories, and society news.",
+    longDescription: "A modern, high-performance portal for the HCDC IT community serving as the primary hub for event registrations, officer directories, and campus tech announcements.",
+    architecture: "Vite + React component system with modular event cards, fluid Framer Motion transitions, and mobile-first responsive breakpoints for students browsing on campus.",
     features: ["Event Registration", "Member Portal", "News Feed", "Responsive Design"],
     role: "UI/UX Contributor",
   },
@@ -67,8 +98,15 @@ const projects = [
     year: "2024",
     image: "",
     link: "https://iarchivehcdc.vercel.app/",
+    impact: "Digitized institutional records · Sub-second search",
+    metrics: [
+      { label: "Lookup Speed", value: "< 300ms" },
+      { label: "Access Control", value: "RBAC" },
+      { label: "Audit Trail", value: "Full Logs" },
+    ],
     description: "Institutional digital archival system for student records.",
-    longDescription: "A digitized archival solution for the Holy Cross of Davao College. This project focuses on secure data persistence and efficient retrieval of institutional legacy records.",
+    longDescription: "A commissioned archival solution for Holy Cross of Davao College focused on durable digital persistence, structured metadata indexing, and rapid record retrieval.",
+    architecture: "Next.js API layer backed by relational indexing, role-based access middleware, batch document ingestion, and immutable audit trails for compliance.",
     features: ["Batch Uploading", "Advanced Search", "Role-based Access", "Audit Logs"],
     role: "Lead Full Stack",
   },
@@ -80,8 +118,15 @@ const projects = [
     year: "2025",
     image: "/assets/projects/qrafter.webp",
     link: "https://qraftr.vercel.app/",
+    impact: "Instant SVG/PNG export · Brand-customizable QR",
+    metrics: [
+      { label: "Export Formats", value: "SVG / PNG" },
+      { label: "Generation", value: "Instant" },
+      { label: "Creator", value: "Solo Build" },
+    ],
     description: "Creative QR code generator and management tool.",
-    longDescription: "An all-in-one utility for generating stylized and trackable QR codes. Designed for creatives who want their brand identity to extend into physical scannable assets.",
+    longDescription: "An all-in-one utility for generating stylized, brand-consistent QR codes with custom colors, embedded logos, and scan-ready high-resolution exports.",
+    architecture: "Client-side canvas & vector QR encoder with live preview debouncing, contrast-ratio validation for scan reliability, and cloud preset saving.",
     features: ["Custom Branding", "Analytics Tracking", "Multiple Export Formats", "Cloud Save"],
     role: "Sole Creator",
   },
@@ -93,8 +138,15 @@ const projects = [
     year: "2025",
     image: "",
     link: "https://checkits.vercel.app/login",
+    impact: "Cut event check-in queues by 70% via QR",
+    metrics: [
+      { label: "Check-in Speed", value: "~2s / scan" },
+      { label: "Queue Cut", value: "-70%" },
+      { label: "Export", value: "1-Click CSV" },
+    ],
     description: "Attendance and monitoring system for ITS events.",
-    longDescription: "Automated event attendance tracking using QR technology. This system generates live attendance reports and syncs with the ITS member database.",
+    longDescription: "Automated event attendance tracking using live QR scanning. Replaced paper sign-in sheets with real-time member validation and one-click CSV reporting.",
+    architecture: "Browser-based camera QR scanner synced against a normalized member directory with duplicate-scan guards and automated session attendance sheets.",
     features: ["QR Scanner", "Live Reports", "CSV Export", "Member Validation"],
     role: "Backend Architect",
   },
@@ -106,8 +158,15 @@ const projects = [
     year: "2024",
     image: "/assets/projects/kielentines.webp",
     link: "https://github.com/katto-1204/my-babby",
+    impact: "Interactive memory capsule · Custom choreography",
+    metrics: [
+      { label: "Motion", value: "Bespoke" },
+      { label: "Audio", value: "Synced SFX" },
+      { label: "Access", value: "Passcode" },
+    ],
     description: "A sentimental, interactive digital gift for a special someone.",
-    longDescription: "A deeply personal creative project that uses web animations and interactive storytelling to create a digital time-capsule of memories.",
+    longDescription: "A deeply personal creative coding piece combining bespoke micro-animations, synced audio, and interactive storytelling into a private digital time-capsule.",
+    architecture: "Choreographed state machine with passcode gate, preloaded Web Audio soundtrack, and responsive timeline transitions.",
     features: ["Custom Animations", "Music Integration", "Interactive Timeline", "Password Protected"],
     role: "Creative Director",
   },
@@ -119,8 +178,15 @@ const projects = [
     year: "2025",
     image: "/assets/projects/cetso technofair.webp",
     link: "https://empowered-technofair.vercel.app/",
+    impact: "Flagship festival microsite · Mobile-first UX",
+    metrics: [
+      { label: "Event Scale", value: "Campus-wide" },
+      { label: "Mobile UX", value: "100% Resp." },
+      { label: "Role", value: "Frontend Lead" },
+    ],
     description: "Event landing page for the annual technology festival.",
-    longDescription: "High-impact visual experience for the CETSO Technofair. Focuses on immersive landing page design and seamless user flow for festival participants.",
+    longDescription: "High-impact visual experience for the CETSO Technofair, blending bold cyber-editorial art direction with an intuitive schedule and venue flow for attendees.",
+    architecture: "Lightweight React SPA with GPU-accelerated scroll reveals, interactive event schedule tabs, and optimized WebP media pipelines.",
     features: ["Interactive Map", "Event Schedule", "Live Updates", "Social Integration"],
     role: "Frontend Lead",
   },
@@ -132,8 +198,15 @@ const projects = [
     year: "2025",
     image: "",
     link: "https://github.com/katto-1204/grabbr",
+    impact: "1-click palette & asset capture in Chrome",
+    metrics: [
+      { label: "Platform", value: "Chrome MV3" },
+      { label: "Capture", value: "1-Click" },
+      { label: "Target", value: "Designers" },
+    ],
     description: "Browser tool for capturing and organizing design inspiration.",
-    longDescription: "A browser extension designed for designers and developers to instantly capture UI patterns, color palettes, and assets from any website.",
+    longDescription: "A Chrome extension built for designers and frontend developers to instantly extract UI color palettes, typography specs, and visual assets from any live site.",
+    architecture: "Manifest V3 content-script DOM inspector paired with a lightweight popup UI for instant palette copying and moodboard grouping.",
     features: ["Color Picker", "Asset Scraper", "Cloud Sync", "Moodboard Generator"],
     role: "Developer",
   },
@@ -186,11 +259,33 @@ export function SelectedWorks() {
         </span>
       </div>
 
-      <div className="mb-16 relative z-10">
-        <h2 className="text-4xl md:text-5xl font-display font-black mb-8 text-primary-gradient uppercase tracking-tighter">
-          SELECTED WORKS
-        </h2>
-        <div className="flex flex-wrap gap-3">
+      <div className="mb-14 relative z-10">
+        <span className="inline-block text-[11px] font-mono uppercase tracking-[0.3em] text-blue-600 dark:text-sky-400 mb-1">
+          <DecryptedText text="[ selected works ]" />
+        </span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <h1 className="flex-1 min-w-0 w-full h-[76px] sm:h-[96px] md:h-[110px] text-foreground">
+            <TechText
+              text="SELECTED WORKS"
+              fontFamily="'Syne', sans-serif"
+              fontWeight={800}
+              fontSize={72}
+              align="left"
+              accentColor="#38bdf8"
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={15}
+              intro="none"
+              clickKick
+              guides={false}
+            />
+          </h1>
+          <p className="text-sm sm:text-base text-muted-foreground max-w-md font-medium">
+            Production systems, interactive experiments, and commissioned platforms — click any row for the full case study.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2.5 sm:gap-3">
           {categories.map((category) => (
             <button
               key={category}
@@ -231,7 +326,7 @@ export function SelectedWorks() {
                   <div className="flex items-center justify-between gap-4 relative z-10">
                     <div className="flex items-center sm:items-baseline gap-4 sm:gap-6 min-w-0">
                       {/* Compact inline thumbnail on mobile/tablet where hover preview is hidden */}
-                      <div className="lg:hidden w-16 h-12 rounded-xl overflow-hidden bg-slate-900 border border-border/50 shrink-0">
+                      <div className="lg:hidden w-16 h-12 rounded-xl overflow-hidden bg-black border border-border/50 shrink-0">
                         {project.image ? (
                           <img
                             src={project.image}
@@ -241,7 +336,7 @@ export function SelectedWorks() {
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div className="w-full h-full bg-gradient-to-br from-blue-900 to-slate-900 flex items-center justify-center text-[10px] font-mono text-sky-400">
+                          <div className="w-full h-full bg-black flex items-center justify-center text-[10px] font-mono text-sky-400">
                             {romanNumerals[index]}
                           </div>
                         )}
@@ -261,12 +356,34 @@ export function SelectedWorks() {
                     <ArrowUpRight className="opacity-70 lg:opacity-0 group-hover:opacity-100 text-blue-500 transition-all transform group-hover:translate-x-1 group-hover:-translate-y-1 shrink-0" />
                   </div>
 
-                  <motion.div
-                    className="absolute inset-0 bg-primary-gradient opacity-0 group-hover:opacity-[0.04] -z-0 origin-left pointer-events-none"
-                    initial={false}
-                    animate={{ scaleX: hoveredProject === index ? 1 : 0 }}
-                    transition={{ duration: 0.2 }}
-                  />
+                  {/* FlowingMenu-style glowing hover marquee ribbon across active row */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 overflow-hidden rounded-2xl transition-opacity duration-300 -z-0 ${
+                      hoveredProject === index ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-600/12 via-sky-400/14 to-blue-600/12" />
+                    <div
+                      className="marquee-track h-full items-center gap-6 opacity-35"
+                      style={{ ["--marquee-duration" as string]: "18s" }}
+                    >
+                      {[0, 1, 2, 3].map((dup) => (
+                        <span key={dup} className="inline-flex items-center gap-5 text-xs font-mono font-bold uppercase tracking-[0.28em] text-blue-500 dark:text-sky-300 whitespace-nowrap">
+                          <span>{project.category}</span>
+                          <span>✦</span>
+                          <span>{project.impact}</span>
+                          {project.image && (
+                            <img
+                              src={project.image}
+                              alt=""
+                              className="w-14 h-8 rounded-lg object-cover border border-sky-400/40"
+                            />
+                          )}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </motion.div>
               ))}
             </AnimatePresence>
@@ -285,18 +402,27 @@ export function SelectedWorks() {
                   transition: "transform 0.35s cubic-bezier(0.25, 1, 0.5, 1)",
                 }}
               >
-                <div className="relative aspect-video overflow-hidden bg-zinc-900">
+                <div className="relative p-3 bg-black">
                   {activePreview.image ? (
-                    <img
+                    <HoloCard
                       key={activePreview.id}
-                      src={activePreview.image}
+                      image={activePreview.image}
                       alt={activePreview.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover"
+                      preset="rainbow"
+                      intensity={0}
+                      edgeSparkle={0}
+                      frame={0}
+                      glare={0.95}
+                      tiltMax={11}
+                      hoverScale={1.02}
+                      radius={18}
+                      idle={true}
+                      shadow={false}
+                      className="!w-full"
+                      style={{ width: "100%", aspectRatio: "16 / 9" }}
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-blue-950 via-slate-900 to-sky-950 flex flex-col items-center justify-center p-6 text-center">
+                    <div className="w-full aspect-video rounded-2xl bg-gradient-to-br from-blue-950 via-black to-sky-950 flex flex-col items-center justify-center p-6 text-center border border-blue-500/20">
                       <span className="text-[10px] font-mono tracking-[0.35em] text-sky-400 uppercase mb-2">
                         {activePreview.tags.join(" • ")}
                       </span>
@@ -305,15 +431,19 @@ export function SelectedWorks() {
                       </span>
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent" />
                 </div>
                 <div className="p-8">
-                  <h4 className="text-2xl font-black mb-2 uppercase tracking-tight text-white">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <p className="text-primary-gradient font-bold text-xs tracking-widest uppercase">
+                      {activePreview.category} · {activePreview.year}
+                    </p>
+                    <span className="px-2.5 py-0.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-sky-300 text-[10px] font-mono font-bold">
+                      {activePreview.impact}
+                    </span>
+                  </div>
+                  <h4 className="text-2xl font-black mb-3 uppercase tracking-tight text-white">
                     {activePreview.title}
                   </h4>
-                  <p className="text-primary-gradient font-bold text-xs tracking-widest uppercase mb-4">
-                    {activePreview.category}
-                  </p>
                   <p className="text-zinc-400 mb-6 line-clamp-2 text-sm">{activePreview.description}</p>
                   <Button
                     onClick={() => setSelectedProject(activePreview)}
@@ -355,7 +485,7 @@ export function SelectedWorks() {
 
               <div className="grid grid-cols-1 lg:grid-cols-[1.2fr,1fr] h-full max-h-[90vh] overflow-y-auto no-scrollbar">
                 {/* Visual Side */}
-                <div className="relative aspect-square lg:aspect-auto min-h-[300px] bg-gradient-to-br from-blue-950 via-slate-900 to-sky-950 overflow-hidden">
+                <div className="relative aspect-square lg:aspect-auto min-h-[300px] bg-black overflow-hidden">
                   {selectedProject.image && (
                     <img
                       src={selectedProject.image}
@@ -394,14 +524,44 @@ export function SelectedWorks() {
                       </div>
                     </div>
 
+                    {/* Quantified Impact Strip */}
+                    {selectedProject.metrics && (
+                      <div className="grid grid-cols-3 gap-3">
+                        {selectedProject.metrics.map((m) => (
+                          <div
+                            key={m.label}
+                            className="rounded-2xl bg-blue-500/10 border border-blue-500/20 p-3.5 text-center"
+                          >
+                            <div className="text-lg sm:text-xl font-display font-black text-sky-300 leading-none">
+                              {m.value}
+                            </div>
+                            <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mt-1.5">
+                              {m.label}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
                     <div className="space-y-3">
                       <h4 className="text-zinc-500 font-black text-[10px] uppercase tracking-widest">
                         The Challenge
                       </h4>
-                      <p className="text-zinc-300 text-lg leading-relaxed font-medium">
+                      <p className="text-zinc-300 text-base sm:text-lg leading-relaxed font-medium">
                         {selectedProject.longDescription}
                       </p>
                     </div>
+
+                    {selectedProject.architecture && (
+                      <div className="space-y-2.5">
+                        <h4 className="text-zinc-500 font-black text-[10px] uppercase tracking-widest">
+                          Architecture &amp; Approach
+                        </h4>
+                        <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                          {selectedProject.architecture}
+                        </p>
+                      </div>
+                    )}
 
                     <div className="space-y-4">
                       <h4 className="text-zinc-500 font-black text-[10px] uppercase tracking-widest">

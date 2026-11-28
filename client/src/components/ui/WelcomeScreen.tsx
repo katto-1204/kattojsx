@@ -25,7 +25,7 @@ export function WelcomeScreen() {
 
     const timer = setTimeout(() => {
       setShow(false);
-    }, 1400);
+    }, 1050);
 
     return () => {
       clearTimeout(timer);
@@ -47,17 +47,7 @@ export function WelcomeScreen() {
           }}
           onClick={() => setShow(false)}
         >
-          {/* Lightweight CSS radial glow & grid — crisp Blue & White */}
-          <div
-            className="absolute inset-0 opacity-20 pointer-events-none"
-            style={{
-              backgroundImage: `
-                linear-gradient(rgba(59, 130, 246, 0.35) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(59, 130, 246, 0.35) 1px, transparent 1px)
-              `,
-              backgroundSize: "50px 50px",
-            }}
-          />
+          {/* Lightweight CSS radial glow — crisp Blue & White */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{

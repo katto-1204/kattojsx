@@ -38,7 +38,13 @@ export function GatewaySection() {
       </AnimatePresence>
 
       {/* PORTRAITS - Cinematic Framing on desktop (hidden on small mobile so typography stays crisp & uncluttered) */}
-        <div className="hidden lg:block absolute inset-0 pointer-events-none z-[30] select-none">
+        <div
+          className="hidden lg:block absolute inset-0 pointer-events-none z-[30] select-none"
+          style={{
+            WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 76%, transparent 100%)",
+            maskImage: "linear-gradient(to bottom, black 0%, black 76%, transparent 100%)",
+          }}
+        >
           {/* Beyond Code (Left Face) */}
           <motion.div
             initial={{ opacity: 0, x: -160 }}

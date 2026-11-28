@@ -106,7 +106,7 @@ export function Navbar() {
       <motion.div
         className={cn(
           "flex items-center gap-0.5 sm:gap-1.5 px-1.5 sm:px-2 py-1.5 sm:py-2 rounded-full border transition-all duration-300",
-          "bg-white/75 backdrop-blur-md border-blue-200/70 shadow-lg dark:bg-slate-950/75 dark:border-white/10",
+          "bg-white/75 backdrop-blur-md border-blue-200/70 shadow-lg dark:bg-black/85 dark:border-white/15",
           "w-auto justify-center"
         )}
         initial={{ y: 80, opacity: 0 }}
@@ -141,7 +141,7 @@ export function Navbar() {
                 </span>
               )}
               {!isActive && (
-                <span className="hidden md:block absolute -top-12 left-1/2 -translate-x-1/2 bg-slate-950 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                <span className="hidden md:block absolute -top-12 left-1/2 -translate-x-1/2 bg-black border border-white/15 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
                   {item.name}
                 </span>
               )}
