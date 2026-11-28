@@ -46,11 +46,6 @@ export function Footer() {
               <span className="absolute -left-[8px] -bottom-[8px] w-3.5 h-3.5 bg-white border-2 border-blue-500 rounded-[3px]" />
               <span className="absolute -right-[8px] -bottom-[8px] w-3.5 h-3.5 bg-white border-2 border-blue-500 rounded-[3px]" />
 
-              {/* Top Tag: DIRECT LINE */}
-              <span className="absolute left-1/2 -translate-x-1/2 -top-7 px-3 py-1 rounded-lg bg-slate-950 border border-white/25 text-zinc-200 text-[10px] font-extrabold tracking-[0.14em] uppercase whitespace-nowrap">
-                DIRECT LINE
-              </span>
-
               {/* Glossy 3D Get in touch Button */}
               <a
                 href="mailto:g11arnadoc@gmail.com"
