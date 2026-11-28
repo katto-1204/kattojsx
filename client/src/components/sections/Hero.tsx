@@ -19,8 +19,8 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
     offset: ["start start", "end end"],
   });
 
-  // 1st–2nd scroll (0 -> 0.62): Lanyard & Chip clear out and CATHERINE ARNADO reveals in center;
-  // 3rd scroll (0.62 -> 1.0): 1-scroll showcase hold keeping the full Hero pinned before scrolling down!
+  // Keep CATHERINE ARNADO & CTAs hidden while the Lanyard + 3D Chip occupy the Hero center;
+  // reveal by ~62% of the runway, then HOLD for 1 full extra scroll (62% -> 100%) to showcase the Hero before scrolling down!
   const revealOpacity = useTransform(heroRunwayProgress, [0.34, 0.62], [0, 1]);
   const revealScale = useTransform(heroRunwayProgress, [0.34, 0.64], [0.88, 1]);
   const revealY = useTransform(heroRunwayProgress, [0.34, 0.64], [36, 0]);
@@ -28,15 +28,14 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
 
   useEffect(() => {
     return heroRunwayProgress.on("change", (v) => {
-      setHeroInteractive(v > 0.42);
+      setHeroInteractive(v > 0.45);
     });
   }, [heroRunwayProgress]);
 
   return (
-    /* Sticky Hero Runway (240svh):
-       Scroll 1–2 = Lanyard clears right, Chip clears left & CATHERINE ARNADO reveals;
-       Scroll 3 = 1-scroll showcase hold on the full Hero before scrolling down to Personal Profile! */
-    <section id="home" ref={heroSectionRef} className="relative h-[240svh]">
+    /* Sticky Hero Runway (235svh):
+       Scroll 1 = slow break-away, Scroll 2 = clears & reveals CATHERINE ARNADO, Scroll 3 = 1-scroll hold to showcase Hero, then scrolls down! */
+    <section id="home" ref={heroSectionRef} className="relative h-[235svh]">
       {/* LAYER 2 (Middle — z-20): Larger Glossy Lanyard occupying the Hero centerpiece */}
       <div id="lanyard-fixed-wrap" className="fixed inset-0 z-20 pointer-events-none will-change-transform">
         <Lanyard
@@ -47,8 +46,8 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
           strapColor="#1d4ed8"
           metal="silver"
           anchor="center"
-          size={0.54}
-          strapLength={0.24}
+          size={0.48}
+          strapLength={0.27}
           cornerRadius={0.28}
           damping={0.85}
           breeze={0}
@@ -74,18 +73,25 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
             scale: revealScale,
             y: revealY,
           }}
-          className={`container max-w-6xl mx-auto px-5 sm:px-8 relative z-10 ${heroInteractive ? "pointer-events-auto" : "pointer-events-none"
-            }`}
+          className={`container max-w-6xl mx-auto px-5 sm:px-8 relative z-10 ${
+            heroInteractive ? "pointer-events-auto" : "pointer-events-none"
+          }`}
         >
           <div className="flex flex-col items-center text-center">
-            {/* Larger Stylized CATHERINE ARNADO Logo occupying the Hero */}
-            <div className="relative -mt-4 sm:-mt-8 mb-6 sm:mb-8 w-full max-w-[380px] sm:max-w-[680px] lg:max-w-[840px] xl:max-w-[920px]">
+            {/* Stylized CATHERINE ARNADO Logo: crisp flat white/black in Dark Mode, beveled original in Light Mode */}
+            <div
+              className={`relative w-full ${
+                isDark
+                  ? "-mt-4 sm:-mt-8 mb-5 sm:mb-7 max-w-[340px] sm:max-w-[560px] lg:max-w-[680px] xl:max-w-[720px]"
+                  : "-my-8 sm:-my-14 lg:-my-20 max-w-[360px] sm:max-w-[600px] lg:max-w-[720px] xl:max-w-[760px]"
+              }`}
+            >
               <img
                 id="hero-title-img"
-                src="/assets/catherinehero-new.png"
+                src={isDark ? "/assets/catherinehero-new.png" : "/assets/catherinehero.webp"}
                 alt="CATHERINE ARNADO"
-                width={1024}
-                height={768}
+                width={isDark ? 1024 : 1400}
+                height={isDark ? 768 : 1400}
                 fetchPriority="high"
                 decoding="async"
                 className="w-full h-auto drop-shadow-[0_12px_38px_rgba(37,99,235,0.34)] hover:scale-[1.03] transition-transform duration-500"

@@ -440,15 +440,14 @@ export function Logo3D({
         const dampFast = 1 - Math.exp(-6 * delta);
         const dampSlow = 1 - Math.exp(-4.2 * delta);
 
-        // Phase 1: Slow-start breakup across the 2-scroll sticky Hero runway
-        // 1st scroll = gentle slow break-away, 2nd scroll = clears left so CATHERINE ARNADO reveals in center
+        // Phase 1: Slow-start breakup completes by 60% of the sticky Hero runway,
+        // leaving a full 1-scroll showcase hold (60% -> 100%) with CATHERINE ARNADO revealed before scrolling down!
         const homeEl = document.getElementById("home");
         const personalEl = document.getElementById("personal");
         const stickyRunway = homeEl
-            ? Math.max(window.innerHeight * 0.8, homeEl.offsetHeight - window.innerHeight)
-            : window.innerHeight * 1.4;
-        // Finish clearing left at 62% of stickyRunway so the remaining 38% holds the full Hero showcase for 1 extra scroll
-        const rawBreakup = Math.min(Math.max(window.scrollY / (stickyRunway * 0.62), 0), 1);
+            ? Math.max(window.innerHeight * 0.75, homeEl.offsetHeight - window.innerHeight)
+            : window.innerHeight * 1.35;
+        const rawBreakup = Math.min(Math.max(window.scrollY / (stickyRunway * 0.6), 0), 1);
         const breakup = Math.pow(rawBreakup, 2.15);
 
         // Phase 2: Travel DOWN with you on the left side through Personal Profile —
@@ -471,8 +470,8 @@ export function Logo3D({
         const topLeftY = (viewport.height / 2 - marginY) / parentScale;
 
         const heroY = (viewport.height * heroSlotNdcYRef.current) / parentScale;
-        // Clear comfortably to the left edge during breakup, staying at mid-height as it travels down with you to Personal Profile
-        const midLeftX = (-viewport.width * (isCompact ? 0.3 : 0.36)) / parentScale;
+        // Clear comfortably to the left without clipping off-screen, staying at mid-height down to Personal Profile
+        const midLeftX = (-viewport.width * (isCompact ? 0.25 : 0.31)) / parentScale;
         const midLeftY = heroY - (viewport.height * 0.04) / parentScale;
 
         const totalScrollFactor = Math.min(rawBreakup * 0.5 + rawSettle * 0.5, 1);

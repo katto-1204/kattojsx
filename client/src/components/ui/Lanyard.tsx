@@ -1641,11 +1641,10 @@ const Lanyard = ({
       const slotEl = document.getElementById("personal-lanyard-slot");
 
       const stickyRunway = homeEl
-        ? Math.max(window.innerHeight * 0.8, homeEl.offsetHeight - window.innerHeight)
-        : window.innerHeight * 1.4;
-      // Finish clearing right at 62% of stickyRunway so the remaining 38% is a clean 1-scroll Hero showcase hold
-      const rawStage = clamp(window.scrollY / (stickyRunway * 0.62), 0, 1);
-      // Slow-start curve: 1st scroll = gentle slow break-away, 2nd scroll = clears right so CATHERINE ARNADO reveals
+        ? Math.max(window.innerHeight * 0.75, homeEl.offsetHeight - window.innerHeight)
+        : window.innerHeight * 1.35;
+      // Break-away completes by 60% of the runway, leaving a full 1-scroll hold (60% -> 100%) to showcase the revealed Hero!
+      const rawStage = clamp(window.scrollY / (stickyRunway * 0.6), 0, 1);
       const eased = Math.pow(rawStage, 2.15);
 
       let dockedOffsetX = view.worldWidth * 0.32;

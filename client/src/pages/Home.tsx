@@ -72,9 +72,7 @@ export default function Home() {
           <Personal />
         </ParallaxLayer>
         <MarqueeSection />
-        <ParallaxLayer offset={34}>
-          <Experience />
-        </ParallaxLayer>
+        <Experience />
         <ParallaxLayer offset={30}>
           <SelectedWorks />
         </ParallaxLayer>
@@ -85,9 +83,7 @@ export default function Home() {
         <ParallaxLayer offset={28}>
           <Certifications />
         </ParallaxLayer>
-        <ParallaxLayer offset={36}>
-          <ArtifactWall />
-        </ParallaxLayer>
+        <ArtifactWall />
         <ParallaxLayer offset={24}>
           <GatewaySection />
         </ParallaxLayer>

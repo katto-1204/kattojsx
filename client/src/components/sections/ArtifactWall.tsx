@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
 import TechText from "@/components/ui/TechText";
@@ -153,13 +153,28 @@ const FILTERS: { id: TourFilter; label: string }[] = [
 export function ArtifactWall() {
   const [activeFilter, setActiveFilter] = useState<TourFilter>("ALL");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const runwayRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
 
   const filtered =
     activeFilter === "ALL"
       ? TOUR_ARTIFACTS
       : TOUR_ARTIFACTS.filter((item) => item.day === activeFilter);
 
+  const isHorizontalPinned = activeFilter === "ALL";
   const activeItem = selectedIndex !== null ? filtered[selectedIndex] : null;
+
+  const { scrollYProgress } = useScroll({
+    target: runwayRef,
+    offset: ["start start", "end end"],
+  });
+
+  const stripX = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reduceMotion ? ["0%", "0%"] : ["0%", "-74%"]
+  );
+  const progressScaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -175,144 +190,181 @@ export function ArtifactWall() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedIndex, filtered.length]);
 
-  return (
-    <section id="artifacts" className="py-20 sm:py-28 container max-w-7xl mx-auto px-5 sm:px-6 relative">
-      {/* Editorial Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12"
-      >
-        <div className="flex-1 min-w-0">
-          <span className="inline-block text-[11px] font-mono uppercase tracking-[0.3em] text-blue-600 dark:text-sky-400 mb-1">
-            <DecryptedText text="[ educational tour · cebu & bohol ]" />
+  const renderCard = (item: TourArtifact, idx: number, widthClass: string) => (
+    <button
+      key={item.id}
+      type="button"
+      onClick={() => setSelectedIndex(idx)}
+      className={`group relative flex flex-col justify-between overflow-hidden rounded-[1.5rem] border border-border/60 dark:border-white/10 bg-card/85 dark:bg-black/90 p-3.5 text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-500/70 hover:shadow-[0_20px_50px_rgba(37,99,235,0.22)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 shrink-0 ${widthClass}`}
+    >
+      {/* Glossy sheen sweep on hover */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-x-full inset-y-0 z-10 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/14 to-transparent opacity-0 transition-all duration-700 group-hover:translate-x-[360%] group-hover:opacity-100"
+      />
+
+      {/* Top Telemetry Bar */}
+      <div className="flex items-center justify-between gap-2 z-10 mb-2.5">
+        <span className="font-mono text-[10px] font-bold tracking-[0.2em] text-blue-600 dark:text-sky-400">
+          {item.edition} · {item.day}
+        </span>
+        <span className="inline-flex items-center gap-1 rounded-full border border-border/60 dark:border-white/15 px-2 py-0.5 font-mono text-[9px] font-bold tracking-wider text-muted-foreground group-hover:border-blue-500/50 group-hover:text-foreground transition-colors">
+          <MapPin className="h-2.5 w-2.5 text-blue-500" />
+          {item.location}
+        </span>
+      </div>
+
+      {/* Tour Photo Frame */}
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-black">
+        <img
+          src={item.image}
+          alt={item.title}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08]"
+        />
+      </div>
+
+      {/* Bottom Spec Strip */}
+      <div className="mt-3 flex items-end justify-between gap-2 z-10">
+        <div className="min-w-0">
+          <span className="block font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground truncate">
+            {item.highlight}
           </span>
-          <h1 className="w-full h-[76px] sm:h-[96px] md:h-[110px] text-foreground">
-            <TechText
-              text="ARTIFACT WALL"
-              fontFamily="'Syne', sans-serif"
-              fontWeight={800}
-              fontSize={72}
-              align="left"
-              accentColor="#38bdf8"
-              reveal="letter"
-              dashLength={4}
-              dashGap={2}
-              specks={15}
-              intro="none"
-              clickKick
-              guides={false}
-            />
-          </h1>
+          <h3 className="truncate font-display text-sm font-black uppercase tracking-tight text-foreground mt-0.5">
+            {item.title}
+          </h3>
         </div>
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border/60 dark:border-white/15 text-muted-foreground transition-all duration-300 group-hover:border-blue-500 group-hover:bg-blue-600 group-hover:text-white">
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </span>
+      </div>
+    </button>
+  );
 
-        <div className="flex flex-col items-start lg:items-end gap-4">
-          <div className="flex flex-wrap items-center gap-3 lg:justify-end">
-            <p className="text-sm sm:text-base text-muted-foreground max-w-md lg:text-right font-medium leading-relaxed">
-              <BlurText text="Field frames from the 2025 Cebu & Bohol Educational Tour — industry visits, labs, and island stops." />
-            </p>
-          </div>
-
-          {/* Filter Strip + Full Tour Journal Link */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {FILTERS.map((cat) => {
-              const isActive = activeFilter === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveFilter(cat.id);
-                    setSelectedIndex(null);
-                  }}
-                  className={`px-3.5 py-1.5 rounded-full text-[10px] font-mono font-bold tracking-[0.16em] uppercase transition-all cursor-pointer ${
-                    isActive
-                      ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
-                      : "bg-card/80 dark:bg-black border border-border/60 text-muted-foreground hover:text-foreground hover:border-blue-500/50"
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
-
-            <Link
-              href="/tour-journal"
-              className="ml-1 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-[10px] font-mono font-bold tracking-[0.16em] uppercase border border-blue-500/50 bg-blue-600/10 text-blue-600 dark:text-sky-400 hover:bg-blue-600 hover:text-white transition-all"
-            >
-              FULL JOURNAL
-              <ArrowUpRight className="h-3 w-3" />
-            </Link>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Lando-Style Collector's Tour Photo Wall */}
-      <motion.div
-        layout
-        className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5"
+  return (
+    <section
+      id="artifacts"
+      ref={runwayRef}
+      className={`relative py-16 ${isHorizontalPinned ? "lg:py-0 lg:h-[290vh]" : "lg:py-24"}`}
+    >
+      <div
+        className={
+          isHorizontalPinned
+            ? "lg:sticky lg:top-0 lg:h-screen flex flex-col justify-center overflow-hidden"
+            : "flex flex-col justify-center"
+        }
       >
-        <AnimatePresence mode="popLayout">
-          {filtered.map((item, idx) => (
-            <motion.button
-              key={item.id}
-              type="button"
-              layout="position"
-              initial={{ opacity: 0, y: 18, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.3, delay: Math.min(idx * 0.03, 0.25) }}
-              onClick={() => setSelectedIndex(idx)}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-[1.5rem] border border-border/60 dark:border-white/10 bg-card/85 dark:bg-black p-3 sm:p-3.5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/70 hover:shadow-[0_20px_50px_rgba(37,99,235,0.2)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-            >
-              {/* Glossy sheen sweep on hover */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-x-full inset-y-0 z-10 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/14 to-transparent opacity-0 transition-all duration-700 group-hover:translate-x-[360%] group-hover:opacity-100"
-              />
+        {/* Editorial Section Header */}
+        <div className="container max-w-7xl mx-auto px-5 sm:px-6 mb-8 sm:mb-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="flex-1 min-w-0">
+              <span className="inline-block text-[11px] font-mono uppercase tracking-[0.3em] text-blue-600 dark:text-sky-400 mb-1">
+                <DecryptedText text="[ educational tour · horizontal gallery ]" />
+              </span>
+              <h1 className="w-full h-[70px] sm:h-[90px] md:h-[104px] text-foreground">
+                <TechText
+                  text="ARTIFACT WALL"
+                  fontFamily="'Syne', sans-serif"
+                  fontWeight={800}
+                  fontSize={72}
+                  align="left"
+                  accentColor="#38bdf8"
+                  reveal="letter"
+                  dashLength={4}
+                  dashGap={2}
+                  specks={15}
+                  intro="none"
+                  clickKick
+                  guides={false}
+                />
+              </h1>
+            </div>
 
-              {/* Top Telemetry Bar */}
-              <div className="flex items-center justify-between gap-2 z-10 mb-2">
-                <span className="font-mono text-[10px] font-bold tracking-[0.2em] text-blue-600 dark:text-sky-400">
-                  {item.edition} · {item.day}
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-border/60 dark:border-white/15 px-2 py-0.5 font-mono text-[9px] font-bold tracking-wider text-muted-foreground group-hover:border-blue-500/50 group-hover:text-foreground transition-colors">
-                  <MapPin className="h-2.5 w-2.5 text-blue-500" />
-                  {item.location}
-                </span>
+            <div className="flex flex-col items-start lg:items-end gap-4">
+              <p className="text-sm sm:text-base text-muted-foreground max-w-md lg:text-right font-medium leading-relaxed">
+                <BlurText text="Scroll through the 2025 Cebu & Bohol Educational Tour filmstrip — click any frame to inspect." />
+              </p>
+
+              {/* Filter Strip + Full Tour Journal Link */}
+              <div className="flex flex-wrap items-center gap-1.5">
+                {FILTERS.map((cat) => {
+                  const isActive = activeFilter === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveFilter(cat.id);
+                        setSelectedIndex(null);
+                      }}
+                      className={`px-3.5 py-1.5 rounded-full text-[10px] font-mono font-bold tracking-[0.16em] uppercase transition-all cursor-pointer ${
+                        isActive
+                          ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
+                          : "bg-card/80 dark:bg-black border border-border/60 text-muted-foreground hover:text-foreground hover:border-blue-500/50"
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  );
+                })}
+
+                <Link
+                  href="/tour-journal"
+                  className="ml-1 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-[10px] font-mono font-bold tracking-[0.16em] uppercase border border-blue-500/50 bg-blue-600/10 text-blue-600 dark:text-sky-400 hover:bg-blue-600 hover:text-white transition-all"
+                >
+                  FULL JOURNAL
+                  <ArrowUpRight className="h-3 w-3" />
+                </Link>
               </div>
+            </div>
+          </div>
+        </div>
 
-              {/* Tour Photo Frame */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-black">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08]"
+        {/* Desktop Scroll-Pinned Horizontal Filmstrip (when ALL STOPS is active) */}
+        {isHorizontalPinned ? (
+          <>
+            <div className="hidden lg:block w-full overflow-hidden">
+              <motion.div
+                style={{ x: stripX }}
+                className="flex items-stretch gap-5 pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] pr-[20vw] w-max will-change-transform"
+              >
+                {filtered.map((item, idx) => renderCard(item, idx, "w-[350px] xl:w-[380px]"))}
+              </motion.div>
+            </div>
+
+            {/* Horizontal Scroll Progress Bar (Desktop) */}
+            <div className="hidden lg:flex container max-w-7xl mx-auto px-6 mt-8 items-center justify-between gap-4">
+              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+                CEBU CITY → PANGLAO, BOHOL
+              </span>
+              <div className="flex-1 max-w-md h-1 rounded-full bg-border/60 dark:bg-white/10 overflow-hidden">
+                <motion.div
+                  style={{ scaleX: progressScaleX, transformOrigin: "left" }}
+                  className="h-full w-full bg-primary-gradient rounded-full"
                 />
               </div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-blue-600 dark:text-sky-400">
+                12 FIELD FRAMES
+              </span>
+            </div>
 
-              {/* Bottom Spec Strip */}
-              <div className="mt-3 flex items-end justify-between gap-2 z-10">
-                <div className="min-w-0">
-                  <span className="block font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground truncate">
-                    {item.highlight}
-                  </span>
-                  <h3 className="truncate font-display text-xs sm:text-sm font-black uppercase tracking-tight text-foreground mt-0.5">
-                    {item.title}
-                  </h3>
-                </div>
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border/60 dark:border-white/15 text-muted-foreground transition-all duration-300 group-hover:border-blue-500 group-hover:bg-blue-600 group-hover:text-white">
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
-              </div>
-            </motion.button>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+            {/* Mobile / Tablet Native Horizontal Swipe Strip */}
+            <div className="lg:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory px-5 sm:px-6 pb-4 no-scrollbar">
+              {filtered.map((item, idx) =>
+                renderCard(item, idx, "snap-center w-[78vw] sm:w-[320px]")
+              )}
+            </div>
+          </>
+        ) : (
+          /* Filtered Single-Day Grid */
+          <div className="container max-w-7xl mx-auto px-5 sm:px-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filtered.map((item, idx) => renderCard(item, idx, "w-full"))}
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* Full-Screen Tour Photo Lightbox Modal */}
       <AnimatePresence>
@@ -332,7 +384,6 @@ export function ArtifactWall() {
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-4xl overflow-hidden rounded-[2rem] border border-white/15 bg-black shadow-[0_30px_100px_rgba(37,99,235,0.28)]"
             >
-              {/* Top Modal HUD */}
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="rounded-full bg-blue-600 px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-widest text-white">
@@ -378,7 +429,6 @@ export function ArtifactWall() {
                 </div>
               </div>
 
-              {/* High-Res Tour Photo View */}
               <div className="flex items-center justify-center bg-black p-4 sm:p-8 max-h-[72vh]">
                 <img
                   src={activeItem.image}
