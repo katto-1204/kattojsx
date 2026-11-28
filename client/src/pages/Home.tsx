@@ -14,6 +14,7 @@ import { MacbookShowcase } from "@/components/sections/MacbookShowcase";
 import { SelectedWorks } from "@/components/sections/SelectedWorks";
 import { VisualPortfolio } from "@/components/sections/VisualPortfolio";
 import { Certifications } from "@/components/sections/Certifications";
+import { ArtifactWall } from "@/components/sections/ArtifactWall";
 import { GatewaySection } from "@/components/sections/InCodeBeyondCode";
 import { Footer } from "@/components/sections/Footer";
 
@@ -76,6 +77,7 @@ export default function Home() {
         <MacbookShowcase />
         <VisualPortfolio />
         <Certifications />
+        <ArtifactWall />
         <GatewaySection />
       </main>
 

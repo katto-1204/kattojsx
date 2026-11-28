@@ -485,14 +485,15 @@ export function Logo3D({
         const isFooter = sp > 0.93;
 
         if (isFooter) {
-            group.position.x = THREE.MathUtils.lerp(group.position.x, 0, dampSlow);
-            group.position.y = THREE.MathUtils.lerp(group.position.y, 0, dampSlow);
-            TARGET_SCALE_VEC.set(targetScale * 0.85, targetScale * 0.85, targetScale * 0.85);
+            // Stay cleanly docked in top-left and spin gently (never fly over the center of Footer content/buttons)
+            group.position.x = THREE.MathUtils.lerp(group.position.x, topLeftX, dampSlow);
+            group.position.y = THREE.MathUtils.lerp(group.position.y, topLeftY, dampSlow);
+            TARGET_SCALE_VEC.set(pinnedScale * targetScale, pinnedScale * targetScale, pinnedScale * targetScale);
             group.scale.lerp(TARGET_SCALE_VEC, dampFast);
 
-            group.rotation.z = THREE.MathUtils.lerp(group.rotation.z, -0.2, dampSlow);
+            group.rotation.z = THREE.MathUtils.lerp(group.rotation.z, 0, dampSlow);
             group.rotation.x = THREE.MathUtils.lerp(group.rotation.x, 0, dampFast);
-            group.rotation.y += 1.2 * delta;
+            group.rotation.y += 1.1 * delta;
         } else {
             // 1) Center -> Mid-Left during Hero breakup, 2) Mid-Left -> Top-Left as you scroll into & past Personal Profile
             const breakupX = THREE.MathUtils.lerp(0, midLeftX, breakup);

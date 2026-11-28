@@ -1682,6 +1682,11 @@ const Lanyard = ({
         // (dockedAnchorY >= baseAnchorY), it catches & stops cleanly inside the slot and moves with Personal Profile!
         const dockedAnchorY = cardTargetWorldY + totalStrapLen + layout.hangY * targetCardScale;
         targetAnchorY = Math.max(view.baseAnchorY, dockedAnchorY);
+      } else if (window.scrollY > stickyRunway) {
+        // Mobile/tablet (< 1024px): scroll the lanyard cleanly up and off-screen once past the Hero runway
+        const extraScrollPx = window.scrollY - stickyRunway;
+        const scrollUpWorld = (extraScrollPx / Math.max(window.innerHeight, 1)) * view.worldHeight;
+        targetAnchorY = view.baseAnchorY + scrollUpWorld;
       }
 
       const targetAnchorX = view.baseAnchorX + (dockedOffsetX - view.baseAnchorX) * eased;
@@ -1698,7 +1703,9 @@ const Lanyard = ({
 
       if (personalEl) {
         const pRect = personalEl.getBoundingClientRect();
-        visible = pRect.bottom > -200;
+        const shouldShow = pRect.bottom > -320;
+        visible = shouldShow;
+        canvas.style.visibility = shouldShow ? "visible" : "hidden";
       }
 
       const current = physics();
@@ -1775,6 +1782,8 @@ const Lanyard = ({
     // while letting the user grab and drag the lanyard freely ANYWHERE across the entire viewport!
     const onPointerDown = (event: PointerEvent) => {
       if (!settingsRef.current.interactive || event.button > 0 || !visible) return;
+      // Never intercept clicks on interactive UI controls (buttons, links, inputs)
+      if ((event.target as HTMLElement | null)?.closest("a, button, input, textarea, [role='button']")) return;
       if (!toPointer(event)) return;
       const hit = pickCard();
       if (!hit) return;
@@ -1835,7 +1844,9 @@ const Lanyard = ({
       const personalEl = document.getElementById("personal");
       if (personalEl) {
         const pRect = personalEl.getBoundingClientRect();
-        visible = pRect.bottom > -200;
+        const shouldShow = pRect.bottom > -320;
+        visible = shouldShow;
+        canvas.style.visibility = shouldShow ? "visible" : "hidden";
       }
       if (visible) start();
     };
