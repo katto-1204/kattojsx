@@ -9,6 +9,8 @@ import {
   LayoutGrid,
   Image as ImageIcon,
   Zap,
+  Camera,
+  Mail,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState, useEffect, useRef, useCallback } from "react";
@@ -21,7 +23,9 @@ const navItems = [
   { name: "WORKS", icon: LayoutGrid, href: "#works" },
   { name: "VISUAL", icon: ImageIcon, href: "#visual" },
   { name: "CERT", icon: Award, href: "#certification" },
+  { name: "TOUR", icon: Camera, href: "#artifacts" },
   { name: "GATEWAY", icon: Zap, href: "#gateway" },
+  { name: "CONTACT", icon: Mail, href: "#contact" },
 ];
 
 export function Navbar() {
@@ -70,14 +74,19 @@ export function Navbar() {
 
     const updateActive = () => {
       rafId = 0;
-      const scrollPos = window.scrollY + window.innerHeight / 3;
-      let currentSection = "HOME";
+      // Use true viewport getBoundingClientRect().top (immune to ParallaxLayer/sticky offsetParent!)
+      const triggerY = window.innerHeight * 0.42;
+      let currentSection = navItems[0].name;
       for (let i = 0; i < navItems.length; i++) {
         const id = navItems[i].href.slice(1);
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollPos) {
+        if (el && el.getBoundingClientRect().top <= triggerY) {
           currentSection = navItems[i].name;
         }
+      }
+      // If scrolled all the way to the bottom, lock to CONTACT
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        currentSection = "CONTACT";
       }
       setActive((prev) => (prev === currentSection ? prev : currentSection));
     };

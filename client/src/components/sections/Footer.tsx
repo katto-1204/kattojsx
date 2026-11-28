@@ -2,22 +2,21 @@ import { useState } from "react";
 import { Github, Facebook, Instagram, Check, Copy, RotateCcw, Calendar } from "lucide-react";
 import TechText from "@/components/ui/TechText";
 import { Magnet } from "@/components/ui/Magnet";
-import { DecryptedText } from "@/components/ui/DecryptedText";
 import TearTicket from "@/components/ui/TearTicket";
 
-export function Footer() {
+export function Footer({ onOpenBrief }: { onOpenBrief?: () => void } = {}) {
   const [copied, setCopied] = useState(false);
   const [ticketClaimed, setTicketClaimed] = useState(false);
 
   const handleCopyEmail = () => {
-    navigator.clipboard?.writeText("g11arnadoc@gmail.com").catch(() => {});
+    navigator.clipboard?.writeText("g11arnadoc@gmail.com").catch(() => { });
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
   };
 
   const handleTearTicket = () => {
     setTicketClaimed(true);
-    navigator.clipboard?.writeText("g11arnadoc@gmail.com").catch(() => {});
+    navigator.clipboard?.writeText("g11arnadoc@gmail.com").catch(() => { });
   };
 
   return (
@@ -26,9 +25,6 @@ export function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16 items-center mb-16 sm:mb-24">
           {/* Left: Monumental Headline */}
           <div className="space-y-6 sm:space-y-8 text-center lg:text-left">
-            <span className="inline-block text-[11px] font-mono uppercase tracking-[0.3em] text-sky-300">
-              <DecryptedText text="[ contact ]" />
-            </span>
             <h1 className="w-full h-[96px] sm:h-[120px] md:h-[140px] text-white">
               <TechText
                 text="LET'S TALK SHOP"
@@ -191,7 +187,16 @@ export function Footer() {
               >
                 +63 905 682 9865
               </a>
-              <div className="pt-2 flex justify-center lg:justify-end">
+              <div className="pt-2 flex flex-wrap justify-center lg:justify-end gap-2.5">
+                {onOpenBrief && (
+                  <button
+                    type="button"
+                    onClick={onOpenBrief}
+                    className="inline-flex items-center gap-2 rounded-full bg-primary-gradient px-4 py-2 text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-white shadow-md shadow-blue-600/30 hover:scale-[1.03] transition-transform cursor-pointer"
+                  >
+                    START PROJECT BRIEF ↗
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={handleCopyEmail}

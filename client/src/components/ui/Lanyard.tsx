@@ -1717,18 +1717,39 @@ const Lanyard = ({
         sim.grab = null;
         placeHanging(sim, layout, false);
       }
-      // Smoothly animate hover card design reveal + glossy & small holo shader uniforms
-      const targetHover = hovering || !!sim.grab ? 1 : 0;
-      const hoverLerp = 1 - Math.exp(-11 * dt);
+      // Automatic slow standby shine + VIP name reveal when idle at the top (starts in the first 2 seconds!)
+      const inStandby = window.scrollY < 40 && !hovering && !sim.grab && !reducedMotion;
+      let targetHover = hovering || !!sim.grab ? 1 : 0;
+
+      if (inStandby) {
+        // Slow 7.2s breathing cycle:
+        // 0.0–0.6s: clean face -> 0.6–2.4s: slow fade-in + diagonal gloss/holo sweep revealing CATHERINE ARNADO
+        // 2.4–4.0s: soft luminous hold -> 4.0–5.6s: slow fade back to clean face -> 5.6–7.2s: quiet rest
+        const cycle = time % 7.2;
+        const smooth = (a: number, b: number, x: number) => {
+          const t = clamp((x - a) / (b - a), 0, 1);
+          return t * t * (3 - 2 * t);
+        };
+        const fadeIn = smooth(0.5, 2.2, cycle);
+        const fadeOut = 1 - smooth(4.0, 5.7, cycle);
+        targetHover = fadeIn * fadeOut * 0.96;
+
+        // Slow diagonal light sweep from bottom-left -> top-right across the card
+        const sweepT = smooth(0.4, 5.4, cycle);
+        targetPointerUv.set(mix(0.1, 0.92, sweepT), mix(0.16, 0.86, sweepT));
+      }
+
+      const hoverLerp = 1 - Math.exp(-(inStandby ? 4.2 : 11) * dt);
       hoverUniforms.uHover.value = mix(hoverUniforms.uHover.value, targetHover, hoverLerp);
-      if (Math.abs(hoverUniforms.uHover.value - targetHover) < 0.002) {
+      if (!inStandby && Math.abs(hoverUniforms.uHover.value - targetHover) < 0.002) {
         hoverUniforms.uHover.value = targetHover;
       }
-      hoverUniforms.uPointerUv.value.lerp(targetPointerUv, 1 - Math.exp(-14 * dt));
+      hoverUniforms.uPointerUv.value.lerp(targetPointerUv, 1 - Math.exp(-(inStandby ? 5.5 : 14) * dt));
       hoverUniforms.uTime.value = time;
 
       render();
       const hoverSettled =
+        !inStandby &&
         hoverUniforms.uHover.value === targetHover &&
         !hovering &&
         hoverUniforms.uPointerUv.value.distanceToSquared(targetPointerUv) < 1e-5;

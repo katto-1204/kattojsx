@@ -1,12 +1,112 @@
+import { useEffect, useRef } from "react";
 import { useTheme } from "@/components/theme-provider";
 import { CloudShader } from "@/components/ui/cloud-shader";
+
+const INITIAL_HOURGLASS_PATH =
+  "M70,0H1130C1150,170 1100,270 920,358C1100,430 1150,520 1200,700V760H0V700C50,520 100,430 280,358C100,270 50,170 70,0Z";
 
 export function BackgroundPatterns() {
   const { theme } = useTheme();
   const isDark = theme === "dark";
+  const basePathRef = useRef<SVGPathElement>(null);
+  const pulsePathRef = useRef<SVGPathElement>(null);
+
+  useEffect(() => {
+    if (!isDark) return;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    let rafId = 0;
+    let smoothScroll = window.scrollY;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const t = (now - start) * 0.001;
+      // Smoothly interpolate scroll so the turns glide fluidly as you scroll
+      smoothScroll += (window.scrollY - smoothScroll) * 0.075;
+      const sp = smoothScroll * 0.0022;
+
+      // Right turn/pinch point sweeps up & down and reaches inward dynamically
+      const rx = 965 + Math.sin(t * 0.72 + sp * 1.1) * 115 + Math.cos(t * 0.35) * 45;
+      const ry = 375 + Math.sin(t * 0.55 + sp * 0.85) * 125 + Math.cos(t * 0.28) * 45;
+
+      // Left turn/pinch point dances in asymmetric counterpoint
+      const lx = 235 + Math.cos(t * 0.66 - sp * 1.05 + 1.2) * 115 + Math.sin(t * 0.33) * 45;
+      const ly = 385 + Math.cos(t * 0.52 - sp * 0.8 + 0.8) * 125 - Math.sin(t * 0.26) * 45;
+
+      // Dynamic top & bottom anchors so the curves twist along the whole viewport height
+      const topR = 1125 + Math.sin(t * 0.48 + sp * 0.6) * 45;
+      const topL = 75 + Math.cos(t * 0.44 - sp * 0.6) * 45;
+      const botR = 1175 + Math.cos(t * 0.5 + sp * 0.5) * 35;
+      const botL = 25 + Math.sin(t * 0.46 - sp * 0.5) * 35;
+
+      // Flowing Bezier control handles that bend & turn organically
+      const rC1x = topR + 30 + Math.sin(t * 0.62) * 35;
+      const rC1y = ry * 0.44 + Math.cos(t * 0.5) * 28;
+      const rC2x = rx + 145 + Math.cos(t * 0.74) * 40;
+      const rC2y = ry - 82 + Math.sin(t * 0.58) * 24;
+
+      const rC3x = rx + 150 + Math.sin(t * 0.68 + 1.0) * 40;
+      const rC3y = ry + 86 + Math.cos(t * 0.54) * 24;
+      const rC4x = botR + 15 + Math.cos(t * 0.6) * 35;
+      const rC4y = ry + (760 - ry) * 0.56 + Math.sin(t * 0.48) * 28;
+
+      const lC1x = botL - 15 + Math.sin(t * 0.58 + 0.7) * 35;
+      const lC1y = ly + (760 - ly) * 0.56 + Math.cos(t * 0.46) * 28;
+      const lC2x = lx - 150 + Math.cos(t * 0.7 + 1.3) * 40;
+      const lC2y = ly + 86 + Math.sin(t * 0.52) * 24;
+
+      const lC3x = lx - 145 + Math.sin(t * 0.76 + 0.4) * 40;
+      const lC3y = ly - 82 + Math.cos(t * 0.56) * 24;
+      const lC4x = topL - 30 + Math.cos(t * 0.64) * 35;
+      const lC4y = ly * 0.44 + Math.sin(t * 0.48) * 28;
+
+      const d = `M${topL.toFixed(1)},0H${topR.toFixed(1)}C${rC1x.toFixed(1)},${rC1y.toFixed(1)} ${rC2x.toFixed(1)},${rC2y.toFixed(1)} ${rx.toFixed(1)},${ry.toFixed(1)}C${rC3x.toFixed(1)},${rC3y.toFixed(1)} ${rC4x.toFixed(1)},${rC4y.toFixed(1)} ${botR.toFixed(1)},760H${botL.toFixed(1)}C${lC1x.toFixed(1)},${lC1y.toFixed(1)} ${lC2x.toFixed(1)},${lC2y.toFixed(1)} ${lx.toFixed(1)},${ly.toFixed(1)}C${lC3x.toFixed(1)},${lC3y.toFixed(1)} ${lC4x.toFixed(1)},${lC4y.toFixed(1)} ${topL.toFixed(1)},0Z`;
+
+      basePathRef.current?.setAttribute("d", d);
+      pulsePathRef.current?.setAttribute("d", d);
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [isDark]);
 
   return (
     <>
+      <style>{`
+        @keyframes kattoRailDrift {
+          0%, 100% { background-position: 50% 0%; }
+          50% { background-position: 50% 100%; }
+        }
+        @keyframes kattoGlowFloatLeft {
+          0%, 100% { transform: translate3d(0, -8%, 0) scale(1); opacity: 0.55; }
+          50% { transform: translate3d(6%, 12%, 0) scale(1.14); opacity: 0.85; }
+        }
+        @keyframes kattoGlowFloatRight {
+          0%, 100% { transform: translate3d(0, 10%, 0) scale(1.06); opacity: 0.5; }
+          50% { transform: translate3d(-6%, -10%, 0) scale(0.95); opacity: 0.82; }
+        }
+        @keyframes kattoHourglassBreathe {
+          0%, 100% { transform: scaleX(1) scaleY(1); }
+          50% { transform: scaleX(1.022) scaleY(1.005); }
+        }
+        @keyframes kattoEdgeFlow {
+          0% { stroke-dashoffset: 0; }
+          100% { stroke-dashoffset: -1600; }
+        }
+        @keyframes kattoHornBreathe {
+          0%, 100% { transform: translate3d(0, 0, 0) scale(1); filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.16)); }
+          50% { transform: translate3d(3px, 4px, 0) scale(1.045); filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.34)); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .katto-bg-anim, .katto-horn-anim { animation: none !important; }
+        }
+      `}</style>
+
       {/* Shared SVG gradient + corner horn definition */}
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
         <defs>
@@ -19,6 +119,11 @@ export function BackgroundPatterns() {
             <stop offset="0" stopColor="#000000" />
             <stop offset="0.55" stopColor="#020817" />
             <stop offset="1" stopColor="#071738" />
+          </linearGradient>
+          <linearGradient id="katto-edge-pulse" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0" />
+            <stop offset="50%" stopColor="#7dd3fc" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#2563eb" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="katto-horn-light" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#1e3a8a" />
@@ -33,24 +138,63 @@ export function BackgroundPatterns() {
       </svg>
 
       {isDark ? (
-        /* DARK MODE: Black & Electric-Blue Gradient with curved blue gradient side rails */
+        /* DARK MODE: Living Black & Electric-Blue Gradient with animated side rails & pulsing hourglass edge */
         <div
           aria-hidden="true"
-          className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+          className="katto-bg-anim fixed inset-0 pointer-events-none z-0 overflow-hidden"
           style={{
-            background: "linear-gradient(180deg, #020617 0%, #1d4ed8 42%, #2563eb 72%, #030b24 100%)",
+            background:
+              "linear-gradient(180deg, #020617 0%, #1d4ed8 32%, #38bdf8 52%, #2563eb 74%, #030b24 100%)",
+            backgroundSize: "100% 200%",
+            animation: "kattoRailDrift 14s ease-in-out infinite",
           }}
         >
+          {/* Floating electric-blue energy blooms along the left & right curved rails */}
+          <div
+            className="katto-bg-anim absolute -left-[12%] top-[18%] w-[36vw] h-[58vh] rounded-full blur-[90px]"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(56,189,248,0.55) 0%, rgba(37,99,235,0.28) 52%, rgba(2,6,23,0) 75%)",
+              animation: "kattoGlowFloatLeft 11s ease-in-out infinite",
+            }}
+          />
+          <div
+            className="katto-bg-anim absolute -right-[12%] bottom-[14%] w-[36vw] h-[58vh] rounded-full blur-[90px]"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(56,189,248,0.5) 0%, rgba(29,78,216,0.28) 52%, rgba(2,6,23,0) 75%)",
+              animation: "kattoGlowFloatRight 13s ease-in-out infinite",
+            }}
+          />
+
+          {/* Dynamic Morphing Center Hourglass with travelling cyan energy trace along the live curves */}
           <svg
             viewBox="0 0 1200 760"
             preserveAspectRatio="none"
             className="w-full h-full"
           >
+            {/* Base dark hourglass with live morphing turns */}
             <path
+              ref={basePathRef}
               fill="url(#katto-center-dark)"
-              stroke="rgba(56, 189, 248, 0.35)"
-              strokeWidth="1.5"
-              d="M70,0H1130C1150,170 1100,270 920,358C1100,430 1150,520 1200,700V760H0V700C50,520 100,430 280,358C100,270 50,170 70,0Z"
+              stroke="rgba(56, 189, 248, 0.36)"
+              strokeWidth="1.6"
+              d={INITIAL_HOURGLASS_PATH}
+            />
+            {/* Travelling luminous cyan pulse gliding continuously along the morphing curves */}
+            <path
+              ref={pulsePathRef}
+              className="katto-bg-anim"
+              fill="none"
+              stroke="url(#katto-edge-pulse)"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              strokeDasharray="240 1360"
+              style={{
+                animation: "kattoEdgeFlow 8.5s linear infinite",
+                filter: "drop-shadow(0 0 10px rgba(56, 189, 248, 0.8))",
+              }}
+              d={INITIAL_HOURGLASS_PATH}
             />
           </svg>
         </div>
@@ -71,18 +215,22 @@ export function BackgroundPatterns() {
         </div>
       )}
 
-      {/* Four static mirrored corner accent patterns (black-to-blue gradient in Dark Mode, royal blue in Light Mode) */}
+      {/* Four gently breathing mirrored corner accent patterns */}
       <div
         aria-hidden="true"
         className="fixed top-0 left-0 pointer-events-none z-[5]"
         style={{ width: "clamp(54px, 13vw, 210px)" }}
       >
-        <svg viewBox="0 0 100 110" className="w-full h-auto">
+        <svg
+          viewBox="0 0 100 110"
+          className="katto-horn-anim w-full h-auto origin-top-left"
+          style={{ animation: "kattoHornBreathe 7.5s ease-in-out infinite" }}
+        >
           <use
             href="#katto-horn"
             fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"}
-            stroke={isDark ? "rgba(56, 189, 248, 0.28)" : "none"}
-            strokeWidth={isDark ? "0.8" : "0"}
+            stroke={isDark ? "rgba(56, 189, 248, 0.34)" : "none"}
+            strokeWidth={isDark ? "0.9" : "0"}
           />
         </svg>
       </div>
@@ -92,12 +240,16 @@ export function BackgroundPatterns() {
         className="fixed top-0 right-0 pointer-events-none z-[5]"
         style={{ width: "clamp(54px, 13vw, 210px)", transform: "scaleX(-1)" }}
       >
-        <svg viewBox="0 0 100 110" className="w-full h-auto">
+        <svg
+          viewBox="0 0 100 110"
+          className="katto-horn-anim w-full h-auto origin-top-left"
+          style={{ animation: "kattoHornBreathe 8.2s ease-in-out -2.1s infinite" }}
+        >
           <use
             href="#katto-horn"
             fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"}
-            stroke={isDark ? "rgba(56, 189, 248, 0.28)" : "none"}
-            strokeWidth={isDark ? "0.8" : "0"}
+            stroke={isDark ? "rgba(56, 189, 248, 0.34)" : "none"}
+            strokeWidth={isDark ? "0.9" : "0"}
           />
         </svg>
       </div>
@@ -107,12 +259,16 @@ export function BackgroundPatterns() {
         className="fixed bottom-0 left-0 pointer-events-none z-[5]"
         style={{ width: "clamp(54px, 13vw, 210px)", transform: "scaleY(-1)" }}
       >
-        <svg viewBox="0 0 100 110" className="w-full h-auto">
+        <svg
+          viewBox="0 0 100 110"
+          className="katto-horn-anim w-full h-auto origin-top-left"
+          style={{ animation: "kattoHornBreathe 8.8s ease-in-out -4.2s infinite" }}
+        >
           <use
             href="#katto-horn"
             fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"}
-            stroke={isDark ? "rgba(56, 189, 248, 0.28)" : "none"}
-            strokeWidth={isDark ? "0.8" : "0"}
+            stroke={isDark ? "rgba(56, 189, 248, 0.34)" : "none"}
+            strokeWidth={isDark ? "0.9" : "0"}
           />
         </svg>
       </div>
@@ -122,12 +278,16 @@ export function BackgroundPatterns() {
         className="fixed bottom-0 right-0 pointer-events-none z-[5]"
         style={{ width: "clamp(54px, 13vw, 210px)", transform: "scale(-1, -1)" }}
       >
-        <svg viewBox="0 0 100 110" className="w-full h-auto">
+        <svg
+          viewBox="0 0 100 110"
+          className="katto-horn-anim w-full h-auto origin-top-left"
+          style={{ animation: "kattoHornBreathe 7.9s ease-in-out -5.6s infinite" }}
+        >
           <use
             href="#katto-horn"
             fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"}
-            stroke={isDark ? "rgba(56, 189, 248, 0.28)" : "none"}
-            strokeWidth={isDark ? "0.8" : "0"}
+            stroke={isDark ? "rgba(56, 189, 248, 0.34)" : "none"}
+            strokeWidth={isDark ? "0.9" : "0"}
           />
         </svg>
       </div>

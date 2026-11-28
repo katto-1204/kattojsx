@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { BentoGrid } from "@/components/sections/BentoGrid";
 import TechText from "@/components/ui/TechText";
-import { DecryptedText } from "@/components/ui/DecryptedText";
 import { BlurText } from "@/components/ui/BlurText";
 
 export function Personal() {
@@ -16,9 +15,6 @@ export function Personal() {
         className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14"
       >
         <div className="flex-1 min-w-0">
-          <span className="inline-block text-[11px] font-mono uppercase tracking-[0.3em] text-blue-600 dark:text-sky-400 mb-1">
-            <DecryptedText text="[ about me ]" />
-          </span>
           <h1 className="w-full h-[76px] sm:h-[96px] md:h-[110px] text-foreground">
             <TechText
               text="PERSONAL PROFILE"

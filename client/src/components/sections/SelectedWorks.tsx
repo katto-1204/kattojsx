@@ -214,7 +214,7 @@ const projects = [
 
 const romanNumerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 
-export function SelectedWorks() {
+export function SelectedWorks({ onRequestBrief }: { onRequestBrief?: (projectTitle: string) => void } = {}) {
   const [activeCategory, setActiveCategory] = useState("All");
   const [hoveredProject, setHoveredProject] = useState<number | null>(0);
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
@@ -260,9 +260,6 @@ export function SelectedWorks() {
       </div>
 
       <div className="mb-14 relative z-10">
-        <span className="inline-block text-[11px] font-mono uppercase tracking-[0.3em] text-blue-600 dark:text-sky-400 mb-1">
-          <DecryptedText text="[ selected works ]" />
-        </span>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <h1 className="flex-1 min-w-0 w-full h-[76px] sm:h-[96px] md:h-[110px] text-foreground">
             <TechText
@@ -294,7 +291,7 @@ export function SelectedWorks() {
                 setHoveredProject(0);
                 setPreviewOffset(0);
               }}
-              className={`px-6 py-2 rounded-full border text-sm font-bold transition-all duration-300 ${
+              className={`px-6 py-2 rounded-full border text-sm font-bold transition-all duration-300 cursor-pointer ${
                 activeCategory === category
                   ? "bg-primary-gradient text-white border-none shadow-lg shadow-blue-500/30"
                   : "bg-background border-border hover:border-blue-500/50 text-muted-foreground hover:text-foreground"
@@ -598,6 +595,19 @@ export function SelectedWorks() {
                         >
                           CODE REPO <Github size={18} />
                         </a>
+                      )}
+                      {onRequestBrief && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const title = selectedProject.title;
+                            setSelectedProject(null);
+                            onRequestBrief(title);
+                          }}
+                          className="flex-1 py-4 border border-sky-400/40 bg-blue-600/15 hover:bg-blue-600 text-sky-300 hover:text-white text-center font-black rounded-full transition-all flex items-center justify-center gap-2 tracking-widest text-xs uppercase cursor-pointer"
+                        >
+                          BUILD SIMILAR ↗
+                        </button>
                       )}
                     </div>
                   </div>

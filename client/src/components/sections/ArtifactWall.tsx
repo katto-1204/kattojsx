@@ -3,7 +3,6 @@ import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } fr
 import { Link } from "wouter";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
 import TechText from "@/components/ui/TechText";
-import { DecryptedText } from "@/components/ui/DecryptedText";
 import { BlurText } from "@/components/ui/BlurText";
 
 type TourFilter = "ALL" | "DAY 1" | "DAY 2" | "DAY 3" | "DAY 4";
@@ -259,9 +258,6 @@ export function ArtifactWall() {
         <div className="container max-w-7xl mx-auto px-5 sm:px-6 mb-8 sm:mb-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="flex-1 min-w-0">
-              <span className="inline-block text-[11px] font-mono uppercase tracking-[0.3em] text-blue-600 dark:text-sky-400 mb-1">
-                <DecryptedText text="[ educational tour · horizontal gallery ]" />
-              </span>
               <h1 className="w-full h-[70px] sm:h-[90px] md:h-[104px] text-foreground">
                 <TechText
                   text="ARTIFACT WALL"

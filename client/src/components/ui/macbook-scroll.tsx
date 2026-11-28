@@ -52,21 +52,21 @@ export const MacbookScroll = ({
     return () => window.removeEventListener("resize", check);
   }, []);
 
-  // Unfold lid cleanly as section scrolls into view, then expand into a centerpiece Retina display (no 1500px dead void)
+  // Unfold lid cleanly as section scrolls into view, then expand into a large keynote-scale Retina display
   const scaleX = useTransform(
     scrollYProgress,
     [0.12, 0.52],
-    reduceMotion ? [1, 1] : [1.02, isMobile ? 1.08 : 1.42]
+    reduceMotion ? [1, 1] : [1.06, isMobile ? 1.16 : 1.56]
   );
   const scaleY = useTransform(
     scrollYProgress,
     [0.12, 0.52],
-    reduceMotion ? [1, 1] : [0.68, isMobile ? 1.08 : 1.42]
+    reduceMotion ? [1, 1] : [0.72, isMobile ? 1.16 : 1.56]
   );
   const translate = useTransform(
     scrollYProgress,
     [0.12, 0.58],
-    reduceMotion ? [0, 0] : [0, isMobile ? 36 : 84]
+    reduceMotion ? [0, 0] : [0, isMobile ? 26 : 52]
   );
   const rotate = useTransform(
     scrollYProgress,
@@ -79,9 +79,9 @@ export const MacbookScroll = ({
   return (
     <div
       ref={ref}
-      className="relative flex min-h-[115vh] sm:min-h-[135vh] w-full flex-col items-center justify-start py-14 sm:py-24"
+      className="relative flex min-h-[160vh] sm:min-h-[185vh] w-full flex-col items-center justify-start pt-16 sm:pt-24 pb-52 sm:pb-72 lg:pb-96"
     >
-      <div className="sticky top-[8vh] sm:top-[11vh] flex shrink-0 origin-top scale-[0.58] transform flex-col items-center justify-start [perspective:900px] sm:scale-[0.82] md:scale-100">
+      <div className="sticky top-[6vh] sm:top-[8vh] flex shrink-0 origin-top scale-[0.68] transform flex-col items-center justify-start [perspective:900px] sm:scale-[0.95] md:scale-[1.15] lg:scale-[1.28] xl:scale-[1.35]">
         <motion.h2
           style={{
             translateY: textTransform,
