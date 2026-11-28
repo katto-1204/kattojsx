@@ -5,12 +5,12 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 
 const galleryImages = [
-  "/assets/cebubohol/day1/image copy 2.png",
-  "/assets/cebubohol/day2/image copy 5.png",
-  "/assets/cebubohol/day3/image copy 8.png",
-  "/assets/cebubohol/day4/image copy 10.png",
-  "/assets/cebubohol/day1/image copy 11.png",
-  "/assets/cebubohol/day2/image copy 14.png",
+  "/assets/cebubohol/day1/image copy 2.webp",
+  "/assets/cebubohol/day2/image copy 5.webp",
+  "/assets/cebubohol/day3/image copy 8.webp",
+  "/assets/cebubohol/day4/image copy 10.webp",
+  "/assets/cebubohol/day1/image copy 11.webp",
+  "/assets/cebubohol/day2/image copy 14.webp",
 ];
 
 interface Company {

@@ -1,714 +1,325 @@
-# katto.jsx
+<div align="center">
 
-A creative full stack developer portfolio by Catherine Arnado. Built to showcase interactive web experiences and creative work with modern tech
+<img src="client/public/assets/catherinehero.webp" alt="Catherine Arnado — katto.jsx" width="520" />
 
----
+<h3>Creative Full Stack Developer &nbsp;•&nbsp; Graphic Designer &nbsp;•&nbsp; Interactive 3D &amp; UI Engineer</h3>
 
-## How It Works
+<p>
+  <strong>BSIT 3rd Year</strong> building high-craft web applications, interactive 3D interfaces, brand identities, and visual experiences.
+</p>
 
-```mermaid
-graph TD
-    A["User's Browser"] --> B["React Application"]
-    B --> C["Vite Dev Server / Build"]
-    B --> D["Components & Pages"]
-    D --> E["Tailwind CSS + UI Library"]
-    E --> F["Renders to DOM"]
-    
-    F --> G["User Interactions"]
-    G --> H{API Call Needed?}
-    H -->|Yes| I["Express Server"]
-    H -->|No| F
-    
-    I --> J["Route Handler"]
-    J --> K{Query DB?}
-    K -->|Yes| L["PostgreSQL + Drizzle"]
-    K -->|No| M["Send Response"]
-    L --> M
-    M --> N["JSON Response to Client"]
-    N --> B
-    B --> F
-    
-    style A fill:#e1f5ff
-    style B fill:#f3e5f5
-    style I fill:#e8f5e9
-    style L fill:#fff3e0
-```
+<p>
+  <a href="https://cal.com/catherine-arnado-qjp0c2">
+    <img src="https://img.shields.io/badge/Book%20a%20Call-F97316?style=for-the-badge&logo=caldotcom&logoColor=white" alt="Book a Call" />
+  </a>
+  <a href="https://github.com/katto-1204">
+    <img src="https://img.shields.io/badge/GitHub-111111?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+  <a href="mailto:g11arnadoc@gmail.com">
+    <img src="https://img.shields.io/badge/Email%20Me-DC2626?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
+  <a href="client/public/assets/Arnado%20Catherine.pdf">
+    <img src="https://img.shields.io/badge/Download%20CV-18181B?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Download CV" />
+  </a>
+</p>
 
----
+<p>
+  <img src="https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Vite_7-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 7" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Three.js_%2F_R3F-000000?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js" />
+  <img src="https://img.shields.io/badge/Framer_Motion-0055FF?style=flat-square&logo=framer&logoColor=white" alt="Framer Motion" />
+  <img src="https://img.shields.io/badge/GSAP-88CE02?style=flat-square&logo=greensock&logoColor=black" alt="GSAP" />
+</p>
 
-## Database Schema (ERD)
+<br />
 
-```mermaid
-erDiagram
-    USER ||--o{ PORTFOLIO : creates
-    USER ||--o{ JOURNAL : writes
-    USER ||--o{ EXPERIENCE : has
-    USER ||--o{ CERTIFICATION : earns
-    USER ||--o{ PROJECT : showcases
-    
-    PORTFOLIO {
-        int id PK
-        int user_id FK
-        string title
-        text description
-        string image_url
-        timestamp created_at
-    }
-    
-    JOURNAL {
-        int id PK
-        int user_id FK
-        string title
-        text content
-        string category
-        timestamp published_at
-    }
-    
-    EXPERIENCE {
-        int id PK
-        int user_id FK
-        string company
-        string position
-        text description
-        date start_date
-        date end_date
-    }
-    
-    CERTIFICATION {
-        int id PK
-        int user_id FK
-        string title
-        string issuer
-        date issued_date
-        string credential_url
-    }
-    
-    PROJECT {
-        int id PK
-        int user_id FK
-        string name
-        text description
-        string tech_stack
-        string github_url
-        string demo_url
-    }
-    
-    USER {
-        int id PK
-        string name
-        string email
-        text bio
-        string avatar_url
-        timestamp created_at
-    }
-```
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="client/public/assets/kat%20beyond%20the%20code.webp" alt="Beyond Code" height="260" /><br />
+      <strong>BEYOND CODE</strong><br />
+      <sub>Branding, pubmats, merch &amp; visual direction</sub>
+    </td>
+    <td align="center" width="34%">
+      <img src="client/public/assets/katcardgrowling3d.webp" alt="Catherine Arnado 3D Hero Card" height="290" /><br />
+      <strong>KATTO.JSX</strong><br />
+      <sub>Creative Full Stack Portfolio</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="client/public/assets/kat%20in%20code.webp" alt="In Code" height="260" /><br />
+      <strong>IN CODE</strong><br />
+      <sub>Web apps, systems &amp; 3D interfaces</sub>
+    </td>
+  </tr>
+</table>
+
+</div>
 
 ---
 
-## Table of Contents
+## Selected Works — In Code
 
-- [Overview](#overview)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Quick Start](#quick-start)
-- [Development](#development)
-- [Building & Deployment](#building--deployment)
-- [Environment Setup](#environment-setup)
-- [Database Management](#database-management)
-- [Scripts & Commands](#scripts--commands)
-- [Deployment Guide](#deployment-guide)
-- [Contributing](#contributing)
+Interactive full-stack web applications, student organization platforms, and 3D experiments featured in the portfolio.
 
----
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://cetso-voting.vercel.app/">
+        <img src="client/public/assets/projects/cetsoofficialvoting.webp" alt="CETSO Official Voting System" width="100%" />
+      </a>
+      <br />
+      <strong>CETSO Official Voting System (UNDM)</strong> &nbsp;<code>2025</code><br />
+      <sub>Lead Developer • Auth, Database, Real-time</sub><br />
+      Secure, high-concurrency election &amp; live tallying platform for student organizations.<br />
+      <a href="https://cetso-voting.vercel.app/">Live Preview ↗</a> &nbsp;|&nbsp; <a href="https://github.com/katto-1204/cetso-voting">Code Repo ↗</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://u-are-dormed.vercel.app/">
+        <img src="client/public/assets/projects/URDORMED.webp" alt="U-Are Dormed" width="100%" />
+      </a>
+      <br />
+      <strong>U-ARE DORMED</strong> &nbsp;<code>2025</code><br />
+      <sub>Full Stack Developer • Next.js, Supabase, UI/UX</sub><br />
+      Dorm discovery, map filtering, booking, and owner management platform for students.<br />
+      <a href="https://u-are-dormed.vercel.app/">Live Preview ↗</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://hci-interactiveshapes.vercel.app/">
+        <img src="client/public/assets/projects/HCISHAPES.webp" alt="HCI Three.js" width="100%" />
+      </a>
+      <br />
+      <strong>HCI THREE.JS</strong> &nbsp;<code>2025</code><br />
+      <sub>Creative Developer • Three.js, 3D, Interactive</sub><br />
+      Real-time 3D geometry, lighting, raycasting, and material manipulation sandbox.<br />
+      <a href="https://hci-interactiveshapes.vercel.app/">Live Preview ↗</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://hcdcits.vercel.app/">
+        <img src="client/public/assets/projects/hcdc%20its%20official%20website.webp" alt="HCDC ITS Official Website" width="100%" />
+      </a>
+      <br />
+      <strong>HCDC ITS Official Website</strong> &nbsp;<code>2024</code><br />
+      <sub>UI/UX Contributor • Community, Vite, Motion</sub><br />
+      Central hub for the HCDC Information Technology Society — events, portal, and news.<br />
+      <a href="https://hcdcits.vercel.app/">Live Preview ↗</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://qraftr.vercel.app/">
+        <img src="client/public/assets/projects/qrafter.webp" alt="Qrafter" width="100%" />
+      </a>
+      <br />
+      <strong>QRAFTER</strong> &nbsp;<code>2025</code><br />
+      <sub>Sole Creator • Utility, Design, Tool</sub><br />
+      Stylized &amp; trackable QR code generator built for designers and brands.<br />
+      <a href="https://qraftr.vercel.app/">Live Preview ↗</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://empowered-technofair.vercel.app/">
+        <img src="client/public/assets/projects/cetso%20technofair.webp" alt="CETSO Technofair Empowered" width="100%" />
+      </a>
+      <br />
+      <strong>CETSO Technofair [EMPOWERED]</strong> &nbsp;<code>2025</code><br />
+      <sub>Frontend Lead • Event, Frontend, Vibe</sub><br />
+      Immersive festival landing page with schedules, interactive maps, and live updates.<br />
+      <a href="https://empowered-technofair.vercel.app/">Live Preview ↗</a>
+    </td>
+  </tr>
+</table>
 
-## Overview
+<details>
+<summary><strong>More Featured Dev Projects</strong> (Kielentines, HCDC iArchive, CheckITS, Grabbr Extension)</summary>
+<br />
 
-This is katto.jsx - a full-stack portfolio application for Catherine Arnado. It's built to showcase creative work and interactive web experiences using React, TypeScript, Tailwind CSS, and Express.js. The project includes 3D elements, smooth animations, and a modern component library.
+| Project | Role | Category | Link |
+| :--- | :--- | :--- | :--- |
+| **Kielentines (My Babby)** | Creative Director | Personal | [GitHub ↗](https://github.com/katto-1204/my-babby) |
+| **HCDC iArchive** | Lead Full Stack | Commissions | [Live Preview ↗](https://iarchivehcdc.vercel.app/) |
+| **CheckITS** | Backend Architect | Orgs | [Live Preview ↗](https://checkits.vercel.app/login) |
+| **Grabbr Extension** | Developer | Personal | [GitHub ↗](https://github.com/katto-1204/grabbr) |
 
----
-
-## Features
-
-### Client-Side (React + Vite)
-- Interactive Hero Section
-- Visual Portfolio with project showcase
-- Experience & Certifications display
-- Digital Journal for blog content
-- Travel Tours for Cebu & Bohol with day-by-day experiences
-- Bento Grid Layout for flexible component arrangement
-- Card Swap Interactions with smooth transitions
-- 3D Elements using Three.js and React Three Fiber
-- Laser Flow Effects with custom animations
-- Fully Responsive design across all devices
-- Dark Mode Support with theme provider
-- Accessible Components using shadcn/ui
-
-### Server-Side (Express.js)
-- PostgreSQL Database with Drizzle ORM
-- Static File Serving for optimized assets
-- File Storage and management
-- Production Ready for Vercel deployment
-
----
-
-## Tech Stack
-
-### Frontend
-- React 18+
-- TypeScript
-- Vite 7+
-- Tailwind CSS + PostCSS
-- shadcn/ui with Radix UI
-- Three.js, React Three Fiber, Rapier Physics
-- React Hook Form + Zod
-- TanStack React Query
-- Framer Motion
-- Sonner (Toast), Recharts (Charts)
-
-### Backend
-- Node.js 20
-- Express.js
-- TypeScript
-- PostgreSQL
-- Drizzle Kit
-- tsx, esbuild
-
-### DevTools & Infrastructure
-- Vitest for testing
-- ESLint and TypeScript strict mode
-- npm
-- Vercel for hosting
-- Git for version control
-- Drizzle Kit for migrations
-
----
-
-## Project Structure
-
-```
-katto.jsx/
-├── client/                          # React frontend application
-│   ├── index.html                   # Entry HTML file
-│   ├── public/
-│   │   └── assets/                  # Static images & media
-│   │       ├── backanim/            # Background animations
-│   │       ├── cebubohol/           # Travel content (Cebu & Bohol)
-│   │       ├── certificates/        # Certification images
-│   │       ├── journals/            # Journal images
-│   │       ├── logos/               # Brand logos
-│   │       ├── merch/               # Merchandise assets
-│   │       ├── projects/            # Project showcase images
-│   │       └── sfx/                 # Sound effects
-│   └── src/
-│       ├── main.tsx                 # React entry point
-│       ├── App.tsx                  # Root component
-│       ├── index.css                # Global styles
-│       ├── components/
-│       │   ├── layout/              # Header, navbar, footer
-│       │   ├── sections/            # Page sections (Hero, Experience, etc)
-│       │   ├── ui/                  # Reusable UI components
-│       │   ├── LaserFlow.tsx        # Custom animated effects
-│       │   └── theme-provider.tsx   # Dark mode context
-│       ├── pages/                   # Page components
-│       ├── hooks/                   # Custom React hooks
-│       └── lib/                     # Utilities and helpers
-│
-├── server/                          # Express.js backend
-│   ├── index.ts                     # Server entry point
-│   ├── routes.ts                    # API route definitions
-│   ├── static.ts                    # Static file middleware
-│   ├── storage.ts                   # File storage logic
-│   └── vite.ts                      # Vite middleware integration
-│
-├── shared/                          # Shared code between client & server
-│   └── schema.ts                    # Database schema (Drizzle)
-│
-├── script/                          # Build scripts
-│   └── build.ts                     # Custom build configuration
-│
-├── dist/                            # Build output (generated)
-│   ├── index.cjs                    # Bundled server
-│   └── public/                      # Built React app
-│
-├── migrations/                      # Database migrations (generated)
-│
-├── Configuration Files
-│   ├── vite.config.ts               # Vite build configuration
-│   ├── tsconfig.json                # TypeScript configuration
-│   ├── tailwind.config.ts           # Tailwind CSS setup
-│   ├── drizzle.config.ts            # Database configuration
-│   ├── vercel.json                  # Vercel deployment config
-│   ├── .replit                      # Replit environment config
-│   ├── components.json              # shadcn/ui configuration
-│   └── postcss.config.js            # PostCSS plugins
-│
-└── Root Files
-    ├── package.json                 # Dependencies & scripts
-    ├── DEPLOYMENT.md                # Deployment documentation
-    └── README.md                    # This file
-```
+</details>
 
 ---
 
-## Architecture & Data Flow
+## Visual Portfolio — Beyond Code
 
-### Client-Side Flow
+A curated look at graphic design works across campaigns, apparel, branding, and esports layouts.
 
-```mermaid
-graph TD
-    A["Browser Load"] --> B["Vite Dev Server / Production Build"]
-    B --> C["React App Initialization"]
-    C --> D["Load Components"]
-    D --> E["Layout"]
-    D --> F["Pages"]
-    D --> G["Sections"]
-    D --> H["UI Components"]
-    E --> I["Apply Styling"]
-    F --> I
-    G --> I
-    H --> I
-    I --> J["Tailwind CSS + Custom CSS"]
-    J --> K["Render to DOM"]
-    K --> L["User Interactions"]
-    L --> M{API Needed?}
-    M -->|Yes| N["Fetch from Server"]
-    M -->|No| K
-    N --> O["Update State"]
-    O --> K
-    
-    style A fill:#e1f5ff
-    style C fill:#f3e5f5
-    style K fill:#e8f5e9
-```
+### Pubmats & Digital Campaigns
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="client/public/assets/pubmats/FINAL%20PROJECT%20PITCHING%20CET.webp" alt="CET Project Pitching Pubmat" width="100%" /></td>
+    <td align="center" width="25%"><img src="client/public/assets/pubmats/dp%20blast.webp" alt="DP Blast Pubmat" width="100%" /></td>
+    <td align="center" width="25%"><img src="client/public/assets/pubmats/ITS%20TEACHERS%20DAY.webp" alt="ITS Teachers Day Pubmat" width="100%" /></td>
+    <td align="center" width="25%"><img src="client/public/assets/pubmats/its.head.webp" alt="ITS Head Pubmat" width="100%" /></td>
+  </tr>
+</table>
 
-### Server-Side Flow
+### Shirt Designs & Merch
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="client/public/assets/merch/CIPHERS.webp" alt="CIPHERS Merch" width="100%" /></td>
+    <td align="center" width="25%"><img src="client/public/assets/merch/entry%205%20(red).webp" alt="Red Shirt Design" width="100%" /></td>
+    <td align="center" width="25%"><img src="client/public/assets/merch/entry%206%20(black).webp" alt="Black Shirt Design" width="100%" /></td>
+    <td align="center" width="25%"><img src="client/public/assets/merch/merch1.webp" alt="Merch Showcase" width="100%" /></td>
+  </tr>
+</table>
 
-```mermaid
-graph TD
-    A["Client API Request"] --> B["Express Server"]
-    B --> C["Route Handler"]
-    C --> D{Request Type?}
-    D -->|Static File| E["Serve from Disk"]
-    D -->|API Call| F["Process Logic"]
-    D -->|Not Found| G["Return 404"]
-    F --> H{Query DB?}
-    H -->|Yes| I["Drizzle ORM"]
-    H -->|No| J["Send Response"]
-    I --> K["PostgreSQL Query"]
-    K --> L["Return Data"]
-    L --> J
-    E --> J
-    J --> M["Format JSON Response"]
-    M --> N["Send to Client"]
-    N --> O["Client Renders"]
-    
-    style B fill:#e8f5e9
-    style K fill:#fff3e0
-    style O fill:#f3e5f5
-```
+### Logofolio & Brand Marks
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="client/public/assets/logos/logo1.webp" alt="Logo 1" width="100%" /></td>
+    <td align="center" width="25%"><img src="client/public/assets/logos/logo2.webp" alt="Logo 2" width="100%" /></td>
+    <td align="center" width="25%"><img src="client/public/assets/logos/logo3.webp" alt="Logo 3" width="100%" /></td>
+    <td align="center" width="25%"><img src="client/public/assets/logos/logo4.webp" alt="Logo 4" width="100%" /></td>
+  </tr>
+</table>
 
-### Build & Deployment Flow
+### Team Rosters & Esports Banners
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="client/public/assets/teamrosters/ban1.webp" alt="Banner 1" width="100%" /></td>
+    <td align="center" width="25%"><img src="client/public/assets/teamrosters/ban2.webp" alt="Banner 2" width="100%" /></td>
+    <td align="center" width="25%"><img src="client/public/assets/teamrosters/ros1.webp" alt="Team Roster 1" width="100%" /></td>
+    <td align="center" width="25%"><img src="client/public/assets/teamrosters/ros2.webp" alt="Team Roster 2" width="100%" /></td>
+  </tr>
+</table>
 
-```mermaid
-graph TD
-    A["Development"] --> B["Run: npm run dev"]
-    B --> C["Vite watches files"]
-    C --> D["Hot Module Replacement"]
-    D --> E["Browser auto-refresh"]
-    
-    F["Production Build"] --> G["Run: npm run build"]
-    G --> H["Vite bundles React"]
-    H --> I["Output: dist/public/"]
-    G --> J["tsx bundles server"]
-    J --> K["Output: dist/index.cjs"]
-    I --> L["Git push to GitHub"]
-    K --> L
-    L --> M["Vercel detects push"]
-    M --> N["Run build command"]
-    N --> O["Deploy to CDN"]
-    O --> P["Live on Vercel"]
-    
-    style B fill:#e1f5ff
-    style E fill:#e8f5e9
-    style G fill:#fff3e0
-    style P fill:#f3e5f5
-```
+---
+
+## Certifications & Interactive Card Swap
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="client/public/assets/certificates/GDG%20CERT.webp" alt="GDG Davao Certificate" width="100%" /><br />
+      <sub><strong>GDG Davao</strong> (2025)</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="client/public/assets/certificates/codechum%20cert.webp" alt="CodeChum Certificate" width="100%" /><br />
+      <sub><strong>CodeChum</strong> (2024)</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="client/public/assets/certificates/TOUR%20CERT.webp" alt="Educational Tour 2025 Certificate" width="100%" /><br />
+      <sub><strong>Educational Tour</strong> (2025)</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="client/public/assets/certificates/CETSO.webp" alt="CETSO Certificate" width="100%" /><br />
+      <sub><strong>CETSO</strong> (2026)</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Educational Tour 2025 — Cebu & Bohol Journal
+
+Interactive draggable card stack & dedicated `/cebu` and `/bohol` tour gallery pages documenting company visits across **WorldTech Information Solutions**, **CodeChum**, **Rivan IT Cebu**, **Mata Technologies Inc**, and **Tagbilaran 911**.
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="client/public/assets/journal/1.webp" alt="Day 1 — WorldTech" width="100%" /><br />
+      <sub><strong>Day 1 • WorldTech</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="client/public/assets/journal/2worldtech.webp" alt="Day 2 — CodeChum" width="100%" /><br />
+      <sub><strong>Day 2 • CodeChum</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="client/public/assets/journal/3codechum.webp" alt="Day 3 — Rivan IT Cebu" width="100%" /><br />
+      <sub><strong>Day 3 • Rivan IT Cebu</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="client/public/assets/journal/4rivanit.webp" alt="Day 4 — Mata Technologies" width="100%" /><br />
+      <sub><strong>Day 4 • Mata Technologies</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="client/public/assets/journal/5tarsier.webp" alt="Day 5 — Tagbilaran 911" width="100%" /><br />
+      <sub><strong>Day 5 • Tagbilaran 911</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="client/public/assets/journal/6mata.webp" alt="Day 6 — Final Reflections" width="100%" /><br />
+      <sub><strong>Day 6 • Final Reflections</strong></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Engineering & Performance Highlights
+
+Built to feel rich and interactive **without sacrificing 60 FPS smoothness**:
+
+| Feature | Implementation |
+| :--- | :--- |
+| **Media Pipeline** | All portfolio artwork compressed to sized `.webp` and hardware-decoded H.264 `.mp4` loops (~14.3 MB total across 170+ assets, down 97.2% from 514 MB) |
+| **3D Interactive Brand Pill** | Lazy-loaded React Three Fiber + procedural `<Lightformer>` studio reflections; pauses GPU rendering (`frameloop="never"`) whenever offscreen |
+| **PixelSnow Ambient Shader** | Renders directly at pixelated grid resolution (`dpr=1`, 30 FPS cap) with automatic pause when the tab is hidden |
+| **GPU-Composited Marquees** | Pure-CSS `translate3d` marquee tracks with seamless hover-pause, lazy images, and viewport-gated `<video>` playback |
+| **Zero-Jank Cursor & Scroll** | Spring cursor driven by Framer Motion `MotionValue` (zero React re-renders), Lenis smooth scroll with proper cleanup, and rAF-throttled scroll tracking |
+| **Code Splitting** | Route-level `React.lazy` splitting (`/cebu`, `/bohol`, `/incode`, `/beyondcode`) + separate `react-vendor`, `motion-vendor`, and `three-vendor` chunks |
+| **Light & Dark Theme** | Full light/dark theming with Day & Night persona cards |
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="50%">
+        <img src="client/public/profile-day.webp" alt="Day Mode Persona" width="220" /><br />
+        <sub><strong>Light Mode</strong></sub>
+      </td>
+      <td align="center" width="50%">
+        <img src="client/public/profile-dark.webp" alt="Dark Mode Persona" width="220" /><br />
+        <sub><strong>Dark Mode</strong></sub>
+      </td>
+    </tr>
+  </table>
+</div>
 
 ---
 
 ## Quick Start
 
-### Prerequisites
-- Node.js v20 or higher
-- npm v10 or higher
-- PostgreSQL (optional for local development)
-- Git
-
-### Installation
-
-1. Clone the repository
-   ```bash
-   git clone https://github.com/yourusername/katto.jsx.git
-   cd katto.jsx
-   ```
-
-2. Install dependencies
-   ```bash
-   npm install
-   ```
-
-3. Setup environment variables (optional for basic development)
-   ```bash
-   cp .env.example .env.local
-   # Edit .env.local with your configuration
-   ```
-
-4. Start development server
-   ```bash
-   npm run dev
-   ```
-
-5. Open in browser
-   - Client: http://localhost:5000
-   - Server: http://localhost:3000
-
----
-
-## Development
-
-### Client-Side Development
-
-Start the Vite dev server with hot module replacement:
-
 ```bash
+# 1. Clone the repository
+git clone https://github.com/katto-1204/kattojsx.git
+cd kattojsx
+
+# 2. Install dependencies
+npm install
+
+# 3. Start the Vite dev server
 npm run dev:client
 ```
 
-Features:
-- Fast refresh with HMR
-- Clear error overlays
-- Mobile preview support
-- Component hot reloading
+### Available Scripts
 
-### Server-Side Development
-
-Run the full-stack development server:
-
-```bash
-npm run dev
-```
-
-This starts:
-- Express server on http://localhost:3000
-- React client on http://localhost:5000
-- Vite dev middleware for hot module replacement
-
-### Code Quality
-
-Perform type checking:
-
-```bash
-npm run check
-```
+| Command | Description |
+| :--- | :--- |
+| `npm run dev:client` | Start the frontend Vite dev server on port `5000` |
+| `npm run dev` | Start the Express + Vite full-stack dev server |
+| `npm run check` | Run TypeScript typechecking (`tsc`) |
+| `npm run build` | Build the optimized production bundle into `dist/` |
+| `npx vite preview` | Preview the production build locally |
 
 ---
 
-## Building & Deployment
+## Let's Talk Shop
 
-### Local Build
+<div align="center">
 
-Build the entire project for production:
+Available for full-time opportunities or selective freelance projects.
 
-```bash
-npm run build
-```
+**[g11arnadoc@gmail.com](mailto:g11arnadoc@gmail.com)** &nbsp;•&nbsp; **[Book a Call](https://cal.com/catherine-arnado-qjp0c2)** &nbsp;•&nbsp; **[GitHub](https://github.com/katto-1204)** &nbsp;•&nbsp; **[Facebook](https://facebook.com/katto.jsx)** &nbsp;•&nbsp; **[Instagram](https://instagram.com/katto.jsx)**
 
-Output structure:
-```
-dist/
-├── index.cjs      # Bundled Node.js server
-└── public/        # Optimized React build
-```
+<sub>© 2025 Catherine Arnado (`katto.jsx`). Built with precision.</sub>
 
-### Start Production Build
-
-Run the bundled application locally:
-
-```bash
-npm start
-```
-
----
-
-## Environment Setup
-
-### Development Environment Variables
-
-Create a .env.local file in the project root:
-
-```env
-NODE_ENV=development
-```
-
-### Production Environment Variables
-
-Set these in Vercel Project Settings > Environment Variables:
-
-```env
-NODE_ENV=production
-DATABASE_URL=postgresql://user:password@host:port/database
-PORT=3000
-```
-
-### Optional Variables
-- REPLIT_INTERNAL_APP_DOMAIN - For Replit deployment
-- REPLIT_DEV_DOMAIN - For Replit dev preview
-- Custom API keys or service credentials
-
----
-
-## Database Management
-
-### Database Setup
-
-The project uses Drizzle ORM with PostgreSQL.
-
-#### Prerequisites
-- PostgreSQL database provisioned
-- Connection URL available as DATABASE_URL
-
-### Schema Definition
-
-Database schema is defined in shared/schema.ts
-
-### Migrations
-
-Generate and push schema changes:
-
-```bash
-npm run db:push
-```
-
-This creates tables and applies migrations to your PostgreSQL database.
-
-### Drizzle Configuration
-
-See drizzle.config.ts for database connection settings.
-
----
-
-## Scripts & Commands
-
-| Script | Purpose |
-|--------|---------|
-| npm run dev:client | Start Vite dev server (client only) |
-| npm run dev | Start full-stack dev server |
-| npm run build | Build for production |
-| npm start | Run production build |
-| npm run check | Type check with TypeScript |
-| npm run db:push | Push database schema migrations |
-
----
-
-## Deployment Guide
-
-### Deploy to Vercel
-
-1. Connect Repository
-   - Push to GitHub/GitLab
-   - Visit https://vercel.com
-   - Import your repository
-
-2. Configure Environment Variables
-   - Project Settings > Environment Variables
-   - Add NODE_ENV=production
-   - Add DATABASE_URL=your_postgres_url
-
-3. Deploy
-   - Vercel automatically builds on every push to main
-   - Build command: npm run build
-   - Output directory: dist
-   - Public directory: dist/public
-
-4. Verify Deployment
-   ```bash
-   # View logs
-   vercel logs
-   
-   # Check deployment status
-   # Dashboard: https://vercel.com/dashboard
-   ```
-
-### Build Output Structure
-
-```
-dist/
-├── index.cjs       # Auto-detected by Vercel as serverless function
-└── public/         # Static React app (served by CDN)
-```
-
-### Debugging
-
-- Build logs: Vercel Dashboard > Deployments
-- Runtime logs: vercel logs
-- Environment variables: Verify in Project Settings
-- Cold starts: Check Edge Function performance
-
-See DEPLOYMENT.md for detailed deployment documentation.
-
----
-
-## Key Dependencies
-
-### Frontend Essentials
-- react - UI framework
-- vite - Build tool
-- typescript - Type safety
-- tailwindcss - Styling
-- @radix-ui/* - Accessible UI primitives
-- react-hook-form - Form management
-- @tanstack/react-query - Data fetching
-
-### 3D & Graphics
-- three - 3D graphics
-- @react-three/fiber - React wrapper for Three.js
-- @react-three/drei - Useful helpers for R3F
-- @react-three/rapier - Physics engine
-
-### Backend & Database
-- express - Web server
-- drizzle-orm - Type-safe ORM
-- drizzle-kit - Database migrations
-
-### Developer Tools
-- tsx - TypeScript executor
-- vite-plugin-runtime-error-modal - Error display
-- cross-env - Cross-platform env vars
-
-See package.json for complete dependency list.
-
----
-
-## Design System
-
-The project uses a comprehensive UI component library built with shadcn/ui and Radix UI primitives:
-
-- Buttons - Multiple variants and sizes
-- Cards - Flexible layout components
-- Dialogs & Modals - Alert dialogs, drawers, sheets
-- Forms - Input groups, text areas, select dropdowns
-- Navigation - Navbar, breadcrumbs, pagination
-- Feedback - Toast notifications, progress bars, spinners
-- Accessibility - Full ARIA support, keyboard navigation
-
-Customization via components.json and Tailwind configuration.
-
----
-
-## Notable Features Deep Dive
-
-### Travel Tours (Cebu & Bohol)
-Interactive day-by-day travel experiences with:
-- Daily itineraries and photos
-- Roommate showcase
-- Location-based content organization
-
-### 3D Laser Flow Effects
-Custom animated background effects with:
-- Particle systems
-- Smooth animations
-- Performance optimized
-
-### Bento Grid Layout
-Modern, flexible grid system showcasing:
-- Projects
-- Skills
-- Experiences
-- Interactive cards
-
-### Responsive Design
-Fully responsive across all breakpoints with:
-- Mobile-first approach
-- Tablet optimization
-- Desktop enhancement
-
----
-
-## Security & Performance
-
-- TypeScript strict mode for type safety
-- Environment variables for sensitive data
-- CORS and security headers configured
-- Static asset optimization
-- Code splitting and lazy loading
-- Database query optimization with Drizzle
-- Production bundle optimization
-
----
-
-## Additional Resources
-
-- DEPLOYMENT.md - Deployment documentation
-- Vercel Docs - https://vercel.com/docs
-- React Documentation - https://react.dev
-- Vite Guide - https://vitejs.dev
-- Tailwind CSS - https://tailwindcss.com
-- shadcn/ui Components - https://ui.shadcn.com
-- Drizzle ORM - https://orm.drizzle.team
-
----
-
-## Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch (git checkout -b feature/amazing-feature)
-3. Make your changes
-4. Commit with clear messages (git commit -m 'Add amazing feature')
-5. Push to the branch (git push origin feature/amazing-feature)
-6. Open a Pull Request
-
----
-
-## License
-
-This project is licensed under the MIT License - see LICENSE file for details.
-
----
-
-## About
-
-katto.jsx is a creative portfolio project by Catherine Arnado.
-
-- Portfolio: https://katto.jsx/
-- GitHub: github.com/yourprofile
-- Email: contact@example.com
-
----
-
-## Acknowledgments
-
-- shadcn/ui - Beautiful component library
-- Radix UI - Accessible primitives
-- Three.js - 3D graphics library
-- Vercel - Hosting platform
-- Tailwind CSS - Utility-first CSS
-
----
-
-## Support
-
-For issues, questions, or suggestions:
-- Open an issue on GitHub
-- Reach out via email
-- Join discussions
-
----
-
----
-
-Made with care by Catherine Arnado
-
-If you find this project helpful, consider giving it a star!
+</div>

@@ -84,9 +84,9 @@ const CardSwap: React.FC<CardSwapProps> = ({
     easing === "elastic"
       ? {
           ease: "elastic.out(0.6,0.9)",
-          durDrop: 1.4,
-          durMove: 1.4,
-          durReturn: 1.4,
+          durDrop: 1.2,
+          durMove: 1.2,
+          durReturn: 1.2,
           promoteOverlap: 0.9,
           returnDelay: 0.05,
         }
@@ -110,13 +110,15 @@ const CardSwap: React.FC<CardSwapProps> = ({
   );
 
   const order = useRef<number[]>(Array.from({ length: childArr.length }, (_, i) => i));
-
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const intervalRef = useRef<number>(0);
   const container = useRef<HTMLDivElement>(null);
+  const isInViewRef = useRef<boolean>(false);
+  const isHoveredRef = useRef<boolean>(false);
 
   useEffect(() => {
     const total = refs.length;
+    const node = container.current;
 
     refs.forEach((r, i) => {
       if (!r.current) return;
@@ -125,11 +127,13 @@ const CardSwap: React.FC<CardSwapProps> = ({
 
     const swap = () => {
       if (order.current.length < 2) return;
+      if (!isInViewRef.current || document.hidden || isHoveredRef.current) return;
 
       const [front, ...rest] = order.current;
       const elFront = refs[front].current;
       if (!elFront) return;
 
+      tlRef.current?.kill();
       const tl = gsap.timeline();
       tlRef.current = tl;
 
@@ -155,7 +159,7 @@ const CardSwap: React.FC<CardSwapProps> = ({
             duration: config.durMove,
             ease: config.ease,
           },
-          `promote+=${i * 0.15}`,
+          `promote+=${i * 0.12}`,
         );
       });
 
@@ -186,34 +190,43 @@ const CardSwap: React.FC<CardSwapProps> = ({
       });
     };
 
-    swap();
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isInViewRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.1 }
+    );
+    if (node) io.observe(node);
+
     intervalRef.current = window.setInterval(swap, delay);
 
-    if (pauseOnHover) {
-      const node = container.current;
-      if (!node) return;
-
-      const pause = () => {
+    const onEnter = () => {
+      if (pauseOnHover) {
+        isHoveredRef.current = true;
         tlRef.current?.pause();
-        window.clearInterval(intervalRef.current);
-      };
-
-      const resume = () => {
+      }
+    };
+    const onLeave = () => {
+      if (pauseOnHover) {
+        isHoveredRef.current = false;
         tlRef.current?.play();
-        intervalRef.current = window.setInterval(swap, delay);
-      };
+      }
+    };
 
-      node.addEventListener("mouseenter", pause);
-      node.addEventListener("mouseleave", resume);
-
-      return () => {
-        node.removeEventListener("mouseenter", pause);
-        node.removeEventListener("mouseleave", resume);
-        window.clearInterval(intervalRef.current);
-      };
+    if (pauseOnHover && node) {
+      node.addEventListener("mouseenter", onEnter);
+      node.addEventListener("mouseleave", onLeave);
     }
 
-    return () => window.clearInterval(intervalRef.current);
+    return () => {
+      io.disconnect();
+      window.clearInterval(intervalRef.current);
+      tlRef.current?.kill();
+      if (pauseOnHover && node) {
+        node.removeEventListener("mouseenter", onEnter);
+        node.removeEventListener("mouseleave", onLeave);
+      }
+    };
   }, [cardDistance, verticalDistance, delay, pauseOnHover, skewAmount, easing, refs]);
 
   const rendered = childArr.map((child, i) =>
@@ -238,6 +251,3 @@ const CardSwap: React.FC<CardSwapProps> = ({
 };
 
 export default CardSwap;
-
-
-

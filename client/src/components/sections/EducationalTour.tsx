@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { useTheme } from "@/components/theme-provider";
 
@@ -15,31 +15,31 @@ const companies: Company[] = [
     name: "WorldTech Information Solutions",
     colors: "from-red-500 to-white",
     location: "cebu",
-    logo: "/assets/companylogo/WORLDTECH INFORMATION SOLUTIONS.png",
+    logo: "/assets/companylogo/WORLDTECH INFORMATION SOLUTIONS.webp",
   },
   {
     name: "Rivan IT Cebu",
     colors: "from-sky-400 to-blue-800",
     location: "cebu",
-    logo: "/assets/companylogo/RIVAN IT CEBU.png",
+    logo: "/assets/companylogo/RIVAN IT CEBU.webp",
   },
   {
     name: "CodeChum",
     colors: "from-blue-500 to-white",
     location: "cebu",
-    logo: "/assets/companylogo/codechum.png",
+    logo: "/assets/companylogo/codechum.webp",
   },
   {
     name: "Mata Technologies Inc",
     colors: "from-white to-gray-900",
     location: "cebu",
-    logo: "/assets/companylogo/MATA TECHNOLOGIES INC.png",
+    logo: "/assets/companylogo/MATA TECHNOLOGIES INC.webp",
   },
   {
     name: "Tagbilaran 911",
     colors: "from-green-500 to-white",
     location: "bohol",
-    logo: "/assets/companylogo/CDRRMO.png",
+    logo: "/assets/companylogo/CDRRMO.webp",
   },
 ];
 
@@ -48,21 +48,22 @@ type Org = {
   colors: string;
   logo?: string;
 };
+
 const mainOrgs: Org[] = [
   {
     name: "HCDC",
     colors: "from-blue-600 to-yellow-500",
-    logo: "/assets/companylogo/Copy of HCDC Logo (PNG).png",
+    logo: "/assets/companylogo/Copy of HCDC Logo (PNG).webp",
   },
   {
     name: "BSIT",
     colors: "from-blue-500 to-cyan-400",
-    logo: "/assets/companylogo/[BLACK] ITS LOGO.png",
+    logo: "/assets/companylogo/[BLACK] ITS LOGO.webp",
   },
   {
     name: "WATT",
     colors: "from-orange-500 to-red-500",
-    logo: "/assets/companylogo/watt.png",
+    logo: "/assets/companylogo/watt.webp",
   },
 ];
 
@@ -72,21 +73,23 @@ export function EducationalTour() {
   const [routeLoading, setRouteLoading] = useState<"cebu" | "bohol" | null>(null);
   const { theme } = useTheme();
   const isDark = theme === "dark";
+  const navTimerRef = useRef<number | null>(null);
 
+  useEffect(() => {
+    return () => {
+      if (navTimerRef.current) clearTimeout(navTimerRef.current);
+    };
+  }, []);
 
-  // Always show HCDC, BSIT, WATT as a separate row
   const filteredCompanies = companies.filter((c) => c.location === activeLocation);
-  const orgsRow = mainOrgs;
-  const row1 = filteredCompanies;
 
   const handleNavigate = (loc: "cebu" | "bohol") => {
+    if (navTimerRef.current) clearTimeout(navTimerRef.current);
     setRouteLoading(loc);
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-    setTimeout(() => {
+    navTimerRef.current = window.setTimeout(() => {
+      window.scrollTo({ top: 0 });
       setLocation(`/${loc}`);
-    }, 1200);
+    }, 600);
   };
 
   return (
@@ -101,29 +104,25 @@ export function EducationalTour() {
             exit={{ opacity: 0 }}
           >
             <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
+              initial={{ scale: 0.85, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               className="text-center"
             >
               <motion.h1
                 className="text-5xl md:text-7xl font-display font-black gradient-text"
-                animate={{ scale: [1, 1.05, 1] }}
-                transition={{ duration: 0.8, repeat: Infinity }}
+                animate={{ scale: [1, 1.04, 1] }}
+                transition={{ duration: 0.7, repeat: Infinity }}
               >
                 GOING TO {routeLoading.toUpperCase()}
               </motion.h1>
-              <motion.div
-                className="mt-6 w-40 h-1 bg-border mx-auto rounded-full overflow-hidden"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-              >
+              <div className="mt-6 w-40 h-1 bg-border mx-auto rounded-full overflow-hidden">
                 <motion.div
-                  className="h-full bg-primary rounded-full"
-                  initial={{ width: "0%" }}
-                  animate={{ width: "100%" }}
-                  transition={{ duration: 1.2 }}
+                  className="h-full bg-primary rounded-full origin-left"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.55 }}
                 />
-              </motion.div>
+              </div>
             </motion.div>
           </motion.div>
         )}
@@ -162,7 +161,7 @@ export function EducationalTour() {
             onClick={() => setActiveLocation("bohol")}
             className={`px-8 py-4 rounded-full font-display font-bold text-lg transition-all border-2 ${
               activeLocation === "bohol"
-                ? isDark 
+                ? isDark
                   ? "bg-orange-500 text-black border-orange-500"
                   : "bg-black text-white border-black"
                 : "bg-transparent text-orange-500 border-orange-500"
@@ -175,42 +174,29 @@ export function EducationalTour() {
         </div>
 
         {/* Companies Grid */}
-
         <div className="space-y-8">
-          {/* Companies Row */}
           <div className="flex flex-wrap justify-center gap-6">
-            {row1.map((company, index) => (
+            {filteredCompanies.map((company, index) => (
               <motion.div
                 key={company.name}
                 initial={{ opacity: 0, y: 30, rotate: -5 }}
                 whileInView={{ opacity: 1, y: 0, rotate: index % 2 === 0 ? -3 : 3 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ delay: index * 0.08 }}
                 whileHover={{ scale: 1.05, rotate: 0, y: -10 }}
                 className={`w-56 h-72 rounded-2xl bg-gradient-to-br ${company.colors} p-1 cursor-pointer`}
                 onClick={() => handleNavigate(activeLocation)}
               >
-                <div className="w-full h-full bg-background/80 backdrop-blur rounded-xl flex flex-col items-center justify-end p-6">
+                <div className="w-full h-full bg-background/85 backdrop-blur-sm rounded-xl flex flex-col items-center justify-end p-6">
                   <div className="flex-1 flex items-center justify-center">
-                    {company.logo ? (
+                    {company.logo && (
                       <img
                         src={company.logo}
                         alt={company.name}
+                        loading="lazy"
+                        decoding="async"
                         className="w-16 h-16 object-contain rounded-xl bg-background/80 p-1"
                       />
-                    ) : (
-                      <svg
-                        width="60"
-                        height="60"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1"
-                        className="text-primary"
-                      >
-                        <rect x="3" y="3" width="18" height="18" rx="2" />
-                        <path d="M9 9h6M9 13h6M9 17h4" />
-                      </svg>
                     )}
                   </div>
                   <h3 className="text-center font-display font-bold text-sm">
@@ -225,41 +211,28 @@ export function EducationalTour() {
           <div className="mt-8">
             <div className="mb-4 text-center">
               <span className="text-lg font-semibold text-primary">Our School, Program, and Agency</span>
-              <p className="text-muted-foreground text-sm mt-1"></p>
             </div>
             <div className="flex flex-wrap justify-center gap-6">
-              {orgsRow.map((company, index) => (
+              {mainOrgs.map((company, index) => (
                 <motion.div
                   key={company.name}
                   initial={{ opacity: 0, y: 30, rotate: -5 }}
                   whileInView={{ opacity: 1, y: 0, rotate: index % 2 === 0 ? -3 : 3 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
+                  transition={{ delay: index * 0.08 }}
                   whileHover={{ scale: 1.05, rotate: 0, y: -10 }}
-                  className={`w-56 h-72 rounded-2xl bg-gradient-to-br ${company.colors} p-1 cursor-pointer`}
-                  // No navigation for these cards
+                  className={`w-56 h-72 rounded-2xl bg-gradient-to-br ${company.colors} p-1`}
                 >
-                  <div className="w-full h-full bg-background/80 backdrop-blur rounded-xl flex flex-col items-center justify-end p-6">
+                  <div className="w-full h-full bg-background/85 backdrop-blur-sm rounded-xl flex flex-col items-center justify-end p-6">
                     <div className="flex-1 flex items-center justify-center">
-                      {company.logo ? (
+                      {company.logo && (
                         <img
                           src={company.logo}
                           alt={company.name}
+                          loading="lazy"
+                          decoding="async"
                           className="w-16 h-16 object-contain rounded-xl bg-background/80 p-1"
                         />
-                      ) : (
-                        <svg
-                          width="60"
-                          height="60"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1"
-                          className="text-primary"
-                        >
-                          <rect x="3" y="3" width="18" height="18" rx="2" />
-                          <path d="M9 9h6M9 13h6M9 17h4" />
-                        </svg>
                       )}
                     </div>
                     <h3 className="text-center font-display font-bold text-sm">
@@ -332,7 +305,6 @@ export function EducationalTour() {
             </motion.div>
           </div>
         </motion.div>
-
       </div>
     </section>
   );

@@ -1,35 +1,50 @@
+import { lazy, Suspense } from "react";
 import { Switch, Route } from "wouter";
+import { MotionConfig } from "framer-motion";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
-import Cebu from "@/pages/Cebu";
-import Bohol from "@/pages/Bohol";
-import InCode from "./pages/InCode";
-import BeyondCode from "./pages/BeyondCode";
+
+const Cebu = lazy(() => import("@/pages/Cebu"));
+const Bohol = lazy(() => import("@/pages/Bohol"));
+const InCode = lazy(() => import("@/pages/InCode"));
+const BeyondCode = lazy(() => import("@/pages/BeyondCode"));
+const NotFound = lazy(() => import("@/pages/not-found"));
+
+function PageFallback() {
+  return (
+    <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
+    </div>
+  );
+}
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/cebu" component={Cebu} />
-      <Route path="/bohol" component={Bohol} />
-      <Route path="/incode" component={InCode} />
-      <Route path="/beyondcode" component={BeyondCode} />
-      <Route component={NotFound} />
-    </Switch>
+    <Suspense fallback={<PageFallback />}>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/cebu" component={Cebu} />
+        <Route path="/bohol" component={Bohol} />
+        <Route path="/incode" component={InCode} />
+        <Route path="/beyondcode" component={BeyondCode} />
+        <Route component={NotFound} />
+      </Switch>
+    </Suspense>
   );
 }
 
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
+      <MotionConfig reducedMotion="user">
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

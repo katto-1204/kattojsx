@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Code2, Palette, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,16 +9,25 @@ export function GatewaySection() {
   const [hoveredSide, setHoveredSide] = useState<"code" | "creative" | null>(null);
   const [transitioning, setTransitioning] = useState<"code" | "creative" | null>(null);
   const [, setLocation] = useLocation();
+  const navTimeoutRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (navTimeoutRef.current) clearTimeout(navTimeoutRef.current);
+    };
+  }, []);
 
   const handleNavigate = (type: "code" | "creative") => {
+    if (navTimeoutRef.current) clearTimeout(navTimeoutRef.current);
     setTransitioning(type);
-    setTimeout(() => {
+    navTimeoutRef.current = window.setTimeout(() => {
+      window.scrollTo({ top: 0 });
       setLocation(type === "code" ? "/incode" : "/beyondcode");
-    }, 1500);
+    }, 650);
   };
 
   return (
-    <section id="gateway" className="py-32 relative bg-background min-h-[900px] flex items-center z-[20]">
+    <section id="gateway" className="py-32 relative bg-background min-h-[900px] flex items-center z-[20] overflow-hidden">
       <AnimatePresence>
         {transitioning === "code" && (
           <LoadingOverlay text="IN CODE" color="#dc2626" textColor="white" />
@@ -27,60 +36,69 @@ export function GatewaySection() {
           <LoadingOverlay text="BEYOND THE CODE" color="#991b1b" textColor="white" />
         )}
       </AnimatePresence>
-      
+
       {/* PORTRAITS - Cinematic Framing (Extreme Edges) */}
       <div className="absolute inset-0 pointer-events-none z-[60] select-none">
         {/* Beyond Code (Left Face) */}
         <motion.div
-          initial={{ opacity: 0, x: -300 }}
+          initial={{ opacity: 0, x: -160 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          animate={{
-            x: hoveredSide === "creative" ? 80 : 0,
-            scale: hoveredSide === "creative" ? 1.05 : 1,
-            filter: hoveredSide === "creative" ? "grayscale(0) brightness(1.1)" : "grayscale(0.2) brightness(0.8)"
-          }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="absolute -top-48 bottom-0 -left-32 md:-left-56 lg:-left-80 w-[45%] md:w-[35%] lg:w-[30%] pointer-events-none"
         >
-          <img
-            src="/assets/kat beyond the code.png"
-            alt="Beyond Code"
-            className="w-full h-full object-contain object-left scale-[1.4] md:scale-[1.8] origin-left transition-all duration-700"
-          />
+          <div
+            className="w-full h-full transition-all duration-700 ease-out"
+            style={{
+              transform: hoveredSide === "creative" ? "translate3d(60px, 0, 0) scale(1.05)" : "translate3d(0, 0, 0) scale(1)",
+              opacity: hoveredSide === "creative" ? 1 : 0.85,
+            }}
+          >
+            <img
+              src="/assets/kat beyond the code.webp"
+              alt="Beyond Code"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-contain object-left scale-[1.4] md:scale-[1.8] origin-left"
+            />
+          </div>
         </motion.div>
 
         {/* In Code (Right Face) */}
         <motion.div
-          initial={{ opacity: 0, x: 300 }}
+          initial={{ opacity: 0, x: 160 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          animate={{
-            x: hoveredSide === "code" ? -80 : 0,
-            scale: hoveredSide === "code" ? 1.05 : 1,
-            filter: hoveredSide === "code" ? "grayscale(0) brightness(1.1)" : "grayscale(0.2) brightness(0.8)"
-          }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="absolute -top-48 bottom-0 -right-32 md:-right-56 lg:-right-80 w-[45%] md:w-[35%] lg:w-[30%] pointer-events-none"
         >
-          <img
-            src="/assets/kat in code.png"
-            alt="In Code"
-            className="w-full h-full object-contain object-right scale-[1.4] md:scale-[1.8] origin-right transition-all duration-700"
-          />
+          <div
+            className="w-full h-full transition-all duration-700 ease-out"
+            style={{
+              transform: hoveredSide === "code" ? "translate3d(-60px, 0, 0) scale(1.05)" : "translate3d(0, 0, 0) scale(1)",
+              opacity: hoveredSide === "code" ? 1 : 0.85,
+            }}
+          >
+            <img
+              src="/assets/kat in code.webp"
+              alt="In Code"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-contain object-right scale-[1.4] md:scale-[1.8] origin-right"
+            />
+          </div>
         </motion.div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="flex flex-col lg:flex-row min-h-[700px] items-center justify-between gap-12 lg:gap-32">
-
           {/* BEYOND CODE (Left Side) */}
           <motion.div
             className="flex-1 flex flex-col items-center lg:items-end justify-center relative cursor-pointer group"
             onMouseEnter={() => setHoveredSide("creative")}
             onMouseLeave={() => setHoveredSide(null)}
             onClick={() => handleNavigate("creative")}
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
@@ -118,7 +136,7 @@ export function GatewaySection() {
             onMouseEnter={() => setHoveredSide("code")}
             onMouseLeave={() => setHoveredSide(null)}
             onClick={() => handleNavigate("code")}
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
@@ -142,7 +160,6 @@ export function GatewaySection() {
               </Button>
             </div>
           </motion.div>
-
         </div>
       </div>
 

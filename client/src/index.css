@@ -73,15 +73,20 @@
   }
   
   @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
+
+  @keyframes marquee-reverse {
+    0% { transform: translate3d(-50%, 0, 0); }
+    100% { transform: translate3d(0, 0, 0); }
   }
 
   @keyframes blob {
-    0% { transform: translate(0px, 0px) scale(1); }
-    33% { transform: translate(30px, -50px) scale(1.1); }
-    66% { transform: translate(-20px, 20px) scale(0.9); }
-    100% { transform: translate(0px, 0px) scale(1); }
+    0% { transform: translate3d(0px, 0px, 0) scale(1); }
+    33% { transform: translate3d(30px, -50px, 0) scale(1.1); }
+    66% { transform: translate3d(-20px, 20px, 0) scale(0.9); }
+    100% { transform: translate3d(0px, 0px, 0) scale(1); }
   }
 }
 
@@ -159,15 +164,24 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
     font-feature-settings: "ss01", "ss02", "cv01", "cv02";
-    background-image: url('/assets/lightmode bg.png');
+    position: relative;
+  }
+
+  /* GPU-composited fixed background instead of background-attachment: fixed (prevents full-page scroll repaints) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url('/assets/lightmode bg.webp');
     background-size: cover;
-    background-attachment: fixed;
     background-position: center;
+    transform: translateZ(0);
   }
   
-  .dark body {
-    background-image: none;
-    background-color: hsl(var(--background));
+  .dark body::before {
+    display: none;
   }
   
   /* Smooth scrolling handled by Lenis, but fallback here */
@@ -194,11 +208,31 @@
 
 @layer utilities {
   .glass {
-    @apply bg-white/40 dark:bg-black/20 backdrop-blur-md border border-black/10 dark:border-white/10;
+    @apply bg-white/50 dark:bg-black/30 backdrop-blur-md border border-black/10 dark:border-white/10;
   }
   
   .glass-card {
-    @apply bg-white/80 dark:bg-black/70 backdrop-blur-xl border border-black/10 dark:border-white/10 shadow-xl;
+    @apply bg-white/85 dark:bg-black/75 backdrop-blur-md border border-black/10 dark:border-white/10 shadow-xl;
+  }
+
+  .glass-strong {
+    @apply bg-white/85 dark:bg-zinc-950/85 backdrop-blur-md border border-black/10 dark:border-white/10;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-br from-red-600 via-orange-500 to-orange-400 bg-clip-text text-transparent;
+  }
+
+  .pill-solid {
+    @apply px-4 py-1 rounded-full bg-primary text-primary-foreground text-xs font-bold uppercase tracking-widest;
+  }
+
+  .pill-outline {
+    @apply px-4 py-1 rounded-full border border-orange-500/40 text-orange-500 text-xs font-bold uppercase tracking-widest;
+  }
+
+  .glow-subtle {
+    box-shadow: 0 12px 35px rgba(249, 115, 22, 0.16);
   }
   
   .text-stroke {
@@ -230,5 +264,32 @@
 
   .border-primary-gradient {
     border-image: linear-gradient(to bottom right, #dc2626, #f97316, #fb923c) 1;
+  }
+
+  /* Pure-CSS GPU-composited marquee tracks */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: marquee var(--marquee-duration, 30s) linear infinite;
+  }
+
+  .marquee-track-reverse {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: marquee-reverse var(--marquee-duration, 30s) linear infinite;
+  }
+
+  .marquee-hover-pause:hover .marquee-track,
+  .marquee-hover-pause:hover .marquee-track-reverse {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-track-reverse {
+    animation: none;
   }
 }
