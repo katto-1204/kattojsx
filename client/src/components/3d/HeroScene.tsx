@@ -33,13 +33,13 @@ export function HeroScene({ scrollProgress }: { scrollProgress: MotionValue<numb
                 <PerspectiveCamera makeDefault position={[0, 0, 8]} fov={35} />
                 <ambientLight intensity={1.8} />
                 <directionalLight position={[10, 10, 10]} intensity={2} />
-                <pointLight position={[0, -5, 5]} intensity={1.5} color="#ff5500" />
+                <pointLight position={[0, -5, 5]} intensity={1.6} color="#3b82f6" />
                 <Suspense fallback={null}>
                     {/* Procedural studio environment — zero external HDRI network fetch */}
                     <Environment resolution={64}>
-                        <Lightformer intensity={2} position={[0, 5, 5]} scale={[10, 2, 1]} color="#ffffff" />
-                        <Lightformer intensity={1.5} position={[-6, 2, 4]} scale={[4, 4, 1]} color="#ffedd5" />
-                        <Lightformer intensity={1.2} position={[6, -2, 4]} scale={[4, 4, 1]} color="#fb923c" />
+                        <Lightformer intensity={2.2} position={[0, 5, 5]} scale={[10, 2, 1]} color="#ffffff" />
+                        <Lightformer intensity={1.6} position={[-6, 2, 4]} scale={[4, 4, 1]} color="#e0f2fe" />
+                        <Lightformer intensity={1.3} position={[6, -2, 4]} scale={[4, 4, 1]} color="#60a5fa" />
                     </Environment>
                     <group position={[0, 0, 0]}>
                         <Logo3D scale={0.4} scrollProgress={scrollProgress} />

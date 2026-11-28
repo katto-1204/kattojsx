@@ -1,21 +1,23 @@
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect, useRef } from "react";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Building2,
+  Camera,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  Moon,
+  Sun,
+  Utensils,
+  X,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useTheme } from "@/components/theme-provider";
 
-const buffets = [
-  { name: "Local Buffet Spot", location: "Tagbilaran City" },
-  { name: "Resort Buffet", location: "Panglao" },
-];
-
-const companies = [
-  {
-    name: "Tagbilaran 911",
-    color: "from-green-500 to-emerald-300",
-    logo: "/assets/companylogo/CDRRMO.webp",
-  },
-];
-
-const boholGalleryDay4: string[] = [
+const BOHOL_IMAGES = [
   "/assets/cebubohol/day4/image copy 2.webp",
   "/assets/cebubohol/day4/image copy 3.webp",
   "/assets/cebubohol/day4/image copy 4.webp",
@@ -35,371 +37,313 @@ const boholGalleryDay4: string[] = [
   "/assets/cebubohol/day4/image.webp",
 ];
 
-const reversedBoholGallery = [...boholGalleryDay4].reverse();
-
-const boholDays = [
-  {
-    day: 4,
-    dateLabel: "November 22, 2025",
-    photoCount: boholGalleryDay4.length,
-  },
+const BUFFETS = [
+  { name: "Local Buffet Spot", location: "Tagbilaran City", note: "Bohol Specialties" },
+  { name: "Resort Buffet", location: "Panglao", note: "Coastal Dining" },
 ];
 
-const BoholPage = () => {
-  const [, setLocation] = useLocation();
-  const [showLoading, setShowLoading] = useState(false);
-  const [loadingDay, setLoadingDay] = useState<number | null>(null);
-  const [selectedDay, setSelectedDay] = useState<number | null>(null);
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const timerRef = useRef<number | null>(null);
+export default function BoholPage() {
+  const { theme, setTheme } = useTheme();
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   useEffect(() => {
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
+    window.scrollTo({ top: 0 });
   }, []);
 
   useEffect(() => {
-    if (!selectedImage && selectedDay === null) return;
+    if (lightboxIdx === null) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (selectedImage) setSelectedImage(null);
-        else setSelectedDay(null);
-      }
+      if (e.key === "Escape") setLightboxIdx(null);
+      if (e.key === "ArrowRight")
+        setLightboxIdx((prev) => (prev === null ? null : (prev + 1) % BOHOL_IMAGES.length));
+      if (e.key === "ArrowLeft")
+        setLightboxIdx((prev) =>
+          prev === null ? null : (prev - 1 + BOHOL_IMAGES.length) % BOHOL_IMAGES.length
+        );
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedImage, selectedDay]);
-
-  const openDayGallery = (day: number) => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    setLoadingDay(day);
-    setShowLoading(true);
-    timerRef.current = window.setTimeout(() => {
-      setShowLoading(false);
-      setSelectedDay(day);
-    }, 550);
-  };
+  }, [lightboxIdx]);
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* DAY loading screen */}
-      <AnimatePresence>
-        {showLoading && loadingDay !== null && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-background flex items-center justify-center"
-          >
-            <motion.div
-              initial={{ scale: 0.85, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              className="text-center"
+    <div className="min-h-screen bg-background text-foreground selection:bg-blue-500/30">
+      {/* Sticky Navigation Bar */}
+      <header className="sticky top-0 z-40 border-b border-border/50 bg-background/85 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <Link href="/tour-journal">
+            <Button variant="ghost" size="sm" className="rounded-full gap-2 font-bold">
+              <ArrowLeft className="w-4 h-4" /> Tour &amp; Journal
+            </Button>
+          </Link>
+
+          <div className="flex items-center gap-2">
+            <Link
+              href="/cebu"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-border/60 hover:border-blue-500/60 hover:text-blue-500 transition-colors"
             >
-              <h1 className="text-8xl md:text-9xl font-display font-black gradient-text">
-                DAY {loadingDay}
-              </h1>
-              <div className="mt-8 w-48 h-1 bg-border mx-auto rounded-full overflow-hidden">
-                <motion.div
-                  className="h-full bg-primary rounded-full origin-left"
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.5 }}
-                />
+              Prev: Cebu <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+            <button
+              aria-label="Toggle theme"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              className="w-9 h-9 rounded-full border border-border/60 flex items-center justify-center hover:bg-muted transition-colors"
+            >
+              {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Visual Photo Banner Hero */}
+      <section className="relative overflow-hidden border-b border-border/50">
+        <div className="absolute inset-0">
+          <img
+            src="/assets/cebubohol/day4/image copy 4.webp"
+            alt="Bohol Educational Tour"
+            className="w-full h-full object-cover opacity-30 dark:opacity-25 scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/85 to-background" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 py-16 md:py-24">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-600/15 border border-blue-500/30 text-blue-500 text-xs font-mono uppercase tracking-widest mb-4">
+                <MapPin className="w-3.5 h-3.5" />
+                Stop 02 • Day 4 • November 22, 2025
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-6xl md:text-8xl font-display font-black tracking-tighter uppercase gradient-text leading-none"
+              >
+                BOHOL
+              </motion.h1>
+              <p className="text-muted-foreground text-lg mt-4 max-w-xl">
+                Closing the Educational Tour with an inside look at public-safety emergency response tech at Tagbilaran 911 and a stay in Panglao.
+              </p>
+            </div>
 
-      {/* Gallery Overlay */}
-      <AnimatePresence>
-        {selectedDay !== null && (
-          <motion.div
-            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-md overflow-auto"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <div className="min-h-screen py-10 px-6">
-              <div className="max-w-7xl mx-auto">
-                <div className="flex items-start justify-between mb-6">
-                  <div>
-                    <h2 className="text-5xl md:text-6xl font-display font-black text-orange-500 drop-shadow-[0_0_20px_rgba(249,115,22,0.5)]">
-                      DAY {selectedDay}
-                    </h2>
-                    <p className="mt-2 text-sm uppercase tracking-[0.3em] text-muted-foreground">
-                      Bohol Tour Gallery
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      <button
-                        onClick={() => openDayGallery(4)}
-                        className="px-4 py-1 rounded-full text-xs font-mono border bg-primary text-primary-foreground border-primary"
-                      >
-                        Day 4
-                      </button>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => setSelectedDay(null)}
-                    aria-label="Close gallery"
-                    className="p-2 rounded-full border border-border hover:bg-muted"
-                  >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M18 6L6 18M6 6l12 12" />
-                    </svg>
-                  </button>
-                </div>
-
-                {/* Seamless pure-CSS GPU-composited marquees */}
-                <div className="space-y-8 overflow-hidden pt-4">
-                  <div className="overflow-hidden marquee-hover-pause">
-                    <div className="marquee-track gap-6" style={{ ["--marquee-duration" as string]: "48s" }}>
-                      {[...boholGalleryDay4, ...boholGalleryDay4].map((img, idx) => (
-                        <div
-                          key={`top-${idx}`}
-                          className="flex-shrink-0 w-[320px] h-[220px] md:w-[420px] md:h-[280px] rounded-2xl overflow-hidden glass cursor-pointer transition-transform duration-300 hover:scale-105"
-                          onClick={() => setSelectedImage(img)}
-                        >
-                          <img src={img} alt="Bohol Day 4" loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="overflow-hidden marquee-hover-pause">
-                    <div className="marquee-track-reverse gap-6" style={{ ["--marquee-duration" as string]: "54s" }}>
-                      {[...reversedBoholGallery, ...reversedBoholGallery].map((img, idx) => (
-                        <div
-                          key={`bottom-${idx}`}
-                          className="flex-shrink-0 w-[280px] h-[190px] md:w-[360px] md:h-[240px] rounded-2xl overflow-hidden glass cursor-pointer transition-transform duration-300 hover:scale-105"
-                          onClick={() => setSelectedImage(img)}
-                        >
-                          <img src={img} alt="Bohol Day 4" loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+            <div className="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+              <div className="glass rounded-2xl px-5 py-4 text-center">
+                <div className="text-2xl font-display font-black text-blue-500">Day 4</div>
+                <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mt-1">Finale</div>
+              </div>
+              <div className="glass rounded-2xl px-5 py-4 text-center">
+                <div className="text-2xl font-display font-black text-blue-500">911</div>
+                <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mt-1">Command</div>
+              </div>
+              <div className="glass rounded-2xl px-5 py-4 text-center">
+                <div className="text-2xl font-display font-black text-blue-500">{BOHOL_IMAGES.length}</div>
+                <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mt-1">Photos</div>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle at 25% 40%, rgba(249,115,22,0.18) 0%, transparent 50%), radial-gradient(circle at 78% 65%, rgba(220,38,38,0.14) 0%, transparent 50%)",
-          }}
-        />
-        <div className="relative z-10 text-center px-6">
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: "easeOut" }}
-            className="text-7xl md:text-9xl font-display font-black mb-4 text-orange-500 drop-shadow-[0_0_24px_rgba(249,115,22,0.5)]"
-          >
-            BOHOL
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-            className="text-xl text-muted-foreground"
-          >
-            November 22, 2025
-          </motion.p>
-          <div className="mt-8 flex items-center justify-center gap-3 flex-wrap">
-            <motion.button
-              onClick={() => setLocation("/tour-journal")}
-              className="px-6 py-3 glass rounded-full hover:bg-primary/20 transition-colors"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.3 }}
-              whileHover={{ scale: 1.05 }}
-            >
-              Back to Tour &amp; Journal
-            </motion.button>
-            <motion.button
-              onClick={() => setLocation("/")}
-              className="px-6 py-3 glass rounded-full hover:bg-primary/20 transition-colors"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.35 }}
-              whileHover={{ scale: 1.05 }}
-            >
-              Portfolio Home
-            </motion.button>
           </div>
         </div>
       </section>
 
-      {/* Vertical Timeline with Days */}
-      <section className="py-24 px-6 relative overflow-hidden">
-        <div className="max-w-6xl mx-auto relative z-10">
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55 }}
-            className="text-4xl font-display font-bold gradient-text mb-16 text-center"
-          >
-            Our Journey
-          </motion.h2>
+      <main className="max-w-7xl mx-auto px-6 py-16 space-y-20">
+        {/* Day 4 Photo Gallery */}
+        <section className="space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span className="text-xs font-mono uppercase tracking-[0.3em] text-blue-500 flex items-center gap-2">
+                <Camera className="w-3.5 h-3.5" /> Photo Archive
+              </span>
+              <h2 className="text-3xl md:text-4xl font-display font-black uppercase tracking-tight mt-1">
+                Day 4 — Tagbilaran &amp; Panglao
+              </h2>
+              <p className="text-sm text-muted-foreground mt-1">
+                November 22, 2025 — {BOHOL_IMAGES.length} captured moments (click any photo to inspect)
+              </p>
+            </div>
+          </div>
 
-          <div className="flex gap-12">
-            <div className="hidden md:flex flex-col items-center">
-              <div className="relative h-[220px] w-1 bg-primary rounded-full">
-                <div className="absolute left-1/2 -translate-x-1/2 top-0 w-6 h-6 rounded-full border-2 bg-primary border-primary" />
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            {BOHOL_IMAGES.map((src, idx) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => setLightboxIdx(idx)}
+                className="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-muted border border-border/50 hover:border-blue-500/60 transition-all hover:scale-[1.02] shadow-sm"
+              >
+                <img
+                  src={src}
+                  alt={`Bohol Day 4 photo ${idx + 1}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-3.5 text-white">
+                  <span className="text-[10px] font-mono uppercase tracking-widest">
+                    Day 4 • #{idx + 1}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-sky-400" />
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* Site Visit + Hotel + Dining Bento */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-12 border-t border-border/50">
+          {/* Site Visit */}
+          <div className="lg:col-span-5 glass rounded-3xl p-8 border border-border/60 flex flex-col justify-between gap-6">
+            <div className="flex items-start gap-5">
+              <div className="w-16 h-16 rounded-2xl bg-white p-2 border border-border/40 flex items-center justify-center shrink-0 shadow-sm">
+                <img
+                  src="/assets/companylogo/CDRRMO.webp"
+                  alt="Tagbilaran 911"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-blue-500 flex items-center gap-1.5">
+                  <Building2 className="w-3.5 h-3.5" /> Public Safety Tech
+                </span>
+                <h3 className="text-2xl font-display font-black uppercase mt-1">Tagbilaran 911</h3>
               </div>
             </div>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Modern emergency response command center equipped with high-resolution optical zoom surveillance cameras, dispatch systems, and real-time incident monitoring infrastructure.
+            </p>
+          </div>
 
-            <div className="flex-1 space-y-8">
-              {boholDays.map((dayData, index) => (
-                <motion.div
-                  key={dayData.day}
-                  initial={{ opacity: 0, x: 40, scale: 0.96 }}
-                  whileInView={{ opacity: 1, x: 0, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.08, duration: 0.45, ease: "easeOut" }}
-                  className="glass rounded-2xl p-8 cursor-pointer hover:glow-subtle transition-all"
-                  whileHover={{ scale: 1.02, x: 8, transition: { duration: 0.25 } }}
-                  onClick={() => openDayGallery(dayData.day)}
+          {/* Hotel Stay */}
+          <div className="lg:col-span-3 rounded-3xl bg-primary-gradient text-white p-7 flex flex-col justify-between shadow-xl shadow-blue-600/20">
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-[0.3em] bg-white/15 px-3 py-1 rounded-full">
+                Hotel Stay
+              </span>
+              <h3 className="text-2xl font-display font-black uppercase mt-4 leading-tight">
+                Vista Suites Panglao
+              </h3>
+              <p className="text-white/85 text-xs mt-2 leading-relaxed">
+                Panglao, Bohol — Peaceful coastal wind-down after four days of learning.
+              </p>
+            </div>
+            <div className="mt-6 pt-4 border-t border-white/20 text-[10px] font-mono uppercase tracking-widest text-white/80">
+              Nov 22, 2025
+            </div>
+          </div>
+
+          {/* Dining */}
+          <div className="lg:col-span-4 glass rounded-3xl p-7 border border-border/60 space-y-4">
+            <h3 className="text-xl font-display font-black uppercase flex items-center gap-2">
+              <Utensils className="w-5 h-5 text-blue-500" /> Dining Stops
+            </h3>
+            <div className="space-y-3">
+              {BUFFETS.map((b) => (
+                <div
+                  key={b.name}
+                  className="rounded-2xl bg-muted/60 border border-border/50 p-4 flex items-center justify-between"
                 >
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <span className="pill-solid mb-2 inline-block">Day {dayData.day}</span>
-                      <h3 className="text-2xl font-display font-bold">{dayData.dateLabel}</h3>
-                      <p className="text-muted-foreground mt-2">{dayData.photoCount} photos captured</p>
-                    </div>
-                    <div className="w-16 h-16 glass rounded-xl flex items-center justify-center">
-                      <span className="text-3xl font-display font-black text-primary">D{dayData.day}</span>
-                    </div>
+                  <div>
+                    <div className="font-display font-bold text-sm">{b.name}</div>
+                    <div className="text-xs text-muted-foreground">{b.location}</div>
                   </div>
-                </motion.div>
+                  <span className="text-[10px] font-mono uppercase px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-500">
+                    {b.note}
+                  </span>
+                </div>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Buffets Section */}
-      <section className="py-24 px-6 bg-gradient-to-b from-transparent to-primary/5 relative overflow-hidden">
-        <div className="max-w-6xl mx-auto relative z-10">
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55 }}
-            className="text-4xl font-display font-bold gradient-text mb-12 text-center"
+        {/* Return Navigation Banner */}
+        <section className="pt-6 flex flex-col sm:flex-row gap-4">
+          <Link
+            href="/cebu"
+            className="flex-1 rounded-3xl border border-border/60 bg-card hover:border-blue-500/50 p-6 flex items-center justify-between transition-colors"
           >
-            Buffets
-          </motion.h2>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {buffets.map((buffet, index) => (
-              <motion.div
-                key={buffet.name}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08, duration: 0.45 }}
-                className="glass rounded-xl p-6 hover:glow-subtle transition-all"
-                whileHover={{ scale: 1.04, y: -4, transition: { duration: 0.25 } }}
-              >
-                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-4">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary-foreground">
-                    <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3" />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-display font-bold mb-1">{buffet.name}</h3>
-                <p className="text-muted-foreground text-sm">{buffet.location}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Companies Section */}
-      <section className="py-24 px-6 relative overflow-hidden">
-        <div className="max-w-6xl mx-auto relative z-10">
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55 }}
-            className="text-4xl font-display font-bold gradient-text mb-12 text-center"
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
+                Previous Stop
+              </span>
+              <div className="text-xl font-display font-black uppercase mt-1">Cebu (Days 1 – 3)</div>
+            </div>
+            <ArrowLeft className="w-5 h-5 text-blue-500" />
+          </Link>
+          <Link
+            href="/tour-journal#journal"
+            className="flex-1 rounded-3xl border border-blue-500/30 bg-blue-600/10 hover:bg-blue-600/15 p-6 flex items-center justify-between transition-colors"
           >
-            Companies Visited
-          </motion.h2>
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-blue-500">
+                Reflections
+              </span>
+              <div className="text-xl font-display font-black uppercase mt-1">Read the Tour Journal</div>
+            </div>
+            <ArrowUpRight className="w-5 h-5 text-blue-500" />
+          </Link>
+        </section>
+      </main>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            {companies.map((company, index) => (
-              <motion.div
-                key={company.name}
-                initial={{ opacity: 0, scale: 0.94 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08, duration: 0.45 }}
-                className={`rounded-2xl bg-gradient-to-br ${company.color} p-1`}
-                whileHover={{ scale: 1.03, y: -6, transition: { duration: 0.25 } }}
-              >
-                <div className="bg-background/90 rounded-xl p-8 h-full">
-                  <div className="w-16 h-16 rounded-xl bg-background flex items-center justify-center mb-4 overflow-hidden">
-                    <img
-                      src={company.logo}
-                      alt={company.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <h3 className="text-xl font-display font-bold">{company.name}</h3>
-                  <span className="mt-4 inline-block pill-outline text-sm">Bohol</span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Fullscreen Image Viewer */}
+      {/* Lightbox with Prev / Next Navigation */}
       <AnimatePresence>
-        {selectedImage && (
+        {lightboxIdx !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedImage(null)}
-            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={() => setLightboxIdx(null)}
+            className="fixed inset-0 z-[200] bg-black/92 backdrop-blur-md flex items-center justify-center p-4"
           >
-            <motion.div
-              initial={{ scale: 0.92, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.92, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full"
+            <button
+              aria-label="Previous photo"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightboxIdx((lightboxIdx - 1 + BOHOL_IMAGES.length) % BOHOL_IMAGES.length);
+              }}
+              className="absolute left-4 md:left-8 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-blue-600 text-white flex items-center justify-center transition-colors"
             >
-              <button
-                onClick={() => setSelectedImage(null)}
-                className="absolute -top-10 right-0 text-white/80 hover:text-white text-sm uppercase tracking-[0.2em]"
-              >
-                Close
-              </button>
-              <div className="overflow-hidden rounded-3xl shadow-2xl border border-white/10">
-                <img src={selectedImage} alt="Bohol tour photo" className="w-full h-full object-contain max-h-[80vh]" />
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+
+            <motion.div
+              key={BOHOL_IMAGES[lightboxIdx]}
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-5xl w-full"
+            >
+              <div className="flex items-center justify-between text-white/80 text-xs font-mono uppercase tracking-widest mb-3">
+                <span>
+                  Bohol • Day 4 ({lightboxIdx + 1} / {BOHOL_IMAGES.length})
+                </span>
+                <button
+                  onClick={() => setLightboxIdx(null)}
+                  className="inline-flex items-center gap-1 hover:text-white"
+                >
+                  Close <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="rounded-3xl overflow-hidden border border-white/15 bg-black shadow-2xl">
+                <img
+                  src={BOHOL_IMAGES[lightboxIdx]}
+                  alt={`Bohol Day 4 photo ${lightboxIdx + 1}`}
+                  className="w-full max-h-[80vh] object-contain"
+                />
               </div>
             </motion.div>
+
+            <button
+              aria-label="Next photo"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightboxIdx((lightboxIdx + 1) % BOHOL_IMAGES.length);
+              }}
+              className="absolute right-4 md:right-8 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-blue-600 text-white flex items-center justify-center transition-colors"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
     </div>
   );
-};
-
-export default BoholPage;
+}

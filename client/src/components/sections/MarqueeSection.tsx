@@ -3,9 +3,9 @@ const marqueeText =
 
 export function MarqueeSection() {
   return (
-    <section className="relative h-[400px] flex items-center justify-center overflow-hidden bg-background">
-      {/* Red Marquee (Diagonal 1) — pure CSS GPU-composited marquee */}
-      <div className="absolute w-[200%] left-1/2 -translate-x-1/2 h-16 bg-red-600 flex items-center rotate-[-12deg] z-10 shadow-2xl overflow-hidden border-y border-white/20">
+    <section id="marquee" className="relative h-[400px] flex items-center justify-center overflow-hidden">
+      {/* Royal Blue Marquee (Diagonal 1) — pure CSS GPU-composited marquee */}
+      <div className="absolute w-[200%] left-1/2 -translate-x-1/2 h-16 bg-blue-600 flex items-center rotate-[-12deg] z-10 shadow-2xl overflow-hidden border-y border-white/25">
         <div
           className="marquee-track whitespace-nowrap"
           style={{ ["--marquee-duration" as string]: "22s" }}
@@ -15,14 +15,14 @@ export function MarqueeSection() {
               key={i}
               className="text-2xl md:text-4xl font-display font-black text-white px-8 flex items-center uppercase tracking-tighter"
             >
-              {marqueeText} <span className="mx-8 text-white/30 text-xl flex items-center">✦</span>
+              {marqueeText} <span className="mx-8 text-white/40 text-xl flex items-center">✦</span>
             </span>
           ))}
         </div>
       </div>
 
-      {/* Orange Marquee (Diagonal 2) */}
-      <div className="absolute w-[200%] left-1/2 -translate-x-1/2 h-16 bg-orange-500 flex items-center rotate-[8deg] z-20 shadow-2xl overflow-hidden border-y border-black/20">
+      {/* Crisp White & Blue Marquee (Diagonal 2) */}
+      <div className="absolute w-[200%] left-1/2 -translate-x-1/2 h-16 bg-white flex items-center rotate-[8deg] z-20 shadow-2xl overflow-hidden border-y border-blue-500/30">
         <div
           className="marquee-track-reverse whitespace-nowrap"
           style={{ ["--marquee-duration" as string]: "26s" }}
@@ -30,9 +30,9 @@ export function MarqueeSection() {
           {[0, 1, 2, 3].map((i) => (
             <span
               key={i}
-              className="text-2xl md:text-4xl font-display font-black text-black px-8 flex items-center uppercase tracking-tighter"
+              className="text-2xl md:text-4xl font-display font-black text-blue-600 px-8 flex items-center uppercase tracking-tighter"
             >
-              {marqueeText} <span className="mx-8 text-black/30 text-xl flex items-center">✦</span>
+              {marqueeText} <span className="mx-8 text-blue-400/50 text-xl flex items-center">✦</span>
             </span>
           ))}
         </div>
@@ -42,7 +42,7 @@ export function MarqueeSection() {
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-30">
         <div
           className="w-80 h-80 rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 70%)" }}
         />
       </div>
     </section>

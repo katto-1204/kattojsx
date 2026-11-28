@@ -19,12 +19,43 @@ export function Logo3D({
 }) {
     const meshRef = useRef<THREE.Group>(null);
     const mouseRef = useRef({ x: 0, y: 0 });
+    const heroSlotNdcYRef = useRef<number>(-0.02);
     const audioCtxRef = useRef<AudioContext | null>(null);
     const [hovered, setHover] = useState(false);
     const { viewport } = useThree();
 
     const fontUrl = "https://fonts.gstatic.com/s/syne/v24/8vIS7w4qzmVxsWxjBZRjr0FKM_24vj6k.ttf";
     const texture = useTexture("/favicon.png");
+
+    // Measure the exact #hero-logo-slot under CATHERINE ARNADO so the 3D pill sits dead-center in it
+    useEffect(() => {
+        if (isStatic) return;
+        const measureSlot = () => {
+            const slot = document.getElementById("hero-logo-slot");
+            if (!slot || window.innerHeight <= 0) return;
+            const rect = slot.getBoundingClientRect();
+            const docCenterY = rect.top + window.scrollY + rect.height / 2;
+            heroSlotNdcYRef.current = 0.5 - docCenterY / window.innerHeight;
+        };
+
+        measureSlot();
+        const rafId = requestAnimationFrame(measureSlot);
+        const timerId = window.setTimeout(measureSlot, 350);
+
+        const homeEl = document.getElementById("home");
+        const slotEl = document.getElementById("hero-logo-slot");
+        const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measureSlot) : null;
+        if (ro && homeEl) ro.observe(homeEl);
+        if (ro && slotEl) ro.observe(slotEl);
+
+        window.addEventListener("resize", measureSlot, { passive: true });
+        return () => {
+            cancelAnimationFrame(rafId);
+            clearTimeout(timerId);
+            ro?.disconnect();
+            window.removeEventListener("resize", measureSlot);
+        };
+    }, [isStatic]);
 
     // Passive mouse tracking without full-body WebGL raycasting overhead
     useEffect(() => {
@@ -37,7 +68,7 @@ export function Logo3D({
         return () => {
             window.removeEventListener("pointermove", onPointerMove);
             if (audioCtxRef.current && audioCtxRef.current.state !== "closed") {
-                audioCtxRef.current.close().catch(() => {});
+                audioCtxRef.current.close().catch(() => { });
             }
         };
     }, [isStatic]);
@@ -51,7 +82,7 @@ export function Logo3D({
             }
             const ctx = audioCtxRef.current;
             if (ctx.state === "suspended") {
-                ctx.resume().catch(() => {});
+                ctx.resume().catch(() => { });
             }
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
@@ -105,10 +136,11 @@ export function Logo3D({
         // Smoothstep easing for a fluid glide into the top-left corner
         const progress = rawProgress * rawProgress * (3 - 2 * rawProgress);
 
-        // Responsive top-left target derived from actual 3D viewport bounds so it aligns cleanly on every screen
+        // Responsive top-left target derived from actual 3D viewport bounds so it aligns cleanly on phones & desktops
+        const isCompact = viewport.width < 4.8;
         const parentScale = typeof scale === "number" ? scale : 0.4;
-        const marginX = Math.min(1.15, viewport.width * 0.22);
-        const marginY = 0.36;
+        const marginX = isCompact ? Math.min(0.68, viewport.width * 0.23) : Math.min(1.15, viewport.width * 0.22);
+        const marginY = isCompact ? 0.30 : 0.36;
         const topLeftX = (-viewport.width / 2 + marginX) / parentScale;
         const topLeftY = (viewport.height / 2 - marginY) / parentScale;
 
@@ -117,7 +149,9 @@ export function Logo3D({
         const mouseY = mouseRef.current.y * 0.35 * mouseEffect;
 
         const targetScale = hovered ? 1.06 : 1;
-        const scrollScale = THREE.MathUtils.lerp(0.7, 0.42, progress);
+        const heroScale = isCompact ? 0.48 : 0.7;
+        const pinnedScale = isCompact ? 0.28 : 0.42;
+        const scrollScale = THREE.MathUtils.lerp(heroScale, pinnedScale, progress);
         const finalScale = targetScale * scrollScale;
 
         // Footer mode when scrolled all the way to the bottom
@@ -133,8 +167,9 @@ export function Logo3D({
             group.rotation.x = THREE.MathUtils.lerp(group.rotation.x, 0, dampFast);
             group.rotation.y += 1.2 * delta;
         } else {
+            const heroY = (viewport.height * heroSlotNdcYRef.current) / parentScale;
             const targetX = THREE.MathUtils.lerp(0, topLeftX, progress);
-            const targetY = THREE.MathUtils.lerp(0.4, topLeftY, progress);
+            const targetY = THREE.MathUtils.lerp(heroY, topLeftY, progress);
 
             group.position.x = THREE.MathUtils.lerp(group.position.x, targetX, dampFast);
             group.position.y = THREE.MathUtils.lerp(group.position.y, targetY, dampFast);
@@ -184,7 +219,7 @@ export function Logo3D({
                         <group position={[-1.6, 0, 0.01]}>
                             <mesh rotation={[Math.PI / 2, 0, 0]}>
                                 <cylinderGeometry args={[0.5, 0.5, 0.04, 32]} />
-                                <meshStandardMaterial color="#ff5500" />
+                                <meshStandardMaterial color="#2563eb" />
                             </mesh>
                             <mesh position={[0, 0, 0.025]}>
                                 <circleGeometry args={[0.48, 32]} />
@@ -210,7 +245,7 @@ export function Logo3D({
                                 fontSize={0.16}
                                 anchorX="center"
                                 anchorY="middle"
-                                color="#ff5500"
+                                color="#38bdf8"
                             >
                                 .JSX
                             </Text>

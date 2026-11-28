@@ -189,7 +189,7 @@ export default function InCode() {
     filtered.find((p) => p.id === selectedId) ?? filtered[0] ?? PROJECTS[0];
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-orange-500/30">
+    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-blue-500/30">
           {/* Sticky Top Bar */}
           <div className="sticky top-0 z-40 border-b border-border/50 bg-background/85 backdrop-blur-md">
             <div className="container mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-4">
@@ -202,15 +202,15 @@ export default function InCode() {
           <div className="flex items-center gap-2.5">
                 <Link
                   href="/beyondcode"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-border/60 hover:border-red-500/60 hover:text-red-500 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-border/60 hover:border-blue-500/60 hover:text-blue-500 transition-colors"
                 >
                   Beyond Code <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
                   href="/tour-journal"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-border/60 hover:border-orange-500/60 hover:text-orange-500 transition-colors"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-border/60 hover:border-blue-500/60 hover:text-blue-500 transition-colors"
                 >
-                  <Compass className="w-3.5 h-3.5 text-orange-500" />
+                  <Compass className="w-3.5 h-3.5 text-blue-500" />
                   Tour &amp; Journal
                 </Link>
                 <button
@@ -227,16 +227,16 @@ export default function InCode() {
           {/* Editorial Header */}
           <header className="container mx-auto px-6 md:px-10 pt-12 pb-12 border-b border-border/60 flex flex-col md:flex-row md:justify-between md:items-end gap-8">
             <div>
-              <span className="text-xs font-mono tracking-[0.3em] text-orange-500 uppercase mb-3 block">
+              <span className="text-xs font-mono tracking-[0.3em] text-blue-500 uppercase mb-3 block">
                 Technical Portfolio // 2024 – 2026
               </span>
               <motion.h1
                 initial={{ y: 24, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.5 }}
-                className="text-6xl md:text-8xl font-display font-black tracking-tighter uppercase leading-[0.88]"
+                className="text-5xl sm:text-6xl md:text-8xl font-display font-black tracking-tighter uppercase leading-[0.88]"
               >
-                In Code<span className="text-orange-500">.</span>
+                In Code<span className="text-blue-500">.</span>
               </motion.h1>
             </div>
 
@@ -246,7 +246,7 @@ export default function InCode() {
                     organizational systems built with clean architecture and speed.
                   </p>
                   <div className="flex items-center gap-4 text-muted-foreground">
-                    <Code2 className="w-5 h-5 text-orange-500" />
+                    <Code2 className="w-5 h-5 text-blue-500" />
                     <Terminal className="w-5 h-5" />
                     <Cpu className="w-5 h-5" />
                     <span className="text-xs font-mono uppercase tracking-widest">
@@ -259,7 +259,7 @@ export default function InCode() {
                           <main className="container mx-auto px-6 md:px-10 py-14 space-y-16">
                           {/* Category Filters */}
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <h2 className="text-xl font-display font-bold uppercase tracking-widest border-l-4 border-orange-500 pl-4">
+                            <h2 className="text-xl font-display font-bold uppercase tracking-widest border-l-4 border-blue-500 pl-4">
                               Engineered Solutions
                             </h2>
                             <div className="flex flex-wrap gap-2">
@@ -273,8 +273,8 @@ export default function InCode() {
                                     if (first) setSelectedId(first.id);
                                   }}
                                   className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-all ${activeCategory === cat
-                                      ? "bg-primary-gradient text-white border-transparent shadow-md shadow-orange-500/20"
-                                      : "bg-card border-border/60 text-muted-foreground hover:text-foreground hover:border-orange-500/40"
+                                      ? "bg-primary-gradient text-white border-transparent shadow-md shadow-blue-500/20"
+                                      : "bg-card border-border/60 text-muted-foreground hover:text-foreground hover:border-blue-500/40"
                                     }`}
                                 >
                                   {cat}
@@ -296,20 +296,20 @@ export default function InCode() {
                                     onMouseEnter={() => setSelectedId(project.id)}
                                     onClick={() => setSelectedId(project.id)}
                                     className={`w-full text-left group flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 p-5 border rounded-2xl transition-all duration-200 ${isSelected
-                                        ? "border-orange-500 bg-orange-500/10 shadow-lg shadow-orange-500/10"
-                                        : "border-border/60 bg-card/40 hover:border-orange-500/40 hover:bg-orange-500/5"
+                                        ? "border-blue-500 bg-blue-500/10 shadow-lg shadow-blue-500/10"
+                                        : "border-border/60 bg-card/40 hover:border-blue-500/40 hover:bg-blue-500/5"
                                       }`}
                                   >
                                       <div className="min-w-0">
                                         <div className="flex items-center gap-2 mb-1">
-                                          <span className="text-[10px] font-mono text-orange-500 uppercase tracking-widest">
+                                          <span className="text-[10px] font-mono text-blue-500 uppercase tracking-widest">
                                             {String(i + 1).padStart(2, "0")} // {project.category}
                                           </span>
                                           <span className="text-[10px] font-mono text-muted-foreground">
                                             • {project.year}
                                           </span>
                                         </div>
-                                        <h3 className="text-lg font-bold tracking-tight truncate group-hover:text-orange-500 transition-colors">
+                                        <h3 className="text-lg font-bold tracking-tight truncate group-hover:text-blue-500 transition-colors">
                                           {project.title}
                                         </h3>
                                       </div>
@@ -333,7 +333,7 @@ export default function InCode() {
                                     <div className="lg:col-span-6 lg:sticky lg:top-24">
                                       <div className="rounded-3xl overflow-hidden bg-zinc-950 text-white border border-white/10 shadow-2xl">
                                         {/* Screenshot / Visual Header */}
-                                        <div className="relative aspect-video bg-gradient-to-br from-orange-950 via-zinc-900 to-red-950 overflow-hidden">
+                                        <div className="relative aspect-video bg-gradient-to-br from-blue-950 via-slate-900 to-sky-950 overflow-hidden">
                                           {selectedProject.image ? (
                                             <img
                                               key={selectedProject.id}
@@ -344,8 +344,8 @@ export default function InCode() {
                                             />
                                           ) : (
                                             <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center">
-                                              <Layers className="w-12 h-12 text-orange-500 mb-3 opacity-80" />
-                                              <span className="text-[10px] font-mono tracking-[0.35em] text-orange-400 uppercase mb-2">
+                                              <Layers className="w-12 h-12 text-blue-500 mb-3 opacity-80" />
+                                              <span className="text-[10px] font-mono tracking-[0.35em] text-sky-400 uppercase mb-2">
                                                 {selectedProject.tech.join(" • ")}
                                               </span>
                                               <span className="text-2xl font-display font-black uppercase tracking-tight">
@@ -367,7 +367,7 @@ export default function InCode() {
                                       {/* Project Details */}
                                       <div className="p-7 md:p-8 space-y-6">
                                         <div>
-                                          <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-orange-400 mb-1">
+                                          <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-sky-400 mb-1">
                                             {selectedProject.role}
                                           </p>
                                           <h3 className="text-2xl md:text-3xl font-display font-black uppercase tracking-tight">
@@ -388,7 +388,7 @@ export default function InCode() {
                                                 key={feat}
                                                 className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-zinc-200 flex items-center gap-2"
                                               >
-                                                <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
+                                                <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
                                                 {feat}
                                               </span>
                                             ))}
@@ -400,7 +400,7 @@ export default function InCode() {
                                             href={selectedProject.link}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="flex-1 py-3.5 px-6 rounded-full bg-primary-gradient hover:opacity-90 text-white font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-opacity shadow-lg shadow-orange-500/20"
+                                            className="flex-1 py-3.5 px-6 rounded-full bg-primary-gradient hover:opacity-90 text-white font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-opacity shadow-lg shadow-blue-500/20"
                                           >
                                             Live Preview <ExternalLink className="w-4 h-4" />
                                           </a>
@@ -409,7 +409,7 @@ export default function InCode() {
                                               href={selectedProject.github}
                                               target="_blank"
                                               rel="noreferrer"
-                                              className="flex-1 py-3.5 px-6 rounded-full border border-white/15 bg-white/5 hover:border-orange-500/60 text-white font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors"
+                                              className="flex-1 py-3.5 px-6 rounded-full border border-white/15 bg-white/5 hover:border-blue-500/60 text-white font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors"
                                             >
                                               Code Repo <Github className="w-4 h-4" />
                                             </a>
@@ -428,7 +428,7 @@ export default function InCode() {
                                         key={group.label}
                                         className="rounded-2xl border border-border/60 bg-card/50 p-6 space-y-4"
                                       >
-                                        <h3 className="text-xs font-mono uppercase tracking-[0.25em] text-orange-500 font-bold">
+                                        <h3 className="text-xs font-mono uppercase tracking-[0.25em] text-blue-500 font-bold">
                                           {group.label}
                                         </h3>
                                         <div className="flex flex-wrap gap-2">

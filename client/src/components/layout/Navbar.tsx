@@ -99,15 +99,15 @@ export function Navbar() {
   return (
     <div
       className={cn(
-        "fixed z-50 flex items-center justify-center w-full left-1/2 -translate-x-1/2 px-2 sm:w-auto sm:px-4",
-        "bottom-0 sm:bottom-8"
+        "fixed z-50 flex items-center justify-center left-1/2 -translate-x-1/2 px-2 sm:px-4 max-w-[calc(100vw-0.75rem)] sm:w-auto",
+        "bottom-3 sm:bottom-8"
       )}
     >
       <motion.div
         className={cn(
-          "flex items-center gap-1 sm:gap-2 px-1 sm:px-2 py-1 sm:py-2 rounded-full border transition-all duration-300",
-          "bg-white/25 backdrop-blur-md border-white/25 shadow-lg dark:bg-black/40 dark:border-white/10",
-          "w-full sm:w-auto justify-between sm:justify-center"
+          "flex items-center gap-0.5 sm:gap-1.5 px-1.5 sm:px-2 py-1.5 sm:py-2 rounded-full border transition-all duration-300",
+          "bg-white/75 backdrop-blur-md border-blue-200/70 shadow-lg dark:bg-slate-950/75 dark:border-white/10",
+          "w-auto justify-center"
         )}
         initial={{ y: 80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -127,21 +127,21 @@ export function Navbar() {
                 playClick();
               }}
               className={cn(
-                "relative flex items-center justify-center px-2 sm:px-4 py-2 sm:py-3 rounded-full transition-all duration-300 group min-w-0",
+                "relative flex items-center justify-center p-2.5 sm:px-3.5 sm:py-2.5 rounded-full transition-all duration-300 group min-w-0",
                 isActive
-                  ? "bg-primary-gradient text-white shadow-lg shadow-orange-500/20"
-                  : "hover:bg-white/15 dark:hover:bg-white/10 text-muted-foreground hover:text-foreground"
+                  ? "bg-primary-gradient text-white shadow-lg shadow-blue-500/20"
+                  : "hover:bg-blue-500/10 dark:hover:bg-white/10 text-muted-foreground hover:text-foreground"
               )}
               style={{ minWidth: 0 }}
             >
-              <Icon className={cn("w-5 h-5 shrink-0", isActive && "mr-1 sm:mr-2")} />
+              <Icon className={cn("w-4 h-4 sm:w-5 sm:h-5 shrink-0", isActive && "md:mr-2")} />
               {isActive && (
-                <span className="text-xs sm:text-sm font-medium whitespace-nowrap overflow-hidden">
+                <span className="hidden md:inline text-xs sm:text-sm font-medium whitespace-nowrap overflow-hidden">
                   {item.name}
                 </span>
               )}
               {!isActive && (
-                <span className="hidden sm:block absolute -top-12 left-1/2 -translate-x-1/2 bg-black text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                <span className="hidden md:block absolute -top-12 left-1/2 -translate-x-1/2 bg-slate-950 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
                   {item.name}
                 </span>
               )}
@@ -149,7 +149,7 @@ export function Navbar() {
           );
         })}
 
-        <div className="hidden sm:block w-px h-6 bg-border mx-1" />
+        <div className="w-px h-5 sm:h-6 bg-border mx-0.5 sm:mx-1" />
 
         <button
           aria-label="Toggle theme"
@@ -157,9 +157,9 @@ export function Navbar() {
             setTheme(theme === "dark" ? "light" : "dark");
             playClick();
           }}
-          className="relative flex items-center justify-center px-2 sm:px-4 py-2 sm:py-3 rounded-full hover:bg-white/15 dark:hover:bg-white/10 text-muted-foreground hover:text-foreground transition-all duration-300"
+          className="relative flex items-center justify-center p-2.5 sm:px-3.5 sm:py-2.5 rounded-full hover:bg-blue-500/10 dark:hover:bg-white/10 text-muted-foreground hover:text-foreground transition-all duration-300"
         >
-          {theme === "dark" ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+          {theme === "dark" ? <Sun className="w-4 h-4 sm:w-5 sm:h-5" /> : <Moon className="w-4 h-4 sm:w-5 sm:h-5" />}
         </button>
       </motion.div>
     </div>

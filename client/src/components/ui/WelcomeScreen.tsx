@@ -18,7 +18,7 @@ export function WelcomeScreen() {
     try {
       audio = new Audio("/sfx/welcomesfx.mp3");
       audio.volume = 0.5;
-      audio.play().catch(() => {});
+      audio.play().catch(() => { });
     } catch {
       // ignore if audio fails
     }
@@ -40,20 +40,20 @@ export function WelcomeScreen() {
     <AnimatePresence>
       {show && (
         <motion.div
-          className="fixed inset-0 z-[100] bg-gradient-to-br from-black via-zinc-950 to-black flex items-center justify-center overflow-hidden cursor-pointer"
+          className="fixed inset-0 z-[100] bg-gradient-to-br from-slate-950 via-[#050b18] to-slate-950 flex items-center justify-center overflow-hidden cursor-pointer"
           exit={{
             y: "-100%",
             transition: { duration: 0.65, ease: [0.76, 0, 0.24, 1] },
           }}
           onClick={() => setShow(false)}
         >
-          {/* Lightweight CSS radial glow & grid — zero extra WebGL context on initial load */}
+          {/* Lightweight CSS radial glow & grid — crisp Blue & White */}
           <div
-            className="absolute inset-0 opacity-15 pointer-events-none"
+            className="absolute inset-0 opacity-20 pointer-events-none"
             style={{
               backgroundImage: `
-                linear-gradient(rgba(249, 115, 22, 0.35) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(249, 115, 22, 0.35) 1px, transparent 1px)
+                linear-gradient(rgba(59, 130, 246, 0.35) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.35) 1px, transparent 1px)
               `,
               backgroundSize: "50px 50px",
             }}
@@ -62,7 +62,7 @@ export function WelcomeScreen() {
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "radial-gradient(circle at 50% 45%, rgba(249,115,22,0.22) 0%, rgba(220,38,38,0.08) 38%, transparent 72%)",
+                "radial-gradient(circle at 50% 45%, rgba(59,130,246,0.24) 0%, rgba(56,189,248,0.10) 38%, transparent 72%)",
             }}
           />
 
@@ -80,7 +80,7 @@ export function WelcomeScreen() {
               transition={{ duration: 0.6, ease: [0.34, 1.56, 0.64, 1] }}
             >
               {/* Main Logo Card */}
-              <div className="relative bg-zinc-950/90 rounded-2xl px-6 py-6 sm:px-10 sm:py-8 md:px-12 md:py-10 border border-orange-500/35 shadow-[0_0_50px_rgba(249,115,22,0.25)] w-[90vw] max-w-xs sm:max-w-md md:max-w-lg overflow-hidden">
+              <div className="relative bg-slate-950/90 rounded-2xl px-6 py-6 sm:px-10 sm:py-8 md:px-12 md:py-10 border border-blue-500/35 shadow-[0_0_50px_rgba(59,130,246,0.28)] w-[90vw] max-w-xs sm:max-w-md md:max-w-lg overflow-hidden">
                 {/* Shimmer Effect */}
                 <motion.div
                   className="absolute inset-0 rounded-2xl bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none"
@@ -91,7 +91,7 @@ export function WelcomeScreen() {
 
                 <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 relative z-10 w-full justify-center">
                   <motion.div
-                    className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/40"
+                    className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-xl bg-gradient-to-br from-blue-600 to-sky-400 flex items-center justify-center shadow-lg shadow-blue-500/40"
                     initial={{ rotate: -90, scale: 0.6 }}
                     animate={{ rotate: 0, scale: 1 }}
                     transition={{ delay: 0.15, duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
@@ -114,7 +114,7 @@ export function WelcomeScreen() {
                       KATTO
                     </motion.span>
                     <motion.span
-                      className="font-display font-black text-3xl sm:text-4xl md:text-5xl tracking-tight text-orange-500"
+                      className="font-display font-black text-3xl sm:text-4xl md:text-5xl tracking-tight text-sky-400"
                       initial={{ opacity: 0, x: -16 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.38, duration: 0.45 }}
@@ -132,7 +132,7 @@ export function WelcomeScreen() {
                 ].map((pos, i) => (
                   <div
                     key={i}
-                    className="absolute w-3 h-3 border-t-2 border-l-2 border-orange-500"
+                    className="absolute w-3 h-3 border-t-2 border-l-2 border-sky-400"
                     style={pos}
                   />
                 ))}
@@ -141,9 +141,9 @@ export function WelcomeScreen() {
           </motion.div>
 
           {/* Loading Bar */}
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-zinc-900">
+          <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-900">
             <motion.div
-              className="h-full bg-gradient-to-r from-orange-500 to-orange-600 origin-left"
+              className="h-full bg-gradient-to-r from-blue-600 via-blue-400 to-white origin-left"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 1.3, ease: "easeInOut" }}

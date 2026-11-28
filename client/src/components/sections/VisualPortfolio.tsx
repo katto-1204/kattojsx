@@ -177,10 +177,10 @@ const VisualCard = memo(
   }) => {
     const baseClasses =
       variant === "square"
-        ? "w-[220px] h-[220px] md:w-[260px] md:h-[260px]"
+        ? "w-[165px] h-[165px] sm:w-[220px] sm:h-[220px] md:w-[260px] md:h-[260px]"
         : variant === "portrait"
-        ? "w-[200px] h-[280px] md:w-[230px] md:h-[320px]"
-        : "w-[280px] h-[180px] md:w-[340px] md:h-[220px]";
+        ? "w-[155px] h-[220px] sm:w-[200px] sm:h-[280px] md:w-[230px] md:h-[320px]"
+        : "w-[220px] h-[145px] sm:w-[280px] sm:h-[180px] md:w-[340px] md:h-[220px]";
 
     return (
       <div
@@ -265,7 +265,7 @@ export function VisualPortfolio() {
   }, [lightboxSrc]);
 
   return (
-    <section id="visual" className="py-24 overflow-hidden bg-background relative">
+    <section id="visual" className="py-24 overflow-hidden relative">
       {/* Background Text */}
       <div className="absolute top-20 left-1/2 -translate-x-1/2 w-full text-center pointer-events-none select-none overflow-hidden z-0 opacity-[0.03] dark:opacity-10">
         <span className="text-[18vw] font-black text-stroke uppercase leading-none inline-block whitespace-nowrap">
@@ -285,12 +285,12 @@ export function VisualPortfolio() {
           const baseDuration = Math.max(24, cat.images.length * 3.2);
           return (
             <div key={cat.title} className="relative">
-              <div className="container mx-auto px-6 md:px-12 mb-8 flex items-end justify-between z-30 relative">
+              <div className="container mx-auto px-4 sm:px-6 md:px-12 mb-6 sm:mb-8 flex items-end justify-between z-30 relative">
                 <div>
-                  <h3 className="text-4xl md:text-5xl font-extrabold font-display uppercase tracking-tight drop-shadow-lg">
+                  <h3 className="text-2xl sm:text-4xl md:text-5xl font-extrabold font-display uppercase tracking-tight drop-shadow-lg">
                     {cat.title}
                   </h3>
-                  <p className="text-lg md:text-xl text-muted-foreground font-semibold drop-shadow">
+                  <p className="text-sm sm:text-lg md:text-xl text-muted-foreground font-semibold drop-shadow">
                     {cat.desc}
                   </p>
                 </div>

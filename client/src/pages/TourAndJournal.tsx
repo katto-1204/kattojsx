@@ -28,16 +28,16 @@ export default function TourAndJournal() {
           <nav className="hidden sm:flex items-center gap-2">
             <a
               href="#tour"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-border/60 hover:border-orange-500/50 hover:text-orange-500 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-border/60 hover:border-blue-500/50 hover:text-blue-500 transition-colors"
             >
-              <Plane className="w-3.5 h-3.5 text-orange-500" />
+              <Plane className="w-3.5 h-3.5 text-blue-500" />
               Educ Tour
             </a>
             <a
               href="#journal"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-border/60 hover:border-orange-500/50 hover:text-orange-500 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-border/60 hover:border-blue-500/50 hover:text-blue-500 transition-colors"
             >
-              <BookOpen className="w-3.5 h-3.5 text-orange-500" />
+              <BookOpen className="w-3.5 h-3.5 text-blue-500" />
               Journal
             </a>
           </nav>

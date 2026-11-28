@@ -19,7 +19,7 @@ const Logo = ({ style }: { style?: any }) => {
           <Canvas camera={{ position: [0, 0, 5], fov: 24 }} dpr={[1, 1.5]} gl={{ alpha: true }}>
             <ambientLight intensity={1.5} />
             <pointLight position={[5, 5, 5]} intensity={2} />
-            <pointLight position={[-5, -5, 5]} intensity={1} color="#ff5500" />
+            <pointLight position={[-5, -5, 5]} intensity={1} color="#3b82f6" />
             <Suspense fallback={null}>
               <Environment resolution={64}>
                 <Lightformer intensity={2} position={[0, 5, 5]} scale={[10, 2, 1]} color="#ffffff" />

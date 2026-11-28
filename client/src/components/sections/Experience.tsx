@@ -78,14 +78,13 @@ export function Experience() {
   });
 
   return (
-    <section id="experience" className="py-24 relative overflow-hidden bg-background">
-      {/* Subtle grid background — dark mode aware */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-muted/30 to-background" />
+    <section id="experience" className="py-24 relative overflow-hidden">
+      {/* Subtle grid overlay — lets fixed background patterns show through */}
+      <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
         <div
           className="absolute inset-0"
           style={{
-            opacity: 0.08,
+            opacity: 0.06,
             backgroundImage: `linear-gradient(hsl(var(--primary)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary)) 1px, transparent 1px)`,
             backgroundSize: "60px 60px",
           }}
@@ -121,18 +120,18 @@ export function Experience() {
               ref={(el) => {
                 cardRefs.current[index] = el;
               }}
-              className={`relative flex items-start md:items-center gap-8 mb-24 ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}
+              className={`relative flex items-start md:items-center gap-6 md:gap-8 mb-12 md:mb-24 ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.08 }}
             >
-              <div className="absolute left-[19px] md:left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-zinc-950 border-4 border-orange-500 z-10 shadow-[0_0_20px_rgba(249,115,22,0.4)]" />
+              <div className="absolute left-[19px] md:left-1/2 -translate-x-1/2 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-zinc-950 border-4 border-blue-500 z-10 shadow-[0_0_20px_rgba(59,130,246,0.4)]" />
 
-              <div className={`ml-12 md:ml-0 md:w-[calc(50%-60px)] ${index % 2 === 0 ? "md:text-right" : "md:text-left"}`}>
+              <div className={`ml-10 sm:ml-12 md:ml-0 w-full md:w-[calc(50%-60px)] ${index % 2 === 0 ? "md:text-right" : "md:text-left"}`}>
                 <motion.div
                   className={
-                    `p-10 rounded-[2rem] border shadow-2xl hover:shadow-[0_20px_50px_rgba(249,115,22,0.1)] transition-all group cursor-pointer ` +
+                    `p-6 sm:p-8 md:p-10 rounded-3xl md:rounded-[2rem] border shadow-2xl hover:shadow-[0_20px_50px_rgba(59,130,246,0.1)] transition-all group cursor-pointer ` +
                     (reachedMilestone === index
                       ? "bg-primary-gradient text-white border-none"
                       : "bg-card/75 backdrop-blur-md text-card-foreground border-border/40")
@@ -159,17 +158,17 @@ export function Experience() {
                 >
                   <span
                     className={
-                      `inline-block px-5 py-2 rounded-full text-[10px] font-black tracking-[0.2em] mb-6 ` +
+                      `inline-block px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-[10px] font-black tracking-[0.2em] mb-4 sm:mb-6 ` +
                       (reachedMilestone === index
                         ? "bg-white/20 text-white border border-white/30"
-                        : "bg-primary-gradient/10 text-orange-500")
+                        : "bg-primary-gradient/10 text-blue-500")
                     }
                   >
                     {exp.period}
                   </span>
                   <h3
                     className={
-                      `text-2xl md:text-4xl font-black mb-3 transition-colors uppercase tracking-tight ` +
+                      `text-xl sm:text-2xl md:text-4xl font-black mb-2 sm:mb-3 transition-colors uppercase tracking-tight ` +
                       (reachedMilestone === index ? "text-white" : "group-hover:text-primary-gradient")
                     }
                   >
@@ -177,7 +176,7 @@ export function Experience() {
                   </h3>
                   <h4
                     className={
-                      `text-xs font-black mb-6 uppercase tracking-[0.3em] ` +
+                      `text-xs font-black mb-4 sm:mb-6 uppercase tracking-[0.3em] ` +
                       (reachedMilestone === index ? "text-white/70" : "text-zinc-500")
                     }
                   >
@@ -185,7 +184,7 @@ export function Experience() {
                   </h4>
                   <p
                     className={
-                      `text-lg leading-relaxed font-medium ` +
+                      `text-sm sm:text-base md:text-lg leading-relaxed font-medium ` +
                       (reachedMilestone === index ? "text-white/80" : "text-muted-foreground")
                     }
                   >

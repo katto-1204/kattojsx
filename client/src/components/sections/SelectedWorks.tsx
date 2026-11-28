@@ -201,8 +201,8 @@ export function SelectedWorks() {
               }}
               className={`px-6 py-2 rounded-full border text-sm font-bold transition-all duration-300 ${
                 activeCategory === category
-                  ? "bg-primary-gradient text-white border-none shadow-lg shadow-orange-500/30"
-                  : "bg-background border-border hover:border-orange-500/50 text-muted-foreground hover:text-foreground"
+                  ? "bg-primary-gradient text-white border-none shadow-lg shadow-blue-500/30"
+                  : "bg-background border-border hover:border-blue-500/50 text-muted-foreground hover:text-foreground"
               }`}
             >
               {category}
@@ -211,16 +211,16 @@ export function SelectedWorks() {
         </div>
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-12 relative z-10">
+      <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 relative z-10">
         {/* Project List */}
-        <div className="lg:w-1/2">
+        <div className="w-full lg:w-1/2">
           <div className="flex flex-col" ref={listRef}>
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project, index) => (
                 <motion.div
                   key={project.id}
                   layout="position"
-                  className="group relative border-b border-border/60 py-8 cursor-pointer"
+                  className="group relative border-b border-border/60 py-5 sm:py-7 lg:py-8 cursor-pointer"
                   onMouseEnter={(e) => handleHover(index, e.currentTarget)}
                   onClick={() => setSelectedProject(project)}
                   initial={{ opacity: 0, y: 16 }}
@@ -228,16 +228,37 @@ export function SelectedWorks() {
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.25 }}
                 >
-                  <div className="flex items-center justify-between relative z-10">
-                    <div className="flex items-baseline gap-6">
-                      <span className="text-muted-foreground/40 font-serif italic text-lg">
+                  <div className="flex items-center justify-between gap-4 relative z-10">
+                    <div className="flex items-center sm:items-baseline gap-4 sm:gap-6 min-w-0">
+                      {/* Compact inline thumbnail on mobile/tablet where hover preview is hidden */}
+                      <div className="lg:hidden w-16 h-12 rounded-xl overflow-hidden bg-slate-900 border border-border/50 shrink-0">
+                        {project.image ? (
+                          <img
+                            src={project.image}
+                            alt={project.title}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-gradient-to-br from-blue-900 to-slate-900 flex items-center justify-center text-[10px] font-mono text-sky-400">
+                            {romanNumerals[index]}
+                          </div>
+                        )}
+                      </div>
+                      <span className="hidden lg:inline text-muted-foreground/40 font-serif italic text-lg">
                         {romanNumerals[index]}
                       </span>
-                      <h3 className="text-2xl md:text-4xl font-black group-hover:text-primary-gradient transition-all duration-300 uppercase tracking-tighter">
-                        {project.title}
-                      </h3>
+                      <div className="min-w-0">
+                        <span className="lg:hidden text-[10px] font-mono uppercase tracking-widest text-blue-500 block mb-0.5">
+                          {project.category} • {project.year}
+                        </span>
+                        <h3 className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-black group-hover:text-primary-gradient transition-all duration-300 uppercase tracking-tighter leading-tight">
+                          {project.title}
+                        </h3>
+                      </div>
                     </div>
-                    <ArrowUpRight className="opacity-0 group-hover:opacity-100 text-orange-500 transition-all transform group-hover:translate-x-1 group-hover:-translate-y-1 shrink-0" />
+                    <ArrowUpRight className="opacity-70 lg:opacity-0 group-hover:opacity-100 text-blue-500 transition-all transform group-hover:translate-x-1 group-hover:-translate-y-1 shrink-0" />
                   </div>
 
                   <motion.div
@@ -252,8 +273,8 @@ export function SelectedWorks() {
           </div>
         </div>
 
-        {/* Dynamic Preview — GPU-composited translateY instead of layout-triggering top */}
-        <div className="w-full lg:w-1/2 relative mt-10 lg:mt-0">
+        {/* Desktop Dynamic Preview — hidden on mobile/tablet to prevent translateY overflow */}
+        <div className="hidden lg:block lg:w-1/2 relative">
           <div className="relative w-full min-h-[500px]">
             {activePreview && (
               <div
@@ -275,8 +296,8 @@ export function SelectedWorks() {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-red-950 via-zinc-900 to-orange-950 flex flex-col items-center justify-center p-6 text-center">
-                      <span className="text-[10px] font-mono tracking-[0.35em] text-orange-400 uppercase mb-2">
+                    <div className="w-full h-full bg-gradient-to-br from-blue-950 via-slate-900 to-sky-950 flex flex-col items-center justify-center p-6 text-center">
+                      <span className="text-[10px] font-mono tracking-[0.35em] text-sky-400 uppercase mb-2">
                         {activePreview.tags.join(" • ")}
                       </span>
                       <span className="text-2xl font-display font-black text-white/90 uppercase tracking-tight">
@@ -296,7 +317,7 @@ export function SelectedWorks() {
                   <p className="text-zinc-400 mb-6 line-clamp-2 text-sm">{activePreview.description}</p>
                   <Button
                     onClick={() => setSelectedProject(activePreview)}
-                    className="w-full bg-primary-gradient hover:opacity-90 text-white rounded-full font-black tracking-widest border-none shadow-lg shadow-orange-500/20 h-12"
+                    className="w-full bg-primary-gradient hover:opacity-90 text-white rounded-full font-black tracking-widest border-none shadow-lg shadow-blue-500/20 h-12"
                   >
                     VIEW CASE STUDY
                   </Button>
@@ -322,19 +343,19 @@ export function SelectedWorks() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.94, opacity: 0, y: 16 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-zinc-950 border border-white/10 w-full max-w-6xl max-h-[90vh] overflow-hidden rounded-[2.5rem] relative shadow-[0_0_80px_rgba(249,115,22,0.12)]"
+              className="bg-zinc-950 border border-white/10 w-full max-w-6xl max-h-[90vh] overflow-hidden rounded-[2.5rem] relative shadow-[0_0_80px_rgba(59,130,246,0.12)]"
             >
               <button
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close modal"
-                className="absolute top-6 right-6 z-50 p-3 bg-white/5 hover:bg-red-600/20 hover:border-red-600/50 border border-white/10 rounded-full transition-all text-white"
+                className="absolute top-6 right-6 z-50 p-3 bg-white/5 hover:bg-blue-600/20 hover:border-blue-600/50 border border-white/10 rounded-full transition-all text-white"
               >
                 <X size={24} />
               </button>
 
               <div className="grid grid-cols-1 lg:grid-cols-[1.2fr,1fr] h-full max-h-[90vh] overflow-y-auto no-scrollbar">
                 {/* Visual Side */}
-                <div className="relative aspect-square lg:aspect-auto min-h-[300px] bg-gradient-to-br from-red-950 via-zinc-900 to-orange-950 overflow-hidden">
+                <div className="relative aspect-square lg:aspect-auto min-h-[300px] bg-gradient-to-br from-blue-950 via-slate-900 to-sky-950 overflow-hidden">
                   {selectedProject.image && (
                     <img
                       src={selectedProject.image}
@@ -345,29 +366,29 @@ export function SelectedWorks() {
                   <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-transparent to-transparent lg:block hidden" />
                   <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent" />
 
-                  <div className="absolute bottom-10 left-10 right-10 z-10">
-                    <span className="px-5 py-2 bg-primary-gradient text-white text-[10px] font-black tracking-widest uppercase rounded-full mb-5 inline-block shadow-lg shadow-orange-500/40">
+                  <div className="absolute bottom-6 left-6 right-6 sm:bottom-10 sm:left-10 sm:right-10 z-10">
+                    <span className="px-4 py-1.5 sm:px-5 sm:py-2 bg-primary-gradient text-white text-[10px] font-black tracking-widest uppercase rounded-full mb-3 sm:mb-5 inline-block shadow-lg shadow-blue-500/40">
                       {selectedProject.category}
                     </span>
-                    <h2 className="text-4xl md:text-6xl font-display font-black text-white leading-[0.95] mb-2 uppercase tracking-tighter">
+                    <h2 className="text-2xl sm:text-4xl md:text-6xl font-display font-black text-white leading-[0.95] mb-2 uppercase tracking-tighter break-words">
                       {selectedProject.title}
                     </h2>
                   </div>
                 </div>
 
                 {/* Info Side */}
-                <div className="p-8 lg:p-14 flex flex-col justify-center bg-zinc-950">
+                <div className="p-6 sm:p-8 lg:p-14 flex flex-col justify-center bg-zinc-950">
                   <div className="space-y-8">
                     <div className="grid grid-cols-2 gap-8 border-b border-white/5 pb-8">
                       <div className="space-y-2">
                         <p className="text-zinc-500 text-[10px] uppercase font-black tracking-widest flex items-center gap-2">
-                          <Calendar size={14} className="text-orange-500" /> Timeline
+                          <Calendar size={14} className="text-blue-500" /> Timeline
                         </p>
                         <p className="text-white font-bold text-xl">{selectedProject.year}</p>
                       </div>
                       <div className="space-y-2">
                         <p className="text-zinc-500 text-[10px] uppercase font-black tracking-widest flex items-center gap-2">
-                          <Tag size={14} className="text-orange-500" /> Role
+                          <Tag size={14} className="text-blue-500" /> Role
                         </p>
                         <p className="text-white font-bold text-xl">{selectedProject.role}</p>
                       </div>
@@ -392,7 +413,7 @@ export function SelectedWorks() {
                             key={feature}
                             className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-zinc-300 text-sm font-bold flex items-center gap-2"
                           >
-                            <div className="w-1.5 h-1.5 rounded-full bg-orange-500" />
+                            <div className="w-1.5 h-1.5 rounded-full bg-blue-500" />
                             {feature}
                           </div>
                         ))}
@@ -404,7 +425,7 @@ export function SelectedWorks() {
                         href={selectedProject.link}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex-1 py-4 bg-primary-gradient text-white text-center font-black rounded-full hover:opacity-90 transition-all flex items-center justify-center gap-3 tracking-widest text-sm shadow-xl shadow-orange-500/20"
+                        className="flex-1 py-4 bg-primary-gradient text-white text-center font-black rounded-full hover:opacity-90 transition-all flex items-center justify-center gap-3 tracking-widest text-sm shadow-xl shadow-blue-500/20"
                       >
                         LIVE PREVIEW <ExternalLink size={18} />
                       </a>
@@ -413,7 +434,7 @@ export function SelectedWorks() {
                           href={selectedProject.github}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex-1 py-4 border border-white/10 bg-white/5 hover:border-orange-500/50 text-white text-center font-black rounded-full transition-all flex items-center justify-center gap-3 tracking-widest text-sm"
+                          className="flex-1 py-4 border border-white/10 bg-white/5 hover:border-blue-500/50 text-white text-center font-black rounded-full transition-all flex items-center justify-center gap-3 tracking-widest text-sm"
                         >
                           CODE REPO <Github size={18} />
                         </a>

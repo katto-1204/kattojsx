@@ -34,7 +34,7 @@ const CREATIVE_CATEGORIES: {
       type: "Branding",
       desc: "Brand identity marks, emblems, and custom logotypes.",
       cover: "/assets/logos/logo1.webp",
-      accent: "from-red-600/80 via-red-900/60 to-black/90",
+      accent: "from-blue-700/80 via-blue-950/65 to-slate-950/90",
       items: [
         "/assets/logos/logo1.webp",
         "/assets/logos/logo2.webp",
@@ -51,7 +51,7 @@ const CREATIVE_CATEGORIES: {
       type: "Social Media",
       desc: "Digital campaigns, event announcements, and organizational visuals.",
       cover: "/assets/pubmats/FINAL PROJECT PITCHING CET.webp",
-      accent: "from-orange-600/80 via-orange-950/60 to-black/90",
+      accent: "from-sky-600/80 via-blue-950/65 to-slate-950/90",
       items: [
         "/assets/pubmats/FINAL PROJECT PITCHING CET.webp",
         "/assets/pubmats/dp blast.webp",
@@ -127,7 +127,7 @@ const CREATIVE_CATEGORIES: {
       type: "Background Animation",
       desc: "Stage backdrops, orientation loops, and animated motion visuals.",
       cover: "/assets/pubmats/its.pub.webp",
-      accent: "from-rose-600/80 via-zinc-900/70 to-black/90",
+      accent: "from-indigo-600/80 via-slate-900/70 to-slate-950/90",
       items: [
         "/assets/backanim/backanim1.mp4",
         "/assets/backanim/backanim2.mp4",
@@ -169,7 +169,7 @@ export default function BeyondCode() {
   }, [lightboxSrc, vaultOpen]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-red-600/30">
+    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-blue-600/30">
           {/* Top Bar */}
           <div className="sticky top-0 z-40 border-b border-border/50 bg-background/85 backdrop-blur-md">
             <div className="container mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-4">
@@ -182,15 +182,15 @@ export default function BeyondCode() {
               <div className="flex items-center gap-2.5">
                 <Link
                   href="/incode"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-border/60 hover:border-orange-500/60 hover:text-orange-500 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-border/60 hover:border-blue-500/60 hover:text-blue-500 transition-colors"
                 >
                   In Code <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
                   href="/tour-journal"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-border/60 hover:border-orange-500/60 hover:text-orange-500 transition-colors"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-border/60 hover:border-blue-500/60 hover:text-blue-500 transition-colors"
                 >
-                  <Compass className="w-3.5 h-3.5 text-orange-500" />
+                  <Compass className="w-3.5 h-3.5 text-blue-500" />
                   Tour &amp; Journal
                 </Link>
                 <button
@@ -207,30 +207,30 @@ export default function BeyondCode() {
           {/* Editorial Header */}
           <header className="container mx-auto px-6 md:px-10 pt-12 pb-12 border-b border-border/60 flex flex-col md:flex-row md:justify-between md:items-end gap-8">
             <div>
-              <span className="text-xs font-mono tracking-[0.3em] text-red-500 uppercase mb-3 block">
+              <span className="text-xs font-mono tracking-[0.3em] text-blue-500 uppercase mb-3 block">
                 Creative Direction // 2023 – 2026
               </span>
               <motion.h1
                 initial={{ y: 24, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.5 }}
-                className="text-6xl md:text-8xl font-display font-black tracking-tighter uppercase leading-[0.88]"
+                className="text-5xl sm:text-6xl md:text-8xl font-display font-black tracking-tighter uppercase leading-[0.88]"
               >
                 Beyond<br />
-                Code<span className="text-red-600">.</span>
+                Code<span className="text-blue-600">.</span>
               </motion.h1>
             </div>
                 <div className="max-w-md space-y-4">
                   <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
                     Design is more than visuals — it's{" "}
-                    <span className="text-red-500 font-semibold italic">emotional resonance</span> and{" "}
-                    <span className="text-red-500 font-semibold italic">narrative flow</span>. From brand
+                    <span className="text-blue-500 font-semibold italic">emotional resonance</span> and{" "}
+                    <span className="text-blue-500 font-semibold italic">narrative flow</span>. From brand
                     marks to apparel and esports graphics, every pixel serves a purpose.
                   </p>
                     <div className="flex items-center gap-4 text-muted-foreground">
-                      <Palette className="w-5 h-5 text-red-600" />
+                      <Palette className="w-5 h-5 text-blue-600" />
                       <Camera className="w-5 h-5" />
-                      <Heart className="w-5 h-5 fill-red-600 text-red-600" />
+                      <Heart className="w-5 h-5 fill-blue-600 text-blue-600" />
                       <span className="text-xs font-mono uppercase tracking-widest">
                         65+ Visual Works &amp; Motion Loops
                       </span>
@@ -244,7 +244,7 @@ export default function BeyondCode() {
                           {/* Creative Disciplines Grid */}
                           <div className="lg:col-span-8 space-y-6">
                             <div className="flex items-center justify-between">
-                              <h2 className="text-xl font-display font-bold uppercase tracking-widest border-l-4 border-red-600 pl-4">
+                              <h2 className="text-xl font-display font-bold uppercase tracking-widest border-l-4 border-blue-600 pl-4">
                                 Creative Disciplines
                               </h2>
                               <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest">
@@ -261,8 +261,8 @@ export default function BeyondCode() {
                                       type="button"
                                       onClick={() => setActiveKey(item.key)}
                                       className={`group relative aspect-[16/10] rounded-2xl overflow-hidden text-left border transition-all duration-300 ${isSelected
-                                          ? "border-red-500 ring-2 ring-red-500/40 scale-[1.01] shadow-xl shadow-red-600/15"
-                                          : "border-border/60 hover:border-red-500/50"
+                                          ? "border-blue-500 ring-2 ring-blue-500/40 scale-[1.01] shadow-xl shadow-blue-600/15"
+                                          : "border-border/60 hover:border-blue-500/50"
                                         }`}
                                     >
                                       <img
@@ -280,7 +280,7 @@ export default function BeyondCode() {
                                             {item.items.length} Works
                                           </span>
                                           <span
-                                            className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${isSelected ? "bg-red-600 text-white" : "bg-white/10 text-white/80 group-hover:bg-red-600"
+                                            className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${isSelected ? "bg-blue-600 text-white" : "bg-white/10 text-white/80 group-hover:bg-blue-600"
                                               }`}
                                           >
                                             <ArrowUpRight className="w-4 h-4" />
@@ -304,7 +304,7 @@ export default function BeyondCode() {
 
                                 {/* Hotwheels Collector Card — compact, crisp, never stretched */}
                                 <div className="lg:col-span-4 lg:sticky lg:top-24">
-                                  <div className="bg-gradient-to-br from-red-600 via-red-600 to-orange-600 rounded-3xl p-7 text-white shadow-2xl shadow-red-600/20 relative overflow-hidden">
+                                  <div className="bg-gradient-to-br from-blue-700 via-blue-600 to-sky-500 rounded-3xl p-7 text-white shadow-2xl shadow-blue-600/20 relative overflow-hidden">
                                     <div
                                       className="absolute -top-12 -right-12 w-56 h-56 rounded-full pointer-events-none"
                                       style={{ background: "radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%)" }}
@@ -350,7 +350,7 @@ export default function BeyondCode() {
                                                     (src, i) => (
                                                       <div
                                                         key={src}
-                                                        className="w-10 h-10 rounded-full border-2 border-red-600 bg-black/30 overflow-hidden"
+                                                        className="w-10 h-10 rounded-full border-2 border-blue-600 bg-black/30 overflow-hidden"
                                                       >
                                                         <img
                                                           src={src}
@@ -381,7 +381,7 @@ export default function BeyondCode() {
                                           <section className="space-y-8 pt-6 border-t border-border/60">
                                             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                                               <div>
-                                                <span className="text-xs font-mono uppercase tracking-[0.3em] text-red-500">
+                                                <span className="text-xs font-mono uppercase tracking-[0.3em] text-blue-500">
                                                   Selected Archive
                                                 </span>
                                                   <h2 className="text-3xl md:text-5xl font-display font-black uppercase tracking-tight mt-1">
@@ -398,8 +398,8 @@ export default function BeyondCode() {
                   onClick={() => setActiveKey(cat.key)}
                   className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition-all ${
                     activeKey === cat.key
-                      ? "bg-red-600 text-white border-red-600 shadow-lg shadow-red-600/25"
-                      : "bg-card border-border/60 text-muted-foreground hover:text-foreground hover:border-red-500/40"
+                      ? "bg-blue-600 text-white border-blue-600 shadow-lg shadow-blue-600/25"
+                      : "bg-card border-border/60 text-muted-foreground hover:text-foreground hover:border-blue-500/40"
                   }`}
                 >
                   {cat.key === "motion" && <Film className="w-3.5 h-3.5 inline mr-1.5 -mt-0.5" />}
@@ -417,7 +417,7 @@ export default function BeyondCode() {
                   key={src}
                   type="button"
                   onClick={() => setLightboxSrc(src)}
-                  className={`group relative rounded-2xl overflow-hidden border border-border/60 bg-zinc-900/60 hover:border-red-500/60 transition-all hover:scale-[1.02] ${
+                  className={`group relative rounded-2xl overflow-hidden border border-border/60 bg-zinc-900/60 hover:border-blue-500/60 transition-all hover:scale-[1.02] ${
                     activeKey === "pubmats"
                       ? "aspect-[3/4]"
                       : activeKey === "logos"
@@ -448,7 +448,7 @@ export default function BeyondCode() {
                     <span className="text-[11px] font-mono uppercase tracking-widest">
                       {isVideo ? "Motion" : activeCategory.title} #{i + 1}
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-red-400" />
+                    <ArrowUpRight className="w-4 h-4 text-sky-400" />
                   </div>
                 </button>
                                                 );
@@ -519,17 +519,17 @@ export default function BeyondCode() {
                                                 animate={{ scale: 1, opacity: 1, y: 0 }}
                                                 exit={{ scale: 0.94, opacity: 0, y: 16 }}
                                                 onClick={(e) => e.stopPropagation()}
-                                                className="relative w-full max-w-2xl rounded-3xl bg-zinc-950 border border-red-500/30 p-8 md:p-10 text-white shadow-2xl"
+                                                className="relative w-full max-w-2xl rounded-3xl bg-zinc-950 border border-blue-500/30 p-8 md:p-10 text-white shadow-2xl"
                                               >
                                                 <button
                                                   onClick={() => setVaultOpen(false)}
                                                   aria-label="Close vault"
-                                                  className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/5 hover:bg-red-600/30 border border-white/10 flex items-center justify-center transition-colors"
+                                                  className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/5 hover:bg-blue-600/30 border border-white/10 flex items-center justify-center transition-colors"
                                                 >
                                                   <X className="w-5 h-5" />
                                                 </button>
 
-                                                <span className="text-[10px] font-mono tracking-[0.35em] text-red-500 uppercase">
+                                                <span className="text-[10px] font-mono tracking-[0.35em] text-blue-500 uppercase">
                                                   Personal Vault // Collector Notes
                                                 </span>
                                                 <h3 className="text-3xl md:text-4xl font-display font-black uppercase mt-2">
@@ -543,13 +543,13 @@ export default function BeyondCode() {
 
                                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
                                                   <div className="rounded-2xl bg-white/5 border border-white/10 p-4">
-                                                    <p className="text-2xl font-black text-red-500">100+</p>
+                                                    <p className="text-2xl font-black text-blue-500">100+</p>
                                                     <p className="text-xs text-zinc-400 uppercase tracking-wider mt-1">
                                                       Cars Collected
                                                     </p>
                                                   </div>
                                                   <div className="rounded-2xl bg-white/5 border border-white/10 p-4">
-                                                    <p className="text-2xl font-black text-orange-400">JDM / GT</p>
+                                                    <p className="text-2xl font-black text-sky-400">JDM / GT</p>
                                                     <p className="text-xs text-zinc-400 uppercase tracking-wider mt-1">
                                                       Favorite Castings
                                                     </p>

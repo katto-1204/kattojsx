@@ -42,27 +42,29 @@ export function Certifications() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         {/* Left Side: List */}
         <div>
-          <h2 className="text-4xl md:text-5xl font-display font-black mb-12 text-primary-gradient uppercase tracking-tighter">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-black mb-8 sm:mb-12 text-primary-gradient uppercase tracking-tighter">
             CERTIFICATIONS
           </h2>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3 sm:gap-4">
             {certifications.map((cert) => (
               <div
                 key={cert.id}
-                className={`group cursor-pointer p-6 rounded-2xl border transition-all duration-300 flex justify-between items-center ${
+                className={`group cursor-pointer p-4 sm:p-6 rounded-2xl border transition-all duration-300 flex justify-between items-center gap-3 ${
                   activeId === cert.id
-                    ? "bg-primary-gradient text-white border-none shadow-xl shadow-orange-500/20 scale-[1.02]"
-                    : "bg-card/70 dark:bg-zinc-900/60 backdrop-blur-sm border-border/40 dark:border-white/10 hover:border-orange-500/30"
+                    ? "bg-primary-gradient text-white border-none shadow-xl shadow-blue-500/20 scale-[1.01]"
+                    : "bg-card/70 dark:bg-zinc-900/60 backdrop-blur-sm border-border/40 dark:border-white/10 hover:border-blue-500/30"
                 }`}
                 onClick={() => {
                   setActiveId(cert.id);
                   setIsModalOpen(true);
                 }}
               >
-                <h3 className="text-xl font-black uppercase tracking-tight">{cert.title}</h3>
+                <h3 className="text-base sm:text-xl font-black uppercase tracking-tight leading-snug">
+                  {cert.title}
+                </h3>
                 <span
-                  className={`px-4 py-1.5 rounded-full text-[10px] font-black tracking-widest ${
-                    activeId === cert.id ? "bg-white/20 text-white" : "bg-primary-gradient/10 text-orange-500"
+                  className={`px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-[10px] font-black tracking-widest shrink-0 ${
+                    activeId === cert.id ? "bg-white/20 text-white" : "bg-primary-gradient/10 text-blue-500"
                   }`}
                 >
                   {cert.year}
@@ -72,8 +74,39 @@ export function Certifications() {
           </div>
         </div>
 
-        {/* Right Side: Card Swap */}
-        <div className="h-[500px] relative flex items-center justify-center">
+        {/* Right Side: Desktop 3D Card Swap + Mobile Preview Card */}
+        <div className="lg:hidden">
+          <div
+            onClick={() => setIsModalOpen(true)}
+            className="rounded-3xl overflow-hidden border border-border/60 shadow-2xl bg-slate-950 cursor-pointer"
+          >
+            <div className="relative aspect-[16/11]">
+              <img
+                src={activeCert.image}
+                alt={activeCert.title}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-black text-white/60 tracking-[0.25em] uppercase mb-1">
+                    Tap to inspect
+                  </p>
+                  <h3 className="text-lg font-black text-white uppercase tracking-tight">
+                    {activeCert.title}
+                  </h3>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-primary-gradient text-white text-[10px] font-black tracking-widest shrink-0">
+                  {activeCert.year}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="hidden lg:flex h-[500px] relative items-center justify-center">
           <div style={{ height: "100%", position: "relative" }} className="w-full max-w-xl">
             <CardSwap
               width="100%"
@@ -105,7 +138,7 @@ export function Certifications() {
                           {cert.title}
                         </h3>
                       </div>
-                      <span className="px-4 py-1.5 rounded-full bg-primary-gradient text-white text-[10px] font-black tracking-widest border border-white/20 shadow-lg shadow-orange-500/30">
+                      <span className="px-4 py-1.5 rounded-full bg-primary-gradient text-white text-[10px] font-black tracking-widest border border-white/20 shadow-lg shadow-blue-500/30">
                         {cert.year}
                       </span>
                     </div>
@@ -128,7 +161,7 @@ export function Certifications() {
             onClick={() => setIsModalOpen(false)}
           >
             <motion.div
-              className="bg-zinc-950 border border-white/10 rounded-[2.5rem] overflow-hidden max-w-5xl w-full max-h-[90vh] flex flex-col shadow-[0_0_80px_rgba(249,115,22,0.12)] relative"
+              className="bg-zinc-950 border border-white/10 rounded-[2.5rem] overflow-hidden max-w-5xl w-full max-h-[90vh] flex flex-col shadow-[0_0_80px_rgba(59,130,246,0.12)] relative"
               initial={{ scale: 0.94, opacity: 0, y: 16 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.94, opacity: 0, y: 16 }}
@@ -161,7 +194,7 @@ export function Certifications() {
                 </div>
                 {activeCert.verificationUrl && (
                   <Button
-                    className="bg-primary-gradient hover:opacity-90 text-white rounded-full px-10 h-14 font-black tracking-widest text-xs shadow-xl shadow-orange-500/20"
+                    className="bg-primary-gradient hover:opacity-90 text-white rounded-full px-10 h-14 font-black tracking-widest text-xs shadow-xl shadow-blue-500/20"
                     asChild
                   >
                     <a href={activeCert.verificationUrl} target="_blank" rel="noreferrer">

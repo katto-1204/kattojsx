@@ -100,7 +100,7 @@ const languages = [
   { name: "SUPABASE", icon: <span className="w-8 h-8 flex items-center justify-center font-bold">SB</span> },
   { name: "REACT NATIVE", icon: <span className="w-8 h-8 flex items-center justify-center font-bold">RN</span> },
   { name: "FLASK", icon: <span className="w-8 h-8 flex items-center justify-center font-bold">FL</span> },
-  { name: "JUPYTR NOTEBOOK", icon: <span className="w-8 h-8 flex items-center justify-center font-bold">JN</span> },
+  { name: "JUPYTER", icon: <span className="w-8 h-8 flex items-center justify-center font-bold">JN</span> },
   { name: "TURSODB", icon: <span className="w-8 h-8 flex items-center justify-center font-bold">TD</span> },
   { name: "DRIZZLE", icon: <span className="w-8 h-8 flex items-center justify-center font-bold">DZ</span> },
   { name: "PRISMA", icon: <span className="w-8 h-8 flex items-center justify-center font-bold">PR</span> },
@@ -172,7 +172,7 @@ const BentoItem = ({ children, className = "", delay = 0 }: BentoItemProps) => {
       }}
     >
       {isDark && (
-        <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-orange-500/30 via-orange-600/20 to-orange-500/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+        <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-blue-500/30 via-blue-600/20 to-blue-500/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
       )}
       <div className="relative z-10">
         {children}
@@ -229,11 +229,11 @@ export const BentoGrid = () => {
       {/* Languages */}
       <BentoItem className="lg:col-span-3" delay={0.2}>
         <h3 className="text-lg font-display font-semibold mb-4 text-muted-foreground">MY LANGUAGES</h3>
-        <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-8 gap-4">
+        <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-8 gap-2.5 sm:gap-4">
           {languages.map((lang, index) => (
             <motion.div
               key={lang.name}
-              className="flex flex-col items-center gap-2 p-3 rounded-lg hover:bg-muted transition-colors group"
+              className="flex flex-col items-center gap-1.5 sm:gap-2 p-2.5 sm:p-3 rounded-lg hover:bg-muted transition-colors group text-center"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.3, delay: 0.3 + index * 0.03 }}
@@ -242,7 +242,7 @@ export const BentoGrid = () => {
               <span className="text-foreground group-hover:text-primary transition-colors">
                 {lang.icon}
               </span>
-              <span className="text-xs text-muted-foreground group-hover:text-foreground transition-colors">
+              <span className="text-[11px] sm:text-xs text-muted-foreground group-hover:text-foreground transition-colors leading-tight">
                 {lang.name}
               </span>
             </motion.div>
