@@ -12,7 +12,7 @@ export function TopHeader({
   onOpenMenu?: () => void;
 }) {
   const { theme, setTheme, accent, setAccent, palette } = useTheme();
-  const { enabled: soundOn, toggleSound, playTick } = useSound();
+  const { enabled: soundOn, toggleSound, playTick, playSwitch, playPaletteShift, playDrawer } = useSound();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const pickerRef = useRef<HTMLDivElement>(null);
 
@@ -57,13 +57,13 @@ export function TopHeader({
         {/* Subtle Micro-Sound Toggle */}
         <button
           type="button"
+          data-sfx="custom"
           aria-label={soundOn ? "Mute UI sound effects" : "Enable UI sound effects"}
           onClick={toggleSound}
-          className={`inline-flex items-center gap-1.5 h-8 sm:h-9 px-2.5 sm:px-3 rounded-full glass-card border text-[10px] font-mono font-bold uppercase tracking-wider transition-colors shrink-0 cursor-pointer ${
-            soundOn
+          className={`inline-flex items-center gap-1.5 h-8 sm:h-9 px-2.5 sm:px-3 rounded-full glass-card border text-[10px] font-mono font-bold uppercase tracking-wider transition-colors shrink-0 cursor-pointer ${soundOn
               ? "border-blue-500/60 text-blue-600 dark:text-sky-400"
               : "border-border/60 dark:border-white/15 text-muted-foreground hover:text-foreground hover:border-blue-500/50"
-          }`}
+            }`}
         >
           {soundOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
           <span className="hidden md:inline">{soundOn ? "SFX ON" : "SFX"}</span>
@@ -104,18 +104,18 @@ export function TopHeader({
                     <button
                       key={item.id}
                       type="button"
+                      data-sfx="custom"
                       role="menuitemradio"
                       aria-checked={active}
                       onClick={() => {
-                        playTick();
+                        playPaletteShift();
                         setAccent(item.id);
                         setPaletteOpen(false);
                       }}
-                      className={`flex items-center justify-between gap-1.5 w-full rounded-xl px-2 py-1.5 text-left text-[11px] font-medium transition-colors cursor-pointer ${
-                        active
+                      className={`flex items-center justify-between gap-1.5 w-full rounded-xl px-2 py-1.5 text-left text-[11px] font-medium transition-colors cursor-pointer ${active
                           ? "bg-blue-600/15 dark:bg-white/12 text-foreground font-bold"
                           : "text-muted-foreground hover:bg-black/5 dark:hover:bg-white/5 hover:text-foreground"
-                      }`}
+                        }`}
                     >
                       <span className="flex items-center gap-2 min-w-0">
                         <span
@@ -138,9 +138,10 @@ export function TopHeader({
         {/* Theme Toggle */}
         <button
           type="button"
+          data-sfx="custom"
           aria-label="Toggle theme"
           onClick={() => {
-            playTick();
+            playSwitch(theme !== "dark");
             setTheme(theme === "dark" ? "light" : "dark");
           }}
           className="w-8 h-8 sm:w-9 sm:h-9 rounded-full glass-card border border-border/60 dark:border-white/15 text-foreground flex items-center justify-center hover:border-blue-500/60 hover:text-blue-500 transition-colors shrink-0 cursor-pointer"
@@ -152,9 +153,10 @@ export function TopHeader({
         {onOpenMenu && (
           <button
             type="button"
+            data-sfx="custom"
             aria-label="Open full-screen menu"
             onClick={() => {
-              playTick();
+              playDrawer(true);
               onOpenMenu();
             }}
             className="inline-flex items-center gap-1.5 h-8 sm:h-9 px-3 sm:px-3.5 rounded-full bg-primary-gradient text-white text-[10px] font-mono font-black uppercase tracking-[0.2em] shadow-md shadow-blue-600/25 hover:scale-[1.04] transition-transform shrink-0 cursor-pointer"

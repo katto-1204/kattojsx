@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Code2, Palette, ArrowRight } from "lucide-react";
+import { Code2, Palette, ArrowRight, Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
@@ -17,12 +17,17 @@ export function GatewaySection() {
     };
   }, []);
 
-  const handleNavigate = (type: "code" | "creative") => {
+  const handleNavigate = (type: "code" | "creative", hash?: string) => {
     if (navTimeoutRef.current) clearTimeout(navTimeoutRef.current);
     setTransitioning(type);
     navTimeoutRef.current = window.setTimeout(() => {
       window.scrollTo({ top: 0 });
       setLocation(type === "code" ? "/incode" : "/beyondcode");
+      if (hash) {
+        window.setTimeout(() => {
+          document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 420);
+      }
     }, 650);
   };
 
@@ -149,7 +154,7 @@ export function GatewaySection() {
                   Visual craft, hobbies, creative culture, and life outside the terminal.
                 </p>
 
-                <div className="flex flex-col gap-5 sm:gap-6 items-center lg:items-end">
+                <div className="flex flex-col gap-3.5 sm:gap-4 items-center lg:items-end">
                   <Button
                     variant="outline"
                     className="rounded-full h-12 sm:h-14 px-8 sm:px-10 border-blue-500/30 hover:bg-primary-gradient hover:border-none hover:text-white transition-all text-xs sm:text-sm font-black uppercase tracking-widest shadow-xl"
@@ -157,10 +162,18 @@ export function GatewaySection() {
                     See Creative <ArrowRight className="ml-3 w-4 h-4 sm:w-5 sm:h-5" />
                   </Button>
 
-                  <span className="text-[10px] font-black tracking-[0.25em] sm:tracking-[0.3em] text-muted-foreground/60 flex items-center gap-2.5 uppercase">
-                    <div className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-                    INCLUDING HOTWHEELS COLLECTION
-                  </span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleNavigate("creative", "hotwheels-hall-of-fame");
+                    }}
+                    className="inline-flex items-center gap-2 rounded-full border border-blue-500/45 bg-blue-600/12 dark:bg-blue-600/20 px-4 py-2 font-mono text-[10px] sm:text-[11px] font-black tracking-[0.18em] uppercase text-blue-600 dark:text-sky-300 hover:bg-primary-gradient hover:text-white hover:border-transparent transition-colors shadow-sm cursor-pointer"
+                  >
+                    <Flame className="w-3.5 h-3.5 shrink-0" />
+                    VIEW HOT WHEELS HALL OF FAME
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                  </button>
                 </div>
               </div>
           </motion.div>

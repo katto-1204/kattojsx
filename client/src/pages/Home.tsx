@@ -6,6 +6,7 @@ import { BackgroundPatterns } from "@/components/BackgroundPatterns";
 import { Hero } from "@/components/sections/Hero";
 import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
+import { playDrawer } from "@/lib/sound";
 
 // Lazy-load 3D scene, overlays, and below-the-fold sections so first paint is instant
 const HeroScene = lazy(() =>
@@ -76,6 +77,7 @@ export default function Home() {
   }, []);
 
   const openProjectBrief = useCallback((projectTitle?: string) => {
+    playDrawer(true);
     startTransition(() => {
       setBriefProject(projectTitle);
       setBriefOpen(true);
@@ -87,6 +89,7 @@ export default function Home() {
   }, []);
 
   const openCommand = useCallback(() => {
+    playDrawer(true);
     startTransition(() => setCommandOpen(true));
   }, []);
 
@@ -253,11 +256,9 @@ export default function Home() {
         </Suspense>
 
         <Suspense fallback={<SectionPlaceholder height="min-h-[70vh]" />}>
-          <div className="cv-section">
-            <ParallaxLayer offset={38}>
-              <GatewaySection />
-            </ParallaxLayer>
-          </div>
+          <ParallaxLayer offset={38}>
+            <GatewaySection />
+          </ParallaxLayer>
         </Suspense>
       </main>
 

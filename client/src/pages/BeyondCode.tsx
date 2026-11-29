@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
@@ -12,11 +12,16 @@ import {
   X,
   Film,
   Compass,
+  Flame,
 } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
 import { useTheme } from "@/components/theme-provider";
+
+const LabPlayground = lazy(() =>
+  import("@/components/sections/LabPlayground").then((m) => ({ default: m.LabPlayground }))
+);
 
 type CreativeKey = "pubmats" | "merch" | "logos" | "rosters" | "motion";
 
@@ -369,16 +374,26 @@ export default function BeyondCode() {
                                                 <Button
                                                   variant="ghost"
                                                   size="sm"
-                                                  onClick={() => setVaultOpen(true)}
-                                                  className="rounded-full bg-white/15 hover:bg-white/25 text-white hover:text-white uppercase font-black tracking-widest text-[11px] px-4"
+                                                  onClick={() => {
+                                                    document
+                                                      .getElementById("hotwheels-hall-of-fame")
+                                                      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                                                  }}
+                                                  className="rounded-full bg-white/15 hover:bg-white/25 text-white hover:text-white uppercase font-black tracking-widest text-[11px] px-4 cursor-pointer"
                                                 >
-                                                  View Vault
+                                                  <Flame className="w-3.5 h-3.5 mr-1.5" />
+                                                  Hall of Fame
                                                 </Button>
                                               </div>
                                             </div>
                                           </div>
                                       </div>
                                     </div>
+
+                                    {/* Hot Wheels 3D Hall of Fame (12 Segmented Castings + Blister Pack 3D) */}
+                                    <Suspense fallback={<div className="min-h-[420px]" />}>
+                                      <LabPlayground />
+                                    </Suspense>
 
                                           {/* Interactive Gallery Showcase */}
                                           <section className="space-y-8 pt-6 border-t border-border/60">

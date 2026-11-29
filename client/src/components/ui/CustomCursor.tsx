@@ -10,6 +10,7 @@ const SECTION_LABELS: Record<string, string> = {
   visual: "visual portfolio",
   certification: "certifications",
   gateway: "in / beyond code",
+  lab: "3d lab",
   contact: "contact",
   tour: "educ tour",
   journal: "journal",
