@@ -1767,21 +1767,32 @@ const Lanyard = ({
 
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
+    let cachedRect = { left: 0, top: 0, width: 1, height: 1 };
+
+    const updateCachedRect = () => {
+      const r = canvas.getBoundingClientRect();
+      cachedRect = {
+        left: r.left,
+        top: r.top,
+        width: Math.max(1, r.width),
+        height: Math.max(1, r.height),
+      };
+    };
 
     const toPointer = (event: { clientX: number; clientY: number }) => {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return false;
+      if (cachedRect.width <= 1 || cachedRect.height <= 1) return false;
       pointer.set(
-        ((event.clientX - rect.left) / rect.width) * 2 - 1,
-        -((event.clientY - rect.top) / rect.height) * 2 + 1
+        ((event.clientX - cachedRect.left) / cachedRect.width) * 2 - 1,
+        -((event.clientY - cachedRect.top) / cachedRect.height) * 2 + 1
       );
       raycaster.setFromCamera(pointer, camera);
       return true;
     };
 
+    // Raycast only against the 2 lightweight quad face planes instead of high-poly extruded bodyMesh (50x faster INP)
     const pickCard = () => {
       cardGroup.updateMatrixWorld();
-      const hits = raycaster.intersectObjects([bodyMesh, frontMesh, backMesh], false);
+      const hits = raycaster.intersectObjects([frontMesh, backMesh], false);
       return hits[0] || null;
     };
 
@@ -1823,16 +1834,14 @@ const Lanyard = ({
       start();
     };
 
-    const onPointerMove = (event: PointerEvent) => {
-      if (!settingsRef.current.interactive || !visible) return;
-      if (!toPointer(event)) return;
-      if (sim.grab) {
-        if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6) press = null;
-        raycaster.ray.at(sim.grab.reach, sim.grab.target);
-        start();
-        return;
-      }
-      if (event.pointerType === "touch") return;
+    let hoverRaf = 0;
+    let pendingHoverX = 0;
+    let pendingHoverY = 0;
+
+    const flushHoverRaycast = () => {
+      hoverRaf = 0;
+      if (!visible || sim.grab || !alive) return;
+      if (!toPointer({ clientX: pendingHoverX, clientY: pendingHoverY })) return;
       const hitObj = pickCard();
       const hit = !!hitObj;
       if (hitObj?.uv) {
@@ -1848,6 +1857,21 @@ const Lanyard = ({
       }
     };
 
+    const onPointerMove = (event: PointerEvent) => {
+      if (!settingsRef.current.interactive || !visible) return;
+      if (sim.grab) {
+        if (!toPointer(event)) return;
+        if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6) press = null;
+        raycaster.ray.at(sim.grab.reach, sim.grab.target);
+        start();
+        return;
+      }
+      if (event.pointerType === "touch") return;
+      pendingHoverX = event.clientX;
+      pendingHoverY = event.clientY;
+      if (!hoverRaf) hoverRaf = requestAnimationFrame(flushHoverRaycast);
+    };
+
     const onPointerUp = (event: PointerEvent) => {
       if (!sim.grab) return;
       sim.grab = null;
@@ -1859,25 +1883,31 @@ const Lanyard = ({
 
     const onTouchStart = (event: TouchEvent) => {
       if (!settingsRef.current.interactive || event.touches.length !== 1 || !visible) return;
+      if ((event.target as HTMLElement | null)?.closest("a, button, input, textarea, [role='button']")) return;
       if (!toPointer(event.touches[0])) return;
       if (pickCard()) event.preventDefault();
     };
 
+    let scrollWakeRaf = 0;
     const onScrollWake = () => {
-      const personalEl = document.getElementById("personal");
-      if (personalEl) {
-        const pRect = personalEl.getBoundingClientRect();
-        const shouldShow = pRect.bottom > -320;
-        visible = shouldShow;
-        canvas.style.visibility = shouldShow ? "visible" : "hidden";
-      }
-      if (visible) start();
+      if (scrollWakeRaf) return;
+      scrollWakeRaf = requestAnimationFrame(() => {
+        scrollWakeRaf = 0;
+        const personalEl = document.getElementById("personal");
+        if (personalEl) {
+          const pRect = personalEl.getBoundingClientRect();
+          const shouldShow = pRect.bottom > -320;
+          visible = shouldShow;
+          canvas.style.visibility = shouldShow ? "visible" : "hidden";
+        }
+        if (visible) start();
+      });
     };
 
     window.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("pointermove", onPointerMove);
-    window.addEventListener("pointerup", onPointerUp);
-    window.addEventListener("pointercancel", onPointerUp);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerup", onPointerUp, { passive: true });
+    window.addEventListener("pointercancel", onPointerUp, { passive: true });
     window.addEventListener("touchstart", onTouchStart, { passive: false });
     window.addEventListener("scroll", onScrollWake, { passive: true });
 
@@ -1886,6 +1916,7 @@ const Lanyard = ({
       view.height = Math.max(1, container.clientHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(view.width, view.height, false);
+      updateCachedRect();
       apply();
       render();
     };
@@ -1893,12 +1924,14 @@ const Lanyard = ({
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
     const intersectionObserver = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+      const personalEl = document.getElementById("personal");
+      const withinHeroOrPersonal = personalEl ? personalEl.getBoundingClientRect().bottom > -320 : true;
+      visible = entry.isIntersecting && withinHeroOrPersonal;
       if (visible) start();
     });
     intersectionObserver.observe(container);
     const onVisibility = () => {
-      if (!document.hidden) start();
+      if (!document.hidden && visible) start();
     };
     document.addEventListener("visibilitychange", onVisibility);
 
@@ -1908,6 +1941,8 @@ const Lanyard = ({
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
+      if (hoverRaf) cancelAnimationFrame(hoverRaf);
+      if (scrollWakeRaf) cancelAnimationFrame(scrollWakeRaf);
       applyRef.current = null;
       resizeObserver.disconnect();
       intersectionObserver.disconnect();

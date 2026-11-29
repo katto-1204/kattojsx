@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, startTransition, Suspense, useCallback, useEffect, useState } from "react";
 import { useScroll } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { TopHeader } from "@/components/layout/TopHeader";
@@ -68,8 +68,18 @@ export default function Home() {
   const [showLoader, setShowLoader] = useState(true);
 
   const openProjectBrief = useCallback((projectTitle?: string) => {
-    setBriefProject(projectTitle);
-    setBriefOpen(true);
+    startTransition(() => {
+      setBriefProject(projectTitle);
+      setBriefOpen(true);
+    });
+  }, []);
+
+  const openMenu = useCallback(() => {
+    startTransition(() => setMenuOpen(true));
+  }, []);
+
+  const openCommand = useCallback(() => {
+    startTransition(() => setCommandOpen(true));
   }, []);
 
   // Defer Three.js initialization until after first paint so LCP/FCP are unblocked
@@ -174,7 +184,7 @@ export default function Home() {
         </Suspense>
       )}
 
-      <TopHeader onOpenCommand={() => setCommandOpen(true)} onOpenMenu={() => setMenuOpen(true)} />
+      <TopHeader onOpenCommand={openCommand} onOpenMenu={openMenu} />
       <Navbar />
 
       <main className="flex flex-col w-full overflow-x-clip relative z-[10]">

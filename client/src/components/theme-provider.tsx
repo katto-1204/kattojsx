@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react"
+import { createContext, startTransition, useCallback, useContext, useEffect, useMemo, useState } from "react"
 
 type Theme = "dark" | "light" | "system"
 
@@ -48,13 +48,30 @@ export function ThemeProvider({
     root.classList.add(theme)
   }, [theme])
 
-  const value = {
-    theme,
-    setTheme: (theme: Theme) => {
-      localStorage.setItem(storageKey, theme)
-      setTheme(theme)
-    },
-  }
+      const handleSetTheme = useCallback(
+        (nextTheme: Theme) => {
+          // Defer localStorage write and mark full-tree theme swap as non-blocking transition for <16ms INP
+          window.setTimeout(() => {
+            try {
+              localStorage.setItem(storageKey, nextTheme)
+            } catch {
+              // ignore storage quota errors
+            }
+          }, 0)
+          startTransition(() => {
+            setTheme(nextTheme)
+          })
+        },
+    [storageKey]
+  )
+
+  const value = useMemo(
+    () => ({
+      theme,
+      setTheme: handleSetTheme,
+    }),
+    [theme, handleSetTheme]
+  )
 
   return (
     <ThemeProviderContext.Provider value={value} {...props}>

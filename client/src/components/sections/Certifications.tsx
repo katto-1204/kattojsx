@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -35,8 +35,10 @@ export function Certifications() {
   const handleCardClick = (index: number) => {
     const cert = certifications[index];
     if (!cert) return;
-    setActiveId(cert.id);
-    setIsModalOpen(true);
+    startTransition(() => {
+      setActiveId(cert.id);
+      setIsModalOpen(true);
+    });
   };
 
   return (
@@ -66,29 +68,29 @@ export function Certifications() {
               <SpotlightCard
                 key={cert.id}
                 spotlightColor="rgba(56, 189, 248, 0.22)"
-                className={`group cursor-pointer rounded-2xl border transition-all duration-300 ${
-                  activeId === cert.id
+                className={`group cursor-pointer rounded-2xl border transition-all duration-300 ${activeId === cert.id
                     ? "bg-primary-gradient text-white border-none shadow-xl shadow-blue-500/20 scale-[1.01]"
                     : "bg-card/70 dark:bg-zinc-900/60 backdrop-blur-sm border-border/40 dark:border-white/10 hover:border-blue-500/40"
-                }`}
+                  }`}
               >
                 <div
                   className="p-4 sm:p-6 flex justify-between items-center gap-3"
                   onClick={() => {
-                    setActiveId(cert.id);
-                    setIsModalOpen(true);
+                    startTransition(() => {
+                      setActiveId(cert.id);
+                      setIsModalOpen(true);
+                    });
                   }}
                 >
-                <h3 className="text-base sm:text-xl font-black uppercase tracking-tight leading-snug">
-                  {cert.title}
-                </h3>
-                <span
-                  className={`px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-[10px] font-black tracking-widest shrink-0 ${
-                    activeId === cert.id ? "bg-white/20 text-white" : "bg-primary-gradient/10 text-blue-500"
-                  }`}
-                >
-                  {cert.year}
-                </span>
+                  <h3 className="text-base sm:text-xl font-black uppercase tracking-tight leading-snug">
+                    {cert.title}
+                  </h3>
+                  <span
+                    className={`px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-[10px] font-black tracking-widest shrink-0 ${activeId === cert.id ? "bg-white/20 text-white" : "bg-primary-gradient/10 text-blue-500"
+                      }`}
+                  >
+                    {cert.year}
+                  </span>
                 </div>
               </SpotlightCard>
             ))}

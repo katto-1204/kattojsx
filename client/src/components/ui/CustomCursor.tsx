@@ -56,13 +56,40 @@ export function CustomCursor() {
     let y = -100;
     let visible = false;
     let rafId = 0;
+    let pendingTarget: Element | null = null;
+    let lastLabel = "";
+    let lastInteractive = false;
 
     const flush = () => {
       rafId = 0;
       const el = wrapRef.current;
-      if (!el) return;
-      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      el.style.opacity = visible ? "1" : "0";
+      if (el) {
+        el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        el.style.opacity = visible ? "1" : "0";
+      }
+      if (pendingTarget) {
+        const target = pendingTarget;
+        pendingTarget = null;
+        const label = resolveCursorLabel(target);
+        if (label !== lastLabel && pillRef.current) {
+          lastLabel = label;
+          pillRef.current.textContent = label;
+        }
+        const interactive = Boolean(
+          target.closest("a, button, [role='button'], input, textarea, select, [data-cursor-interactive]")
+        );
+        if (interactive !== lastInteractive) {
+          lastInteractive = interactive;
+          if (arrowRef.current) {
+            arrowRef.current.style.transform = interactive ? "scale(1.12)" : "scale(1)";
+          }
+          if (pillRef.current) {
+            pillRef.current.style.borderColor = interactive
+              ? "rgba(96, 165, 250, 0.85)"
+              : "rgba(148, 163, 184, 0.35)";
+          }
+        }
+      }
     };
 
     const onMouseMove = (e: MouseEvent) => {
@@ -73,23 +100,8 @@ export function CustomCursor() {
     };
 
     const onMouseOver = (e: MouseEvent) => {
-      const target = e.target as Element | null;
-      const label = resolveCursorLabel(target);
-      if (pillRef.current && pillRef.current.textContent !== label) {
-        pillRef.current.textContent = label;
-      }
-
-      const interactive = Boolean(
-        target?.closest("a, button, [role='button'], input, textarea, select, [data-cursor-interactive]")
-      );
-      if (arrowRef.current) {
-        arrowRef.current.style.transform = interactive ? "scale(1.12)" : "scale(1)";
-      }
-      if (pillRef.current) {
-        pillRef.current.style.borderColor = interactive
-          ? "rgba(96, 165, 250, 0.85)"
-          : "rgba(148, 163, 184, 0.35)";
-      }
+      pendingTarget = e.target instanceof Element ? e.target : null;
+      if (!rafId) rafId = requestAnimationFrame(flush);
     };
 
     const onMouseLeave = () => {
