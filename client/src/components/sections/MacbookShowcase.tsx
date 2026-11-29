@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { ChevronLeft, ChevronRight, ArrowDownRight, Play, Film, Palette, Shirt, Sparkles, Trophy } from "lucide-react";
 import { MacbookScroll } from "@/components/ui/macbook-scroll";
 
@@ -151,23 +151,76 @@ const STUDIO_CHANNELS: StudioChannel[] = [
 ];
 
 function LiveStudioScreen() {
-  const [channelIdx, setChannelIdx] = useState(0);
-  const [itemIdx, setItemIdx] = useState(0);
+  // Separate immediate button highlight from deferred media swap so clicks paint in <16ms (fixes INP)
+  const [selectedChannelIdx, setSelectedChannelIdx] = useState(0);
+  const [mediaState, setMediaState] = useState({ channelIdx: 0, itemIdx: 0 });
+  const [, startTransition] = useTransition();
+  const [isInView, setIsInView] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
-  const channel = STUDIO_CHANNELS[channelIdx];
-  const item = channel.items[itemIdx] || channel.items[0];
+  const channel = STUDIO_CHANNELS[mediaState.channelIdx];
+  const item = channel.items[mediaState.itemIdx] || channel.items[0];
 
-  const switchChannel = (idx: number) => {
-    setChannelIdx(idx);
-    setItemIdx(0);
-  };
+  // Only load & play heavy MP4 reels when the MacBook is actually near the viewport
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { rootMargin: "250px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
-  const stepItem = (dir: -1 | 1) => {
-    setItemIdx((prev) => (prev + dir + channel.items.length) % channel.items.length);
-  };
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (isInView) {
+      vid.play().catch(() => {});
+    } else {
+      vid.pause();
+    }
+  }, [isInView, item.src]);
+
+  const warmChannelPreview = useCallback((idx: number) => {
+    const first = STUDIO_CHANNELS[idx]?.items[0];
+    if (first && first.type === "image") {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = first.src;
+    }
+  }, []);
+
+  const switchChannel = useCallback((idx: number) => {
+    setSelectedChannelIdx(idx);
+    startTransition(() => {
+      setMediaState({ channelIdx: idx, itemIdx: 0 });
+    });
+  }, []);
+
+  const stepItem = useCallback((dir: -1 | 1) => {
+    startTransition(() => {
+      setMediaState((prev) => {
+        const len = STUDIO_CHANNELS[prev.channelIdx].items.length;
+        return {
+          channelIdx: prev.channelIdx,
+          itemIdx: (prev.itemIdx + dir + len) % len,
+        };
+      });
+    });
+  }, []);
 
   return (
-    <div className="flex h-full w-full flex-col bg-black text-white select-none">
+    <div
+      ref={stageRef}
+      style={{ contain: "layout paint style" }}
+      className="flex h-full w-full flex-col bg-black text-white select-none"
+    >
       {/* macOS Studio Window Bar */}
       <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#08080a] px-3 py-1.5">
         <div className="flex items-center gap-1.5">
@@ -183,13 +236,15 @@ function LiveStudioScreen() {
         <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
           {STUDIO_CHANNELS.map((ch, idx) => {
             const Icon = ch.icon;
-            const active = idx === channelIdx;
+            const active = idx === selectedChannelIdx;
             return (
               <button
                 key={ch.id}
                 type="button"
                 onClick={() => switchChannel(idx)}
-                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[8px] font-bold tracking-wider uppercase transition-all cursor-pointer ${
+                onPointerEnter={() => warmChannelPreview(idx)}
+                onFocus={() => warmChannelPreview(idx)}
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[8px] font-bold tracking-wider uppercase transition-colors cursor-pointer ${
                   active
                     ? "bg-blue-600 text-white shadow-sm shadow-blue-500/40"
                     : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
@@ -204,18 +259,26 @@ function LiveStudioScreen() {
       </div>
 
       {/* Live Preview Stage */}
-      <div className="relative flex-1 overflow-hidden bg-black">
+      <div
+        style={{ contain: "strict" }}
+        className="relative flex-1 overflow-hidden bg-black"
+      >
         {item.type === "video" ? (
-          <video
-            key={item.src}
-            src={item.src}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            className="h-full w-full object-cover"
-          />
+          isInView ? (
+            <video
+              ref={videoRef}
+              key={item.src}
+              src={item.src}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <div className="h-full w-full bg-[#060b18]" />
+          )
         ) : (
           <img
             key={item.src}
@@ -238,7 +301,7 @@ function LiveStudioScreen() {
                 </span>
               )}
               <span className="font-mono text-[8px] font-bold tracking-widest text-sky-400 uppercase">
-                {String(itemIdx + 1).padStart(2, "0")} / {String(channel.items.length).padStart(2, "0")}
+                {String(mediaState.itemIdx + 1).padStart(2, "0")} / {String(channel.items.length).padStart(2, "0")}
               </span>
             </div>
             <p className="truncate font-display text-xs font-black tracking-tight text-white mt-0.5">

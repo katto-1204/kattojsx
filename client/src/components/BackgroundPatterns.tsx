@@ -9,6 +9,7 @@ export function BackgroundPatterns() {
   const { theme } = useTheme();
   const isDark = theme === "dark";
   const basePathRef = useRef<SVGPathElement>(null);
+  const glowPathRef = useRef<SVGPathElement>(null);
   const pulsePathRef = useRef<SVGPathElement>(null);
 
   useEffect(() => {
@@ -21,11 +22,17 @@ export function BackgroundPatterns() {
     let rafId = 0;
     let smoothScroll = window.scrollY;
     const start = performance.now();
+    let lastTick = 0;
 
     const tick = (now: number) => {
+      rafId = requestAnimationFrame(tick);
+      // Throttle ambient background morph to ~30fps & pause when tab hidden to keep INP instant
+      if (document.hidden || now - lastTick < 32) return;
+      lastTick = now;
+
       const t = (now - start) * 0.001;
       // Smoothly interpolate scroll so the turns glide fluidly as you scroll
-      smoothScroll += (window.scrollY - smoothScroll) * 0.075;
+      smoothScroll += (window.scrollY - smoothScroll) * 0.1;
       const sp = smoothScroll * 0.0022;
 
       // Right turn/pinch point sweeps up & down and reaches inward dynamically
@@ -66,9 +73,8 @@ export function BackgroundPatterns() {
       const d = `M${topL.toFixed(1)},0H${topR.toFixed(1)}C${rC1x.toFixed(1)},${rC1y.toFixed(1)} ${rC2x.toFixed(1)},${rC2y.toFixed(1)} ${rx.toFixed(1)},${ry.toFixed(1)}C${rC3x.toFixed(1)},${rC3y.toFixed(1)} ${rC4x.toFixed(1)},${rC4y.toFixed(1)} ${botR.toFixed(1)},760H${botL.toFixed(1)}C${lC1x.toFixed(1)},${lC1y.toFixed(1)} ${lC2x.toFixed(1)},${lC2y.toFixed(1)} ${lx.toFixed(1)},${ly.toFixed(1)}C${lC3x.toFixed(1)},${lC3y.toFixed(1)} ${lC4x.toFixed(1)},${lC4y.toFixed(1)} ${topL.toFixed(1)},0Z`;
 
       basePathRef.current?.setAttribute("d", d);
+      glowPathRef.current?.setAttribute("d", d);
       pulsePathRef.current?.setAttribute("d", d);
-
-      rafId = requestAnimationFrame(tick);
     };
 
     rafId = requestAnimationFrame(tick);
@@ -99,8 +105,8 @@ export function BackgroundPatterns() {
           100% { stroke-dashoffset: -1600; }
         }
         @keyframes kattoHornBreathe {
-          0%, 100% { transform: translate3d(0, 0, 0) scale(1); filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.16)); }
-          50% { transform: translate3d(3px, 4px, 0) scale(1.045); filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.34)); }
+          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+          50% { transform: translate3d(3px, 4px, 0) scale(1.045); }
         }
         @media (prefers-reduced-motion: reduce) {
           .katto-bg-anim, .katto-horn-anim { animation: none !important; }
@@ -138,36 +144,37 @@ export function BackgroundPatterns() {
       </svg>
 
       {isDark ? (
-        /* DARK MODE: Living Black & Electric-Blue Gradient with animated side rails & pulsing hourglass edge */
+        /* DARK MODE: Living Black & Electric-Blue Gradient with GPU-friendly animated side rails & morphing curves */
         <div
           aria-hidden="true"
           className="katto-bg-anim fixed inset-0 pointer-events-none z-0 overflow-hidden"
           style={{
+            contain: "strict",
             background:
               "linear-gradient(180deg, #020617 0%, #1d4ed8 32%, #38bdf8 52%, #2563eb 74%, #030b24 100%)",
             backgroundSize: "100% 200%",
             animation: "kattoRailDrift 14s ease-in-out infinite",
           }}
         >
-          {/* Floating electric-blue energy blooms along the left & right curved rails */}
+          {/* Floating electric-blue energy blooms (zero CSS blur filter = GPU-composited) */}
           <div
-            className="katto-bg-anim absolute -left-[12%] top-[18%] w-[36vw] h-[58vh] rounded-full blur-[90px]"
+            className="katto-bg-anim absolute -left-[16%] top-[10%] w-[44vw] h-[68vh] rounded-full will-change-transform"
             style={{
               background:
-                "radial-gradient(circle, rgba(56,189,248,0.55) 0%, rgba(37,99,235,0.28) 52%, rgba(2,6,23,0) 75%)",
+                "radial-gradient(circle, rgba(56,189,248,0.48) 0%, rgba(37,99,235,0.22) 38%, rgba(2,6,23,0) 70%)",
               animation: "kattoGlowFloatLeft 11s ease-in-out infinite",
             }}
           />
           <div
-            className="katto-bg-anim absolute -right-[12%] bottom-[14%] w-[36vw] h-[58vh] rounded-full blur-[90px]"
+            className="katto-bg-anim absolute -right-[16%] bottom-[8%] w-[44vw] h-[68vh] rounded-full will-change-transform"
             style={{
               background:
-                "radial-gradient(circle, rgba(56,189,248,0.5) 0%, rgba(29,78,216,0.28) 52%, rgba(2,6,23,0) 75%)",
+                "radial-gradient(circle, rgba(56,189,248,0.44) 0%, rgba(29,78,216,0.22) 38%, rgba(2,6,23,0) 70%)",
               animation: "kattoGlowFloatRight 13s ease-in-out infinite",
             }}
           />
 
-          {/* Dynamic Morphing Center Hourglass with travelling cyan energy trace along the live curves */}
+          {/* Dynamic Morphing Center Hourglass with pure-vector cyan energy trace (zero SVG filter rasterization) */}
           <svg
             viewBox="0 0 1200 760"
             preserveAspectRatio="none"
@@ -181,19 +188,28 @@ export function BackgroundPatterns() {
               strokeWidth="1.6"
               d={INITIAL_HOURGLASS_PATH}
             />
-            {/* Travelling luminous cyan pulse gliding continuously along the morphing curves */}
+            {/* Soft vector halo along the travelling pulse (replaces expensive drop-shadow filter) */}
+            <path
+              ref={glowPathRef}
+              className="katto-bg-anim"
+              fill="none"
+              stroke="rgba(56, 189, 248, 0.24)"
+              strokeWidth="7"
+              strokeLinecap="round"
+              strokeDasharray="240 1360"
+              style={{ animation: "kattoEdgeFlow 8.5s linear infinite" }}
+              d={INITIAL_HOURGLASS_PATH}
+            />
+            {/* Crisp luminous cyan pulse gliding continuously along the morphing curves */}
             <path
               ref={pulsePathRef}
               className="katto-bg-anim"
               fill="none"
               stroke="url(#katto-edge-pulse)"
-              strokeWidth="2.8"
+              strokeWidth="2.4"
               strokeLinecap="round"
               strokeDasharray="240 1360"
-              style={{
-                animation: "kattoEdgeFlow 8.5s linear infinite",
-                filter: "drop-shadow(0 0 10px rgba(56, 189, 248, 0.8))",
-              }}
+              style={{ animation: "kattoEdgeFlow 8.5s linear infinite" }}
               d={INITIAL_HOURGLASS_PATH}
             />
           </svg>
