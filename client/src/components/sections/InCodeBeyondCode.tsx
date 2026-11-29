@@ -119,80 +119,110 @@ export function GatewaySection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="flex flex-col items-center lg:items-end text-center lg:text-right max-w-lg">
-              <motion.div
-                animate={{ y: hoveredSide === "creative" ? -10 : 0 }}
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl sm:rounded-3xl bg-primary-gradient flex items-center justify-center mb-6 sm:mb-8 text-white shadow-[0_20px_40px_rgba(59,130,246,0.2)]"
-              >
-                <Palette className="w-8 h-8 sm:w-10 sm:h-10" />
-              </motion.div>
+              <div className="flex flex-col items-center lg:items-end text-center lg:text-right max-w-lg w-full">
+                {/* Responsive Portrait (Mobile & Tablet) */}
+                <div className="lg:hidden relative w-52 sm:w-64 h-56 sm:h-64 mb-4 pointer-events-none select-none overflow-hidden">
+                  <img
+                    src="/assets/kat beyond the code.webp"
+                    alt="Beyond Code"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-contain object-bottom"
+                    style={{
+                      WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 78%, transparent 100%)",
+                      maskImage: "linear-gradient(to bottom, black 0%, black 78%, transparent 100%)",
+                    }}
+                  />
+                </div>
 
-        <h2 className="text-5xl sm:text-7xl xl:text-9xl font-display font-black tracking-tighter mb-4 sm:mb-6 group-hover:text-primary-gradient transition-all duration-500 uppercase leading-[0.82] text-foreground dark:text-white">
-          BEYOND<br />CODE
-        </h2>
-        <p className="text-muted-foreground text-base sm:text-xl mb-8 sm:mb-10 font-medium max-w-sm">
-          Visual craft, hobbies, creative culture, and life outside the terminal.
-        </p>
+                <motion.div
+                  animate={{ y: hoveredSide === "creative" ? -10 : 0 }}
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl sm:rounded-3xl bg-primary-gradient flex items-center justify-center mb-6 sm:mb-8 text-white shadow-[0_20px_40px_rgba(59,130,246,0.2)]"
+                >
+                  <Palette className="w-8 h-8 sm:w-10 sm:h-10" />
+                </motion.div>
 
-        <div className="flex flex-col gap-5 sm:gap-6 items-center lg:items-end">
-          <Button
-            variant="outline"
-            className="rounded-full h-12 sm:h-14 px-8 sm:px-10 border-blue-500/30 hover:bg-primary-gradient hover:border-none hover:text-white transition-all text-xs sm:text-sm font-black uppercase tracking-widest shadow-xl"
+                <h2 className="text-5xl sm:text-7xl xl:text-9xl font-display font-black tracking-tighter mb-4 sm:mb-6 group-hover:text-primary-gradient transition-all duration-500 uppercase leading-[0.82] text-foreground dark:text-white">
+                  BEYOND<br />CODE
+                </h2>
+                <p className="text-muted-foreground text-base sm:text-xl mb-8 sm:mb-10 font-medium max-w-sm">
+                  Visual craft, hobbies, creative culture, and life outside the terminal.
+                </p>
+
+                <div className="flex flex-col gap-5 sm:gap-6 items-center lg:items-end">
+                  <Button
+                    variant="outline"
+                    className="rounded-full h-12 sm:h-14 px-8 sm:px-10 border-blue-500/30 hover:bg-primary-gradient hover:border-none hover:text-white transition-all text-xs sm:text-sm font-black uppercase tracking-widest shadow-xl"
+                  >
+                    See Creative <ArrowRight className="ml-3 w-4 h-4 sm:w-5 sm:h-5" />
+                  </Button>
+
+                  <span className="text-[10px] font-black tracking-[0.25em] sm:tracking-[0.3em] text-muted-foreground/60 flex items-center gap-2.5 uppercase">
+                    <div className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
+                    INCLUDING HOTWHEELS COLLECTION
+                  </span>
+                </div>
+              </div>
+          </motion.div>
+
+          {/* Mobile Horizontal Divider */}
+          <div className="w-24 h-px bg-gradient-to-r from-transparent via-blue-500/40 to-transparent lg:hidden" />
+
+          {/* IN CODE (Right Side) */}
+          <motion.div
+            data-cursor="in code"
+            className="flex-1 flex flex-col items-center lg:items-start justify-center relative cursor-pointer group w-full"
+            onMouseEnter={() => setHoveredSide("code")}
+            onMouseLeave={() => setHoveredSide(null)}
+            onClick={() => handleNavigate("code")}
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
           >
-            See Creative <ArrowRight className="ml-3 w-4 h-4 sm:w-5 sm:h-5" />
-          </Button>
+              <div className="flex flex-col items-center lg:items-start text-center lg:text-left max-w-lg w-full">
+                {/* Responsive Portrait (Mobile & Tablet) */}
+                <div className="lg:hidden relative w-52 sm:w-64 h-56 sm:h-64 mb-4 pointer-events-none select-none overflow-hidden">
+                  <img
+                    src="/assets/kat in code.webp"
+                    alt="In Code"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-contain object-bottom"
+                    style={{
+                      WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 78%, transparent 100%)",
+                      maskImage: "linear-gradient(to bottom, black 0%, black 78%, transparent 100%)",
+                    }}
+                  />
+                </div>
 
-          <span className="text-[10px] font-black tracking-[0.25em] sm:tracking-[0.3em] text-muted-foreground/60 flex items-center gap-2.5 uppercase">
-            <div className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-            INCLUDING HOTWHEELS COLLECTION
-          </span>
-        </div>
-      </div>
-    </motion.div>
+                <motion.div
+                  animate={{ y: hoveredSide === "code" ? -10 : 0 }}
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl sm:rounded-3xl bg-primary-gradient flex items-center justify-center mb-6 sm:mb-8 text-white shadow-[0_20px_40px_rgba(59,130,246,0.2)]"
+                >
+                  <Code2 className="w-8 h-8 sm:w-10 sm:h-10" />
+                </motion.div>
 
-          {/* Mobile Horizontal Divider */ }
-  <div className="w-24 h-px bg-gradient-to-r from-transparent via-blue-500/40 to-transparent lg:hidden" />
+                <h2 className="text-5xl sm:text-7xl xl:text-9xl font-display font-black tracking-tighter mb-4 sm:mb-6 group-hover:text-primary-gradient transition-all duration-500 uppercase leading-[0.82] text-foreground dark:text-white">
+                  IN<br />CODE
+                </h2>
+                <p className="text-muted-foreground text-base sm:text-xl mb-8 sm:mb-10 font-medium max-w-sm">
+                  Websites, systems, interfaces, and applications I build.
+                </p>
 
-  {/* IN CODE (Right Side) */ }
-  <motion.div
-    data-cursor="in code"
-    className="flex-1 flex flex-col items-center lg:items-start justify-center relative cursor-pointer group w-full"
-    onMouseEnter={() => setHoveredSide("code")}
-    onMouseLeave={() => setHoveredSide(null)}
-    onClick={() => handleNavigate("code")}
-    initial={{ opacity: 0, x: 40 }}
-    whileInView={{ opacity: 1, x: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.6 }}
-  >
-    <div className="flex flex-col items-center lg:items-start text-center lg:text-left max-w-lg">
-      <motion.div
-        animate={{ y: hoveredSide === "code" ? -10 : 0 }}
-        className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl sm:rounded-3xl bg-primary-gradient flex items-center justify-center mb-6 sm:mb-8 text-white shadow-[0_20px_40px_rgba(59,130,246,0.2)]"
-      >
-        <Code2 className="w-8 h-8 sm:w-10 sm:h-10" />
-      </motion.div>
-
-      <h2 className="text-5xl sm:text-7xl xl:text-9xl font-display font-black tracking-tighter mb-4 sm:mb-6 group-hover:text-primary-gradient transition-all duration-500 uppercase leading-[0.82] text-foreground dark:text-white">
-        IN<br />CODE
-      </h2>
-      <p className="text-muted-foreground text-base sm:text-xl mb-8 sm:mb-10 font-medium max-w-sm">
-        Websites, systems, interfaces, and applications I build.
-      </p>
-
-      <Button
-        variant="outline"
-        className="rounded-full h-12 sm:h-14 px-8 sm:px-10 border-blue-500/30 hover:bg-primary-gradient hover:border-none hover:text-white transition-all text-xs sm:text-sm font-black uppercase tracking-widest shadow-xl"
-      >
-        Explore Dev <ArrowRight className="ml-3 w-4 h-4 sm:w-5 sm:h-5" />
-      </Button>
-    </div>
-  </motion.div>
+                <Button
+                  variant="outline"
+                  className="rounded-full h-12 sm:h-14 px-8 sm:px-10 border-blue-500/30 hover:bg-primary-gradient hover:border-none hover:text-white transition-all text-xs sm:text-sm font-black uppercase tracking-widest shadow-xl"
+                >
+                  Explore Dev <ArrowRight className="ml-3 w-4 h-4 sm:w-5 sm:h-5" />
+                </Button>
+              </div>
+          </motion.div>
         </div >
       </div >
 
-    {/* Center Divider - Cinematic Beam */ }
-    < div className = "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-px h-[60%] bg-gradient-to-b from-transparent via-blue-500/20 to-transparent hidden lg:block" />
+      {/* Center Divider - Cinematic Beam */}
+      < div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-px h-[60%] bg-gradient-to-b from-transparent via-blue-500/20 to-transparent hidden lg:block" />
     </section >
   );
 }
