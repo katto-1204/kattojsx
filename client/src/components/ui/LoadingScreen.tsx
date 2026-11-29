@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "@/components/theme-provider";
+import { isAnimationsEnabled } from "@/lib/motion";
 import {
   isSoundEnabled,
   playEngineRev,
-  unlockAudio,
+  playIgnitionRev,
   type EngineRevHandle,
 } from "@/lib/sound";
 
@@ -159,8 +160,9 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
     };
 
     const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      !isAnimationsEnabled() ||
+      (typeof window !== "undefined" &&
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 
     if (prefersReduced) {
       applyFrame(1);
@@ -217,10 +219,9 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
         if (isSoundEnabled() && !revPlayedRef.current) {
-          unlockAudio();
           revPlayedRef.current = true;
           setAudioBlocked(false);
-          playEngineRev(0.65, 0.95);
+          playIgnitionRev(0.85);
         }
         setExiting(true);
         window.setTimeout(onComplete, 260);
@@ -232,11 +233,10 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
   const handleEnterClick = () => {
     if (isSoundEnabled() && !revPlayedRef.current) {
-      unlockAudio();
       revPlayedRef.current = true;
       setAudioBlocked(false);
-      // Fire a punchy ignition rev blip as the dashboard transitions into the Hero
-      playEngineRev(0.68, 0.95);
+      // Fire a guaranteed-audible race car ignition rev blip on click
+      playIgnitionRev(0.85);
     }
     setExiting(true);
     window.setTimeout(onComplete, 280);

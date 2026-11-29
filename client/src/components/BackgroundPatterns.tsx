@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useTheme } from "@/components/theme-provider";
+import { useAnimations } from "@/lib/motion";
 import { CloudShader } from "@/components/ui/cloud-shader";
 
 const INITIAL_HOURGLASS_PATH =
@@ -7,13 +8,14 @@ const INITIAL_HOURGLASS_PATH =
 
 export function BackgroundPatterns() {
   const { theme, palette } = useTheme();
+  const { enabled: animationsEnabled } = useAnimations();
   const isDark = theme === "dark";
   const basePathRef = useRef<SVGPathElement>(null);
   const glowPathRef = useRef<SVGPathElement>(null);
   const pulsePathRef = useRef<SVGPathElement>(null);
 
   useEffect(() => {
-    if (!isDark) return;
+    if (!isDark || !animationsEnabled) return;
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -79,7 +81,7 @@ export function BackgroundPatterns() {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [isDark]);
+  }, [isDark, animationsEnabled]);
 
   return (
     <>

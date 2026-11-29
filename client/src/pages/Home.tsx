@@ -7,6 +7,7 @@ import { Hero } from "@/components/sections/Hero";
 import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import { playDrawer } from "@/lib/sound";
+import { useAnimations } from "@/lib/motion";
 
 // Lazy-load 3D scene, overlays, and below-the-fold sections so first paint is instant
 const HeroScene = lazy(() =>
@@ -64,6 +65,7 @@ let hasPlayedWelcome = false;
 
 export default function Home() {
   const { scrollYProgress } = useScroll();
+  const { enabled: animationsEnabled } = useAnimations();
   const [commandOpen, setCommandOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [briefOpen, setBriefOpen] = useState(false);
@@ -122,7 +124,7 @@ export default function Home() {
   // Lazy-import Lenis smooth scroll after hydration so it never blocks initial TTI
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || !animationsEnabled) return;
 
     let cancelled = false;
     let rafId = 0;
@@ -151,7 +153,7 @@ export default function Home() {
       cancelAnimationFrame(rafId);
       lenisInstance?.destroy();
     };
-  }, []);
+  }, [animationsEnabled]);
 
   return (
     <div className="min-h-screen text-foreground selection:bg-primary/30 relative">

@@ -7,6 +7,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { initGlobalUISounds } from "@/lib/sound";
+import { useAnimations } from "@/lib/motion";
 import Home from "@/pages/Home";
 
 const Cebu = lazy(() => import("@/pages/Cebu"));
@@ -41,13 +42,15 @@ function Router() {
 }
 
 function App() {
+  const { enabled: animationsEnabled } = useAnimations();
+
   useEffect(() => {
     initGlobalUISounds();
   }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
-      <MotionConfig reducedMotion="user">
+      <MotionConfig reducedMotion={animationsEnabled ? "user" : "always"}>
         <TooltipProvider>
           <CustomCursor />
           <Toaster />

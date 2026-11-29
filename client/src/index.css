@@ -690,3 +690,17 @@
     animation: none !important;
   }
 }
+
+/* Global user-controlled Animations OFF mode */
+html.no-animations,
+html.no-animations * {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.no-animations .marquee-track,
+html.no-animations .marquee-track-reverse {
+  animation: none !important;
+}
