@@ -1,14 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Download, Calendar, Github, ArrowDown } from "lucide-react";
-import Lanyard from "@/components/ui/Lanyard";
 import { Magnet } from "@/components/ui/Magnet";
 import { DecryptedText } from "@/components/ui/DecryptedText";
 import { useTheme } from "@/components/theme-provider";
 
+// Lazy-load 3D WebGL Lanyard so Three.js (~1MB) & WebGL shader compilation never block initial paint or Back-to-Home INP
+const Lanyard = lazy(() => import("@/components/ui/Lanyard"));
+
 export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> }) {
-  const { theme } = useTheme();
+  const { theme, palette } = useTheme();
   const isDark = theme === "dark";
   const frontCard = isDark ? "/profile-dark.webp" : "/profile-day.webp";
   const backCard = isDark ? "/profile-day.webp" : "/profile-dark.webp";
@@ -25,6 +27,19 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
   const revealScale = useTransform(heroRunwayProgress, [0.34, 0.64], [0.88, 1]);
   const revealY = useTransform(heroRunwayProgress, [0.34, 0.64], [36, 0]);
   const [heroInteractive, setHeroInteractive] = useState(false);
+  const [mountLanyard, setMountLanyard] = useState(false);
+
+  // Yield 1 paint frame before initializing WebGLRenderer/PMREMGenerator so route transitions paint in <16ms
+  useEffect(() => {
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => setMountLanyard(true));
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, []);
 
   useEffect(() => {
     return heroRunwayProgress.on("change", (v) => {
@@ -38,23 +53,27 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
     <section id="home" ref={heroSectionRef} className="relative h-[235svh]">
       {/* LAYER 2 (Middle — z-20): Larger Glossy Lanyard occupying the Hero centerpiece */}
       <div id="lanyard-fixed-wrap" className="fixed inset-0 z-20 pointer-events-none will-change-transform">
-        <Lanyard
-          frontImage={frontCard}
-          backImage={backCard}
-          cardColor="#050b1c"
-          finish="glossy"
-          strapColor="#1d4ed8"
-          metal="silver"
-          anchor="center"
-          size={0.48}
-          strapLength={0.27}
-          cornerRadius={0.28}
-          damping={0.85}
-          breeze={0}
-          scrollProgress={scrollProgress}
-          interactive
-          intro={false}
-        />
+        {mountLanyard && (
+          <Suspense fallback={null}>
+            <Lanyard
+              frontImage={frontCard}
+              backImage={backCard}
+              cardColor="#050b1c"
+              finish="glossy"
+              strapColor={palette.deep}
+              metal="silver"
+              anchor="center"
+              size={0.48}
+              strapLength={0.27}
+              cornerRadius={0.28}
+              damping={0.85}
+              breeze={0}
+              scrollProgress={scrollProgress}
+              interactive
+              intro={false}
+            />
+          </Suspense>
+        )}
       </div>
 
       {/* Sticky 100svh Hero Viewport — stays pinned while Lanyard & Chip clear out and reveal CATHERINE ARNADO */}

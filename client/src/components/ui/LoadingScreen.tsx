@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useTheme } from "@/components/theme-provider";
 
 interface LoadingScreenProps {
   onComplete: () => void;
@@ -76,6 +77,7 @@ const SCALE_LABELS = [
 ];
 
 export function LoadingScreen({ onComplete }: LoadingScreenProps) {
+  const { palette } = useTheme();
   const [progress, setProgress] = useState(0);
   const [exiting, setExiting] = useState(false);
 
@@ -183,9 +185,8 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
         setExiting(true);
         window.setTimeout(onComplete, 260);
       }}
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#02040a] text-white select-none cursor-pointer transition-all duration-500 ease-out overflow-hidden ${
-        exiting ? "opacity-0 scale-[1.03] pointer-events-none" : "opacity-100 scale-100"
-      }`}
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#02040a] text-white select-none cursor-pointer transition-all duration-500 ease-out overflow-hidden ${exiting ? "opacity-0 scale-[1.03] pointer-events-none" : "opacity-100 scale-100"
+        }`}
     >
       {/* Subtle atmospheric blue-white studio glow behind the TFT bezel */}
       <div
@@ -206,36 +207,36 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
             aria-hidden="true"
           >
             <defs>
-              {/* Primary Blue -> Electric Cyan -> Pure White gradient fill for the RPM ramp */}
+              {/* Primary Accent -> Bright Highlight -> Pure White gradient fill for the RPM ramp */}
               <linearGradient id="tft-blue-white" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#1d4ed8" />
-                <stop offset="32%" stopColor="#2563eb" />
-                <stop offset="68%" stopColor="#38bdf8" />
-                <stop offset="92%" stopColor="#bae6fd" />
+                <stop offset="0%" stopColor={palette.deep} />
+                <stop offset="32%" stopColor={palette.primary} />
+                <stop offset="68%" stopColor={palette.bright} />
+                <stop offset="92%" stopColor="#e2e8f0" />
                 <stop offset="100%" stopColor="#ffffff" />
               </linearGradient>
 
-              {/* Soft luminous horizontal divider line (blue-white center glow) */}
+              {/* Soft luminous horizontal divider line */}
               <linearGradient id="tft-divider" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#1d4ed8" stopOpacity="0" />
-                <stop offset="22%" stopColor="#38bdf8" stopOpacity="0.85" />
+                <stop offset="0%" stopColor={palette.deep} stopOpacity="0" />
+                <stop offset="22%" stopColor={palette.bright} stopOpacity="0.85" />
                 <stop offset="50%" stopColor="#ffffff" stopOpacity="0.95" />
-                <stop offset="78%" stopColor="#38bdf8" stopOpacity="0.85" />
-                <stop offset="100%" stopColor="#1d4ed8" stopOpacity="0" />
+                <stop offset="78%" stopColor={palette.bright} stopOpacity="0.85" />
+                <stop offset="100%" stopColor={palette.deep} stopOpacity="0" />
               </linearGradient>
 
-              {/* TRIP pill blue-to-white gradient */}
+              {/* TRIP pill accent-to-white gradient */}
               <linearGradient id="tft-trip-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#1e40af" />
-                <stop offset="55%" stopColor="#2563eb" />
-                <stop offset="100%" stopColor="#7dd3fc" />
+                <stop offset="0%" stopColor={palette.deep} />
+                <stop offset="55%" stopColor={palette.primary} />
+                <stop offset="100%" stopColor={palette.bright} />
               </linearGradient>
 
               {/* Overdrive cap (8-10 plateau right tip) */}
               <linearGradient id="tft-overdrive" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#e0f2fe" />
-                <stop offset="50%" stopColor="#38bdf8" />
-                <stop offset="100%" stopColor="#2563eb" />
+                <stop offset="0%" stopColor="#ffffff" />
+                <stop offset="50%" stopColor={palette.bright} />
+                <stop offset="100%" stopColor={palette.primary} />
               </linearGradient>
 
               <clipPath id="tft-ribbon-clip">

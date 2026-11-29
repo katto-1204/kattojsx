@@ -202,6 +202,183 @@
   --brand-black: 0 0% 0%;
 }
 
+/* ==================== VISITOR ACCENT THEME PALETTES ==================== */
+/* Overrides Tailwind v4 blue/sky scales + primary tokens so every section recolors cleanly */
+:root[data-accent="violet"] {
+  --primary: 263 85% 58%;
+  --accent: 270 90% 65%;
+  --ring: 263 85% 58%;
+  --border: 265 65% 72%;
+  --background: 265 92% 91%;
+  --secondary: 265 78% 85%;
+  --muted: 265 70% 87%;
+  --color-blue-50: #f5f3ff;
+  --color-blue-100: #ede9fe;
+  --color-blue-200: #ddd6fe;
+  --color-blue-300: #c4b5fd;
+  --color-blue-400: #a78bfa;
+  --color-blue-500: #8b5cf6;
+  --color-blue-600: #7c3aed;
+  --color-blue-700: #6d28d9;
+  --color-blue-800: #5b21b6;
+  --color-blue-900: #4c1d95;
+  --color-blue-950: #2e1065;
+  --color-sky-50: #faf5ff;
+  --color-sky-100: #f3e8ff;
+  --color-sky-200: #e9d5ff;
+  --color-sky-300: #d8b4fe;
+  --color-sky-400: #c084fc;
+  --color-sky-500: #a855f7;
+  --color-sky-600: #9333ea;
+}
+
+.dark[data-accent="violet"] {
+  --background: 0 0% 0%;
+  --border: 265 32% 20%;
+  --primary: 263 88% 66%;
+  --ring: 263 88% 66%;
+}
+
+:root[data-accent="emerald"] {
+  --primary: 160 84% 36%;
+  --accent: 158 78% 48%;
+  --ring: 160 84% 36%;
+  --border: 158 60% 68%;
+  --background: 154 78% 90%;
+  --secondary: 154 68% 84%;
+  --muted: 154 60% 86%;
+  --color-blue-50: #ecfdf5;
+  --color-blue-100: #d1fae5;
+  --color-blue-200: #a7f3d0;
+  --color-blue-300: #6ee7b7;
+  --color-blue-400: #34d399;
+  --color-blue-500: #10b981;
+  --color-blue-600: #059669;
+  --color-blue-700: #047857;
+  --color-blue-800: #065f46;
+  --color-blue-900: #064e3b;
+  --color-blue-950: #022c22;
+  --color-sky-50: #f0fdfa;
+  --color-sky-100: #ccfbf1;
+  --color-sky-200: #99f6e4;
+  --color-sky-300: #5eead4;
+  --color-sky-400: #2dd4bf;
+  --color-sky-500: #14b8a6;
+  --color-sky-600: #0d9488;
+}
+
+.dark[data-accent="emerald"] {
+  --background: 0 0% 0%;
+  --border: 160 32% 18%;
+  --primary: 158 82% 48%;
+  --ring: 158 82% 48%;
+}
+
+:root[data-accent="rose"] {
+  --primary: 347 77% 50%;
+  --accent: 350 88% 62%;
+  --ring: 347 77% 50%;
+  --border: 348 70% 74%;
+  --background: 350 92% 92%;
+  --secondary: 350 82% 86%;
+  --muted: 350 72% 88%;
+  --color-blue-50: #fff1f2;
+  --color-blue-100: #ffe4e6;
+  --color-blue-200: #fecdd3;
+  --color-blue-300: #fda4af;
+  --color-blue-400: #fb7185;
+  --color-blue-500: #f43f5e;
+  --color-blue-600: #e11d48;
+  --color-blue-700: #be123c;
+  --color-blue-800: #9f1239;
+  --color-blue-900: #881337;
+  --color-blue-950: #4c0519;
+  --color-sky-50: #fdf2f8;
+  --color-sky-100: #fce7f3;
+  --color-sky-200: #fbcfe8;
+  --color-sky-300: #f9a8d4;
+  --color-sky-400: #f472b6;
+  --color-sky-500: #ec4899;
+  --color-sky-600: #db2777;
+}
+
+.dark[data-accent="rose"] {
+  --background: 0 0% 0%;
+  --border: 348 34% 20%;
+  --primary: 347 85% 60%;
+  --ring: 347 85% 60%;
+}
+
+:root[data-accent="amber"] {
+  --primary: 32 95% 44%;
+  --accent: 43 96% 56%;
+  --ring: 32 95% 44%;
+  --border: 38 72% 70%;
+  --background: 42 94% 90%;
+  --secondary: 42 84% 84%;
+  --muted: 42 74% 86%;
+  --color-blue-50: #fffbeb;
+  --color-blue-100: #fef3c7;
+  --color-blue-200: #fde68a;
+  --color-blue-300: #fcd34d;
+  --color-blue-400: #fbbf24;
+  --color-blue-500: #f59e0b;
+  --color-blue-600: #d97706;
+  --color-blue-700: #b45309;
+  --color-blue-800: #92400e;
+  --color-blue-900: #78350f;
+  --color-blue-950: #451a03;
+  --color-sky-50: #fff7ed;
+  --color-sky-100: #ffedd5;
+  --color-sky-200: #fed7aa;
+  --color-sky-300: #fdba74;
+  --color-sky-400: #fb923c;
+  --color-sky-500: #f97316;
+  --color-sky-600: #ea580c;
+}
+
+.dark[data-accent="amber"] {
+  --background: 0 0% 0%;
+  --border: 36 36% 20%;
+  --primary: 38 92% 54%;
+  --ring: 38 92% 54%;
+}
+
+:root[data-accent="cyan"] {
+  --primary: 192 91% 36%;
+  --accent: 188 94% 48%;
+  --ring: 192 91% 36%;
+  --border: 190 68% 68%;
+  --background: 188 86% 90%;
+  --secondary: 188 76% 84%;
+  --muted: 188 66% 86%;
+  --color-blue-50: #ecfeff;
+  --color-blue-100: #cffafe;
+  --color-blue-200: #a5f3fc;
+  --color-blue-300: #67e8f9;
+  --color-blue-400: #22d3ee;
+  --color-blue-500: #06b6d4;
+  --color-blue-600: #0891b2;
+  --color-blue-700: #0e7490;
+  --color-blue-800: #155e75;
+  --color-blue-900: #164e63;
+  --color-blue-950: #083344;
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #e0f2fe;
+  --color-sky-200: #bae6fd;
+  --color-sky-300: #7dd3fc;
+  --color-sky-400: #38bdf8;
+  --color-sky-500: #0ea5e9;
+  --color-sky-600: #0284c7;
+}
+
+.dark[data-accent="cyan"] {
+  --background: 0 0% 0%;
+  --border: 192 34% 18%;
+  --primary: 188 90% 48%;
+  --ring: 188 90% 48%;
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -224,7 +401,7 @@
     font-family: 'Inter', sans-serif !important;
   }
 
-  /* Blue-dominant atmospheric light mode backdrop */
+  /* Accent-dominant atmospheric light mode backdrop */
   body::before {
     content: "";
     position: fixed;
@@ -232,10 +409,10 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(circle at 14% 18%, rgba(37, 99, 235, 0.28) 0%, transparent 48%),
-      radial-gradient(circle at 86% 24%, rgba(29, 78, 216, 0.26) 0%, transparent 50%),
-      radial-gradient(circle at 50% 88%, rgba(37, 99, 235, 0.24) 0%, transparent 52%),
-      linear-gradient(180deg, #dbeafe 0%, #bfdbfe 52%, #93c5fd 100%);
+    radial-gradient(circle at 14% 18%, color-mix(in srgb, var(--color-blue-600) 28%, transparent) 0%, transparent 48%),
+    radial-gradient(circle at 86% 24%, color-mix(in srgb, var(--color-blue-700) 26%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 50% 88%, color-mix(in srgb, var(--color-blue-600) 24%, transparent) 0%, transparent 52%),
+    linear-gradient(180deg, var(--color-blue-100) 0%, var(--color-blue-200) 52%, var(--color-blue-300) 100%);
     transform: translateZ(0);
   }
 
@@ -272,11 +449,11 @@
   }
 
   .glass-card {
-    @apply bg-white/82 dark:bg-[#080808]/90 backdrop-blur-md border border-blue-400/55 dark:border-white/12 shadow-[0_10px_30px_rgba(29,78,216,0.14)] dark:shadow-xl;
+    @apply bg-white/82 dark:bg-[#080808]/90 backdrop-blur-md border border-blue-400/55 dark:border-white/12 shadow-[0_10px_30px_rgba(29, 78, 216, 0.14)] dark:shadow-xl;
   }
 
   .glass-strong {
-    @apply bg-white/90 dark:bg-black/92 backdrop-blur-md border border-blue-400/60 dark:border-white/15 shadow-[0_12px_32px_rgba(29,78,216,0.16)] dark:shadow-xl;
+    @apply bg-white/90 dark:bg-black/92 backdrop-blur-md border border-blue-400/60 dark:border-white/15 shadow-[0_12px_32px_rgba(29, 78, 216, 0.16)] dark:shadow-xl;
   }
 
   .gradient-text {

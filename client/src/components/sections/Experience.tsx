@@ -3,6 +3,7 @@ import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { MapPin } from "lucide-react";
 import TechText from "@/components/ui/TechText";
 import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
+import { useTheme } from "@/components/theme-provider";
 
 interface ExperienceItem {
   index: string;
@@ -75,6 +76,7 @@ function ExperienceMilestoneCard({
   setNodeRef: (el: HTMLDivElement | null) => void;
 }) {
   const rowRef = useRef<HTMLDivElement>(null);
+  const { palette } = useTheme();
 
   // Continuous scroll progress for THIS card: gradually fills from subtle gradient -> rich solid royal blue as it enters center!
   const { scrollYProgress } = useScroll({
@@ -168,13 +170,12 @@ function ExperienceMilestoneCard({
                 scale: isClicked ? 2.75 : puddleScale,
                 left: isLeft ? "auto" : "-18%",
                 right: isLeft ? "-18%" : "auto",
-                background:
-                  "radial-gradient(circle at center, rgba(56,189,248,0.85) 0%, rgba(37,99,235,0.72) 42%, rgba(29,78,216,0.35) 70%, rgba(15,23,42,0) 100%)",
+                background: `radial-gradient(circle at center, rgba(${palette.glowRgb},0.85) 0%, ${palette.primary}b8 42%, ${palette.deep}59 70%, rgba(15,23,42,0) 100%)`,
               }}
               className="pointer-events-none absolute top-1/2 -translate-y-1/2 h-[140%] aspect-square rounded-[46%_54%_52%_48%/50%_44%_56%_50%] blur-2xl"
             />
 
-            {/* LAYER 2: Curved Liquid Gradient Wave flowing outward with luminous cyan meniscus */}
+            {/* LAYER 2: Curved Liquid Gradient Wave flowing outward with luminous meniscus */}
             <motion.div
               aria-hidden="true"
               style={{
@@ -182,7 +183,7 @@ function ExperienceMilestoneCard({
                 clipPath: isClicked
                   ? `ellipse(150% 200% at ${originX} 50%)`
                   : liquidWaveClip,
-                background: `radial-gradient(ellipse 115% 130% at ${originX} 50%, #1d4ed8 0%, #2563eb 52%, #0ea5e9 84%, rgba(56,189,248,0.45) 100%)`,
+                background: `radial-gradient(ellipse 115% 130% at ${originX} 50%, ${palette.deep} 0%, ${palette.primary} 52%, ${palette.bright} 84%, rgba(${palette.glowRgb},0.45) 100%)`,
               }}
               className="pointer-events-none absolute inset-0"
             />

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTheme } from "@/components/theme-provider";
 
 const SECTION_LABELS: Record<string, string> = {
   home: "hi",
@@ -40,6 +41,7 @@ function resolveCursorLabel(target: EventTarget | null): string {
 }
 
 export function CustomCursor() {
+  const { palette } = useTheme();
   const [enabled, setEnabled] = useState(false);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const arrowRef = useRef<SVGSVGElement | null>(null);
@@ -142,8 +144,8 @@ export function CustomCursor() {
       >
         <path
           d="M3 3l32 13-13 5-5 14z"
-          fill="#2563eb"
-          stroke="#93c5fd"
+          fill={palette.primary}
+          stroke={palette.bright}
           strokeWidth="2"
           strokeLinejoin="round"
         />

@@ -6,7 +6,7 @@ const INITIAL_HOURGLASS_PATH =
   "M70,0H1130C1150,170 1100,270 920,358C1100,430 1150,520 1200,700V760H0V700C50,520 100,430 280,358C100,270 50,170 70,0Z";
 
 export function BackgroundPatterns() {
-  const { theme } = useTheme();
+  const { theme, palette } = useTheme();
   const isDark = theme === "dark";
   const basePathRef = useRef<SVGPathElement>(null);
   const glowPathRef = useRef<SVGPathElement>(null);
@@ -118,23 +118,23 @@ export function BackgroundPatterns() {
         <defs>
           <linearGradient id="katto-horn-dark" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#000000" />
-            <stop offset="0.52" stopColor="#1d4ed8" />
-            <stop offset="1" stopColor="#38bdf8" stopOpacity="0" />
+            <stop offset="0.52" stopColor={palette.deep} />
+            <stop offset="1" stopColor={palette.bright} stopOpacity="0" />
           </linearGradient>
           <linearGradient id="katto-center-dark" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#000000" />
-            <stop offset="0.55" stopColor="#020817" />
-            <stop offset="1" stopColor="#071738" />
+            <stop offset="0.55" stopColor={palette.darkBg} />
+            <stop offset="1" stopColor={palette.midBg} />
           </linearGradient>
           <linearGradient id="katto-edge-pulse" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0" />
-            <stop offset="50%" stopColor="#7dd3fc" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#2563eb" stopOpacity="0" />
+            <stop offset="0%" stopColor={palette.bright} stopOpacity="0" />
+            <stop offset="50%" stopColor="#ffffff" stopOpacity="0.92" />
+            <stop offset="100%" stopColor={palette.primary} stopOpacity="0" />
           </linearGradient>
           <linearGradient id="katto-horn-light" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#1e3a8a" />
-            <stop offset="0.55" stopColor="#2563eb" />
-            <stop offset="1" stopColor="#38bdf8" stopOpacity="0" />
+            <stop offset="0" stopColor={palette.deep} />
+            <stop offset="0.55" stopColor={palette.primary} />
+            <stop offset="1" stopColor={palette.bright} stopOpacity="0" />
           </linearGradient>
           <path
             id="katto-horn"
@@ -144,37 +144,34 @@ export function BackgroundPatterns() {
       </svg>
 
       {isDark ? (
-        /* DARK MODE: Living Black & Electric-Blue Gradient with GPU-friendly animated side rails & morphing curves */
+        /* DARK MODE: Living Black & Accent Gradient with GPU-friendly animated side rails & morphing curves */
         <div
           aria-hidden="true"
           className="katto-bg-anim fixed inset-0 pointer-events-none z-0 overflow-hidden"
           style={{
             contain: "strict",
-            background:
-              "linear-gradient(180deg, #020617 0%, #1d4ed8 32%, #38bdf8 52%, #2563eb 74%, #030b24 100%)",
+            background: `linear-gradient(180deg, #020617 0%, ${palette.deep} 32%, ${palette.bright} 52%, ${palette.primary} 74%, ${palette.darkBg} 100%)`,
             backgroundSize: "100% 200%",
             animation: "kattoRailDrift 14s ease-in-out infinite",
           }}
         >
-          {/* Floating electric-blue energy blooms (zero CSS blur filter = GPU-composited) */}
+          {/* Floating accent energy blooms (zero CSS blur filter = GPU-composited) */}
           <div
             className="katto-bg-anim absolute -left-[16%] top-[10%] w-[44vw] h-[68vh] rounded-full will-change-transform"
             style={{
-              background:
-                "radial-gradient(circle, rgba(56,189,248,0.48) 0%, rgba(37,99,235,0.22) 38%, rgba(2,6,23,0) 70%)",
+              background: `radial-gradient(circle, rgba(${palette.glowRgb},0.48) 0%, rgba(${palette.glowRgb},0.2) 38%, rgba(2,6,23,0) 70%)`,
               animation: "kattoGlowFloatLeft 11s ease-in-out infinite",
             }}
           />
           <div
             className="katto-bg-anim absolute -right-[16%] bottom-[8%] w-[44vw] h-[68vh] rounded-full will-change-transform"
             style={{
-              background:
-                "radial-gradient(circle, rgba(56,189,248,0.44) 0%, rgba(29,78,216,0.22) 38%, rgba(2,6,23,0) 70%)",
+              background: `radial-gradient(circle, rgba(${palette.glowRgb},0.44) 0%, rgba(${palette.glowRgb},0.18) 38%, rgba(2,6,23,0) 70%)`,
               animation: "kattoGlowFloatRight 13s ease-in-out infinite",
             }}
           />
 
-          {/* Dynamic Morphing Center Hourglass with pure-vector cyan energy trace (zero SVG filter rasterization) */}
+          {/* Dynamic Morphing Center Hourglass with pure-vector energy trace */}
           <svg
             viewBox="0 0 1200 760"
             preserveAspectRatio="none"
@@ -184,23 +181,23 @@ export function BackgroundPatterns() {
             <path
               ref={basePathRef}
               fill="url(#katto-center-dark)"
-              stroke="rgba(56, 189, 248, 0.36)"
+              stroke={`rgba(${palette.glowRgb}, 0.36)`}
               strokeWidth="1.6"
               d={INITIAL_HOURGLASS_PATH}
             />
-            {/* Soft vector halo along the travelling pulse (replaces expensive drop-shadow filter) */}
+            {/* Soft vector halo along the travelling pulse */}
             <path
               ref={glowPathRef}
               className="katto-bg-anim"
               fill="none"
-              stroke="rgba(56, 189, 248, 0.24)"
+              stroke={`rgba(${palette.glowRgb}, 0.24)`}
               strokeWidth="7"
               strokeLinecap="round"
               strokeDasharray="240 1360"
               style={{ animation: "kattoEdgeFlow 8.5s linear infinite" }}
               d={INITIAL_HOURGLASS_PATH}
             />
-            {/* Crisp luminous cyan pulse gliding continuously along the morphing curves */}
+            {/* Crisp luminous pulse gliding continuously along the morphing curves */}
             <path
               ref={pulsePathRef}
               className="katto-bg-anim"
@@ -215,7 +212,7 @@ export function BackgroundPatterns() {
           </svg>
         </div>
       ) : (
-        /* LIGHT MODE: Live WebGL Blue Sky & Drifting Clouds Shader */
+        /* LIGHT MODE: Live WebGL Accent Sky & Drifting Clouds Shader */
         <div
           aria-hidden="true"
           className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
@@ -225,8 +222,8 @@ export function BackgroundPatterns() {
             speed={0.9}
             count={6}
             cloudColor="#fbf8f2"
-            skyTopColor="#2563eb"
-            skyBottomColor="#8cbfe8"
+            skyTopColor={palette.skyTop}
+            skyBottomColor={palette.skyBottom}
           />
         </div>
       )}
@@ -245,7 +242,7 @@ export function BackgroundPatterns() {
           <use
             href="#katto-horn"
             fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"}
-            stroke={isDark ? "rgba(56, 189, 248, 0.34)" : "none"}
+            stroke={isDark ? `rgba(${palette.glowRgb}, 0.34)` : "none"}
             strokeWidth={isDark ? "0.9" : "0"}
           />
         </svg>
@@ -264,7 +261,7 @@ export function BackgroundPatterns() {
           <use
             href="#katto-horn"
             fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"}
-            stroke={isDark ? "rgba(56, 189, 248, 0.34)" : "none"}
+            stroke={isDark ? `rgba(${palette.glowRgb}, 0.34)` : "none"}
             strokeWidth={isDark ? "0.9" : "0"}
           />
         </svg>
@@ -283,7 +280,7 @@ export function BackgroundPatterns() {
           <use
             href="#katto-horn"
             fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"}
-            stroke={isDark ? "rgba(56, 189, 248, 0.34)" : "none"}
+            stroke={isDark ? `rgba(${palette.glowRgb}, 0.34)` : "none"}
             strokeWidth={isDark ? "0.9" : "0"}
           />
         </svg>
@@ -302,7 +299,7 @@ export function BackgroundPatterns() {
           <use
             href="#katto-horn"
             fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"}
-            stroke={isDark ? "rgba(56, 189, 248, 0.34)" : "none"}
+            stroke={isDark ? `rgba(${palette.glowRgb}, 0.34)` : "none"}
             strokeWidth={isDark ? "0.9" : "0"}
           />
         </svg>

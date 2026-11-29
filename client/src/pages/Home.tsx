@@ -58,6 +58,9 @@ function SectionPlaceholder({ height = "min-h-[50vh]" }: { height?: string }) {
   return <div className={`w-full ${height}`} aria-hidden="true" />;
 }
 
+// Play the TFT welcome cluster once per full page load; skip when returning via in-app Back buttons
+let hasPlayedWelcome = false;
+
 export default function Home() {
   const { scrollYProgress } = useScroll();
   const [commandOpen, setCommandOpen] = useState(false);
@@ -65,7 +68,12 @@ export default function Home() {
   const [briefOpen, setBriefOpen] = useState(false);
   const [briefProject, setBriefProject] = useState<string | undefined>(undefined);
   const [mount3D, setMount3D] = useState(false);
-  const [showLoader, setShowLoader] = useState(true);
+  const [showLoader, setShowLoader] = useState(() => !hasPlayedWelcome);
+
+  const handleLoaderComplete = useCallback(() => {
+    hasPlayedWelcome = true;
+    setShowLoader(false);
+  }, []);
 
   const openProjectBrief = useCallback((projectTitle?: string) => {
     startTransition(() => {
@@ -144,8 +152,8 @@ export default function Home() {
 
   return (
     <div className="min-h-screen text-foreground selection:bg-primary/30 relative">
-      {/* Electric-Blue Supercar Digital Instrument Cluster Welcome / Loading Screen */}
-      {showLoader && <LoadingScreen onComplete={() => setShowLoader(false)} />}
+      {/* Electric-Blue TFT Telemetry Welcome / Loading Screen */}
+      {showLoader && <LoadingScreen onComplete={handleLoaderComplete} />}
 
       {/* Dynamic GPU-friendly SVG background patterns */}
       <BackgroundPatterns />
