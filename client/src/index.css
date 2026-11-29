@@ -59,10 +59,10 @@
   --color-brand-sky: hsl(var(--brand-sky));
   --color-brand-black: hsl(var(--brand-black));
 
-  --font-sans: 'Space Grotesk', 'Inter', sans-serif;
-  --font-display: 'Syne', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-crusader: 'Raider Crusader', 'Impact', sans-serif;
+  --font-sans: 'Inter', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-display: 'Syne', 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-marquee: marquee 25s linear infinite;
@@ -536,9 +536,14 @@
     position: relative;
   }
 
+  h1,
   h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
   p {
-    font-family: 'Inter', sans-serif !important;
+    font-family: var(--font-sans);
   }
 
   /* Accent-dominant atmospheric light mode backdrop */

@@ -338,7 +338,7 @@ export function SelectedWorks({ onRequestBrief }: { onRequestBrief?: (projectTit
                           </div>
                         )}
                       </div>
-                      <span className="hidden lg:inline text-muted-foreground/40 font-serif italic text-lg">
+                      <span className="hidden lg:inline text-muted-foreground/40 font-mono text-sm">
                         {romanNumerals[index]}
                       </span>
                       <div className="min-w-0">
