@@ -1,7 +1,17 @@
 import { createContext, startTransition, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 export type Theme = "dark" | "light" | "system";
-export type AccentColor = "blue" | "violet" | "emerald" | "rose" | "amber" | "cyan";
+export type AccentColor =
+  | "blue"
+  | "red"
+  | "mono"
+  | "violet"
+  | "emerald"
+  | "rose"
+  | "amber"
+  | "orange"
+  | "cyan"
+  | "lime";
 
 export interface AccentPalette {
   id: AccentColor;
@@ -30,6 +40,32 @@ export const ACCENT_THEMES: Record<AccentColor, AccentPalette> = {
     skyTop: "#2563eb",
     skyBottom: "#8cbfe8",
     glowRgb: "56, 189, 248",
+  },
+  red: {
+    id: "red",
+    label: "Deep Red",
+    swatch: "#b91c1c",
+    primary: "#dc2626",
+    deep: "#991b1b",
+    bright: "#f87171",
+    darkBg: "#1a0404",
+    midBg: "#2e0707",
+    skyTop: "#b91c1c",
+    skyBottom: "#fca5a5",
+    glowRgb: "248, 113, 113",
+  },
+  mono: {
+    id: "mono",
+    label: "Monochrome",
+    swatch: "#18181b",
+    primary: "#52525b",
+    deep: "#18181b",
+    bright: "#e4e4e7",
+    darkBg: "#050505",
+    midBg: "#111113",
+    skyTop: "#27272a",
+    skyBottom: "#d4d4d8",
+    glowRgb: "228, 228, 231",
   },
   violet: {
     id: "violet",
@@ -83,6 +119,19 @@ export const ACCENT_THEMES: Record<AccentColor, AccentPalette> = {
     skyBottom: "#fde68a",
     glowRgb: "251, 191, 36",
   },
+  orange: {
+    id: "orange",
+    label: "F1 Papaya",
+    swatch: "#ea580c",
+    primary: "#ea580c",
+    deep: "#c2410c",
+    bright: "#fb923c",
+    darkBg: "#1f0b03",
+    midBg: "#361305",
+    skyTop: "#ea580c",
+    skyBottom: "#fed7aa",
+    glowRgb: "251, 146, 60",
+  },
   cyan: {
     id: "cyan",
     label: "Ice Cyan",
@@ -95,6 +144,19 @@ export const ACCENT_THEMES: Record<AccentColor, AccentPalette> = {
     skyTop: "#0891b2",
     skyBottom: "#a5f3fc",
     glowRgb: "34, 211, 238",
+  },
+  lime: {
+    id: "lime",
+    label: "Acid Lime",
+    swatch: "#65a30d",
+    primary: "#65a30d",
+    deep: "#4d7c0f",
+    bright: "#a3e635",
+    darkBg: "#0d1a03",
+    midBg: "#182e06",
+    skyTop: "#65a30d",
+    skyBottom: "#d9f99d",
+    glowRgb: "163, 230, 53",
   },
 };
 

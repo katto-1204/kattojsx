@@ -213,9 +213,11 @@ export default function Home() {
         </Suspense>
 
         <Suspense fallback={<SectionPlaceholder height="min-h-[90vh]" />}>
-          <ParallaxLayer offset={46}>
-            <SelectedWorks onRequestBrief={(title) => openProjectBrief(title)} />
-          </ParallaxLayer>
+          <div className="cv-section">
+            <ParallaxLayer offset={46}>
+              <SelectedWorks onRequestBrief={(title) => openProjectBrief(title)} />
+            </ParallaxLayer>
+          </div>
         </Suspense>
 
         <Suspense fallback={<SectionPlaceholder height="min-h-[120vh]" />}>
@@ -223,15 +225,19 @@ export default function Home() {
         </Suspense>
 
         <Suspense fallback={<SectionPlaceholder height="min-h-[90vh]" />}>
-          <ParallaxLayer offset={48}>
-            <VisualPortfolio />
-          </ParallaxLayer>
+          <div className="cv-section">
+            <ParallaxLayer offset={48}>
+              <VisualPortfolio />
+            </ParallaxLayer>
+          </div>
         </Suspense>
 
         <Suspense fallback={<SectionPlaceholder height="min-h-[70vh]" />}>
-          <ParallaxLayer offset={42}>
-            <Certifications />
-          </ParallaxLayer>
+          <div className="cv-section">
+            <ParallaxLayer offset={42}>
+              <Certifications />
+            </ParallaxLayer>
+          </div>
         </Suspense>
 
         <Suspense fallback={<SectionPlaceholder height="min-h-[100vh]" />}>
@@ -239,23 +245,27 @@ export default function Home() {
         </Suspense>
 
         <Suspense fallback={<SectionPlaceholder height="min-h-[70vh]" />}>
-          <ParallaxLayer offset={44}>
-            <GithubAndNotes />
-          </ParallaxLayer>
+          <div className="cv-section">
+            <ParallaxLayer offset={44}>
+              <GithubAndNotes />
+            </ParallaxLayer>
+          </div>
         </Suspense>
 
         <Suspense fallback={<SectionPlaceholder height="min-h-[70vh]" />}>
-          <ParallaxLayer offset={38}>
-            <GatewaySection />
-          </ParallaxLayer>
+          <div className="cv-section">
+            <ParallaxLayer offset={38}>
+              <GatewaySection />
+            </ParallaxLayer>
+          </div>
         </Suspense>
       </main>
 
-      <div className="relative z-[10]">
-        <Suspense fallback={<SectionPlaceholder height="min-h-[40vh]" />}>
-          <Footer onOpenBrief={() => openProjectBrief()} />
-        </Suspense>
+        <div className="relative z-[10] cv-section">
+          <Suspense fallback={<SectionPlaceholder height="min-h-[40vh]" />}>
+            <Footer onOpenBrief={() => openProjectBrief()} />
+          </Suspense>
+        </div>
       </div>
-    </div>
-  );
+      );
 }

@@ -96,22 +96,20 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
             }`}
         >
           <div className="flex flex-col items-center text-center">
-            {/* Stylized CATHERINE ARNADO Logo: crisp flat white/black in Dark Mode, beveled original in Light Mode */}
-            <div
-              className={`relative w-full ${isDark
-                  ? "-mt-4 sm:-mt-8 mb-5 sm:mb-7 max-w-[340px] sm:max-w-[560px] lg:max-w-[680px] xl:max-w-[720px]"
-                  : "-my-8 sm:-my-14 lg:-my-20 max-w-[360px] sm:max-w-[600px] lg:max-w-[720px] xl:max-w-[760px]"
-                }`}
-            >
+            {/* Stylized 3D Beveled CATHERINE ARNADO Logo across both Dark & Light Mode */}
+            <div className="relative w-full -my-8 sm:-my-14 lg:-my-20 max-w-[360px] sm:max-w-[600px] lg:max-w-[720px] xl:max-w-[760px]">
               <img
                 id="hero-title-img"
-                src={isDark ? "/assets/catherinehero-new.png" : "/assets/catherinehero.webp"}
+                src="/assets/catherinehero.webp"
                 alt="CATHERINE ARNADO"
-                width={isDark ? 1024 : 1400}
-                height={isDark ? 768 : 1400}
+                width={1400}
+                height={1400}
                 fetchPriority="high"
                 decoding="async"
-                className="w-full h-auto drop-shadow-[0_12px_38px_rgba(37,99,235,0.34)] hover:scale-[1.03] transition-transform duration-500"
+                style={{
+                  filter: `drop-shadow(0 12px 38px rgba(${palette.glowRgb}, 0.36))`,
+                }}
+                className="w-full h-auto hover:scale-[1.03] transition-transform duration-500"
               />
             </div>
 

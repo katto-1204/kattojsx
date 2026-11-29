@@ -3,6 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Float } from "@react-three/drei";
 import type { MotionValue } from "framer-motion";
 import * as THREE from "three";
+import { useTheme, type AccentPalette } from "@/components/theme-provider";
 
 const TARGET_SCALE_VEC = new THREE.Vector3();
 
@@ -62,7 +63,7 @@ function drawRoundedRectPath(
     ctx.closePath();
 }
 
-function createFrontFaceTexture(): THREE.CanvasTexture {
+function createFrontFaceTexture(palette: AccentPalette): THREE.CanvasTexture {
     const W = 2048;
     const H = 512;
     const canvas = document.createElement("canvas");
@@ -75,61 +76,61 @@ function createFrontFaceTexture(): THREE.CanvasTexture {
     drawRoundedRectPath(ctx, 0, 0, W, H, H / 2);
     ctx.clip();
 
-    // 1. Deep sapphire-obsidian metallic base gradient
+    // 1. Deep tinted obsidian metallic base gradient
     const bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, "#040a1a");
-    bg.addColorStop(0.48, "#0a1938");
-    bg.addColorStop(1, "#030816");
+    bg.addColorStop(0, "#040509");
+    bg.addColorStop(0.48, palette.midBg);
+    bg.addColorStop(1, palette.darkBg);
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // 2. Soft electric-blue ambient glow behind left emblem
+    // 2. Soft accent ambient glow behind left emblem
     const glow = ctx.createRadialGradient(340, H / 2, 20, 340, H / 2, 420);
-    glow.addColorStop(0, "rgba(56, 189, 248, 0.36)");
-    glow.addColorStop(0.55, "rgba(37, 99, 235, 0.14)");
-    glow.addColorStop(1, "rgba(37, 99, 235, 0)");
+    glow.addColorStop(0, `rgba(${palette.glowRgb}, 0.36)`);
+    glow.addColorStop(0.55, `rgba(${palette.glowRgb}, 0.14)`);
+    glow.addColorStop(1, `rgba(${palette.glowRgb}, 0)`);
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, W, H);
 
     // 3. Subtle diagonal glass specular reflection
     const sheen = ctx.createLinearGradient(0, 0, W * 0.65, H);
     sheen.addColorStop(0, "rgba(255, 255, 255, 0.09)");
-    sheen.addColorStop(0.35, "rgba(147, 197, 253, 0.03)");
+    sheen.addColorStop(0.35, `rgba(${palette.glowRgb}, 0.04)`);
     sheen.addColorStop(0.5, "rgba(255, 255, 255, 0)");
     ctx.fillStyle = sheen;
     ctx.fillRect(0, 0, W, H);
 
     // 4. Subtle top edge specular highlight line
     const topSpec = ctx.createLinearGradient(260, 0, W - 260, 0);
-    topSpec.addColorStop(0, "rgba(56, 189, 248, 0)");
-    topSpec.addColorStop(0.5, "rgba(186, 230, 253, 0.55)");
-    topSpec.addColorStop(1, "rgba(56, 189, 248, 0)");
+    topSpec.addColorStop(0, `rgba(${palette.glowRgb}, 0)`);
+    topSpec.addColorStop(0.5, `rgba(${palette.glowRgb}, 0.6)`);
+    topSpec.addColorStop(1, `rgba(${palette.glowRgb}, 0)`);
     ctx.fillStyle = topSpec;
     ctx.fillRect(260, 14, W - 520, 4);
 
-    // 5. Brand-New Geometric Blue-Chrome K Monogram Badge (replaces orange circle!)
+    // 5. Geometric Accent-Chrome K Monogram Badge
     const cx = 290;
     const cy = H / 2;
     const r = 152;
 
-    // Outer luminous cyan ring
+    // Outer luminous accent ring
     ctx.beginPath();
     ctx.arc(cx, cy, r + 10, 0, Math.PI * 2);
     const ringGrad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-    ringGrad.addColorStop(0, "#7dd3fc");
-    ringGrad.addColorStop(0.5, "#3b82f6");
-    ringGrad.addColorStop(1, "#38bdf8");
+    ringGrad.addColorStop(0, "#ffffff");
+    ringGrad.addColorStop(0.5, palette.primary);
+    ringGrad.addColorStop(1, palette.bright);
     ctx.strokeStyle = ringGrad;
     ctx.lineWidth = 8;
     ctx.stroke();
 
-    // Inner glossy electric-blue badge fill
+    // Inner glossy accent badge fill
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     const badgeGrad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-    badgeGrad.addColorStop(0, "#38bdf8");
-    badgeGrad.addColorStop(0.45, "#2563eb");
-    badgeGrad.addColorStop(1, "#1e3a8a");
+    badgeGrad.addColorStop(0, palette.bright);
+    badgeGrad.addColorStop(0.45, palette.primary);
+    badgeGrad.addColorStop(1, palette.deep);
     ctx.fillStyle = badgeGrad;
     ctx.fill();
 
@@ -150,8 +151,8 @@ function createFrontFaceTexture(): THREE.CanvasTexture {
     ctx.translate(cx, cy);
     const kGrad = ctx.createLinearGradient(0, -90, 0, 90);
     kGrad.addColorStop(0, "#ffffff");
-    kGrad.addColorStop(0.6, "#e0f2fe");
-    kGrad.addColorStop(1, "#bae6fd");
+    kGrad.addColorStop(0.6, "#f8fafc");
+    kGrad.addColorStop(1, "#e2e8f0");
     ctx.fillStyle = kGrad;
     ctx.shadowColor = "rgba(2, 6, 23, 0.45)";
     ctx.shadowBlur = 14;
@@ -187,9 +188,9 @@ function createFrontFaceTexture(): THREE.CanvasTexture {
 
     // 6. Clean Vertical Divider
     const divGrad = ctx.createLinearGradient(0, 120, 0, H - 120);
-    divGrad.addColorStop(0, "rgba(56, 189, 248, 0)");
-    divGrad.addColorStop(0.5, "rgba(125, 211, 252, 0.55)");
-    divGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+    divGrad.addColorStop(0, `rgba(${palette.glowRgb}, 0)`);
+    divGrad.addColorStop(0.5, `rgba(${palette.glowRgb}, 0.55)`);
+    divGrad.addColorStop(1, `rgba(${palette.glowRgb}, 0)`);
     ctx.fillStyle = divGrad;
     ctx.fillRect(520, 110, 4, H - 220);
 
@@ -199,7 +200,7 @@ function createFrontFaceTexture(): THREE.CanvasTexture {
 
     // Subtle eyebrow
     ctx.font = '700 34px "Space Grotesk", "Inter", system-ui, sans-serif';
-    ctx.fillStyle = "rgba(125, 211, 252, 0.85)";
+    ctx.fillStyle = palette.bright;
     ctx.fillText("CREATIVE FULL-STACK", 590, 162);
 
     // Bold metallic-white KATTO wordmark
@@ -209,7 +210,7 @@ function createFrontFaceTexture(): THREE.CanvasTexture {
     textGrad.addColorStop(0.65, "#f1f5f9");
     textGrad.addColorStop(1, "#cbd5e1");
     ctx.fillStyle = textGrad;
-    ctx.shadowColor = "rgba(56, 189, 248, 0.25)";
+    ctx.shadowColor = `rgba(${palette.glowRgb}, 0.28)`;
     ctx.shadowBlur = 18;
     ctx.fillText("KATTO", 582, 314);
     ctx.shadowBlur = 0;
@@ -221,15 +222,15 @@ function createFrontFaceTexture(): THREE.CanvasTexture {
     const tagW = 290;
     const tagH = 112;
 
-    // Electric-blue glowing .JSX capsule tag
+    // Accent glowing .JSX capsule tag
     drawRoundedRectPath(ctx, tagX, tagY, tagW, tagH, tagH / 2);
     const pillGrad = ctx.createLinearGradient(tagX, tagY, tagX + tagW, tagY + tagH);
-    pillGrad.addColorStop(0, "#2563eb");
-    pillGrad.addColorStop(1, "#0ea5e9");
+    pillGrad.addColorStop(0, palette.deep);
+    pillGrad.addColorStop(1, palette.primary);
     ctx.fillStyle = pillGrad;
     ctx.fill();
 
-    ctx.strokeStyle = "rgba(186, 230, 253, 0.65)";
+    ctx.strokeStyle = `rgba(${palette.glowRgb}, 0.7)`;
     ctx.lineWidth = 4;
     ctx.stroke();
 
@@ -247,7 +248,7 @@ function createFrontFaceTexture(): THREE.CanvasTexture {
     return tex;
 }
 
-function createBackFaceTexture(): THREE.CanvasTexture {
+function createBackFaceTexture(palette: AccentPalette): THREE.CanvasTexture {
     const W = 2048;
     const H = 512;
     const canvas = document.createElement("canvas");
@@ -260,15 +261,15 @@ function createBackFaceTexture(): THREE.CanvasTexture {
     ctx.clip();
 
     const bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, "#040a1a");
-    bg.addColorStop(0.5, "#0b1e42");
-    bg.addColorStop(1, "#040a1a");
+    bg.addColorStop(0, "#040509");
+    bg.addColorStop(0.5, palette.midBg);
+    bg.addColorStop(1, palette.darkBg);
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
     const glow = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, 540);
-    glow.addColorStop(0, "rgba(56, 189, 248, 0.30)");
-    glow.addColorStop(1, "rgba(37, 99, 235, 0)");
+    glow.addColorStop(0, `rgba(${palette.glowRgb}, 0.30)`);
+    glow.addColorStop(1, `rgba(${palette.glowRgb}, 0)`);
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, W, H);
 
@@ -276,12 +277,12 @@ function createBackFaceTexture(): THREE.CanvasTexture {
     ctx.textBaseline = "middle";
 
     ctx.font = '700 38px "Space Grotesk", "Inter", system-ui, sans-serif';
-    ctx.fillStyle = "#7dd3fc";
+    ctx.fillStyle = palette.bright;
     ctx.fillText("AVAILABLE FOR PROJECTS", W / 2, 165);
 
     ctx.font = '900 164px "Syne", "Space Grotesk", system-ui, sans-serif';
     ctx.fillStyle = "#ffffff";
-    ctx.shadowColor = "rgba(56, 189, 248, 0.35)";
+    ctx.shadowColor = `rgba(${palette.glowRgb}, 0.35)`;
     ctx.shadowBlur = 22;
     ctx.fillText("HIRE ME →", W / 2, 315);
 
@@ -311,6 +312,7 @@ export function Logo3D({
     const audioCtxRef = useRef<AudioContext | null>(null);
     const [hovered, setHover] = useState(false);
     const { viewport } = useThree();
+    const { palette } = useTheme();
 
     const W = 5.2;
     const H = 1.3;
@@ -340,18 +342,23 @@ export function Logo3D({
 
     const { frontTex, backTex } = useMemo(() => {
         return {
-            frontTex: createFrontFaceTexture(),
-            backTex: createBackFaceTexture(),
+            frontTex: createFrontFaceTexture(palette),
+            backTex: createBackFaceTexture(palette),
         };
-    }, []);
+    }, [palette]);
 
     useEffect(() => {
         return () => {
             frontTex.dispose();
             backTex.dispose();
+        };
+    }, [frontTex, backTex]);
+
+    useEffect(() => {
+        return () => {
             frontFaceGeo.dispose();
         };
-    }, [frontTex, backTex, frontFaceGeo]);
+    }, [frontFaceGeo]);
 
     // Measure #hero-logo-slot inside the sticky Hero viewport
     useEffect(() => {
@@ -546,7 +553,7 @@ export function Logo3D({
                             }]}
                         />
                         <meshStandardMaterial
-                            color="#050b1c"
+                            color={palette.darkBg}
                             metalness={0.85}
                             roughness={0.14}
                             envMapIntensity={1.6}
@@ -583,8 +590,8 @@ export function Logo3D({
                             }]}
                         />
                         <meshStandardMaterial
-                            color="#38bdf8"
-                            emissive="#2563eb"
+                            color={palette.bright}
+                            emissive={palette.primary}
                             emissiveIntensity={hovered ? 2.1 : 1.15}
                             metalness={0.4}
                             roughness={0.2}

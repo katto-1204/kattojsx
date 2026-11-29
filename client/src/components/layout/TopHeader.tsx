@@ -92,12 +92,12 @@ export function TopHeader({
             <div
               role="menu"
               aria-label="Theme accent colors"
-              className="absolute right-0 mt-2.5 w-48 rounded-2xl border border-border/70 dark:border-white/15 bg-white/95 dark:bg-[#070b14]/95 backdrop-blur-xl p-2 shadow-2xl z-50"
+              className="absolute right-0 mt-2.5 w-72 rounded-2xl border border-border/70 dark:border-white/15 bg-white/95 dark:bg-[#070b14]/95 backdrop-blur-xl p-2.5 shadow-2xl z-50"
             >
-              <div className="px-2.5 py-1.5 text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-muted-foreground">
-                Theme Color
+              <div className="px-2 py-1 text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                Theme Color ({ACCENT_LIST.length})
               </div>
-              <div className="grid grid-cols-1 gap-1">
+              <div className="grid grid-cols-2 gap-1 mt-1">
                 {ACCENT_LIST.map((item) => {
                   const active = item.id === accent;
                   return (
@@ -111,22 +111,22 @@ export function TopHeader({
                         setAccent(item.id);
                         setPaletteOpen(false);
                       }}
-                      className={`flex items-center justify-between gap-2 w-full rounded-xl px-2.5 py-1.5 text-left text-xs font-medium transition-colors cursor-pointer ${
+                      className={`flex items-center justify-between gap-1.5 w-full rounded-xl px-2 py-1.5 text-left text-[11px] font-medium transition-colors cursor-pointer ${
                         active
-                          ? "bg-blue-600/15 dark:bg-white/10 text-foreground font-bold"
+                          ? "bg-blue-600/15 dark:bg-white/12 text-foreground font-bold"
                           : "text-muted-foreground hover:bg-black/5 dark:hover:bg-white/5 hover:text-foreground"
                       }`}
                     >
-                      <span className="flex items-center gap-2.5">
+                      <span className="flex items-center gap-2 min-w-0">
                         <span
-                          className="w-3.5 h-3.5 rounded-full shadow-sm ring-1 ring-white/30"
+                          className="w-3.5 h-3.5 rounded-full shadow-sm ring-1 ring-white/40 shrink-0"
                           style={{
                             background: `linear-gradient(135deg, ${item.deep}, ${item.bright})`,
                           }}
                         />
-                        <span>{item.label}</span>
+                        <span className="truncate">{item.label}</span>
                       </span>
-                      {active && <Check className="w-3.5 h-3.5 text-blue-500 shrink-0" />}
+                      {active && <Check className="w-3 h-3 text-blue-500 shrink-0" />}
                     </button>
                   );
                 })}

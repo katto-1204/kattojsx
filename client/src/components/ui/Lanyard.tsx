@@ -1,6 +1,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { MotionValue } from "framer-motion";
 import * as THREE from "three";
+import { ACCENT_THEMES, useTheme, type AccentPalette } from "@/components/theme-provider";
 
 import "./Lanyard.css";
 
@@ -351,7 +352,11 @@ const paintCleanFace = (
 };
 
 /** High-fashion F1 Paddock / Studio VIP Pass overlay — smoothly revealed ONLY when hovering the lanyard card */
-const paintCardDesignOverlay = (canvas: HTMLCanvasElement, side: "front" | "back") => {
+const paintCardDesignOverlay = (
+  canvas: HTMLCanvasElement,
+  side: "front" | "back",
+  palette: AccentPalette = ACCENT_THEMES.blue
+) => {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const W = canvas.width;
@@ -429,12 +434,12 @@ const paintCardDesignOverlay = (canvas: HTMLCanvasElement, side: "front" | "back
     ctx.fillStyle = bottomScrim;
     ctx.fillRect(0, H * 0.5, W, H * 0.5);
 
-    // 2. Subtle hairline outer frame + electric-blue precision L-corner viewfinder brackets
+    // 2. Subtle hairline outer frame + accent precision L-corner viewfinder brackets
     tracePill(32, 32, W - 64, H - 64, 42);
     ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
     ctx.lineWidth = 2;
     ctx.stroke();
-    drawCornerBrackets(46, 48, "#38bdf8", 5);
+    drawCornerBrackets(46, 48, palette.bright, 5);
 
     // 3. Top-Left Frosted Brand Pill (clear of lanyard slot)
     tracePill(64, 58, 224, 48, 24);
@@ -444,10 +449,10 @@ const paintCardDesignOverlay = (canvas: HTMLCanvasElement, side: "front" | "back
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // Glowing electric-blue status dot
+    // Glowing accent status dot
     ctx.beginPath();
     ctx.arc(90, 82, 7.5, 0, Math.PI * 2);
-    ctx.fillStyle = "#38bdf8";
+    ctx.fillStyle = palette.bright;
     ctx.fill();
 
     ctx.textAlign = "left";
@@ -459,11 +464,11 @@ const paintCardDesignOverlay = (canvas: HTMLCanvasElement, side: "front" | "back
     // 4. Top-Right VIP Pass Pill
     tracePill(W - 266, 58, 202, 48, 24);
     const pillGrad = ctx.createLinearGradient(W - 266, 58, W - 64, 106);
-    pillGrad.addColorStop(0, "rgba(37, 99, 235, 0.88)");
-    pillGrad.addColorStop(1, "rgba(14, 165, 233, 0.88)");
+    pillGrad.addColorStop(0, palette.deep);
+    pillGrad.addColorStop(1, palette.primary);
     ctx.fillStyle = pillGrad;
     ctx.fill();
-    ctx.strokeStyle = "rgba(186, 230, 253, 0.65)";
+    ctx.strokeStyle = `rgba(${palette.glowRgb}, 0.7)`;
     ctx.lineWidth = 2;
     ctx.stroke();
 
@@ -493,18 +498,18 @@ const paintCardDesignOverlay = (canvas: HTMLCanvasElement, side: "front" | "back
     ctx.restore();
 
     // 6. Bottom Editorial Identity Plate
-    // Divider line with electric-blue accent bar
+    // Divider line with accent bar
     const divY = H - 356;
     ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
     ctx.fillRect(66, divY, W - 132, 2);
-    ctx.fillStyle = "#38bdf8";
+    ctx.fillStyle = palette.bright;
     ctx.fillRect(66, divY - 2, 128, 6);
 
     // Role Eyebrow
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
     ctx.font = '700 22px "JetBrains Mono", monospace';
-    ctx.fillStyle = "#38bdf8";
+    ctx.fillStyle = palette.bright;
     ctx.fillText("FULL-STACK ENGINEER  ×  VISUAL DESIGNER", 66, H - 314);
 
     // Giant Stacked Name Lockup
@@ -513,9 +518,9 @@ const paintCardDesignOverlay = (canvas: HTMLCanvasElement, side: "front" | "back
     ctx.fillText("CATHERINE", 62, H - 224);
 
     const nameGrad = ctx.createLinearGradient(62, H - 210, 560, H - 120);
-    nameGrad.addColorStop(0, "#93c5fd");
-    nameGrad.addColorStop(0.5, "#38bdf8");
-    nameGrad.addColorStop(1, "#2563eb");
+    nameGrad.addColorStop(0, "#ffffff");
+    nameGrad.addColorStop(0.45, palette.bright);
+    nameGrad.addColorStop(1, palette.primary);
     ctx.fillStyle = nameGrad;
     ctx.fillText("ARNADO", 62, H - 140);
 
@@ -529,7 +534,7 @@ const paintCardDesignOverlay = (canvas: HTMLCanvasElement, side: "front" | "back
       tracePill(chipX, H - 108, tw, 40, 20);
       ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
       ctx.fill();
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+      ctx.strokeStyle = `rgba(${palette.glowRgb}, 0.5)`;
       ctx.lineWidth = 2;
       ctx.stroke();
       ctx.textAlign = "center";
@@ -551,7 +556,7 @@ const paintCardDesignOverlay = (canvas: HTMLCanvasElement, side: "front" | "back
     ctx.fillRect(0, 0, W, H);
 
     // Subtle precision dot matrix background
-    ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
+    ctx.fillStyle = `rgba(${palette.glowRgb}, 0.14)`;
     for (let gx = 80; gx < W - 60; gx += 44) {
       for (let gy = 140; gy < H - 180; gy += 44) {
         ctx.fillRect(gx, gy, 3, 3);
@@ -562,18 +567,18 @@ const paintCardDesignOverlay = (canvas: HTMLCanvasElement, side: "front" | "back
     ctx.strokeStyle = "rgba(255, 255, 255, 0.2)";
     ctx.lineWidth = 2;
     ctx.stroke();
-    drawCornerBrackets(46, 48, "#38bdf8", 5);
+    drawCornerBrackets(46, 48, palette.bright, 5);
 
     // Top-right ACTIVE badge
     tracePill(W - 246, 58, 182, 46, 23);
-    ctx.fillStyle = "rgba(37, 99, 235, 0.22)";
+    ctx.fillStyle = `rgba(${palette.glowRgb}, 0.18)`;
     ctx.fill();
-    ctx.strokeStyle = "rgba(56, 189, 248, 0.65)";
+    ctx.strokeStyle = `rgba(${palette.glowRgb}, 0.65)`;
     ctx.lineWidth = 2;
     ctx.stroke();
     ctx.beginPath();
     ctx.arc(W - 220, 81, 6.5, 0, Math.PI * 2);
-    ctx.fillStyle = "#38bdf8";
+    ctx.fillStyle = palette.bright;
     ctx.fill();
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
@@ -581,20 +586,20 @@ const paintCardDesignOverlay = (canvas: HTMLCanvasElement, side: "front" | "back
     ctx.fillStyle = "#ffffff";
     ctx.fillText("ACTIVE · 26", W - 202, 82);
 
-    // Center Blue-Chrome K Monogram Circle
+    // Center Accent-Chrome K Monogram Circle
     const cx = W / 2;
     const cy = H * 0.34;
     const r = 112;
     ctx.beginPath();
     ctx.arc(cx, cy, r + 10, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(56, 189, 248, 0.65)";
+    ctx.strokeStyle = `rgba(${palette.glowRgb}, 0.65)`;
     ctx.lineWidth = 4;
     ctx.stroke();
 
     const emblemGrad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-    emblemGrad.addColorStop(0, "#38bdf8");
-    emblemGrad.addColorStop(0.5, "#2563eb");
-    emblemGrad.addColorStop(1, "#1e3a8a");
+    emblemGrad.addColorStop(0, palette.bright);
+    emblemGrad.addColorStop(0.5, palette.primary);
+    emblemGrad.addColorStop(1, palette.deep);
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.fillStyle = emblemGrad;
@@ -629,7 +634,7 @@ const paintCardDesignOverlay = (canvas: HTMLCanvasElement, side: "front" | "back
     ctx.fillText("KATTO.JSX", W / 2, H * 0.50);
 
     ctx.font = '700 22px "JetBrains Mono", monospace';
-    ctx.fillStyle = "#38bdf8";
+    ctx.fillStyle = palette.bright;
     ctx.fillText("ENGINEERING  ×  VISUAL DESIGN", W / 2, H * 0.555);
 
     // 2x2 Telemetry Spec Grid
@@ -655,7 +660,7 @@ const paintCardDesignOverlay = (canvas: HTMLCanvasElement, side: "front" | "back
     ctx.textAlign = "left";
     specs.forEach((s) => {
       ctx.font = '700 17px "JetBrains Mono", monospace';
-      ctx.fillStyle = "#38bdf8";
+      ctx.fillStyle = palette.bright;
       ctx.fillText(s.k, s.x, s.y);
       ctx.font = '800 24px "Space Grotesk", sans-serif';
       ctx.fillStyle = "#ffffff";
@@ -1168,6 +1173,10 @@ const Lanyard = ({
   className = "",
   style,
 }: LanyardProps) => {
+  const { palette } = useTheme();
+  const paletteRef = useRef<AccentPalette>(palette);
+  paletteRef.current = palette;
+
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<MotionValue<number> | undefined>(scrollProgress);
   scrollRef.current = scrollProgress;
@@ -1384,8 +1393,8 @@ const Lanyard = ({
       }
       paintCleanFace(frontCanvas, images.front, color, s.imageFit);
       paintCleanFace(backCanvas, images.back || images.front, color, s.imageFit);
-      paintCardDesignOverlay(frontDesignCanvas, "front");
-      paintCardDesignOverlay(backDesignCanvas, "back");
+      paintCardDesignOverlay(frontDesignCanvas, "front", paletteRef.current);
+      paintCardDesignOverlay(backDesignCanvas, "back", paletteRef.current);
       frontTexture.needsUpdate = true;
       backTexture.needsUpdate = true;
       frontDesignTexture.needsUpdate = true;
@@ -1473,7 +1482,7 @@ const Lanyard = ({
           repaintStrap();
         });
       }
-      const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}`;
+      const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}|${paletteRef.current.id}`;
       if (faceKey !== applied.faceKey) paintFaces();
       if (s.strapColor !== applied.strapColor) repaintStrap();
 
@@ -1914,7 +1923,7 @@ const Lanyard = ({
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.setSize(view.width, view.height, false);
       updateCachedRect();
       apply();
