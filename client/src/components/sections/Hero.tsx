@@ -92,18 +92,16 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
             scale: revealScale,
             y: revealY,
           }}
-          className={`container max-w-6xl mx-auto px-5 sm:px-8 relative z-10 ${
-            heroInteractive ? "pointer-events-auto" : "pointer-events-none"
-          }`}
+          className={`container max-w-6xl mx-auto px-5 sm:px-8 relative z-10 ${heroInteractive ? "pointer-events-auto" : "pointer-events-none"
+            }`}
         >
           <div className="flex flex-col items-center text-center">
             {/* Stylized CATHERINE ARNADO Logo: crisp flat white/black in Dark Mode, beveled original in Light Mode */}
             <div
-              className={`relative w-full ${
-                isDark
+              className={`relative w-full ${isDark
                   ? "-mt-4 sm:-mt-8 mb-5 sm:mb-7 max-w-[340px] sm:max-w-[560px] lg:max-w-[680px] xl:max-w-[720px]"
                   : "-my-8 sm:-my-14 lg:-my-20 max-w-[360px] sm:max-w-[600px] lg:max-w-[720px] xl:max-w-[760px]"
-              }`}
+                }`}
             >
               <img
                 id="hero-title-img"

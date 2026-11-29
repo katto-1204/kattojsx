@@ -449,11 +449,13 @@
   }
 
   .glass-card {
-    @apply bg-white/82 dark:bg-[#080808]/90 backdrop-blur-md border border-blue-400/55 dark:border-white/12 shadow-[0_10px_30px_rgba(29, 78, 216, 0.14)] dark:shadow-xl;
+    @apply bg-white/82 dark:bg-[#080808]/90 backdrop-blur-md border border-blue-400/55 dark:border-white/12 dark:shadow-xl;
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--color-blue-700) 14%, transparent);
   }
 
   .glass-strong {
-    @apply bg-white/90 dark:bg-black/92 backdrop-blur-md border border-blue-400/60 dark:border-white/15 shadow-[0_12px_32px_rgba(29, 78, 216, 0.16)] dark:shadow-xl;
+    @apply bg-white/90 dark:bg-black/92 backdrop-blur-md border border-blue-400/60 dark:border-white/15 dark:shadow-xl;
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--color-blue-700) 16%, transparent);
   }
 
   .gradient-text {
