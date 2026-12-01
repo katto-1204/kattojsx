@@ -1,10 +1,15 @@
 <div align="center">
 
-<a href="https://github.com/katto-1204/kattojsx">
-  <img src="docs/readme-hero.svg" alt="KATTO.JSX — Catherine Arnado Portfolio Banner" width="100%" />
-</a>
+<br />
+
+<img src="client/public/assets/catherinehero.webp" alt="Catherine Arnado — katto.jsx 3D" width="560" />
 
 <br />
+
+<a href="https://github.com/katto-1204/kattojsx">
+  <img src="docs/readme-hero.svg" alt="KATTO.JSX — Pure-Black Dynamic Notch & Electric-Blue Portfolio Banner" width="100%" />
+</a>
+
 <br />
 
 <a href="https://cal.com/catherine-arnado-qjp0c2">
@@ -60,52 +65,6 @@
   </tr>
 </table>
 </div>
-
----
-
-## Inside the Engine
-
-```mermaid
-flowchart LR
-  subgraph UI["Hardware-Inspired Interface"]
-    A["Pure-Black Dynamic Notch<br/>(Tour · SFX · Anim · 10 Themes · Menu)"]
-    B["MotoGP / TFT Welcome Dash<br/>(Direct-DOM 60/120fps Sweep)"]
-    C["Liquid Glass Bottom Dock<br/>(RAF Scrollspy)"]
-  end
-
-  subgraph AUDIO["Zero-Asset Studio Web Audio Bus"]
-    D["Procedural V10 Rev +<br/>Ceramic Thocks + Rhodes Chimes"]
-    E["Stereo Room Reverb<br/>(ConvolverNode + Soft Limiter)"]
-    D --> E
-  end
-
-  subgraph 3D["Lazy-Loaded 3D & Collector Vault"]
-    F["Hero 3D Brand Pill<br/>+ Physics VIP Lanyard"]
-    G["Hot Wheels 1:64 Hall of Fame<br/>(3D Blister Pack + 12 Castings)"]
-  end
-
-  A -->|"Theme Tokens & Toggles"| UI
-  A -->|"SFX ON / OFF"| AUDIO
-  B -->|"Synced Ignition Rev"| D
-  A -->|"Theme Paint Spray"| 3D
-```
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>01 · Pure-Black Dynamic Notch</strong><br />
-      Flush top-center bezel with seamless concave SVG shoulder ears, live 3-bar equalizer, SVG radial status arcs, and smooth width + CSS grid-row expansion.<br /><br />
-      <strong>02 · Studio Web Audio Synthesizer (0 KB Assets)</strong><br />
-      Custom procedural audio engine with generated stereo room reverb, ceramic keycap clicks, crystal harp palette chimes, and a tube-saturated <strong>V10 race-car rev</strong> on load &amp; wheel spin.
-    </td>
-    <td width="50%" valign="top">
-      <strong>03 · Hot Wheels 1:64 3D Hall of Fame</strong><br />
-      Lives in <code>/beyondcode</code> with a 360° rotatable Three.js die-cut <strong>Blister Pack</strong> (unbox, rev wheels, spray active theme) + 12 segmented castings (<code>RLC</code>, <code>STH</code>, <code>TH</code>, <code>Mainline</code>).<br /><br />
-      <strong>04 · Zero-Jank Performance &amp; A11y</strong><br />
-      One-click <code>ANIM ON/OFF</code> mode kills Framer Motion, CSS animations, Lenis, and background loops simultaneously. Main entry stays at <code>~66 kB</code> gzip with 1-year immutable Vercel headers.
-    </td>
-  </tr>
-</table>
 
 ---
 
