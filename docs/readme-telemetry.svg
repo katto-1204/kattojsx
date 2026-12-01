@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 132" width="1200" height="132" role="img" aria-label="10 Live Theme Palettes and Performance Telemetry">
+  <defs>
+    <linearGradient id="barBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#03050b" />
+      <stop offset="50%" stop-color="#070c18" />
+      <stop offset="100%" stop-color="#03050b" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="132" rx="18" fill="url(#barBg)" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.2" />
+
+  <!-- Top Row: 10 Theme Palettes -->
+  <text x="34" y="34" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="2.4">10 LIVE VISITOR THEME PALETTES</text>
+  <text x="1166" y="34" text-anchor="end" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="2">SYNCED ACROSS CSS · SVG · 3D · NOTCH</text>
+
+  <g transform="translate(34, 48)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">
+    <!-- 1 Electric Blue -->
+    <rect x="0" y="0" width="106" height="24" rx="12" fill="#1d4ed8" fill-opacity="0.22" stroke="#38bdf8" stroke-opacity="0.7" />
+    <circle cx="14" cy="12" r="5" fill="#2563eb" />
+    <text x="26" y="15.5" fill="#e0f2fe">BLUE</text>
+    <!-- 2 Deep Red -->
+    <rect x="114" y="0" width="106" height="24" rx="12" fill="#dc2626" fill-opacity="0.18" stroke="#f87171" stroke-opacity="0.5" />
+    <circle cx="128" cy="12" r="5" fill="#ef4444" />
+    <text x="140" y="15.5" fill="#fee2e2">RED</text>
+    <!-- 3 Monochrome -->
+    <rect x="228" y="0" width="106" height="24" rx="12" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.35" />
+    <circle cx="242" cy="12" r="5" fill="#e4e4e7" />
+    <text x="254" y="15.5" fill="#f4f4f5">MONO</text>
+    <!-- 4 Violet -->
+    <rect x="342" y="0" width="106" height="24" rx="12" fill="#7c3aed" fill-opacity="0.2" stroke="#a78bfa" stroke-opacity="0.55" />
+    <circle cx="356" cy="12" r="5" fill="#8b5cf6" />
+    <text x="368" y="15.5" fill="#ede9fe">VIOLET</text>
+    <!-- 5 Emerald -->
+    <rect x="456" y="0" width="106" height="24" rx="12" fill="#059669" fill-opacity="0.2" stroke="#34d399" stroke-opacity="0.55" />
+    <circle cx="470" cy="12" r="5" fill="#10b981" />
+    <text x="482" y="15.5" fill="#d1fae5">EMERALD</text>
+    <!-- 6 Rose -->
+    <rect x="570" y="0" width="106" height="24" rx="12" fill="#e11d48" fill-opacity="0.2" stroke="#fb7185" stroke-opacity="0.55" />
+    <circle cx="584" cy="12" r="5" fill="#f43f5e" />
+    <text x="596" y="15.5" fill="#ffe4e6">ROSE</text>
+    <!-- 7 Amber -->
+    <rect x="684" y="0" width="106" height="24" rx="12" fill="#d97706" fill-opacity="0.2" stroke="#fbbf24" stroke-opacity="0.55" />
+    <circle cx="698" cy="12" r="5" fill="#f59e0b" />
+    <text x="710" y="15.5" fill="#fef3c7">AMBER</text>
+    <!-- 8 Papaya -->
+    <rect x="798" y="0" width="106" height="24" rx="12" fill="#ea580c" fill-opacity="0.2" stroke="#fb923c" stroke-opacity="0.55" />
+    <circle cx="812" cy="12" r="5" fill="#f97316" />
+    <text x="824" y="15.5" fill="#ffedd5">PAPAYA</text>
+    <!-- 9 Cyan -->
+    <rect x="912" y="0" width="106" height="24" rx="12" fill="#0891b2" fill-opacity="0.2" stroke="#22d3ee" stroke-opacity="0.55" />
+    <circle cx="926" cy="12" r="5" fill="#06b6d4" />
+    <text x="938" y="15.5" fill="#cffafe">CYAN</text>
+    <!-- 10 Lime -->
+    <rect x="1026" y="0" width="106" height="24" rx="12" fill="#65a30d" fill-opacity="0.2" stroke="#a3e635" stroke-opacity="0.55" />
+    <circle cx="1040" cy="12" r="5" fill="#84cc16" />
+    <text x="1052" y="15.5" fill="#ecfccb">LIME</text>
+  </g>
+
+  <!-- Bottom Metrics Strip -->
+  <line x1="34" y1="90" x2="1166" y2="90" stroke="#ffffff" stroke-opacity="0.08" />
+  <g transform="translate(34, 114)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.4">
+    <text x="0" y="0" fill="#ffffff">97.2% <tspan fill="#64748b">ASSET REDUCTION</tspan></text>
+    <text x="245" y="0" fill="#38bdf8">0 KB <tspan fill="#64748b">AUDIO DOWNLOADS</tspan></text>
+    <text x="485" y="0" fill="#ffffff">66.3 KB <tspan fill="#64748b">GZIP ENTRY</tspan></text>
+    <text x="705" y="0" fill="#38bdf8">12 PCS <tspan fill="#64748b">HOT WHEELS 3D</tspan></text>
+    <text x="945" y="0" fill="#ffffff">PURE STATIC <tspan fill="#64748b">VERCEL EDGE</tspan></text>
+  </g>
+</svg>
