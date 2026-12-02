@@ -1,0 +1,421 @@
+/* ===========================================================================
+   Boarding Pass (BoardingPass.tsx, boarding-pass-tear.tsx).
+
+   The pass is white paper on either field; only the caption under it follows
+   the theme. The flight's canvas is fixed to the viewport and appended to
+   <body>, so the plane can fly out over the whole page.
+=========================================================================== */
+
+.pbp {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --pbp-hint: #8a8a8a;
+  --pbp-done: #bdbdbd;
+  --pbp-button: #f4f4f4;
+  --pbp-button-hover: #ffffff;
+  --pbp-button-ink: #111111;
+  --pbp-focus: #a6bfe3;
+  --caption: 72px;
+  --gap: 28px;
+  /* Fit the width, and on short screens (landscape phones) fit the height too:
+     the pass is 340×440 and needs room for the caption below it. */
+  width: min(340px, 100%, calc((100dvh - var(--caption) - var(--gap) - 56px) * 340 / 440));
+  display: grid;
+  gap: var(--gap);
+  justify-items: center;
+}
+
+@media (max-height: 560px) {
+  .pbp {
+    --caption: 56px;
+    --gap: 14px;
+  }
+}
+
+.pbp-ticket {
+  width: 100%;
+  /* Re-entry after "Print a new pass": slower, it's a moment. */
+  transition:
+    opacity 420ms var(--ease-out),
+    transform 520ms var(--ease-out),
+    filter 420ms var(--ease-out);
+}
+
+/* Hand-off to the particles: fast, no movement — they start exactly here. */
+.pbp[data-phase="flying"] .pbp-ticket {
+  opacity: 0;
+  filter: blur(2px);
+  transition:
+    opacity 160ms ease-out,
+    filter 160ms ease-out;
+}
+
+.pbp[data-phase="done"] .pbp-ticket {
+  opacity: 0;
+  filter: blur(2px);
+  transform: translateY(14px) scale(0.97);
+  transition: none;
+}
+
+/* recenter is off, so the stage transition would only animate fit-to-width
+   changes: a visible shrink on load and on every rotation. Snap instead. */
+.pbp-ticket .pbp-tear__stage {
+  transition: none;
+}
+
+.pbp-body {
+  position: absolute;
+  inset: 0;
+  font-family: var(--font-roboto-condensed), "Roboto Condensed", "Arial Narrow", sans-serif;
+}
+
+.pbp-shapes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pbp-text {
+  position: absolute;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pbp-stub {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 30px;
+}
+
+.pbp-barcode {
+  display: block;
+  width: 100%;
+  height: 70px;
+}
+
+/* Caption — the hint and the post-flight state share one slot and crossfade. */
+.pbp-caption {
+  position: relative;
+  height: var(--caption);
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  font-family: var(--font-roboto-condensed), "Roboto Condensed", "Arial Narrow", sans-serif;
+}
+
+.pbp-hint,
+.pbp-done {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+.pbp-hint[data-active],
+.pbp-done[data-active] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity 360ms var(--ease-out) 120ms,
+    transform 360ms var(--ease-out) 120ms;
+}
+
+.pbp-hint {
+  color: var(--pbp-hint);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.pbp-done {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.pbp-done p {
+  margin: 0;
+  color: var(--pbp-done);
+  font-size: 14px;
+}
+
+.pbp-button {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 18px;
+  background: var(--pbp-button);
+  color: var(--pbp-button-ink);
+  font: 500 13px/1 var(--font-roboto-condensed), "Roboto Condensed", "Arial Narrow", sans-serif;
+  cursor: pointer;
+  transition:
+    transform 140ms ease-out,
+    background-color 160ms ease;
+}
+
+.pbp-button:active {
+  transform: scale(0.97);
+}
+
+.pbp-button:focus-visible {
+  outline: 2px solid var(--pbp-focus);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pbp-button:hover {
+    background: var(--pbp-button-hover);
+  }
+}
+
+.pbp-flight-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  visibility: hidden;
+}
+
+.pbp-flight-canvas[data-live] {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pbp-ticket,
+  .pbp-hint,
+  .pbp-done {
+    transform: none !important;
+  }
+}
+
+/* the light field: the caption darkens and the button turns to ink */
+.pbp[data-theme="light"] {
+  --pbp-hint: #6b6b70;
+  --pbp-done: #3f3f46;
+  --pbp-button: #18181b;
+  --pbp-button-hover: #27272a;
+  --pbp-button-ink: #ffffff;
+  --pbp-focus: #6d8fc4;
+}
+
+/* ---------------------------------------------------------------------------
+   The tear (boarding-pass-tear.tsx)
+--------------------------------------------------------------------------- */
+
+.pbp-tear {
+  --tt-w: 460px;
+  --tt-h: 250px;
+  --tt-stub: 150px;
+  --tt-bg: #27272a;
+  --tt-stub-bg: #27272a;
+  --tt-ink: #f5f5f5;
+  --tt-edge: transparent;
+  --tt-edge-w: 1;
+  --tt-parallax: 6px;
+  --tt-body-w: 310px;
+  --tt-body-h: 250px;
+  --tt-inset: 8px;
+  --tt-span: 0.78;
+  --tt-art-radius: 8px;
+  --tt-fit: 1;
+
+  position: relative;
+  width: min(var(--tt-w), 100%);
+  color: var(--tt-ink);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pbp-tear[data-disabled] {
+  opacity: 0.6;
+}
+
+.pbp-tear__stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--tt-w);
+  height: var(--tt-h);
+  transform: scale(var(--tt-fit));
+  transform-origin: top left;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pbp-tear[data-shift="x"] .pbp-tear__stage {
+  transform: translateX(calc(var(--tt-stub) * var(--tt-fit) / 2)) scale(var(--tt-fit));
+}
+
+.pbp-tear[data-shift="y"] .pbp-tear__stage {
+  transform: translateY(calc(var(--tt-stub) * var(--tt-fit) / 2)) scale(var(--tt-fit));
+}
+
+.pbp-tear__plane {
+  position: absolute;
+  inset: 0;
+}
+
+.pbp-tear__piece {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pbp-tear__piece--stub {
+  outline: none;
+  will-change: transform;
+}
+
+.pbp-tear__edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pbp-tear__edge path {
+  fill: none;
+  stroke: var(--tt-edge);
+  stroke-width: var(--tt-edge-w);
+}
+
+.pbp-tear__paper {
+  position: absolute;
+  inset: 0;
+  background: var(--tt-bg);
+  pointer-events: auto;
+}
+
+.pbp-tear__paper--stub {
+  background: var(--tt-stub-bg);
+  cursor: grab;
+  touch-action: none;
+}
+
+.pbp-tear[data-grabbing] .pbp-tear__paper--stub {
+  cursor: grabbing;
+}
+
+.pbp-tear[data-disabled] .pbp-tear__paper--stub {
+  cursor: default;
+}
+
+.pbp-tear__art {
+  position: absolute;
+  top: var(--tt-inset);
+  left: var(--tt-inset);
+  width: calc(var(--tt-body-w) - var(--tt-inset) * 2);
+  height: calc(var(--tt-body-h) * var(--tt-span) - var(--tt-inset) * 2);
+  border-radius: var(--tt-art-radius);
+  overflow: hidden;
+}
+
+.pbp-tear__image {
+  position: absolute;
+  top: calc(var(--tt-parallax) * -1);
+  left: calc(var(--tt-parallax) * -1);
+  width: calc(100% + var(--tt-parallax) * 2);
+  max-width: none;
+  height: calc(100% + var(--tt-parallax) * 2);
+  object-fit: cover;
+  -webkit-user-drag: none;
+  transition: filter 700ms ease;
+}
+
+.pbp-tear[data-used] .pbp-tear__image {
+  filter: grayscale(1) brightness(0.75);
+}
+
+.pbp-tear__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--tt-bg) 0%,
+    color-mix(in srgb, var(--tt-bg) 72%, transparent) 30%,
+    color-mix(in srgb, var(--tt-bg) 18%, transparent) 58%,
+    transparent 80%
+  );
+}
+
+.pbp-tear__content {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--tt-w) - var(--tt-stub));
+  transition: opacity 500ms ease;
+}
+
+.pbp-tear[data-used] .pbp-tear__content {
+  opacity: 0.55;
+}
+
+.pbp-tear__stub {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--tt-stub);
+}
+
+.pbp-tear[data-orientation="vertical"] .pbp-tear__content {
+  bottom: auto;
+  width: 100%;
+  height: calc(var(--tt-h) - var(--tt-stub));
+}
+
+.pbp-tear[data-orientation="vertical"] .pbp-tear__stub {
+  top: auto;
+  left: 0;
+  width: auto;
+  height: var(--tt-stub);
+}
+
+.pbp-tear[data-instant] .pbp-tear__stage,
+.pbp-tear[data-instant] .pbp-tear__content,
+.pbp-tear[data-instant] .pbp-tear__image {
+  transition-duration: 0ms;
+}
+
+.pbp-tear__fibres {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pbp-tear__fibres path {
+  fill: none;
+  stroke: var(--tt-bg);
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.pbp-tear__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pbp-tear__stage {
+    transition: none;
+  }
+}

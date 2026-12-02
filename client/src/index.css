@@ -631,6 +631,13 @@
   --ring: 84 82% 48%;
 }
 
+/* Prevent light-mode pastel --muted/--secondary from leaking into dark mode on non-blue accents */
+:root.dark[data-accent]:not([data-accent="wb"]) {
+  --secondary: 222 18% 11%;
+  --muted: 222 16% 12%;
+  --muted-foreground: 215 16% 72%;
+}
+
 @layer base {
   * {
     @apply border-border;

@@ -150,12 +150,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
       }
     };
 
-    const prefersReduced =
-      !isAnimationsEnabled() ||
-      (typeof window !== "undefined" &&
-        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-
-    if (prefersReduced) {
+    if (!isAnimationsEnabled()) {
       applyFrame(1);
       const t = window.setTimeout(() => {
         setExiting(true);

@@ -2,6 +2,7 @@ import { lazy, startTransition, Suspense, useCallback, useEffect, useRef, useSta
 import { useScroll } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { TopHeader } from "@/components/layout/TopHeader";
+import { VisitorTelemetry } from "@/components/ui/VisitorTelemetry";
 import { BackgroundPatterns } from "@/components/BackgroundPatterns";
 import { Hero } from "@/components/sections/Hero";
 import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
@@ -185,8 +186,7 @@ export default function Home() {
 
   // Lazy-import Lenis smooth scroll after hydration so it never blocks initial TTI
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion || !animationsEnabled) return;
+    if (!animationsEnabled) return;
 
     let cancelled = false;
     let rafId = 0;
@@ -261,6 +261,7 @@ export default function Home() {
 
       <TopHeader onOpenCommand={openCommand} onOpenMenu={openMenu} />
       <Navbar />
+      <VisitorTelemetry />
 
       <main className="flex flex-col w-full overflow-x-clip relative z-[10]">
         <Hero scrollProgress={scrollYProgress} />

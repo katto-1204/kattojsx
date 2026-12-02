@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, ArrowUp, Check } from "lucide-react";
 import { Link } from "wouter";
 import { useTheme, type AccentColor } from "@/components/theme-provider";
+import { VisitorTelemetry } from "@/components/ui/VisitorTelemetry";
 
 const PAGE_LINKS = [
   { label: "HOME", href: "#home" },
@@ -43,12 +44,6 @@ function getFooterPalette(accent: AccentColor, primary: string, bright: string) 
       return { frameBg: "#09090b", frameInk: "#f4f4f5", cardAccent: "#ffffff", ctaInk: "#09090b" };
     case "amber":
       return { frameBg: bright, frameInk: "#0c0d0c", cardAccent: bright, ctaInk: "#0c0d0c" };
-    case "cyan":
-      return { frameBg: primary, frameInk: "#ffffff", cardAccent: bright, ctaInk: "#0c0d0c" };
-    case "emerald":
-      return { frameBg: primary, frameInk: "#ffffff", cardAccent: bright, ctaInk: "#0c0d0c" };
-    case "orange":
-      return { frameBg: primary, frameInk: "#ffffff", cardAccent: bright, ctaInk: "#0c0d0c" };
     default:
       return { frameBg: primary, frameInk: "#ffffff", cardAccent: bright, ctaInk: "#ffffff" };
   }
@@ -60,7 +55,7 @@ export function Footer({ onOpenBrief }: { onOpenBrief?: () => void } = {}) {
   const colors = getFooterPalette(accent, palette.primary, palette.bright);
 
   const handleCopyEmail = () => {
-    navigator.clipboard?.writeText("g11arnadoc@gmail.com").catch(() => {});
+    navigator.clipboard?.writeText("g11arnadoc@gmail.com").catch(() => { });
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
   };
@@ -159,8 +154,8 @@ export function Footer({ onOpenBrief }: { onOpenBrief?: () => void } = {}) {
             className="font-display font-bold uppercase tracking-[-0.05em] leading-[0.82] whitespace-nowrap"
             style={{
               fontSize: "clamp(16rem, 38vw, 62rem)",
-              color: accent === "wb" ? "#1f1f23" : "#000000",
-              opacity: accent === "wb" ? 0.85 : 0.92,
+              color: accent === "wb" ? "#ffffff" : "#000000",
+              opacity: accent === "wb" ? 0.94 : 0.92,
             }}
           >
             KATTO
@@ -418,6 +413,10 @@ export function Footer({ onOpenBrief }: { onOpenBrief?: () => void } = {}) {
             <span className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] opacity-85">
               © 2026 Catherine Arnado. All rights reserved.
             </span>
+
+            <div className="lg:hidden">
+              <VisitorTelemetry variant="inline" />
+            </div>
 
             <div className="flex items-center gap-4 sm:gap-6">
               <a

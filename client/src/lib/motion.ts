@@ -11,7 +11,7 @@ function readInitialAnimations(): boolean {
   } catch {
     // ignore storage restrictions
   }
-  return !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  return true;
 }
 
 let animationsEnabled = readInitialAnimations();

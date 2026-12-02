@@ -7,11 +7,7 @@ export type AccentColor =
   | "bw"
   | "wb"
   | "violet"
-  | "emerald"
-  | "rose"
   | "amber"
-  | "orange"
-  | "cyan"
   | "lime";
 
 export interface AccentPalette {
@@ -94,32 +90,6 @@ export const ACCENT_THEMES: Record<AccentColor, AccentPalette> = {
     skyBottom: "#c4b5fd",
     glowRgb: "192, 132, 252",
   },
-  emerald: {
-    id: "emerald",
-    label: "Matrix Emerald",
-    swatch: "#059669",
-    primary: "#059669",
-    deep: "#047857",
-    bright: "#34d399",
-    darkBg: "#021c15",
-    midBg: "#052e23",
-    skyTop: "#059669",
-    skyBottom: "#86efac",
-    glowRgb: "52, 211, 153",
-  },
-  rose: {
-    id: "rose",
-    label: "Crimson Rose",
-    swatch: "#e11d48",
-    primary: "#e11d48",
-    deep: "#be123c",
-    bright: "#fb7185",
-    darkBg: "#21050d",
-    midBg: "#360816",
-    skyTop: "#e11d48",
-    skyBottom: "#fda4af",
-    glowRgb: "251, 113, 133",
-  },
   amber: {
     id: "amber",
     label: "Solar Amber",
@@ -132,32 +102,6 @@ export const ACCENT_THEMES: Record<AccentColor, AccentPalette> = {
     skyTop: "#d97706",
     skyBottom: "#fde68a",
     glowRgb: "251, 191, 36",
-  },
-  orange: {
-    id: "orange",
-    label: "F1 Papaya",
-    swatch: "#ea580c",
-    primary: "#ea580c",
-    deep: "#c2410c",
-    bright: "#fb923c",
-    darkBg: "#1f0b03",
-    midBg: "#361305",
-    skyTop: "#ea580c",
-    skyBottom: "#fed7aa",
-    glowRgb: "251, 146, 60",
-  },
-  cyan: {
-    id: "cyan",
-    label: "Ice Cyan",
-    swatch: "#0891b2",
-    primary: "#0891b2",
-    deep: "#0e7490",
-    bright: "#22d3ee",
-    darkBg: "#031a22",
-    midBg: "#062c38",
-    skyTop: "#0891b2",
-    skyBottom: "#a5f3fc",
-    glowRgb: "34, 211, 238",
   },
   lime: {
     id: "lime",

@@ -76,6 +76,7 @@ function ExperienceMilestoneCard({
   setNodeRef: (el: HTMLDivElement | null) => void;
 }) {
   const rowRef = useRef<HTMLDivElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
   const { palette } = useTheme();
 
   // Continuous scroll progress for THIS card: gradually fills from subtle gradient -> rich solid royal blue as it enters center!
@@ -113,6 +114,7 @@ function ExperienceMilestoneCard({
   const solidOpacity = useTransform(smoothFill, [0.22, 0.92], [0, 1]);
 
   const lit = isActive || isReached || isClicked;
+  const expanded = lit || isHovered;
 
   return (
     <div
@@ -154,6 +156,8 @@ function ExperienceMilestoneCard({
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           onClick={onClick}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
           className="w-full cursor-pointer"
         >
           <div
@@ -207,71 +211,53 @@ function ExperienceMilestoneCard({
               className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/15 via-transparent to-black/15"
             />
 
-            {/* Card Foreground Content */}
+            {/* Card Foreground Content — Role only until highlighted/hovered */}
             <div className="relative z-10 p-6 sm:p-7">
-              {/* Header Row: Index + Year Pill */}
-              <div className="flex items-center justify-between gap-3 mb-3">
-                <span
-                  className={`font-mono text-xs font-black tracking-[0.22em] transition-colors duration-700 ${lit ? "text-sky-200" : "text-blue-600 dark:text-sky-400"
-                    }`}
-                >
-                  {exp.index}
-                </span>
-                <span
-                  className={`shrink-0 rounded-full px-3.5 py-1 font-mono text-[10px] font-bold tracking-[0.18em] uppercase transition-all duration-700 ${lit
-                    ? "bg-white/20 border border-white/35 text-white backdrop-blur-sm"
-                    : "border border-border/60 dark:border-white/15 bg-background/60 text-muted-foreground"
-                    }`}
-                >
-                  {exp.period}
-                </span>
-              </div>
-
-              {/* Role Title */}
+              {/* Role Title (always visible) */}
               <h2
-                className={`text-lg sm:text-xl md:text-2xl font-black uppercase tracking-tight leading-snug transition-colors duration-700 ${lit ? "text-white" : "text-foreground"
-                  }`}
+                className={`text-lg sm:text-xl md:text-2xl font-black uppercase tracking-tight leading-snug transition-colors duration-500 ${
+                  lit ? "text-white" : "text-foreground"
+                }`}
               >
                 {exp.role}
               </h2>
 
-              {/* Company & Location */}
+              {/* Smoothly Revealed Details when Highlighted or Hovered */}
               <div
-                className={`mt-1.5 mb-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-mono font-bold uppercase tracking-wider transition-colors duration-700 ${lit ? "text-blue-100" : "text-muted-foreground"
-                  }`}
+                className="grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{
+                  gridTemplateRows: expanded ? "1fr" : "0fr",
+                  opacity: expanded ? 1 : 0,
+                }}
               >
-                <span className={lit ? "text-white" : "text-foreground/85"}>{exp.company}</span>
-                <span className={lit ? "text-sky-200" : "text-blue-500"}>·</span>
-                <span className="inline-flex items-center gap-1">
-                  <MapPin className={`h-3 w-3 ${lit ? "text-sky-200" : "text-blue-500"}`} />
-                  {exp.location}
-                </span>
-              </div>
-
-              {/* Description */}
-              <p
-                className={`text-sm sm:text-[15px] leading-relaxed mb-4 transition-colors duration-700 ${lit ? "text-blue-50/95" : "text-muted-foreground"
-                  }`}
-              >
-                {exp.description}
-              </p>
-
-              {/* Skill Chips */}
-              <div
-                className={`flex flex-wrap gap-1.5 pt-3.5 border-t transition-colors duration-700 ${lit ? "border-white/25" : "border-border/50 dark:border-white/10"
-                  }`}
-              >
-                {exp.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider transition-all duration-700 ${lit
-                      ? "border-white/35 bg-white/15 text-white backdrop-blur-sm"
-                      : "border-border/60 dark:border-white/12 bg-background/50 dark:bg-white/[0.04] text-muted-foreground group-hover:border-blue-500/45 group-hover:text-foreground"
+                <div className="overflow-hidden">
+                  <div className="pt-3 space-y-2.5">
+                    {/* Company · Location · Period */}
+                    <div
+                      className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-mono font-bold uppercase tracking-wider transition-colors duration-500 ${
+                        lit ? "text-blue-100" : "text-muted-foreground"
                       }`}
-                  >
-                    {skill}
-                  </span>
-                ))}
+                    >
+                      <span className={lit ? "text-white" : "text-foreground/85"}>{exp.company}</span>
+                      <span className={lit ? "text-sky-200" : "text-blue-500"}>·</span>
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className={`h-3 w-3 ${lit ? "text-sky-200" : "text-blue-500"}`} />
+                        {exp.location}
+                      </span>
+                      <span className={lit ? "text-sky-200" : "text-blue-500"}>·</span>
+                      <span className={lit ? "text-white/90" : "text-foreground/75"}>{exp.period}</span>
+                    </div>
+
+                    {/* Description */}
+                    <p
+                      className={`text-sm sm:text-[15px] leading-relaxed transition-colors duration-500 ${
+                        lit ? "text-blue-50/95" : "text-muted-foreground"
+                      }`}
+                    >
+                      {exp.description}
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

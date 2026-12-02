@@ -76,35 +76,43 @@ function createFrontFaceTexture(palette: AccentPalette): THREE.CanvasTexture {
     drawRoundedRectPath(ctx, 0, 0, W, H, H / 2);
     ctx.clip();
 
-    // 1. Deep tinted obsidian metallic base gradient
+    const isMono = palette.id === "bw" || palette.id === "wb";
+
+    // 1. Vibrant theme-synced anodized metallic base gradient (stealth obsidian for B&W / W&B)
     const bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, "#040509");
-    bg.addColorStop(0.48, palette.midBg);
-    bg.addColorStop(1, palette.darkBg);
+    if (isMono) {
+        bg.addColorStop(0, "#09090b");
+        bg.addColorStop(0.5, "#111114");
+        bg.addColorStop(1, "#000000");
+    } else {
+        bg.addColorStop(0, palette.primary);
+        bg.addColorStop(0.55, palette.deep);
+        bg.addColorStop(1, palette.midBg);
+    }
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
     // 2. Soft accent ambient glow behind left emblem
-    const glow = ctx.createRadialGradient(340, H / 2, 20, 340, H / 2, 420);
-    glow.addColorStop(0, `rgba(${palette.glowRgb}, 0.36)`);
-    glow.addColorStop(0.55, `rgba(${palette.glowRgb}, 0.14)`);
-    glow.addColorStop(1, `rgba(${palette.glowRgb}, 0)`);
+    const glow = ctx.createRadialGradient(340, H / 2, 20, 340, H / 2, 460);
+    glow.addColorStop(0, isMono ? "rgba(255, 255, 255, 0.16)" : `rgba(${palette.glowRgb}, 0.42)`);
+    glow.addColorStop(0.55, isMono ? "rgba(255, 255, 255, 0.05)" : `rgba(${palette.glowRgb}, 0.16)`);
+    glow.addColorStop(1, "rgba(0, 0, 0, 0)");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, W, H);
 
     // 3. Subtle diagonal glass specular reflection
     const sheen = ctx.createLinearGradient(0, 0, W * 0.65, H);
-    sheen.addColorStop(0, "rgba(255, 255, 255, 0.09)");
-    sheen.addColorStop(0.35, `rgba(${palette.glowRgb}, 0.04)`);
-    sheen.addColorStop(0.5, "rgba(255, 255, 255, 0)");
+    sheen.addColorStop(0, "rgba(255, 255, 255, 0.22)");
+    sheen.addColorStop(0.35, "rgba(255, 255, 255, 0.06)");
+    sheen.addColorStop(0.52, "rgba(255, 255, 255, 0)");
     ctx.fillStyle = sheen;
     ctx.fillRect(0, 0, W, H);
 
-    // 4. Subtle top edge specular highlight line
+    // 4. Crisp top edge specular highlight line
     const topSpec = ctx.createLinearGradient(260, 0, W - 260, 0);
-    topSpec.addColorStop(0, `rgba(${palette.glowRgb}, 0)`);
-    topSpec.addColorStop(0.5, `rgba(${palette.glowRgb}, 0.6)`);
-    topSpec.addColorStop(1, `rgba(${palette.glowRgb}, 0)`);
+    topSpec.addColorStop(0, "rgba(255, 255, 255, 0)");
+    topSpec.addColorStop(0.5, "rgba(255, 255, 255, 0.65)");
+    topSpec.addColorStop(1, "rgba(255, 255, 255, 0)");
     ctx.fillStyle = topSpec;
     ctx.fillRect(260, 14, W - 520, 4);
 
@@ -268,20 +276,20 @@ function createFrontFaceTexture(palette: AccentPalette): THREE.CanvasTexture {
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
 
-    // Subtle eyebrow
+    // Subtle eyebrow (high contrast white on colored chip)
     ctx.font = '800 46px "Manrope", system-ui, sans-serif';
-    ctx.fillStyle = palette.bright;
+    ctx.fillStyle = isMono ? "rgba(255, 255, 255, 0.72)" : "rgba(255, 255, 255, 0.88)";
     ctx.fillText("CREATIVE FULL-STACK", 588, 134);
 
     // Bold metallic-white KATTO wordmark (expanded to fill the 3D pill cleanly in Brier)
     ctx.font = '900 248px "Brier", "Manrope", sans-serif';
     const textGrad = ctx.createLinearGradient(0, 190, 0, 410);
     textGrad.addColorStop(0, "#ffffff");
-    textGrad.addColorStop(0.65, "#f1f5f9");
-    textGrad.addColorStop(1, "#cbd5e1");
+    textGrad.addColorStop(0.75, "#f8fafc");
+    textGrad.addColorStop(1, "#e2e8f0");
     ctx.fillStyle = textGrad;
-    ctx.shadowColor = `rgba(${palette.glowRgb}, 0.28)`;
-    ctx.shadowBlur = 18;
+    ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
+    ctx.shadowBlur = 16;
     ctx.fillText("KATTO", 580, 314);
     ctx.shadowBlur = 0;
 
@@ -292,15 +300,12 @@ function createFrontFaceTexture(palette: AccentPalette): THREE.CanvasTexture {
     const tagH = 142;
     const tagY = 236;
 
-    // Accent glowing .JSX capsule tag
+    // Recessed dark-glass .JSX capsule tag (pops sharply against colored chip)
     drawRoundedRectPath(ctx, tagX, tagY, tagW, tagH, tagH / 2);
-    const pillGrad = ctx.createLinearGradient(tagX, tagY, tagX + tagW, tagY + tagH);
-    pillGrad.addColorStop(0, palette.deep);
-    pillGrad.addColorStop(1, palette.primary);
-    ctx.fillStyle = pillGrad;
+    ctx.fillStyle = isMono ? "rgba(255, 255, 255, 0.14)" : "rgba(0, 0, 0, 0.42)";
     ctx.fill();
 
-    ctx.strokeStyle = `rgba(${palette.glowRgb}, 0.7)`;
+    ctx.strokeStyle = isMono ? "rgba(255, 255, 255, 0.45)" : "rgba(255, 255, 255, 0.5)";
     ctx.lineWidth = 4;
     ctx.stroke();
 
@@ -330,16 +335,23 @@ function createBackFaceTexture(palette: AccentPalette): THREE.CanvasTexture {
     drawRoundedRectPath(ctx, 0, 0, W, H, H / 2);
     ctx.clip();
 
+    const isMono = palette.id === "bw" || palette.id === "wb";
     const bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, "#040509");
-    bg.addColorStop(0.5, palette.midBg);
-    bg.addColorStop(1, palette.darkBg);
+    if (isMono) {
+        bg.addColorStop(0, "#09090b");
+        bg.addColorStop(0.5, "#111114");
+        bg.addColorStop(1, "#000000");
+    } else {
+        bg.addColorStop(0, palette.primary);
+        bg.addColorStop(0.55, palette.deep);
+        bg.addColorStop(1, palette.midBg);
+    }
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    const glow = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, 540);
-    glow.addColorStop(0, `rgba(${palette.glowRgb}, 0.30)`);
-    glow.addColorStop(1, `rgba(${palette.glowRgb}, 0)`);
+    const glow = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, 560);
+    glow.addColorStop(0, isMono ? "rgba(255, 255, 255, 0.14)" : `rgba(${palette.glowRgb}, 0.36)`);
+    glow.addColorStop(1, "rgba(0, 0, 0, 0)");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, W, H);
 
@@ -347,7 +359,7 @@ function createBackFaceTexture(palette: AccentPalette): THREE.CanvasTexture {
     ctx.textBaseline = "middle";
 
     ctx.font = '800 46px "Manrope", system-ui, sans-serif';
-    ctx.fillStyle = palette.bright;
+    ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
     ctx.fillText("AVAILABLE FOR PROJECTS", W / 2, 138);
 
     ctx.font = '900 228px "Brier", "Manrope", sans-serif';
@@ -634,9 +646,9 @@ export function Logo3D({
                             }]}
                         />
                         <meshStandardMaterial
-                            color={palette.darkBg}
-                            metalness={0.85}
-                            roughness={0.14}
+                            color={palette.id === "bw" || palette.id === "wb" ? "#09090b" : palette.deep}
+                            metalness={0.78}
+                            roughness={0.18}
                             envMapIntensity={1.6}
                         />
                     </mesh>

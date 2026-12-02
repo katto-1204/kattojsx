@@ -1,7 +1,8 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { ArrowUpRight, Building2, Camera, Calendar, MapPin, Utensils } from "lucide-react";
+import { useTheme } from "@/components/theme-provider";
 
 interface Company {
   name: string;
@@ -116,6 +117,7 @@ const TOUR_STATS = [
 export function EducationalTour() {
   const [activeLocation, setActiveLocation] = useState<"cebu" | "bohol">("cebu");
   const [, setLocation] = useLocation();
+  const { palette } = useTheme();
 
   const filteredCompanies = companies.filter((c) => c.location === activeLocation);
 
@@ -125,95 +127,114 @@ export function EducationalTour() {
   };
 
   return (
-    <section id="tour" className="py-20 px-6 relative z-[20] bg-background">
+    <section id="tour" className="py-16 sm:py-24 px-5 sm:px-6 relative z-[20] bg-background">
       <div className="max-w-7xl mx-auto">
+        {/* Editorial Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-14 text-center"
+          className="mb-10 sm:mb-12 text-center"
         >
-          <span className="text-xs font-mono uppercase tracking-[0.35em] text-blue-500 mb-3 block">
-            BSIT Industry Immersion
-          </span>
-          <h2 className="text-4xl md:text-6xl font-display font-black gradient-text mb-4">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold uppercase tracking-tight mb-3">
             Educational Tour 2025
           </h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-            Exploring tech companies, real-world engineering teams, and coastal cities across the Philippines.
+          <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+            Exploring tech companies, real-world engineering teams, and coastal cities across Cebu &amp; Bohol.
           </p>
         </motion.div>
 
-        {/* Location Toggle */}
-        <div className="flex justify-center gap-4 mb-14">
-          <motion.button
-            onClick={() => setActiveLocation("cebu")}
-            className={`px-8 py-3.5 rounded-full font-display font-bold text-base tracking-wider transition-all border-2 ${
-              activeLocation === "cebu"
-                ? "bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-500/25"
-                : "bg-transparent border-blue-500/60 text-blue-500 hover:border-blue-500"
-            }`}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-          >
-            CEBU
-          </motion.button>
-          <motion.button
-            onClick={() => setActiveLocation("bohol")}
-            className={`px-8 py-3.5 rounded-full font-display font-bold text-base tracking-wider transition-all border-2 ${
-              activeLocation === "bohol"
-                ? "bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-500/25"
-                : "bg-transparent border-blue-500/60 text-blue-500 hover:border-blue-500"
-            }`}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-          >
-            BOHOL
-          </motion.button>
+        {/* Hardware-Glass Location Switcher */}
+        <div className="flex justify-center mb-12">
+          <div className="btn-hw-dock">
+            {(
+              [
+                { id: "cebu", label: "Cebu", count: 4 },
+                { id: "bohol", label: "Bohol", count: 1 },
+              ] as const
+            ).map((tab) => {
+              const active = activeLocation === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveLocation(tab.id)}
+                  className={
+                    active
+                      ? "inline-flex items-center gap-2 h-9 px-5 rounded-full bg-primary-gradient btn-hw-primary text-white text-[11px] font-mono font-bold uppercase tracking-[0.16em] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97] cursor-pointer"
+                      : "inline-flex items-center gap-2 h-9 px-5 rounded-full btn-hw-secondary text-foreground/75 dark:text-white/75 hover:text-foreground dark:hover:text-white text-[11px] font-mono font-bold uppercase tracking-[0.16em] transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] cursor-pointer"
+                  }
+                  style={
+                    active
+                      ? {
+                          boxShadow: `inset 0 1px 1px rgba(255,255,255,0.42), 0 6px 18px rgba(${palette.glowRgb}, 0.36)`,
+                        }
+                      : undefined
+                  }
+                >
+                  <span>{tab.label}</span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded-full text-[9px] font-mono tabular-nums ${
+                      active ? "bg-white/20 text-white" : "bg-foreground/10 dark:bg-white/10"
+                    }`}
+                  >
+                    0{tab.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* KEPT: Signature Tilted Gradient-Bordered Cards */}
-        <div className="space-y-10">
-          {/* Companies Row */}
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
-            {filteredCompanies.map((company, index) => (
-              <motion.div
-                key={company.name}
-                initial={{ opacity: 0, y: 24, rotate: -5 }}
-                whileInView={{ opacity: 1, y: 0, rotate: index % 2 === 0 ? -3 : 3 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.07 }}
-                whileHover={{ scale: 1.05, rotate: 0, y: -10 }}
-                className={`w-[152px] h-[215px] sm:w-52 sm:h-68 md:w-56 md:h-72 rounded-2xl bg-gradient-to-br ${company.colors} p-[2px] cursor-pointer shadow-xl group`}
-                onClick={() => handleNavigate(activeLocation)}
-              >
-                <div className="w-full h-full bg-background/90 backdrop-blur-sm rounded-[14px] flex flex-col items-center justify-between p-4 sm:p-6">
-                  <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-blue-500 opacity-80 text-center">
-                    {company.tag}
-                  </span>
-                  <div className="flex-1 flex items-center justify-center">
-                    {company.logo && (
-                      <img
-                        src={company.logo}
-                        alt={company.name}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-12 h-12 sm:w-16 sm:h-16 object-contain rounded-xl bg-white/95 p-1.5 shadow-sm"
-                      />
-                    )}
-                  </div>
-                  <div className="text-center space-y-1">
-                    <h3 className="font-display font-bold text-xs sm:text-sm leading-snug">
-                      {company.name}
-                    </h3>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity">
-                      Open Gallery <ArrowUpRight className="w-3 h-3" />
+        {/* Signature Minimal Tilted Gradient-Bordered Cards */}
+        <div className="space-y-12">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeLocation}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25 }}
+              className="flex flex-wrap justify-center gap-4 sm:gap-6"
+            >
+              {filteredCompanies.map((company, index) => (
+                <motion.div
+                  key={company.name}
+                  initial={{ opacity: 0, y: 20, rotate: -4 }}
+                  animate={{ opacity: 1, y: 0, rotate: index % 2 === 0 ? -3 : 3 }}
+                  transition={{ delay: index * 0.06 }}
+                  whileHover={{ scale: 1.05, rotate: 0, y: -10 }}
+                  className={`w-[152px] h-[215px] sm:w-52 sm:h-68 md:w-56 md:h-72 rounded-2xl bg-gradient-to-br ${company.colors} p-[2px] cursor-pointer shadow-xl group`}
+                  onClick={() => handleNavigate(activeLocation)}
+                >
+                  <div className="w-full h-full bg-background/92 backdrop-blur-sm rounded-[14px] flex flex-col items-center justify-between p-4 sm:p-6">
+                    <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-blue-500 opacity-85 text-center">
+                      {company.tag}
                     </span>
+                    <div className="flex-1 flex items-center justify-center">
+                      {company.logo && (
+                        <img
+                          src={company.logo}
+                          alt={company.name}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-12 h-12 sm:w-16 sm:h-16 object-contain rounded-xl bg-white/95 p-1.5 shadow-sm"
+                        />
+                      )}
+                    </div>
+                    <div className="text-center space-y-1">
+                      <h3 className="font-display font-bold text-xs sm:text-sm leading-snug">
+                        {company.name}
+                      </h3>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                        Open Gallery <ArrowUpRight className="w-3 h-3" />
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
 
           {/* Main Orgs Row (HCDC, BSIT, WATT) */}
           <div className="pt-4">
@@ -226,14 +247,14 @@ export function EducationalTour() {
               {mainOrgs.map((org, index) => (
                 <motion.div
                   key={org.name}
-                  initial={{ opacity: 0, y: 24, rotate: -5 }}
+                  initial={{ opacity: 0, y: 20, rotate: -4 }}
                   whileInView={{ opacity: 1, y: 0, rotate: index % 2 === 0 ? -3 : 3 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.07 }}
+                  transition={{ delay: index * 0.06 }}
                   whileHover={{ scale: 1.05, rotate: 0, y: -10 }}
                   className={`w-[152px] h-[215px] sm:w-52 sm:h-68 md:w-56 md:h-72 rounded-2xl bg-gradient-to-br ${org.colors} p-[2px] shadow-xl`}
                 >
-                  <div className="w-full h-full bg-background/90 backdrop-blur-sm rounded-[14px] flex flex-col items-center justify-end p-4 sm:p-6">
+                  <div className="w-full h-full bg-background/92 backdrop-blur-sm rounded-[14px] flex flex-col items-center justify-end p-4 sm:p-6">
                     <div className="flex-1 flex items-center justify-center">
                       {org.logo && (
                         <img
@@ -340,17 +361,17 @@ export function EducationalTour() {
                   {/* Body: Stay, Dining & Mini Filmstrip */}
                   <div className="p-6 space-y-5 flex-1 flex flex-col justify-between">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                      <div className="rounded-xl bg-muted/60 p-3.5 border border-border/50">
+                      <div className="rounded-xl bg-black/[0.04] dark:bg-white/[0.04] p-3.5 border border-black/10 dark:border-white/10">
                         <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-blue-500 mb-1">
                           <Building2 className="w-3.5 h-3.5" /> Hotel Stay
                         </div>
-                        <div className="font-bold">{dest.hotel}</div>
+                        <div className="font-bold text-foreground">{dest.hotel}</div>
                       </div>
-                      <div className="rounded-xl bg-muted/60 p-3.5 border border-border/50">
+                      <div className="rounded-xl bg-black/[0.04] dark:bg-white/[0.04] p-3.5 border border-black/10 dark:border-white/10">
                         <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-blue-500 mb-1">
                           <Utensils className="w-3.5 h-3.5" /> Buffets &amp; Food
                         </div>
-                        <div className="font-semibold text-muted-foreground text-xs leading-relaxed">
+                        <div className="font-semibold text-foreground/75 text-xs leading-relaxed">
                           {dest.dining}
                         </div>
                       </div>
