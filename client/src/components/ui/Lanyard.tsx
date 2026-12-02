@@ -499,38 +499,39 @@ const paintCardDesignOverlay = (
 
     // 6. Bottom Editorial Identity Plate
     // Divider line with accent bar
-    const divY = H - 356;
+    const divY = H - 418;
     ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
-    ctx.fillRect(66, divY, W - 132, 2);
+    ctx.fillRect(62, divY, W - 124, 2);
     ctx.fillStyle = palette.bright;
-    ctx.fillRect(66, divY - 2, 128, 6);
+    ctx.fillRect(62, divY - 2, 136, 6);
 
     // Role Eyebrow
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
     ctx.font = '700 22px "JetBrains Mono", monospace';
     ctx.fillStyle = palette.bright;
-    ctx.fillText("FULL-STACK ENGINEER  ×  VISUAL DESIGNER", 66, H - 314);
+    ctx.fillText("FULL-STACK ENGINEER  ×  VISUAL DESIGNER", 62, H - 374);
 
-    // Giant Stacked Name Lockup
-    ctx.font = '900 92px "Brier", "Manrope", sans-serif';
+    // Giant Stacked Name Lockup (fills card width boldly)
+    const maxNameWidth = W - 124;
+    ctx.font = '900 136px "Brier", "Manrope", sans-serif';
     ctx.fillStyle = "#ffffff";
-    ctx.fillText("CATHERINE", 62, H - 224);
+    ctx.fillText("CATHERINE", 58, H - 250, maxNameWidth);
 
-    const nameGrad = ctx.createLinearGradient(62, H - 210, 560, H - 120);
+    const nameGrad = ctx.createLinearGradient(58, H - 230, W - 160, H - 115);
     nameGrad.addColorStop(0, "#ffffff");
     nameGrad.addColorStop(0.45, palette.bright);
     nameGrad.addColorStop(1, palette.primary);
     ctx.fillStyle = nameGrad;
-    ctx.fillText("ARNADO", 62, H - 140);
+    ctx.fillText("ARNADO", 58, H - 130, maxNameWidth);
 
     // Miniature scannable-style barcode + serial on bottom-right
-    drawBarcode(W - 252, H - 110, 186, 36, "rgba(255, 255, 255, 0.85)");
+    drawBarcode(W - 250, H - 98, 186, 32, "rgba(255, 255, 255, 0.85)");
     ctx.textAlign = "right";
     ctx.textBaseline = "alphabetic";
     ctx.font = '700 16px "JetBrains Mono", monospace';
     ctx.fillStyle = "rgba(148, 163, 184, 0.9)";
-    ctx.fillText("ID // KATTO-026", W - 66, H - 56);
+    ctx.fillText("ID // KATTO-026", W - 64, H - 48);
   } else {
     // BACK PASS DESIGN: Pure Obsidian VIP Credential with K Monogram, Telemetry Grid & Barcode
     ctx.fillStyle = "rgba(0, 0, 0, 0.90)";

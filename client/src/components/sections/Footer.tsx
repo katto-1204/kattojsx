@@ -1,268 +1,444 @@
 import { useState } from "react";
-import { Github, Facebook, Instagram, Check, Copy, RotateCcw, Calendar } from "lucide-react";
-import TechText from "@/components/ui/TechText";
-import { Magnet } from "@/components/ui/Magnet";
-import TearTicket from "@/components/ui/TearTicket";
+import { ArrowUpRight, ArrowUp, Check } from "lucide-react";
+import { Link } from "wouter";
+import { useTheme, type AccentColor } from "@/components/theme-provider";
+
+const PAGE_LINKS = [
+  { label: "HOME", href: "#home" },
+  { label: "ABOUT", href: "#personal" },
+  { label: "WORKS", href: "#works" },
+  { label: "VISUALS", href: "#visual" },
+] as const;
+
+const SOCIAL_LINKS = [
+  { label: "GITHUB", href: "https://github.com/katto-1204" },
+  { label: "FACEBOOK", href: "https://facebook.com/katto.jsx" },
+  { label: "INSTAGRAM", href: "https://instagram.com/katto.jsx" },
+  { label: "CAL.COM", href: "https://cal.com/catherine-arnado-qjp0c2" },
+] as const;
+
+const STACK_LEFT = ["REACT", "TYPESCRIPT", "THREE.JS"] as const;
+const STACK_RIGHT = ["TAILWIND", "FRAMER", "FIGMA"] as const;
+
+// Deterministic 60x7 pixel-dither matrix (1 = filled theme block, 0 = transparent)
+// Creates the crisp blocky pixel-wave transition from the top reference image.
+const PIXEL_ROWS: string[] = [
+  "001100000000000000000000000000000011000000000110000000000000",
+  "010100000000000000010011100000000010010000001011000000000000",
+  "000011101000000000011101001101100111000000000001110010000000",
+  "010110111100110001011110011111111111011001101111011101100110",
+  "111011010111101101101101101110111101110111011011101110111011",
+  "101111101101111011110111111011101111101111110111110111101111",
+  "111111111111111101111111111111101111111111101111111111111101",
+];
+
+// Determine outer frame background, frame text ink, card accent, and CTA ink per palette
+function getFooterPalette(accent: AccentColor, primary: string, bright: string) {
+  switch (accent) {
+    case "lime":
+      return { frameBg: "#d2ff1f", frameInk: "#0c0d0c", cardAccent: "#d2ff1f", ctaInk: "#0c0d0c" };
+    case "bw":
+      return { frameBg: "#f4f4f5", frameInk: "#09090b", cardAccent: "#ffffff", ctaInk: "#09090b" };
+    case "wb":
+      return { frameBg: "#09090b", frameInk: "#f4f4f5", cardAccent: "#ffffff", ctaInk: "#09090b" };
+    case "amber":
+      return { frameBg: bright, frameInk: "#0c0d0c", cardAccent: bright, ctaInk: "#0c0d0c" };
+    case "cyan":
+      return { frameBg: primary, frameInk: "#ffffff", cardAccent: bright, ctaInk: "#0c0d0c" };
+    case "emerald":
+      return { frameBg: primary, frameInk: "#ffffff", cardAccent: bright, ctaInk: "#0c0d0c" };
+    case "orange":
+      return { frameBg: primary, frameInk: "#ffffff", cardAccent: bright, ctaInk: "#0c0d0c" };
+    default:
+      return { frameBg: primary, frameInk: "#ffffff", cardAccent: bright, ctaInk: "#ffffff" };
+  }
+}
 
 export function Footer({ onOpenBrief }: { onOpenBrief?: () => void } = {}) {
   const [copied, setCopied] = useState(false);
-  const [ticketClaimed, setTicketClaimed] = useState(false);
+  const { accent, palette } = useTheme();
+  const colors = getFooterPalette(accent, palette.primary, palette.bright);
 
   const handleCopyEmail = () => {
-    navigator.clipboard?.writeText("g11arnadoc@gmail.com").catch(() => { });
+    navigator.clipboard?.writeText("g11arnadoc@gmail.com").catch(() => {});
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
   };
 
-  const handleTearTicket = () => {
-    setTicketClaimed(true);
-    navigator.clipboard?.writeText("g11arnadoc@gmail.com").catch(() => { });
+  const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const id = href.slice(1);
+    if (id === "home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const handleResumeDownload = () => {
+    const a = document.createElement("a");
+    a.href = "/assets/Catherine-Arnado-Resume-Clean.pdf";
+    a.download = "Catherine-Arnado-Resume.pdf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   };
 
   return (
-    <footer id="contact" className="bg-blue-700/85 backdrop-blur-md dark:bg-transparent dark:backdrop-blur-none text-white pt-20 pb-28 sm:py-32 relative overflow-hidden border-t border-blue-400/30 dark:border-blue-500/20">
-      <div className="container max-w-7xl px-5 sm:px-6 mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16 items-center mb-16 sm:mb-24">
-          {/* Left: Monumental Headline */}
-          <div className="space-y-6 sm:space-y-8 text-center lg:text-left">
-            <h1 className="w-full h-[96px] sm:h-[120px] md:h-[140px] text-white">
-              <TechText
-                text="LET'S TALK SHOP"
-                fontFamily="'Brier', sans-serif"
-                fontWeight={800}
-                fontSize={92}
-                align="left"
-                color="#ffffff"
-                accentColor="#38bdf8"
-                reveal="letter"
-                dashLength={4}
-                dashGap={2}
-                specks={15}
-                intro="none"
-                clickKick
-                guides={false}
+    <footer id="contact" className="relative w-full overflow-hidden">
+      {/* ==================== 1. TECHNICAL RULER & PIXEL-DITHER TRANSITION ==================== */}
+      <div className="relative w-full pt-8 sm:pt-12 select-none pointer-events-none">
+        {/* Fine hairline technical ruler ticks */}
+        <div
+          aria-hidden="true"
+          className="w-full h-3 opacity-35"
+          style={{
+            backgroundImage: `repeating-linear-gradient(90deg, ${colors.frameBg} 0 1px, transparent 1px 10px)`,
+            maskImage: "linear-gradient(to bottom, black 0%, transparent 100%)",
+            WebkitMaskImage: "linear-gradient(to bottom, black 0%, transparent 100%)",
+          }}
+        />
+
+        {/* 3 crisp calibration crosshairs */}
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 py-4 sm:py-5 flex items-center justify-between">
+          {[0, 1, 2].map((idx) => (
+            <svg
+              key={idx}
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              aria-hidden="true"
+              style={{ color: colors.frameBg }}
+            >
+              <path
+                d="M7 0V5M7 9V14M0 7H5M9 7H14"
+                stroke="currentColor"
+                strokeWidth="1.4"
               />
-            </h1>
-            <p className="text-base sm:text-xl text-blue-100/90 dark:text-zinc-400 max-w-md mx-auto lg:mx-0 font-medium leading-relaxed">
-              Available for full-time opportunities or selective freelance projects.
-              Let's build something that breaks the internet.
-            </p>
+            </svg>
+          ))}
+        </div>
 
-            {/* Interactive TearTicket VIP Project Pass */}
-            <div className="pt-4 flex flex-col items-center lg:items-start gap-3">
-              <TearTicket
-                image="/profile-dark.webp"
-                imageAlt="Catherine Arnado VIP Project Pass"
-                torn={ticketClaimed}
-                onTear={handleTearTicket}
-                width={420}
-                height={210}
-                stubSize={138}
-                radius={16}
-                imageRadius={8}
-                rotate={-1.5}
-                background="#070d1f"
-                stubBackground="#1d4ed8"
-                color="#ffffff"
-                borderColor="rgba(56, 189, 248, 0.4)"
-                stub={
-                  <div className="h-full flex flex-col justify-between p-4 text-left">
-                    <div>
-                      <span className="text-[9px] font-mono uppercase tracking-[0.22em] text-sky-200 block">
-                        TEAR TO CLAIM
-                      </span>
-                      <h3 className="text-sm font-display font-black uppercase tracking-tight text-white mt-1">
-                        ADMIT ONE
-                      </h3>
-                      <p className="text-[11px] text-blue-100/85 mt-1 leading-snug">
-                        1-on-1 Discovery Call · 2025
-                      </p>
-                    </div>
-                    <span className="text-[10px] font-mono tracking-widest text-sky-200/90">
-                      NO. 2025-JSX
-                    </span>
-                  </div>
-                }
+        {/* Crisp SVG Pixel-Dither Block Wave transitioning into the vibrant outer frame */}
+        <svg
+          viewBox="0 0 60 7"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="block w-full h-[56px] sm:h-[88px] md:h-[112px] -mb-[1px]"
+          shapeRendering="crispEdges"
+        >
+          {PIXEL_ROWS.map((row, y) =>
+            row.split("").map((cell, x) =>
+              cell === "1" ? (
+                <rect
+                  key={`${x}-${y}`}
+                  x={x}
+                  y={y}
+                  width={1.02}
+                  height={1.02}
+                  fill={colors.frameBg}
+                />
+              ) : null
+            )
+          )}
+        </svg>
+      </div>
+
+      {/* ==================== 2. VIBRANT THEME-SYNCED OUTER FRAME ==================== */}
+      <div
+        className="relative w-full px-3 sm:px-6 md:px-10 pt-5 sm:pt-7 pb-28 sm:pb-32 overflow-hidden transition-colors duration-300"
+        style={{ backgroundColor: colors.frameBg, color: colors.frameInk }}
+      >
+        {/* Monumental edge-to-edge "KATTO" background wordmark behind the dark monolith container */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden"
+        >
+          <span
+            className="font-display font-bold uppercase tracking-[-0.05em] leading-[0.82] whitespace-nowrap"
+            style={{
+              fontSize: "clamp(16rem, 38vw, 62rem)",
+              color: accent === "wb" ? "#1f1f23" : "#000000",
+              opacity: accent === "wb" ? 0.85 : 0.92,
+            }}
+          >
+            KATTO
+          </span>
+        </div>
+
+        <div className="relative z-10 max-w-[1360px] mx-auto">
+          {/* ==================== 3. INSET DARK OBSIDIAN MONOLITH CARD ==================== */}
+          <div className="relative">
+            {/* Single-piece seamless curved crest notch (zero seams or corner kinks) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none flex justify-center -mb-[1px] relative z-20"
+            >
+              <svg
+                viewBox="0 0 280 28"
+                fill="none"
+                className="block w-[210px] sm:w-[280px] h-[22px] sm:h-[28px]"
+                preserveAspectRatio="none"
               >
-                <div className="h-full flex flex-col justify-end p-5 text-left">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.26em] text-sky-400">
-                    KATTO.JSX // STUDIO PASS
-                  </span>
-                  <span className="text-xl font-display font-black uppercase tracking-tight text-white leading-tight mt-0.5">
-                    {ticketClaimed ? "PASS CLAIMED ✓" : "BOOK A PROJECT"}
-                  </span>
-                </div>
-              </TearTicket>
+                <path
+                  d="M0 28 C 28 28, 36 0, 68 0 L 212 0 C 244 0, 252 28, 280 28 Z"
+                  fill="#141513"
+                />
+              </svg>
+            </div>
 
-              {ticketClaimed && (
-                <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                  <a
-                    href="https://cal.com/catherine-arnado-qjp0c2"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-blue-700 dark:bg-blue-600 dark:text-white font-bold uppercase tracking-wider hover:opacity-90 transition-opacity"
-                  >
-                    <Calendar className="w-3.5 h-3.5" /> Open Cal.com
-                  </a>
-                  <span className="text-sky-200 font-mono text-[11px]">Email copied!</span>
-                  <button
-                    type="button"
-                    onClick={() => setTicketClaimed(false)}
-                    className="inline-flex items-center gap-1 text-[11px] font-mono text-white/70 hover:text-white transition-colors"
-                  >
-                    <RotateCcw className="w-3 h-3" /> Reset
-                  </button>
+            {/* Main Dark Charcoal Card Body */}
+            <div className="relative overflow-hidden rounded-[22px] sm:rounded-[28px] bg-[#141513] text-white px-5 sm:px-10 md:px-14 pt-10 sm:pt-14 pb-8 sm:pb-10 min-h-[540px] sm:min-h-[600px] flex flex-col justify-between shadow-[0_24px_64px_rgba(0,0,0,0.35)]">
+              {/* Subtle Topographic Contour Lines SVG */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 1200 640"
+                fill="none"
+                preserveAspectRatio="xMidYMid slice"
+                className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.065]"
+              >
+                <path
+                  d="M-60 110 C 120 40, 260 220, 440 160 C 620 100, 740 -20, 920 80 C 1060 160, 1140 90, 1260 140"
+                  stroke="#ffffff"
+                  strokeWidth="1.2"
+                />
+                <path
+                  d="M-80 260 C 90 190, 220 340, 390 280 C 570 215, 760 130, 940 240 C 1070 320, 1150 230, 1270 290"
+                  stroke="#ffffff"
+                  strokeWidth="1.2"
+                />
+                <path
+                  d="M-40 430 C 140 360, 290 500, 480 420 C 660 345, 810 290, 980 410 C 1100 490, 1180 410, 1260 460"
+                  stroke="#ffffff"
+                  strokeWidth="1.2"
+                />
+                <path
+                  d="M40 590 C 210 510, 350 610, 560 540 C 750 475, 900 480, 1080 570"
+                  stroke="#ffffff"
+                  strokeWidth="1.2"
+                />
+                <ellipse
+                  cx="210"
+                  cy="220"
+                  rx="140"
+                  ry="88"
+                  stroke="#ffffff"
+                  strokeWidth="1"
+                  transform="rotate(-14 210 220)"
+                />
+                <ellipse
+                  cx="990"
+                  cy="310"
+                  rx="160"
+                  ry="96"
+                  stroke="#ffffff"
+                  strokeWidth="1"
+                  transform="rotate(18 990 310)"
+                />
+              </svg>
+
+              {/* Top-Center Handwritten Signature + Two-Tone Editorial Headline */}
+              <div className="relative z-10 flex flex-col items-center text-center">
+                {/* Flowing Signature SVG */}
+                <svg
+                  width="126"
+                  height="42"
+                  viewBox="0 0 126 42"
+                  fill="none"
+                  aria-hidden="true"
+                  className="-mb-3 sm:-mb-4 opacity-95"
+                  style={{ color: colors.cardAccent }}
+                >
+                  <path
+                    d="M12 31 C 22 18, 36 8, 44 10 C 48 11, 34 26, 38 28 C 43 30, 57 14, 65 14 C 69 14, 60 25, 66 26 C 72 27, 83 12, 92 8 C 88 18, 84 27, 90 27 C 96 27, 106 17, 115 16"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M26 23 L 106 14"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    opacity="0.7"
+                  />
+                </svg>
+
+                <h2
+                  className="font-display font-bold uppercase tracking-tight leading-[0.94] select-none"
+                  style={{ fontSize: "clamp(2.2rem, 5.4vw, 4.4rem)" }}
+                >
+                  <span className="text-white">ALWAYS</span>{" "}
+                  <span style={{ color: colors.cardAccent }}>BUILDING</span>
+                  <br />
+                  <span className="text-white">WHAT&apos;S</span>{" "}
+                  <span style={{ color: colors.cardAccent }}>NEXT.</span>
+                </h2>
+              </div>
+
+              {/* Middle 3-Column Symmetric Layout (PAGES | Open 3D Stage | FOLLOW ON) */}
+              <div className="relative z-10 grid grid-cols-2 md:grid-cols-3 items-center gap-8 my-8 sm:my-10">
+                {/* Left Column: PAGES */}
+                <div className="flex flex-col items-center text-center">
+                  <span className="font-mono text-[9px] font-bold uppercase tracking-[0.26em] text-white/40 mb-3">
+                    PAGES
+                  </span>
+                  <nav aria-label="Footer navigation" className="flex flex-col items-center gap-1">
+                    {PAGE_LINKS.map((item) => (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        onClick={(e) => handleAnchorClick(e, item.href)}
+                        className="font-display text-lg sm:text-xl font-bold uppercase tracking-tight text-white/90 hover:text-white transition-all duration-200 hover:scale-105"
+                      >
+                        {item.label}
+                      </a>
+                    ))}
+                    <Link
+                      href="/cv"
+                      onClick={handleResumeDownload}
+                      className="mt-2.5 font-display text-sm sm:text-base font-bold uppercase tracking-[0.14em] transition-opacity hover:opacity-80"
+                      style={{ color: colors.cardAccent }}
+                    >
+                      VIEW CV
+                    </Link>
+                  </nav>
                 </div>
-              )}
+
+                {/* Center Stage: Live-measured anchor (#footer-logo-slot) for the floating 3D pill */}
+                <div
+                  id="footer-logo-slot"
+                  aria-hidden="true"
+                  className="col-span-2 md:col-span-1 order-first md:order-none h-36 sm:h-44 lg:h-52 pointer-events-none select-none"
+                />
+
+                {/* Right Column: FOLLOW ON */}
+                <div className="flex flex-col items-center text-center">
+                  <span className="font-mono text-[9px] font-bold uppercase tracking-[0.26em] text-white/40 mb-3">
+                    FOLLOW ON
+                  </span>
+                  <div className="flex flex-col items-center gap-1">
+                    {SOCIAL_LINKS.map((item) => (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-display text-lg sm:text-xl font-bold uppercase tracking-tight text-white/90 hover:text-white transition-all duration-200 hover:scale-105"
+                      >
+                        {item.label}
+                      </a>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="mt-2.5 inline-flex items-center gap-1.5 font-display text-sm sm:text-base font-bold uppercase tracking-[0.14em] transition-opacity hover:opacity-80 cursor-pointer"
+                      style={{ color: colors.cardAccent }}
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="w-3.5 h-3.5" />
+                          <span>EMAIL COPIED</span>
+                        </>
+                      ) : (
+                        <span>COPY EMAIL</span>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Strip inside Dark Card: Tech Marks flanking centered Primary CTA */}
+              <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 pt-4 border-t border-white/[0.06]">
+                {/* Left Tech Marks */}
+                <div className="hidden md:flex items-center gap-6 lg:gap-8">
+                  {STACK_LEFT.map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] opacity-65"
+                      style={{ color: colors.cardAccent }}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Centered Business Enquiries CTA Pill (Hardware-Glass style) */}
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  {onOpenBrief ? (
+                    <button
+                      type="button"
+                      onClick={onOpenBrief}
+                      className="group inline-flex items-center gap-2 h-10 px-6 rounded-full font-mono text-[11px] font-extrabold uppercase tracking-[0.16em] transition-transform duration-200 hover:scale-[1.04] active:scale-[0.97] whitespace-nowrap cursor-pointer"
+                      style={{
+                        backgroundColor: colors.cardAccent,
+                        color: colors.ctaInk,
+                        boxShadow: `inset 0 1px 1px rgba(255,255,255,0.45), 0 8px 24px rgba(${palette.glowRgb}, 0.35)`,
+                      }}
+                    >
+                      <span>BUSINESS ENQUIRIES</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </button>
+                  ) : (
+                    <a
+                      href="mailto:g11arnadoc@gmail.com"
+                      className="group inline-flex items-center gap-2 h-10 px-6 rounded-full font-mono text-[11px] font-extrabold uppercase tracking-[0.16em] transition-transform duration-200 hover:scale-[1.04] active:scale-[0.97] whitespace-nowrap"
+                      style={{
+                        backgroundColor: colors.cardAccent,
+                        color: colors.ctaInk,
+                        boxShadow: `inset 0 1px 1px rgba(255,255,255,0.45), 0 8px 24px rgba(${palette.glowRgb}, 0.35)`,
+                      }}
+                    >
+                      <span>BUSINESS ENQUIRIES</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </a>
+                  )}
+                </div>
+
+                {/* Right Tech Marks */}
+                <div className="hidden md:flex items-center gap-6 lg:gap-8">
+                  {STACK_RIGHT.map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] opacity-65"
+                      style={{ color: colors.cardAccent }}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Right: Figma Selection-Box CTA + Direct Line */}
-          <div className="flex flex-col items-center lg:items-end">
-            {/* Figma Bounding-Box CTA */}
-            <div
-              className="relative inline-block px-7 py-10 sm:px-14 sm:py-12 border-2 border-blue-500 mb-14 max-w-full"
-              style={{
-                background:
-                  "repeating-linear-gradient(135deg, rgba(255,255,255,0.045) 0 4px, transparent 4px 12px), rgba(2,6,23,0.65)",
-              }}
-            >
-              {/* 4 Corner Transform Handles */}
-              <span className="absolute -left-[8px] -top-[8px] w-3.5 h-3.5 bg-white border-2 border-blue-500 rounded-[3px]" />
-              <span className="absolute -right-[8px] -top-[8px] w-3.5 h-3.5 bg-white border-2 border-blue-500 rounded-[3px]" />
-              <span className="absolute -left-[8px] -bottom-[8px] w-3.5 h-3.5 bg-white border-2 border-blue-500 rounded-[3px]" />
-              <span className="absolute -right-[8px] -bottom-[8px] w-3.5 h-3.5 bg-white border-2 border-blue-500 rounded-[3px]" />
+          {/* ==================== 4. OUTER FRAME COLOPHON BAR ==================== */}
+          <div className="pt-4 sm:pt-5 px-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <span className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] opacity-85">
+              © 2026 Catherine Arnado. All rights reserved.
+            </span>
 
-              {/* Glossy 3D Get in touch Button wrapped in Magnet */}
-              <Magnet>
-                <a
-                  href="mailto:g11arnadoc@gmail.com"
-                  data-cursor="email me"
-                  className="inline-flex items-center justify-center gap-2 font-extrabold text-xl sm:text-3xl text-white px-7 py-4 sm:px-9 sm:py-5 rounded-2xl bg-gradient-to-b from-sky-400 via-blue-600 to-blue-700 transition-all duration-300 hover:scale-105 whitespace-nowrap"
-                  style={{
-                    boxShadow:
-                      "inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -4px 6px rgba(0,0,0,0.35), 0 10px 30px rgba(37,99,235,0.45)",
-                  }}
-                >
-                  Get in touch →
-                </a>
-              </Magnet>
-
-              {/* Bottom Tag: START HERE */}
-              <span className="absolute left-1/2 -translate-x-1/2 -bottom-7 px-3.5 py-1 rounded-lg bg-gradient-to-b from-blue-500 to-blue-700 border border-sky-400/60 text-white text-[10px] font-extrabold tracking-[0.14em] uppercase whitespace-nowrap shadow-md shadow-blue-600/30">
-                START HERE
-              </span>
-
-              {/* Floating Collaborator Cursor Badge */}
-              <div
-                aria-hidden="true"
-                className="hidden sm:flex items-start pointer-events-none absolute -right-5 top-[44%] translate-x-[42%]"
-              >
-                <svg viewBox="0 0 40 40" className="w-9 h-9 drop-shadow-[0_4px_8px_rgba(0,0,0,0.6)]">
-                  <path
-                    d="M3 3l32 13-13 5-5 14z"
-                    fill="#2563eb"
-                    stroke="#93c5fd"
-                    strokeWidth="1.8"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <span className="mt-7 -ml-1 px-3.5 py-1.5 rounded-full bg-black border border-white/25 text-white text-xs font-medium whitespace-nowrap shadow-xl">
-                  Catherine Arnado
-                </span>
-              </div>
-            </div>
-
-            {/* Direct Contact Details + Copy Email */}
-            <div className="text-center lg:text-right space-y-2.5 mb-8 w-full">
+            <div className="flex items-center gap-4 sm:gap-6">
               <a
                 href="mailto:g11arnadoc@gmail.com"
-                className="block text-xl sm:text-3xl hover:text-sky-400 transition-all font-black tracking-tighter break-all"
+                className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] opacity-85 hover:opacity-100 transition-opacity"
               >
                 g11arnadoc@gmail.com
               </a>
-              <a
-                href="tel:+639056829865"
-                className="block text-base sm:text-lg text-zinc-400 hover:text-white transition-all font-bold"
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                aria-label="Back to top"
+                className="inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.16em] opacity-90 hover:opacity-100 transition-opacity cursor-pointer"
               >
-                +63 905 682 9865
-              </a>
-              <div className="pt-2 flex flex-wrap justify-center lg:justify-end gap-2.5">
-                {onOpenBrief && (
-                  <button
-                    type="button"
-                    onClick={onOpenBrief}
-                    className="inline-flex items-center gap-2 rounded-full bg-primary-gradient px-4 py-2 text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-white shadow-md shadow-blue-600/30 hover:scale-[1.03] transition-transform cursor-pointer"
-                  >
-                    START PROJECT BRIEF ↗
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-600/20 hover:bg-blue-600/35 border border-blue-500/40 text-sky-300 text-xs font-bold uppercase tracking-wider transition-colors"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-400" /> Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" /> Copy Email
-                    </>
-                  )}
-                </button>
-              </div>
+                <span>TOP</span>
+                <ArrowUp className="w-3 h-3" />
+              </button>
             </div>
-
-            {/* Social Links */}
-            <div className="flex gap-3.5 sm:gap-4 justify-center lg:justify-end w-full">
-              {[
-                { icon: Github, label: "GitHub", href: "https://github.com/katto-1204", color: "hover:bg-zinc-800" },
-                { icon: Facebook, label: "Facebook", href: "https://facebook.com/katto.jsx", color: "hover:bg-blue-600" },
-                { icon: Instagram, label: "Instagram", href: "https://instagram.com/katto.jsx", color: "hover:bg-sky-600" },
-              ].map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={social.label}
-                  className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border border-white/10 bg-white/[0.03] flex items-center justify-center transition-all duration-300 hover:scale-110 hover:border-blue-500/50 hover:bg-blue-500/10 ${social.color}`}
-                >
-                  <social.icon className="w-6 h-6 sm:w-7 sm:h-7" />
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="border-t border-white/10 pt-10 sm:pt-12 flex flex-col md:flex-row justify-between items-center gap-6 sm:gap-8 w-full text-center md:text-left">
-          <div className="flex flex-col items-center md:items-start">
-            <h3 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tighter">
-              KATTO<span className="text-primary-gradient">.JSX</span>
-            </h3>
-            <p className="text-zinc-500 text-[11px] sm:text-xs font-black uppercase tracking-[0.2em] mt-2">
-              Design Engineer &amp; Creative Developer
-            </p>
-          </div>
-          <div className="md:text-right">
-            <p className="text-zinc-500 text-[11px] sm:text-xs font-bold uppercase tracking-widest">
-              © 2026 Catherine Arnado. Built with Precision.
-            </p>
           </div>
         </div>
       </div>
-
-      {/* Footer Ambient Background */}
-      <div
-        className="absolute -bottom-48 -right-48 w-[600px] h-[600px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(56,189,248,0.14) 0%, transparent 70%)" }}
-      />
-      <div
-        className="absolute -top-48 -left-48 w-[600px] h-[600px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%)" }}
-      />
     </footer>
   );
 }

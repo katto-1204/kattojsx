@@ -555,15 +555,39 @@ export function Logo3D({
                 : THREE.MathUtils.lerp(heroScale, midScale, breakup);
         const finalScale = targetScale * scrollScale;
 
-        const isFooter = sp > 0.93;
+        const footerSlot = document.getElementById("footer-logo-slot");
+        const footerRect =
+            footerSlot && window.innerHeight > 0 && window.innerWidth > 0
+                ? footerSlot.getBoundingClientRect()
+                : null;
+        const footerVisible =
+            footerRect !== null &&
+            footerRect.width > 0 &&
+            footerRect.height > 0 &&
+            footerRect.top < window.innerHeight * 0.95 &&
+            footerRect.bottom > 0;
+
+        const isFooter = footerVisible || sp > 0.96;
 
         if (isFooter) {
-            group.position.x = THREE.MathUtils.lerp(group.position.x, 0, dampSlow);
-            group.position.y = THREE.MathUtils.lerp(group.position.y, 0, dampSlow);
-            TARGET_SCALE_VEC.set(targetScale * 0.85, targetScale * 0.85, targetScale * 0.85);
+            let footerTargetX = 0;
+            let footerTargetY = (-viewport.height * 0.04) / parentScale;
+            if (footerRect && footerRect.width > 0 && footerRect.height > 0) {
+                const rawNdcX = (footerRect.left + footerRect.width / 2) / window.innerWidth - 0.5;
+                const rawNdcY = 0.5 - (footerRect.top + footerRect.height / 2) / window.innerHeight;
+                const ndcX = THREE.MathUtils.clamp(rawNdcX, -0.34, 0.34);
+                const ndcY = THREE.MathUtils.clamp(rawNdcY, -0.34, 0.34);
+                footerTargetX = (viewport.width * ndcX) / parentScale;
+                footerTargetY = (viewport.height * ndcY) / parentScale;
+            }
+
+            const footerScale = targetScale * (isCompact ? 0.58 : 0.78);
+            group.position.x = THREE.MathUtils.lerp(group.position.x, footerTargetX, dampSlow);
+            group.position.y = THREE.MathUtils.lerp(group.position.y, footerTargetY, dampSlow);
+            TARGET_SCALE_VEC.set(footerScale, footerScale, footerScale);
             group.scale.lerp(TARGET_SCALE_VEC, dampFast);
 
-            group.rotation.z = THREE.MathUtils.lerp(group.rotation.z, -0.2, dampSlow);
+            group.rotation.z = THREE.MathUtils.lerp(group.rotation.z, -0.14, dampSlow);
             group.rotation.x = THREE.MathUtils.lerp(group.rotation.x, 0, dampFast);
             group.rotation.y += 1.2 * delta;
         } else {
