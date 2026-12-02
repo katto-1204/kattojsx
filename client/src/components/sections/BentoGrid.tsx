@@ -253,18 +253,8 @@ export const BentoGrid = () => {
     <div className="grid grid-cols-1 md:grid-cols-12 gap-5 h-full">
       {/* 1. Core Skillset + Short Bio (7 cols) */}
       <BentoItem className="md:col-span-7" delay={0}>
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.22em] text-blue-500 dark:text-sky-400 font-bold">
-            <Terminal className="w-3.5 h-3.5" />
-            Core Skillset
-          </span>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-            01 / Disciplines
-          </span>
-        </div>
-
-        <p className="text-sm text-muted-foreground leading-relaxed mb-5">
-          I combine clean full-stack architecture with sharp visual storytelling — turning complex ideas into responsive web apps, mobile tools, and cohesive brand systems.
+        <p className="text-xl sm:text-2xl md:text-[1.65rem] font-semibold text-foreground leading-snug tracking-tight mb-6">
+          I combine <span className="text-primary-gradient font-bold">clean full-stack architecture</span> with sharp visual storytelling, turning complex ideas into responsive web apps, mobile tools, and cohesive brand systems.
         </p>
 
         <div className="flex flex-wrap gap-2 mt-auto">
@@ -279,23 +269,27 @@ export const BentoGrid = () => {
         </div>
       </BentoItem>
 
-      {/* 2. Creative & Workflow Tools — balanced 2x3 grid (5 cols) */}
+      {/* 2. Creative & Workflow Tools — balanced 2x3 grid with 3D chip dock (5 cols) */}
       <BentoItem className="md:col-span-5" delay={0.08}>
-        <div className="flex items-center justify-between gap-2 mb-4">
-          <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.22em] text-blue-500 dark:text-sky-400 font-bold">
+        <div className="flex items-center justify-between gap-2 mb-3.5 min-h-[44px]">
+          <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.22em] text-blue-500 dark:text-sky-400 font-bold shrink-0">
             <Wrench className="w-3.5 h-3.5" />
             My Tools
           </span>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-            02 / Suite
-          </span>
+
+          {/* Live docking slot for the 3D HIRE ME chip while viewing Personal Profile */}
+          <div
+            id="tools-logo-slot"
+            aria-hidden="true"
+            className="h-11 w-36 sm:w-44 shrink-0 pointer-events-none"
+          />
         </div>
 
-        <div className="grid grid-cols-3 gap-2.5 mt-auto">
+        <div className="flex-1 grid grid-cols-3 auto-rows-fr gap-2.5 sm:gap-3">
           {tools.map((tool) => (
             <div
               key={tool.name}
-              className="flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-2xl bg-background/40 dark:bg-white/[0.03] border border-border/60 hover:border-blue-500/40 hover:bg-blue-500/10 hover:-translate-y-0.5 transition-all text-center group/tool"
+              className="flex flex-col items-center justify-center gap-1.5 py-3 px-2.5 rounded-2xl bg-background/40 dark:bg-white/[0.03] border border-border/60 hover:border-blue-500/40 hover:bg-blue-500/10 hover:-translate-y-0.5 transition-all text-center group/tool"
             >
               <span className="w-9 h-9 rounded-xl bg-blue-500/12 text-blue-500 dark:text-sky-400 flex items-center justify-center group-hover/tool:scale-110 transition-transform">
                 {tool.icon}
@@ -313,17 +307,7 @@ export const BentoGrid = () => {
 
       {/* 3. Tech Stack & Languages with interactive category tabs (12 cols) */}
       <BentoItem className="md:col-span-12" delay={0.14}>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.22em] text-blue-500 dark:text-sky-400 font-bold">
-              <Code2 className="w-3.5 h-3.5" />
-              Languages & Stack
-            </span>
-            <span className="px-2 py-0.5 rounded-full bg-blue-500/12 text-blue-500 dark:text-sky-400 text-[10px] font-mono font-bold">
-              {visibleTech.length}
-            </span>
-          </div>
-
+        <div className="flex flex-col sm:flex-row sm:items-center justify-end gap-3 mb-5">
           {/* Interactive Filter Pills */}
           <div className="flex flex-wrap items-center gap-1.5">
             {categoryTabs.map((tab) => {
@@ -334,11 +318,10 @@ export const BentoGrid = () => {
                   type="button"
                   onClick={() => setActiveCategory(tab.id)}
                   data-cursor={`filter ${tab.label.toLowerCase()}`}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider transition-all ${
-                    isActive
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider transition-all ${isActive
                       ? "bg-primary-gradient text-white shadow-md shadow-blue-500/25"
                       : "bg-background/50 dark:bg-white/[0.04] text-muted-foreground hover:text-foreground border border-border/60 hover:border-blue-500/35"
-                  }`}
+                    }`}
                 >
                   {tab.icon}
                   {tab.label}

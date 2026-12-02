@@ -1733,7 +1733,7 @@ const Lanyard = ({
       }
       // Automatic slow standby shine + VIP name reveal when idle at the top (starts in the first 2 seconds!)
       const inStandby = window.scrollY < 40 && !hovering && !sim.grab && !reducedMotion;
-      let targetHover = hovering || !!sim.grab ? 1 : 0;
+      let targetHover = hovering || !!sim.grab || sim.calm > 0.6 ? 1 : 0;
 
       if (inStandby) {
         // Slow 7.2s breathing cycle:

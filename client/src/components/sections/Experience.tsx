@@ -162,8 +162,10 @@ function ExperienceMilestoneCard({
         >
           <div
             className={`group relative overflow-hidden rounded-[1.75rem] border transition-all duration-700 hover:-translate-y-1 ${lit
-              ? "border-sky-400/65 shadow-[0_24px_70px_rgba(37,99,235,0.4)]"
-              : "glass-card border-border/60 dark:border-white/10 hover:border-blue-500/45"
+              ? "border-sky-400/65 shadow-[0_24px_70px_rgba(37,99,235,0.4)] blur-0 opacity-100 scale-100"
+              : isHovered
+                ? "glass-card border-blue-500/45 blur-0 opacity-100 scale-100"
+                : "glass-card border-border/60 dark:border-white/10 blur-[6px] opacity-35 scale-[0.98]"
               }`}
           >
             {/* LAYER 1: Soft Diffused Liquid Ink Bloom expanding organically from the timeline node */}
@@ -212,10 +214,10 @@ function ExperienceMilestoneCard({
             />
 
             {/* Card Foreground Content — Role only until highlighted/hovered */}
-            <div className="relative z-10 p-6 sm:p-7">
+            <div className="relative z-10 p-8 sm:p-10 md:p-12">
               {/* Role Title (always visible) */}
               <h2
-                className={`text-lg sm:text-xl md:text-2xl font-black uppercase tracking-tight leading-snug transition-colors duration-500 ${
+                className={`text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight leading-[1.08] transition-colors duration-500 ${
                   lit ? "text-white" : "text-foreground"
                 }`}
               >

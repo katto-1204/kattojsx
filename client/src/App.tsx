@@ -15,6 +15,8 @@ const InCode = lazy(() => import("@/pages/InCode"));
 const BeyondCode = lazy(() => import("@/pages/BeyondCode"));
 const TourAndJournal = lazy(() => import("@/pages/TourAndJournal"));
 const Resume = lazy(() => import("@/pages/Resume"));
+const Bentolio = lazy(() => import("@/pages/Bentolio"));
+const Win98Bento = lazy(() => import("@/pages/Win98Bento"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 function PageFallback() {
@@ -36,6 +38,9 @@ function Router() {
         <Route path="/incode" component={InCode} />
         <Route path="/beyondcode" component={BeyondCode} />
         <Route path="/cv" component={Resume} />
+        <Route path="/bentolio" component={Bentolio} />
+        <Route path="/bento" component={Bentolio} />
+        <Route path="/win98" component={Win98Bento} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>

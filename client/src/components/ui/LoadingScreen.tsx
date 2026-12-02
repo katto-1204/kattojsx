@@ -280,19 +280,6 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
             {/* ==================== TOP HEADER BAR ==================== */}
             <text
-              x="66"
-              y="56"
-              fill="#f8fafc"
-              fontSize="24"
-              fontWeight="500"
-              letterSpacing="1.5"
-              fontFamily="'Manrope', sans-serif"
-              style={{ fontVariantNumeric: "tabular-nums" }}
-            >
-              {timeLabel}
-            </text>
-
-            <text
               x="934"
               y="56"
               textAnchor="end"
@@ -311,8 +298,6 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
                 {" "}km
               </tspan>
             </text>
-
-            <rect x="64" y="72" width="872" height="2" fill="url(#tft-divider)" />
 
             {/* ==================== HERO SPEED READOUT ==================== */}
             <g transform="skewX(-8)">
@@ -577,38 +562,6 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               </text>
             </g>
 
-            {/* ==================== BOTTOM DIVIDER & TELEMETRY FOOTER ==================== */}
-            <rect x="64" y="476" width="872" height="2" fill="url(#tft-divider)" />
-
-            <text
-              x="72"
-              y="518"
-              fill={palette.bright}
-              fontSize="14"
-              fontWeight="600"
-              letterSpacing="2.4"
-              fontFamily="'Manrope', sans-serif"
-            >
-              KATTO.JSX // SYSTEM READY
-            </text>
-
-            <text
-              x="934"
-              y="518"
-              textAnchor="end"
-              fill="#f8fafc"
-              fontSize="18"
-              fontWeight="500"
-              letterSpacing="0.8"
-              fontFamily="'Manrope', sans-serif"
-            >
-              <tspan fill="#94a3b8">FW </tspan>
-              2.5 <tspan fontSize="13" fill="#cbd5e1">Bar </tspan>
-              20°C
-              <tspan fill="#94a3b8">{"    "}RW </tspan>
-              2.5 <tspan fontSize="13" fill="#cbd5e1">Bar </tspan>
-              20°C
-            </text>
           </svg>
         </div>
       </div>

@@ -1133,7 +1133,10 @@ const TechText = ({
     }
     const schemeQuery = window.matchMedia?.("(prefers-color-scheme: dark)");
     schemeQuery?.addEventListener?.("change", wake);
-    if (document.fonts) document.fonts.ready.then(fontsLoaded, fontsLoaded);
+    if (document.fonts) {
+      document.fonts.ready.then(fontsLoaded, fontsLoaded);
+      document.fonts.addEventListener("loadingdone", invalidateLayout);
+    }
 
     resize();
 
@@ -1154,6 +1157,7 @@ const TechText = ({
       container.removeEventListener("pointercancel", onUp);
       container.removeEventListener("pointerleave", onLeave);
       canvas.removeEventListener("contextrestored", invalidateLayout);
+      document.fonts?.removeEventListener("loadingdone", invalidateLayout);
     };
   }, []);
 

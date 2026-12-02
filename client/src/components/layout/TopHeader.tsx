@@ -131,6 +131,68 @@ export function TopHeader({
 
   return (
     <header className="fixed top-0 left-0 w-full z-40 flex justify-center pointer-events-none">
+      {/* Top-left Bento portfolio switcher buttons: Classic Old Windows button + Modern Sculpted Bentolio */}
+      <div className="pointer-events-auto fixed top-3 left-3 sm:left-5 z-50 flex items-center gap-2">
+        {/* Classic Old Windows 95/98 Beveled Button */}
+        <Link
+          href="/win98"
+          title="Open Windows 98 Bento Portfolio"
+          className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-[#c0c0c0] hover:bg-[#cccccc] text-[#000000] border-2 border-t-[#ffffff] border-l-[#ffffff] border-r-[#404040] border-b-[#404040] active:border-t-[#404040] active:border-l-[#404040] active:border-r-[#ffffff] active:border-b-[#ffffff] active:translate-y-[1px] font-mono text-[11px] font-extrabold tracking-tight select-none"
+          style={{
+            boxShadow:
+              "inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf, 2px 2px 0 rgba(0,0,0,0.75)",
+          }}
+        >
+          {/* Retro 4-pane Windows 98 pixel emblem */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 14 14"
+            className="w-3.5 h-3.5 shrink-0"
+            shapeRendering="crispEdges"
+          >
+            <rect x="0" y="0" width="14" height="14" fill="#000000" />
+            <rect x="1" y="1" width="5" height="5" fill="#ff3300" />
+            <rect x="7" y="1" width="6" height="5" fill="#00aa00" />
+            <rect x="1" y="7" width="5" height="6" fill="#0055ff" />
+            <rect x="7" y="7" width="6" height="6" fill="#ffcc00" />
+          </svg>
+          <span>BENTOLIO 98</span>
+        </Link>
+
+        {/* Sculpted All-Blue Bentolio Button (matches /bentolio notched cobalt design) */}
+        <Link
+          href="/bentolio"
+          title="Open Sculpted Blue Bentolio Portfolio"
+          className="group inline-flex items-center gap-1.5 h-8 p-[3px] pr-1.5 rounded-[14px] bg-[#0b1636] hover:bg-[#0f1f4d] text-white border border-sky-400/45 transition-all duration-200 hover:scale-[1.04] active:scale-[0.97] select-none"
+          style={{
+            boxShadow:
+              "inset 0 1px 0 rgba(186,230,253,0.22), 0 8px 22px rgba(2,8,28,0.75), 0 0 18px rgba(37,99,235,0.38)",
+          }}
+        >
+          {/* Mini asymmetric Bento-grid tile emblem */}
+          <span className="h-full px-1.5 rounded-[10px] bg-gradient-to-br from-[#2563eb] to-[#1d4ed8] flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 14 14"
+              className="w-3.5 h-3.5"
+            >
+              <rect x="1" y="1" width="4" height="12" rx="1.4" fill="#93c5fd" />
+              <rect x="6.2" y="1" width="6.8" height="7" rx="1.6" fill="#ffffff" />
+              <rect x="6.2" y="9.2" width="6.8" height="3.8" rx="1.3" fill="#38bdf8" />
+            </svg>
+          </span>
+
+          <span className="px-1 font-sans text-[10px] font-extrabold uppercase tracking-[0.14em] text-blue-50">
+            BENTOLIO
+          </span>
+
+          {/* Carved circular right action pill */}
+          <span className="w-5 h-5 rounded-full bg-blue-600/35 border border-sky-400/45 text-sky-300 flex items-center justify-center text-[10px] leading-none group-hover:bg-blue-500 group-hover:text-white transition-colors">
+            ↗
+          </span>
+        </Link>
+      </div>
+
       <div
         ref={notchRef}
         onMouseEnter={handleMouseEnter}
@@ -178,7 +240,7 @@ export function TopHeader({
               background: `linear-gradient(90deg, transparent, ${palette.bright}, transparent)`,
               opacity: isOpen ? 0.85 : 0.45,
               boxShadow: `0 0 10px ${palette.bright}`,
-              transition: "width 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease",
+              transition: "width 520ms cubic-bezier(0.34, 1.48, 0.64, 1), opacity 320ms ease",
             }}
           />
 
@@ -198,33 +260,14 @@ export function TopHeader({
                 return next;
               });
             }}
-            className="w-full flex items-center justify-center gap-2.5 h-9 cursor-pointer select-none whitespace-nowrap"
+            className="w-full flex items-center justify-center h-7 cursor-pointer select-none group"
           >
-            {/* Live Accent Telemetry Dot */}
-            <span className="relative flex h-2 w-2 shrink-0">
-              {animOn && (
-                <span
-                  className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-55"
-                  style={{ backgroundColor: palette.bright }}
-                />
-              )}
-              <span
-                className="relative inline-flex rounded-full h-2 w-2"
-                style={{
-                  backgroundColor: palette.bright,
-                  boxShadow: `0 0 10px ${palette.bright}`,
-                }}
-              />
-            </span>
-
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-white/90">
-              KATTO.JSX
-            </span>
-
-            <ChevronDown
-              className={`w-3 h-3 text-white/50 shrink-0 transition-transform duration-300 ${
-                isOpen ? "rotate-180 text-white" : ""
-              }`}
+            <span
+              aria-hidden="true"
+              className={`h-1 rounded-full transition-all duration-500 ease-[cubic-bezier(0.34,1.48,0.64,1)] ${isOpen
+                ? "w-14 bg-white/60"
+                : "w-9 bg-white/25 group-hover:w-12 group-hover:bg-white/45"
+                }`}
             />
           </button>
 
@@ -236,15 +279,15 @@ export function TopHeader({
               gridTemplateRows: isOpen ? "1fr" : "0fr",
               opacity: isOpen ? 1 : 0,
               transition:
-                "grid-template-rows 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease",
+                "grid-template-rows 520ms cubic-bezier(0.34, 1.42, 0.64, 1), opacity 300ms ease",
             }}
           >
             <div className="overflow-hidden">
               <div
                 className="pt-2.5 pb-2 flex items-center justify-center gap-3 sm:gap-4 border-t border-white/[0.08]"
                 style={{
-                  transform: isOpen ? "translateY(0) scale(1)" : "translateY(-8px) scale(0.95)",
-                  transition: "transform 400ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  transform: isOpen ? "translateY(0) scale(1)" : "translateY(-10px) scale(0.92)",
+                  transition: "transform 520ms cubic-bezier(0.34, 1.48, 0.64, 1)",
                 }}
               >
                 {/* 1. Educ Tour & Journal */}
@@ -300,9 +343,8 @@ export function TopHeader({
                     )}
                   </span>
                   <span
-                    className={`font-mono text-[9px] font-bold uppercase tracking-[0.14em] transition-colors ${
-                      animOn ? "text-white" : "text-white/40 group-hover:text-white/75"
-                    }`}
+                    className={`font-mono text-[9px] font-bold uppercase tracking-[0.14em] transition-colors ${animOn ? "text-white" : "text-white/40 group-hover:text-white/75"
+                      }`}
                   >
                     {animOn ? "ANIM" : "OFF"}
                   </span>
@@ -338,9 +380,8 @@ export function TopHeader({
                     />
                   </span>
                   <span
-                    className={`font-mono text-[9px] font-bold uppercase tracking-[0.14em] transition-colors ${
-                      paletteOpen ? "text-white" : "text-white/60 group-hover:text-white"
-                    }`}
+                    className={`font-mono text-[9px] font-bold uppercase tracking-[0.14em] transition-colors ${paletteOpen ? "text-white" : "text-white/60 group-hover:text-white"
+                      }`}
                   >
                     COLOR
                   </span>
@@ -462,11 +503,10 @@ export function TopHeader({
                         setAccent(item.id);
                         setPaletteOpen(false);
                       }}
-                      className={`flex items-center justify-between gap-1.5 w-full rounded-xl px-2.5 py-2 text-left text-[11px] font-medium transition-all cursor-pointer ${
-                        active
-                          ? "bg-white/12 text-white font-bold border border-white/20"
-                          : "text-white/70 hover:bg-white/[0.06] hover:text-white border border-transparent"
-                      }`}
+                      className={`flex items-center justify-between gap-1.5 w-full rounded-xl px-2.5 py-2 text-left text-[11px] font-medium transition-all cursor-pointer ${active
+                        ? "bg-white/12 text-white font-bold border border-white/20"
+                        : "text-white/70 hover:bg-white/[0.06] hover:text-white border border-transparent"
+                        }`}
                     >
                       <span className="flex items-center gap-2 min-w-0">
                         <span
