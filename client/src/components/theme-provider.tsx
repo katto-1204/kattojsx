@@ -4,7 +4,8 @@ export type Theme = "dark" | "light" | "system";
 export type AccentColor =
   | "blue"
   | "red"
-  | "mono"
+  | "bw"
+  | "wb"
   | "violet"
   | "emerald"
   | "rose"
@@ -54,18 +55,31 @@ export const ACCENT_THEMES: Record<AccentColor, AccentPalette> = {
     skyBottom: "#dc2626",
     glowRgb: "220, 38, 38",
   },
-  mono: {
-    id: "mono",
-    label: "Monochrome",
-    swatch: "#18181b",
-    primary: "#52525b",
-    deep: "#18181b",
-    bright: "#e4e4e7",
-    darkBg: "#050505",
-    midBg: "#111113",
-    skyTop: "#27272a",
-    skyBottom: "#d4d4d8",
-    glowRgb: "228, 228, 231",
+  bw: {
+    id: "bw",
+    label: "Black & White",
+    swatch: "#000000",
+    primary: "#ffffff",
+    deep: "#09090b",
+    bright: "#ffffff",
+    darkBg: "#000000",
+    midBg: "#09090b",
+    skyTop: "#000000",
+    skyBottom: "#ffffff",
+    glowRgb: "255, 255, 255",
+  },
+  wb: {
+    id: "wb",
+    label: "White & Black",
+    swatch: "#ffffff",
+    primary: "#09090b",
+    deep: "#000000",
+    bright: "#18181b",
+    darkBg: "#09090b",
+    midBg: "#18181b",
+    skyTop: "#ffffff",
+    skyBottom: "#e4e4e7",
+    glowRgb: "0, 0, 0",
   },
   violet: {
     id: "violet",
@@ -251,6 +265,11 @@ const handleSetAccent = useCallback(
       root.removeAttribute("data-accent");
     } else {
       root.setAttribute("data-accent", nextAccent);
+    }
+    if (nextAccent === "wb") {
+      handleSetTheme("light");
+    } else if (nextAccent === "bw") {
+      handleSetTheme("dark");
     }
     window.setTimeout(() => {
       try {

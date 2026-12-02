@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, X, Github, Calendar, Tag, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -455,9 +456,11 @@ export function SelectedWorks({ onRequestBrief }: { onRequestBrief?: (projectTit
         </div>
       </div>
 
-      {/* Case Study Modal */}
-      <AnimatePresence>
-        {selectedProject && (
+      {/* Case Study Modal — portaled to document.body so it always centers on the full viewport */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {selectedProject && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -616,7 +619,9 @@ export function SelectedWorks({ onRequestBrief }: { onRequestBrief?: (projectTit
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+          </AnimatePresence>,
+          document.body
+        )}
     </section>
   );
 }

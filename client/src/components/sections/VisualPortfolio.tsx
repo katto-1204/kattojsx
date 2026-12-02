@@ -1,4 +1,5 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import TechText from "@/components/ui/TechText";
 import { BlurText } from "@/components/ui/BlurText";
@@ -346,9 +347,11 @@ export function VisualPortfolio() {
         })}
       </div>
 
-      {/* Lightbox viewer — supports both images and MP4 motion graphics */}
-      <AnimatePresence>
-        {lightboxSrc && (
+      {/* Lightbox viewer — portaled to document.body so it always centers on the full viewport */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {lightboxSrc && (
           <motion.div
             className="fixed inset-0 z-[200] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
             initial={{ opacity: 0 }}
@@ -390,7 +393,9 @@ export function VisualPortfolio() {
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+          </AnimatePresence>,
+          document.body
+        )}
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
@@ -362,9 +363,11 @@ export function ArtifactWall() {
         )}
       </div>
 
-      {/* Full-Screen Tour Photo Lightbox Modal */}
-      <AnimatePresence>
-        {activeItem && selectedIndex !== null && (
+      {/* Full-Screen Tour Photo Lightbox Modal — portaled to document.body */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {activeItem && selectedIndex !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -435,7 +438,9 @@ export function ArtifactWall() {
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+          </AnimatePresence>,
+          document.body
+        )}
     </section>
   );
 }

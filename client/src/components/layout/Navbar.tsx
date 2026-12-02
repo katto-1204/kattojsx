@@ -36,7 +36,6 @@ export function Navbar() {
   const handleNavClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>, name: string, href: string) => {
     e.preventDefault();
     setActive(name);
-    playTick();
     const id = href.slice(1);
     requestAnimationFrame(() => {
       if (id === "home") {

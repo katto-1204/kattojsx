@@ -4,8 +4,6 @@ import {
   Sun,
   Moon,
   Compass,
-  Volume2,
-  VolumeX,
   Menu,
   Check,
   Sparkles,
@@ -14,10 +12,9 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { ACCENT_LIST, useTheme } from "@/components/theme-provider";
-import { useSound } from "@/lib/sound";
 import { useAnimations } from "@/lib/motion";
 
-/** Circular SVG telemetry arc ring (inspired by precision hardware gauges) */
+/** Circular SVG telemetry arc ring */
 function StatusArc({
   active,
   color,
@@ -70,14 +67,6 @@ export function TopHeader({
   onOpenMenu?: () => void;
 }) {
   const { theme, setTheme, accent, setAccent, palette } = useTheme();
-  const {
-    enabled: soundOn,
-    toggleSound,
-    playTick,
-    playSwitch,
-    playPaletteShift,
-    playDrawer,
-  } = useSound();
   const { enabled: animOn, toggleAnimations } = useAnimations();
 
   const [hovered, setHovered] = useState(false);
@@ -142,12 +131,6 @@ export function TopHeader({
 
   return (
     <header className="fixed top-0 left-0 w-full z-40 flex justify-center pointer-events-none">
-      <style>{`
-        @keyframes notchEq1 { 0%, 100% { height: 4px; } 50% { height: 11px; } }
-        @keyframes notchEq2 { 0%, 100% { height: 10px; } 50% { height: 4px; } }
-        @keyframes notchEq3 { 0%, 100% { height: 6px; } 50% { height: 12px; } }
-      `}</style>
-
       <div
         ref={notchRef}
         onMouseEnter={handleMouseEnter}
@@ -158,7 +141,7 @@ export function TopHeader({
         <div
           className="relative bg-black text-white rounded-b-[26px]"
           style={{
-            width: isOpen ? "min(92vw, 412px)" : "188px",
+            width: isOpen ? "min(92vw, 356px)" : "156px",
             paddingLeft: isOpen ? "18px" : "14px",
             paddingRight: isOpen ? "18px" : "14px",
             transition:
@@ -202,11 +185,9 @@ export function TopHeader({
           {/* Compact Notch Header Bar */}
           <button
             type="button"
-            data-sfx="custom"
             aria-expanded={isOpen}
             aria-label={isOpen ? "Collapse control notch" : "Expand control notch"}
             onClick={() => {
-              playSwitch(!pinned);
               setPinned((prev) => {
                 const next = !prev;
                 if (!next) {
@@ -240,40 +221,6 @@ export function TopHeader({
               KATTO.JSX
             </span>
 
-            <span className="w-px h-3 bg-white/15 shrink-0" aria-hidden="true" />
-
-            {/* Live 3-Bar Micro Audio Equalizer */}
-            <span
-              aria-hidden="true"
-              className="flex items-end gap-[2px] h-3 w-3.5 justify-center shrink-0"
-              title={soundOn ? "Studio SFX Active" : "SFX Muted"}
-            >
-              <span
-                className="w-[2px] rounded-full transition-colors"
-                style={{
-                  height: soundOn ? "6px" : "3px",
-                  backgroundColor: soundOn ? palette.bright : "rgba(255,255,255,0.28)",
-                  animation: soundOn && animOn ? "notchEq1 1.1s ease-in-out infinite" : "none",
-                }}
-              />
-              <span
-                className="w-[2px] rounded-full transition-colors"
-                style={{
-                  height: soundOn ? "10px" : "3px",
-                  backgroundColor: soundOn ? "#ffffff" : "rgba(255,255,255,0.28)",
-                  animation: soundOn && animOn ? "notchEq2 0.9s ease-in-out infinite" : "none",
-                }}
-              />
-              <span
-                className="w-[2px] rounded-full transition-colors"
-                style={{
-                  height: soundOn ? "7px" : "3px",
-                  backgroundColor: soundOn ? palette.bright : "rgba(255,255,255,0.28)",
-                  animation: soundOn && animOn ? "notchEq3 1.25s ease-in-out infinite" : "none",
-                }}
-              />
-            </span>
-
             <ChevronDown
               className={`w-3 h-3 text-white/50 shrink-0 transition-transform duration-300 ${
                 isOpen ? "rotate-180 text-white" : ""
@@ -294,7 +241,7 @@ export function TopHeader({
           >
             <div className="overflow-hidden">
               <div
-                className="pt-2.5 pb-2 flex items-center justify-center gap-2.5 sm:gap-3.5 border-t border-white/[0.08]"
+                className="pt-2.5 pb-2 flex items-center justify-center gap-3 sm:gap-4 border-t border-white/[0.08]"
                 style={{
                   transform: isOpen ? "translateY(0) scale(1)" : "translateY(-8px) scale(0.95)",
                   transition: "transform 400ms cubic-bezier(0.22, 1, 0.36, 1)",
@@ -307,7 +254,6 @@ export function TopHeader({
                   onMouseEnter={() => setHint("EDUC TOUR & JOURNAL")}
                   onMouseLeave={() => setHint(null)}
                   onClick={() => {
-                    playTick();
                     setPinned(false);
                     setHovered(false);
                   }}
@@ -327,57 +273,17 @@ export function TopHeader({
                   </span>
                 </Link>
 
-                {/* 2. Studio SFX Toggle */}
+                {/* 2. Motion / Animations Toggle */}
                 <button
                   type="button"
                   tabIndex={isOpen ? 0 : -1}
-                  data-sfx="custom"
-                  aria-label={soundOn ? "Turn sound effects off" : "Turn sound effects on"}
-                  aria-pressed={soundOn}
-                  onMouseEnter={() =>
-                    setHint(soundOn ? "STUDIO SFX · ACTIVE" : "STUDIO SFX · MUTED")
-                  }
-                  onMouseLeave={() => setHint(null)}
-                  onClick={toggleSound}
-                  className="group flex flex-col items-center gap-1.5 cursor-pointer"
-                >
-                  <span
-                    className="relative w-11 h-11 rounded-full bg-white/[0.06] flex items-center justify-center transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-105 active:scale-95"
-                    style={{
-                      boxShadow: "inset 0 1px 1px rgba(255,255,255,0.14), 0 6px 14px rgba(0,0,0,0.5)",
-                    }}
-                  >
-                    <StatusArc active={soundOn} color={palette.bright} fraction={0.78} />
-                    {soundOn ? (
-                      <Volume2 className="w-[17px] h-[17px] text-white" />
-                    ) : (
-                      <VolumeX className="w-[17px] h-[17px] text-white/35" />
-                    )}
-                  </span>
-                  <span
-                    className={`font-mono text-[9px] font-bold uppercase tracking-[0.14em] transition-colors ${
-                      soundOn ? "text-white" : "text-white/40 group-hover:text-white/75"
-                    }`}
-                  >
-                    {soundOn ? "ON" : "OFF"}
-                  </span>
-                </button>
-
-                {/* 3. Motion / Animations Toggle */}
-                <button
-                  type="button"
-                  tabIndex={isOpen ? 0 : -1}
-                  data-sfx="custom"
                   aria-label={animOn ? "Turn animations off" : "Turn animations on"}
                   aria-pressed={animOn}
                   onMouseEnter={() =>
                     setHint(animOn ? "ANIMATIONS · 60FPS ON" : "ANIMATIONS · REDUCED")
                   }
                   onMouseLeave={() => setHint(null)}
-                  onClick={() => {
-                    playSwitch(!animOn);
-                    toggleAnimations();
-                  }}
+                  onClick={toggleAnimations}
                   className="group flex flex-col items-center gap-1.5 cursor-pointer"
                 >
                   <span
@@ -402,17 +308,15 @@ export function TopHeader({
                   </span>
                 </button>
 
-                {/* 4. Theme Accent Color Picker */}
+                {/* 3. Theme Accent Color Picker */}
                 <button
                   type="button"
                   tabIndex={isOpen ? 0 : -1}
-                  data-sfx="custom"
                   aria-label="Choose theme color"
                   aria-expanded={paletteOpen}
                   onMouseEnter={() => setHint(`PALETTE · ${palette.label.toUpperCase()}`)}
                   onMouseLeave={() => setHint(null)}
                   onClick={() => {
-                    playTick();
                     setPaletteOpen((prev) => !prev);
                     setPinned(true);
                   }}
@@ -442,20 +346,16 @@ export function TopHeader({
                   </span>
                 </button>
 
-                {/* 5. Dark / Light Mode */}
+                {/* 4. Dark / Light Mode */}
                 <button
                   type="button"
                   tabIndex={isOpen ? 0 : -1}
-                  data-sfx="custom"
                   aria-label="Toggle dark or light mode"
                   onMouseEnter={() =>
                     setHint(theme === "dark" ? "SWITCH TO LIGHT MODE" : "SWITCH TO DARK MODE")
                   }
                   onMouseLeave={() => setHint(null)}
-                  onClick={() => {
-                    playSwitch(theme !== "dark");
-                    setTheme(theme === "dark" ? "light" : "dark");
-                  }}
+                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
                   className="group flex flex-col items-center gap-1.5 cursor-pointer"
                 >
                   <span
@@ -476,17 +376,15 @@ export function TopHeader({
                   </span>
                 </button>
 
-                {/* 6. Full-Screen Menu */}
+                {/* 5. Full-Screen Menu */}
                 {onOpenMenu && (
                   <button
                     type="button"
                     tabIndex={isOpen ? 0 : -1}
-                    data-sfx="custom"
                     aria-label="Open full-screen menu"
                     onMouseEnter={() => setHint("OPEN NAVIGATION MENU")}
                     onMouseLeave={() => setHint(null)}
                     onClick={() => {
-                      playDrawer(true);
                       setPaletteOpen(false);
                       setPinned(false);
                       setHovered(false);
@@ -513,10 +411,7 @@ export function TopHeader({
               {/* Live Micro-Telemetry Readout Footer */}
               <div className="pb-2.5 pt-0.5 text-center whitespace-nowrap">
                 <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.24em] text-white/45">
-                  {hint ??
-                    `${palette.label.toUpperCase()} · ${soundOn ? "SFX ON" : "MUTED"} · ${
-                      animOn ? "60FPS" : "STATIC"
-                    }`}
+                  {hint ?? `${palette.label.toUpperCase()} · ${animOn ? "60FPS" : "STATIC"}`}
                 </span>
               </div>
             </div>
@@ -561,18 +456,17 @@ export function TopHeader({
                     <button
                       key={item.id}
                       type="button"
-                      data-sfx="custom"
                       role="menuitemradio"
                       aria-checked={active}
                       onClick={() => {
-                        playPaletteShift();
                         setAccent(item.id);
                         setPaletteOpen(false);
                       }}
-                      className={`flex items-center justify-between gap-1.5 w-full rounded-xl px-2.5 py-2 text-left text-[11px] font-medium transition-all cursor-pointer ${active
-                        ? "bg-white/12 text-white font-bold border border-white/20"
-                        : "text-white/70 hover:bg-white/[0.06] hover:text-white border border-transparent"
-                        }`}
+                      className={`flex items-center justify-between gap-1.5 w-full rounded-xl px-2.5 py-2 text-left text-[11px] font-medium transition-all cursor-pointer ${
+                        active
+                          ? "bg-white/12 text-white font-bold border border-white/20"
+                          : "text-white/70 hover:bg-white/[0.06] hover:text-white border border-transparent"
+                      }`}
                     >
                       <span className="flex items-center gap-2 min-w-0">
                         <span

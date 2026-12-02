@@ -126,6 +126,14 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
                 <Link
                   href="/cv"
                   data-cursor="view cv"
+                  onClick={() => {
+                    const a = document.createElement("a");
+                    a.href = "/assets/Catherine-Arnado-Resume-Clean.pdf";
+                    a.download = "Catherine-Arnado-Resume-Clean.pdf";
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                  }}
                   className="group relative inline-flex items-center gap-2 h-9 px-4 sm:px-5 rounded-full bg-primary-gradient text-white text-[11px] font-bold uppercase tracking-[0.16em] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
                   style={{
                     boxShadow: `inset 0 1px 1px rgba(255,255,255,0.42), 0 6px 18px rgba(${palette.glowRgb}, 0.36)`,

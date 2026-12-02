@@ -113,88 +113,147 @@ function createFrontFaceTexture(palette: AccentPalette): THREE.CanvasTexture {
     const cy = H / 2;
     const r = 152;
 
-    // 5. Scuderia Ferrari-Inspired Racing Shield Crest Emblem
-    const traceShield = (x: number, y: number, w: number, h: number) => {
-        const halfW = w / 2;
-        const topY = y - h / 2;
-        const midY = topY + h * 0.42;
-        const botY = y + h / 2;
-        ctx.beginPath();
-        ctx.moveTo(x - halfW, topY);
-        ctx.lineTo(x + halfW, topY);
-        ctx.lineTo(x + halfW, midY);
-        ctx.bezierCurveTo(x + halfW, topY + h * 0.74, x + halfW * 0.52, topY + h * 0.91, x, botY);
-        ctx.bezierCurveTo(x - halfW * 0.52, topY + h * 0.91, x - halfW, topY + h * 0.74, x - halfW, midY);
-        ctx.closePath();
-    };
-
-    const sw = 248;
-    const sh = 304;
-
-    // Metallic obsidian & chrome outer shield rim
+    // 5. Recessed Carbon-Black Medallion with Theme-Synced Top-Down Formula 1 Car
     ctx.save();
-    traceShield(cx, cy + 4, sw + 18, sh + 18);
-    ctx.fillStyle = "#09090b";
-    ctx.shadowColor = "rgba(0, 0, 0, 0.65)";
-    ctx.shadowBlur = 22;
-    ctx.shadowOffsetY = 8;
-    ctx.fill();
-    ctx.shadowBlur = 0;
-
-    const rimGrad = ctx.createLinearGradient(cx - sw / 2, cy - sh / 2, cx + sw / 2, cy + sh / 2);
-    rimGrad.addColorStop(0, "#ffffff");
-    rimGrad.addColorStop(0.5, "#94a3b8");
-    rimGrad.addColorStop(1, "#e2e8f0");
-    ctx.strokeStyle = rimGrad;
-    ctx.lineWidth = 6;
+    // Outer metallic + theme-accent ring
+    ctx.beginPath();
+    ctx.arc(cx, cy, r + 10, 0, Math.PI * 2);
+    const ringGrad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+    ringGrad.addColorStop(0, "rgba(255,255,255,0.65)");
+    ringGrad.addColorStop(0.5, palette.bright);
+    ringGrad.addColorStop(1, palette.deep);
+    ctx.strokeStyle = ringGrad;
+    ctx.lineWidth = 7;
     ctx.stroke();
-    ctx.restore();
 
-    // Inner Modena Racing Yellow Shield + Tricolor Band + Sculpted Brier "K"
-    ctx.save();
-    traceShield(cx, cy + 4, sw, sh);
-    ctx.clip();
+    // Inner obsidian carbon-plate fill
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    const plateGrad = ctx.createRadialGradient(cx, cy - 30, 12, cx, cy, r);
+    plateGrad.addColorStop(0, palette.midBg);
+    plateGrad.addColorStop(0.65, "#09090b");
+    plateGrad.addColorStop(1, "#000000");
+    ctx.fillStyle = plateGrad;
+    ctx.fill();
 
-    const shieldGrad = ctx.createLinearGradient(cx - sw / 2, cy - sh / 2, cx + sw / 2, cy + sh / 2);
-    shieldGrad.addColorStop(0, "#fef08a");
-    shieldGrad.addColorStop(0.45, "#facc15");
-    shieldGrad.addColorStop(1, "#ca8a04");
-    ctx.fillStyle = shieldGrad;
-    ctx.fillRect(cx - sw / 2, cy - sh / 2 + 4, sw, sh);
+    // Draw crisp top-down Formula 1 car centered inside the medallion (scaled from 64x64 coordinate space)
+    const carSize = r * 1.62;
+    const scale = carSize / 64;
+    ctx.translate(cx - carSize / 2, cy - carSize / 2);
+    ctx.scale(scale, scale);
 
-    // Classic Scuderia Tricolor Top Stripes (Green · White · Red)
-    const stripeTop = cy - sh / 2 + 4;
-    ctx.fillStyle = "#16a34a";
-    ctx.fillRect(cx - sw / 2, stripeTop, sw, 18);
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(cx - sw / 2, stripeTop + 18, sw, 16);
-    ctx.fillStyle = "#dc2626";
-    ctx.fillRect(cx - sw / 2, stripeTop + 34, sw, 18);
+    // Suspension wishbones
+    ctx.strokeStyle = "#52525b";
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(16, 17); ctx.lineTo(48, 17);
+    ctx.moveTo(16, 20); ctx.lineTo(48, 20);
+    ctx.moveTo(16, 49); ctx.lineTo(48, 49);
+    ctx.moveTo(16, 52); ctx.lineTo(48, 52);
+    ctx.stroke();
+
+    // Theme-synced F1 chassis gradient
+    const f1Grad = ctx.createLinearGradient(18, 6, 46, 58);
+    f1Grad.addColorStop(0, palette.bright);
+    f1Grad.addColorStop(0.5, palette.primary);
+    f1Grad.addColorStop(1, palette.deep);
+
+    // Front Wing
+    ctx.beginPath();
+    ctx.moveTo(12, 7);
+    ctx.bezierCurveTo(18, 4.5, 46, 4.5, 52, 7);
+    ctx.lineTo(50, 12.5);
+    ctx.bezierCurveTo(42, 10.5, 22, 10.5, 14, 12.5);
+    ctx.closePath();
+    ctx.fillStyle = f1Grad;
+    ctx.fill();
+    ctx.strokeStyle = "#09090b";
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+
+    // Front endplates
+    ctx.fillStyle = "#18181b";
+    drawRoundedRectPath(ctx, 10.5, 6, 3, 8, 1.2); ctx.fill();
+    drawRoundedRectPath(ctx, 50.5, 6, 3, 8, 1.2); ctx.fill();
+
+    // 4 Slick F1 Tires with accent sidewall rings
+    const drawTire = (x: number, y: number, w: number, h: number, stripeX: number) => {
+        ctx.fillStyle = "#18181b";
+        ctx.strokeStyle = "#52525b";
+        ctx.lineWidth = 1;
+        drawRoundedRectPath(ctx, x, y, w, h, 3);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = palette.bright;
+        drawRoundedRectPath(ctx, stripeX, y + 2.5, 1.7, h - 5, 0.8);
+        ctx.fill();
+    };
+    drawTire(8.5, 13.5, 9.5, 14, 10.2);
+    drawTire(46, 13.5, 9.5, 14, 52.1);
+    drawTire(7, 42.5, 11, 15.5, 8.8);
+    drawTire(46, 42.5, 11, 15.5, 53.4);
+
+    // Carbon Floor / Bargeboards
+    ctx.beginPath();
+    ctx.moveTo(21, 26); ctx.lineTo(18, 46); ctx.lineTo(46, 46); ctx.lineTo(43, 26);
+    ctx.closePath();
     ctx.fillStyle = "#09090b";
-    ctx.fillRect(cx - sw / 2, stripeTop + 52, sw, 5);
+    ctx.fill();
 
-    // Subtle curved glass highlight across upper shield
-    const gloss = ctx.createLinearGradient(cx, stripeTop + 57, cx, cy + 40);
-    gloss.addColorStop(0, "rgba(255,255,255,0.34)");
-    gloss.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.fillStyle = gloss;
-    ctx.fillRect(cx - sw / 2, stripeTop + 57, sw, 110);
+    // Main Chassis: Nose Cone + Sculpted Sidepods + Engine Cover
+    ctx.beginPath();
+    ctx.moveTo(29.5, 6.5);
+    ctx.lineTo(34.5, 6.5);
+    ctx.lineTo(36.5, 23);
+    ctx.lineTo(43.5, 28.5);
+    ctx.bezierCurveTo(45, 33, 44.5, 41, 41, 47);
+    ctx.lineTo(35.5, 55.5);
+    ctx.lineTo(28.5, 55.5);
+    ctx.lineTo(23, 47);
+    ctx.bezierCurveTo(19.5, 41, 19, 33, 20.5, 28.5);
+    ctx.lineTo(27.5, 23);
+    ctx.closePath();
+    ctx.fillStyle = f1Grad;
+    ctx.fill();
+    ctx.strokeStyle = "#09090b";
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
 
-    // Jet-black sculpted Brier "K" centerpiece
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.font = '900 178px "Brier", "Manrope", sans-serif';
+    // Sidepod cooling intakes
     ctx.fillStyle = "#09090b";
-    ctx.shadowColor = "rgba(0, 0, 0, 0.22)";
-    ctx.shadowBlur = 8;
-    ctx.shadowOffsetY = 4;
-    ctx.fillText("K", cx, cy + 32);
-    ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.moveTo(21.5, 29.5); ctx.lineTo(26.5, 28); ctx.lineTo(25.5, 34); ctx.lineTo(21, 33); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(42.5, 29.5); ctx.lineTo(37.5, 28); ctx.lineTo(38.5, 34); ctx.lineTo(43, 33); ctx.closePath(); ctx.fill();
 
-    // Micro racing initials flanking bottom apex (K · X)
-    ctx.font = '800 24px "JetBrains Mono", monospace';
+    // Specular spine highlight
+    ctx.fillStyle = "rgba(255,255,255,0.38)";
+    ctx.beginPath(); ctx.moveTo(31.2, 9); ctx.lineTo(32.8, 9); ctx.lineTo(33.2, 26); ctx.lineTo(30.8, 26); ctx.closePath(); ctx.fill();
+
+    // Cockpit + Helmet + Titanium Halo
     ctx.fillStyle = "#09090b";
-    ctx.fillText("S · K", cx, cy + sh / 2 - 36);
+    ctx.beginPath(); ctx.ellipse(32, 35, 4.2, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#facc15";
+    ctx.beginPath(); ctx.arc(32, 35.5, 2.7, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#e4e4e7";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(28.2, 35);
+    ctx.bezierCurveTo(28.2, 30.5, 30, 28.5, 32, 28.5);
+    ctx.bezierCurveTo(34, 28.5, 35.8, 30.5, 35.8, 35);
+    ctx.moveTo(32, 28.5); ctx.lineTo(32, 32.5);
+    ctx.stroke();
+
+    // Rear DRS Wing
+    ctx.fillStyle = "#18181b";
+    ctx.strokeStyle = palette.bright;
+    ctx.lineWidth = 1.1;
+    drawRoundedRectPath(ctx, 19, 54.5, 26, 6, 1.6);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = palette.primary;
+    drawRoundedRectPath(ctx, 17, 53.5, 2.8, 8, 1); ctx.fill();
+    drawRoundedRectPath(ctx, 44.2, 53.5, 2.8, 8, 1); ctx.fill();
+
     ctx.restore();
 
     // 6. Clean Vertical Divider
@@ -320,7 +379,6 @@ export function Logo3D({
     const meshRef = useRef<THREE.Group>(null);
     const mouseRef = useRef({ x: 0, y: 0 });
     const heroSlotNdcYRef = useRef<number>(-0.02);
-    const audioCtxRef = useRef<AudioContext | null>(null);
     const [hovered, setHover] = useState(false);
     const [fontTick, setFontTick] = useState(0);
     const { viewport } = useThree();
@@ -434,36 +492,8 @@ export function Logo3D({
         window.addEventListener("pointermove", onPointerMove, { passive: true });
         return () => {
             window.removeEventListener("pointermove", onPointerMove);
-            if (audioCtxRef.current && audioCtxRef.current.state !== "closed") {
-                audioCtxRef.current.close().catch(() => { });
-            }
         };
     }, [isStatic]);
-
-    const playHoverSound = () => {
-        try {
-            const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
-            if (!AudioCtx) return;
-            if (!audioCtxRef.current || audioCtxRef.current.state === "closed") {
-                audioCtxRef.current = new AudioCtx();
-            }
-            const ctx = audioCtxRef.current;
-            if (ctx.state === "suspended") ctx.resume().catch(() => { });
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(460, ctx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.09);
-            gain.gain.setValueAtTime(0.06, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
-            osc.start();
-            osc.stop(ctx.currentTime + 0.11);
-        } catch {
-            // Ignore auto-play restrictions
-        }
-    };
 
     useFrame((_, rawDelta) => {
         const group = meshRef.current;
@@ -564,7 +594,6 @@ export function Logo3D({
                     ref={meshRef}
                     onPointerOver={() => {
                         setHover(true);
-                        playHoverSound();
                     }}
                     onPointerOut={() => setHover(false)}
                 >

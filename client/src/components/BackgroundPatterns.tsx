@@ -7,9 +7,10 @@ const INITIAL_HOURGLASS_PATH =
   "M70,0H1130C1150,170 1100,270 920,358C1100,430 1150,520 1200,700V760H0V700C50,520 100,430 280,358C100,270 50,170 70,0Z";
 
 export function BackgroundPatterns() {
-  const { theme, palette } = useTheme();
+  const { theme, accent, palette } = useTheme();
   const { enabled: animationsEnabled } = useAnimations();
   const isDark = theme === "dark";
+  const isMonochromeLight = !isDark && (accent === "wb" || accent === "bw");
   const basePathRef = useRef<SVGPathElement>(null);
   const glowPathRef = useRef<SVGPathElement>(null);
   const pulsePathRef = useRef<SVGPathElement>(null);
@@ -213,7 +214,7 @@ export function BackgroundPatterns() {
             />
           </svg>
         </div>
-      ) : (
+      ) : isMonochromeLight ? null : (
         /* LIGHT MODE: Live WebGL Accent Sky & Drifting Clouds Shader */
         <div
           aria-hidden="true"

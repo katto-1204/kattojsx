@@ -87,9 +87,7 @@ export function LabPlayground() {
         <div className="inline-flex items-center gap-1.5 rounded-full border border-border/60 dark:border-white/15 bg-card/70 dark:bg-black/75 p-1 backdrop-blur-md self-start lg:self-auto">
           <button
             type="button"
-            data-sfx="custom"
             onClick={() => {
-              playSwitch(true);
               setViewMode("blister");
             }}
             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${viewMode === "blister"
@@ -102,9 +100,7 @@ export function LabPlayground() {
           </button>
           <button
             type="button"
-            data-sfx="custom"
             onClick={() => {
-              playSwitch(false);
               setViewMode("sketchfab");
               setViewerActivated(true);
             }}
@@ -170,7 +166,6 @@ export function LabPlayground() {
               <button
                 type="button"
                 onClick={() => {
-                  playTick();
                   setViewerActivated(true);
                 }}
                 className="group relative w-full h-full min-h-[420px] sm:min-h-[500px] flex items-center justify-center cursor-pointer overflow-hidden"
@@ -247,9 +242,7 @@ export function LabPlayground() {
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
-                      data-sfx="custom"
                       onClick={() => {
-                        playUnbox(!unboxed);
                         setUnboxed((prev) => !prev);
                       }}
                       className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary-gradient px-3 py-2 font-mono text-[10px] font-black uppercase tracking-wider text-white shadow-md cursor-pointer"
@@ -266,7 +259,6 @@ export function LabPlayground() {
                     </button>
                     <button
                       type="button"
-                      data-sfx="custom"
                       onClick={triggerRev}
                       className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-2 font-mono text-[10px] font-black uppercase tracking-wider text-white hover:border-blue-500/60 cursor-pointer"
                     >
@@ -276,9 +268,7 @@ export function LabPlayground() {
                   </div>
                   <button
                     type="button"
-                    data-sfx="custom"
                     onClick={() => {
-                      playPaletteShift();
                       setSyncThemePaint((prev) => !prev);
                     }}
                     className="w-full inline-flex items-center justify-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-wider text-white/75 hover:text-white cursor-pointer"
@@ -304,7 +294,6 @@ export function LabPlayground() {
                         key={tier}
                         type="button"
                         onClick={() => {
-                          playTick();
                           setRarityFilter(tier);
                           const first = HOTWHEELS_CASTINGS.find((c) => c.rarity === tier);
                           if (first) setSelectedCarId(first.id);
@@ -354,7 +343,6 @@ export function LabPlayground() {
                   key={tier}
                   type="button"
                   onClick={() => {
-                    playTick();
                     setRarityFilter(tier);
                   }}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${active
@@ -389,9 +377,7 @@ export function LabPlayground() {
               <button
                 key={car.id}
                 type="button"
-                data-sfx="custom"
                 onClick={() => {
-                  playConfirm();
                   setSelectedCarId(car.id);
                   if (viewMode === "sketchfab") setViewerActivated(true);
                 }}

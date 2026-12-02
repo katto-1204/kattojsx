@@ -1,44 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="shieldGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fef08a" />
-      <stop offset="45%" stop-color="#facc15" />
-      <stop offset="100%" stop-color="#ca8a04" />
+    <linearGradient id="f1Red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="50%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#991b1b" />
     </linearGradient>
-    <linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="50%" stop-color="#18181b" />
-      <stop offset="100%" stop-color="#52525b" />
+    <linearGradient id="wingCarbon" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#27272a" />
+      <stop offset="100%" stop-color="#09090b" />
     </linearGradient>
-    <clipPath id="shieldClip">
-      <path d="M10 6 H54 V27 C54 44 43 54 32 60 C21 54 10 44 10 27 Z" />
-    </clipPath>
   </defs>
 
-  <!-- Outer Shield Border -->
-  <path d="M8 4 H56 V27 C56 45.5 44 56 32 62 C20 56 8 45.5 8 27 Z" fill="#09090b" stroke="url(#rim)" stroke-width="1.6" />
+  <!-- Front Suspension Wishbones -->
+  <path d="M16 17 H48 M16 20 H48" stroke="#27272a" stroke-width="2.2" stroke-linecap="round" />
 
-  <!-- Inner Modena Yellow Shield -->
-  <g clip-path="url(#shieldClip)">
-    <rect x="10" y="6" width="44" height="54" fill="url(#shieldGold)" />
+  <!-- Rear Suspension Wishbones -->
+  <path d="M16 49 H48 M16 52 H48" stroke="#27272a" stroke-width="2.4" stroke-linecap="round" />
 
-    <!-- Classic Racing Tricolor Top Band -->
-    <rect x="10" y="6" width="44" height="3.2" fill="#16a34a" />
-    <rect x="10" y="9.2" width="44" height="3" fill="#ffffff" />
-    <rect x="10" y="12.2" width="44" height="3.2" fill="#dc2626" />
-    <rect x="10" y="15.4" width="44" height="1" fill="#09090b" fill-opacity="0.8" />
+  <!-- Front Wing (Wide Aero Element + Endplates) -->
+  <path d="M12 7 C18 4.5 46 4.5 52 7 L50 12.5 C42 10.5 22 10.5 14 12.5 Z" fill="url(#f1Red)" stroke="#09090b" stroke-width="1.2" />
+  <rect x="10.5" y="6" width="3" height="8" rx="1.2" fill="#09090b" />
+  <rect x="50.5" y="6" width="3" height="8" rx="1.2" fill="#09090b" />
 
-    <!-- Subtle Gloss Highlight -->
-    <path d="M10 16 H54 V28 C42 24 22 24 10 28 Z" fill="#ffffff" fill-opacity="0.24" />
+  <!-- 4 Exposed F1 Slick Tires with Soft-Compound Red Sidewall Accent -->
+  <!-- Front Left -->
+  <rect x="8.5" y="13.5" width="9.5" height="14" rx="3.2" fill="#09090b" stroke="#3f3f46" stroke-width="1" />
+  <rect x="10.2" y="16" width="1.6" height="9" rx="0.8" fill="#ef4444" />
+  <!-- Front Right -->
+  <rect x="46" y="13.5" width="9.5" height="14" rx="3.2" fill="#09090b" stroke="#3f3f46" stroke-width="1" />
+  <rect x="52.2" y="16" width="1.6" height="9" rx="0.8" fill="#ef4444" />
+  <!-- Rear Left -->
+  <rect x="7" y="42.5" width="11" height="15.5" rx="3.4" fill="#09090b" stroke="#3f3f46" stroke-width="1" />
+  <rect x="8.8" y="45" width="1.8" height="10.5" rx="0.9" fill="#ef4444" />
+  <!-- Rear Right -->
+  <rect x="46" y="42.5" width="11" height="15.5" rx="3.4" fill="#09090b" stroke="#3f3f46" stroke-width="1" />
+  <rect x="53.4" y="45" width="1.8" height="10.5" rx="0.9" fill="#ef4444" />
 
-    <!-- Sculpted Racing K Monogram -->
-    <g fill="#09090b">
-      <path d="M21 22 H27.5 V48 H21 Z" />
-      <path d="M28 34.5 L39.5 22 H46.5 L34.2 35.2 Z" />
-      <path d="M30 33.8 L35 31.2 L47 48 H39.5 Z" />
-    </g>
+  <!-- Sculpted Carbon Floor / Bargeboards -->
+  <path d="M21 26 L18 46 H46 L43 26 Z" fill="#09090b" />
 
-    <!-- Bottom Micro Racing Accents -->
-    <circle cx="32" cy="53.5" r="1.6" fill="#09090b" />
-  </g>
+  <!-- Rosso Corsa Chassis: Nose Cone + Sidepods + Engine Cover -->
+  <path d="M29.5 6.5 L34.5 6.5 L36.5 23 L43.5 28.5 C45 33 44.5 41 41 47 L35.5 55.5 H28.5 L23 47 C19.5 41 19 33 20.5 28.5 L27.5 23 Z" fill="url(#f1Red)" stroke="#09090b" stroke-width="1.2" stroke-linejoin="round" />
+
+  <!-- Sidepod Cooling Intakes -->
+  <path d="M21.5 29.5 L26.5 28 L25.5 34 L21 33 Z" fill="#09090b" />
+  <path d="M42.5 29.5 L37.5 28 L38.5 34 L43 33 Z" fill="#09090b" />
+
+  <!-- Center Specular Racing Spine Highlight -->
+  <path d="M31.2 9 H32.8 L33.2 26 H30.8 Z" fill="#ffffff" fill-opacity="0.35" />
+
+  <!-- Cockpit + Driver Helmet + Halo -->
+  <ellipse cx="32" cy="35" rx="4.2" ry="6.5" fill="#09090b" />
+  <circle cx="32" cy="35.5" r="2.7" fill="#facc15" stroke="#09090b" stroke-width="0.8" />
+  <path d="M28.2 35 C28.2 30.5 30 28.5 32 28.5 C34 28.5 35.8 30.5 35.8 35" fill="none" stroke="#e4e4e7" stroke-width="1.5" stroke-linecap="round" />
+  <line x1="32" y1="28.5" x2="32" y2="32.5" stroke="#e4e4e7" stroke-width="1.4" stroke-linecap="round" />
+
+  <!-- Rear DRS Wing -->
+  <rect x="19" y="54.5" width="26" height="6" rx="1.6" fill="url(#wingCarbon)" stroke="#ef4444" stroke-width="1.1" />
+  <rect x="17" y="53.5" width="2.8" height="8" rx="1" fill="#dc2626" />
+  <rect x="44.2" y="53.5" width="2.8" height="8" rx="1" fill="#dc2626" />
 </svg>

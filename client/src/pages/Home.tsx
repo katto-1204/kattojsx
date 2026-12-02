@@ -5,6 +5,7 @@ import { TopHeader } from "@/components/layout/TopHeader";
 import { BackgroundPatterns } from "@/components/BackgroundPatterns";
 import { Hero } from "@/components/sections/Hero";
 import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
+import { SectionDivider } from "@/components/ui/SectionDivider";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import { useAnimations } from "@/lib/motion";
 
@@ -200,6 +201,8 @@ export default function Home() {
       <main className="flex flex-col w-full overflow-x-clip relative z-[10]">
         <Hero scrollProgress={scrollYProgress} />
 
+        <SectionDivider index="01" label="PROFILE" />
+
         <Suspense fallback={<SectionPlaceholder height="min-h-[80vh]" />}>
           <ParallaxLayer offset={42}>
             <Personal />
@@ -210,9 +213,13 @@ export default function Home() {
           <MarqueeSection />
         </Suspense>
 
+        <SectionDivider index="02" label="EXPERIENCE" />
+
         <Suspense fallback={<SectionPlaceholder height="min-h-[90vh]" />}>
           <Experience />
         </Suspense>
+
+        <SectionDivider index="03" label="SELECTED WORKS" />
 
         <Suspense fallback={<SectionPlaceholder height="min-h-[90vh]" />}>
           <div className="cv-section">
@@ -226,6 +233,8 @@ export default function Home() {
           <MacbookShowcase />
         </Suspense>
 
+        <SectionDivider index="04" label="VISUAL CRAFT" />
+
         <Suspense fallback={<SectionPlaceholder height="min-h-[90vh]" />}>
           <div className="cv-section">
             <ParallaxLayer offset={48}>
@@ -234,6 +243,8 @@ export default function Home() {
           </div>
         </Suspense>
 
+        <SectionDivider index="05" label="CREDENTIALS" />
+
         <Suspense fallback={<SectionPlaceholder height="min-h-[70vh]" />}>
           <div className="cv-section">
             <ParallaxLayer offset={42}>
@@ -241,6 +252,8 @@ export default function Home() {
             </ParallaxLayer>
           </div>
         </Suspense>
+
+        <SectionDivider index="06" label="EDUC TOUR" />
 
         <Suspense fallback={<SectionPlaceholder height="min-h-[100vh]" />}>
           <ArtifactWall />
@@ -253,6 +266,8 @@ export default function Home() {
             </ParallaxLayer>
           </div>
         </Suspense>
+
+        <SectionDivider index="07" label="GATEWAY" />
 
         <Suspense fallback={<SectionPlaceholder height="min-h-[70vh]" />}>
           <ParallaxLayer offset={38}>

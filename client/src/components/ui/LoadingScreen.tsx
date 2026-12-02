@@ -1,12 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "@/components/theme-provider";
 import { isAnimationsEnabled } from "@/lib/motion";
-import {
-  isSoundEnabled,
-  playEngineRev,
-  playIgnitionRev,
-  type EngineRevHandle,
-} from "@/lib/sound";
 
 interface LoadingScreenProps {
   onComplete: () => void;
@@ -74,9 +68,6 @@ const SCALE_LABELS = [
 export function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const { palette } = useTheme();
   const [exiting, setExiting] = useState(false);
-  const [audioBlocked, setAudioBlocked] = useState(false);
-  const revHandleRef = useRef<EngineRevHandle | null>(null);
-  const revPlayedRef = useRef(false);
 
   // Direct DOM refs for locked 60/120fps sweep with ZERO React re-renders during loading
   const sweepClipRectRef = useRef<SVGRectElement>(null);
@@ -179,17 +170,6 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
     const duration = 1750;
     const start = performance.now();
 
-    // Attempt immediate race-car engine rev synced to the 1.75s tachometer sweep
-    if (isSoundEnabled() && !revPlayedRef.current) {
-      const handle = playEngineRev(duration / 1000, 1.0);
-      revHandleRef.current = handle;
-      if (handle.started) {
-        revPlayedRef.current = true;
-      } else {
-        setAudioBlocked(true);
-      }
-    }
-
     const tick = (now: number) => {
       const raw = Math.min(1, (now - start) / duration);
       // Silky cubic ease-in-out acceleration & soft settle
@@ -211,18 +191,12 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
       cancelAnimationFrame(rafId);
       window.clearTimeout(holdTimer);
       window.clearTimeout(doneTimer);
-      revHandleRef.current?.stop();
     };
   }, [onComplete, palette.bright]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
-        if (isSoundEnabled() && !revPlayedRef.current) {
-          revPlayedRef.current = true;
-          setAudioBlocked(false);
-          playIgnitionRev(0.85);
-        }
         setExiting(true);
         window.setTimeout(onComplete, 260);
       }
@@ -232,12 +206,6 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
   }, [onComplete]);
 
   const handleEnterClick = () => {
-    if (isSoundEnabled() && !revPlayedRef.current) {
-      revPlayedRef.current = true;
-      setAudioBlocked(false);
-      // Fire a guaranteed-audible race car ignition rev blip on click
-      playIgnitionRev(0.85);
-    }
     setExiting(true);
     window.setTimeout(onComplete, 280);
   };
@@ -649,12 +617,6 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
           </svg>
         </div>
       </div>
-
-      {audioBlocked && isSoundEnabled() && (
-        <span className="fixed bottom-4 left-5 font-mono text-[10px] tracking-[0.22em] uppercase text-sky-300/75 animate-pulse">
-          TAP ANYWHERE TO IGNITE ENGINE SFX
-        </span>
-      )}
 
       <span className="fixed bottom-4 right-5 font-mono text-[10px] tracking-[0.24em] uppercase text-sky-300/55">
         CLICK TO ENTER

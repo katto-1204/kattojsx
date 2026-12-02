@@ -1,4 +1,5 @@
 import { startTransition, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -173,9 +174,11 @@ export function Certifications() {
         </div>
       </div>
 
-      {/* Modal */}
-      <AnimatePresence>
-        {isModalOpen && (
+      {/* Modal — portaled to document.body so ParallaxLayer/cv-section never offsets fixed positioning */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {isModalOpen && (
           <motion.div
             className="fixed inset-0 z-[200] flex items-center justify-center bg-black/90 backdrop-blur-md p-4"
             initial={{ opacity: 0 }}
@@ -229,7 +232,9 @@ export function Certifications() {
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+          </AnimatePresence>,
+          document.body
+        )}
     </section>
   );
 }

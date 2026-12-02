@@ -479,42 +479,88 @@
   --color-sky-500: #b91c1c;
 }
 
-:root[data-accent="mono"] {
-  --primary: 0 0% 10%;
-  --accent: 0 0% 24%;
-  --ring: 0 0% 20%;
-  --border: 0 0% 76%;
-  --background: 0 0% 94%;
-  --secondary: 0 0% 88%;
-  --muted: 0 0% 90%;
-  --color-blue-50: #fafafa;
+:root[data-accent="bw"] {
+  --primary: 0 0% 8%;
+  --accent: 0 0% 20%;
+  --ring: 0 0% 100%;
+  --border: 0 0% 78%;
+  --background: 0 0% 96%;
+  --secondary: 0 0% 90%;
+  --muted: 0 0% 92%;
+  --color-blue-50: #ffffff;
   --color-blue-100: #f4f4f5;
   --color-blue-200: #e4e4e7;
   --color-blue-300: #d4d4d8;
-  --color-blue-400: #a1a1aa;
-  --color-blue-500: #71717a;
+  --color-blue-400: #ffffff;
+  --color-blue-500: #d4d4d8;
   --color-blue-600: #27272a;
-  --color-blue-700: #18181b;
+  --color-blue-700: #09090b;
   --color-blue-800: #09090b;
-  --color-blue-900: #050505;
+  --color-blue-900: #000000;
   --color-blue-950: #000000;
   --color-sky-50: #ffffff;
   --color-sky-100: #f4f4f5;
   --color-sky-200: #e4e4e7;
-  --color-sky-300: #d4d4d8;
-  --color-sky-400: #e4e4e7;
-  --color-sky-500: #a1a1aa;
-  --color-sky-600: #52525b;
+  --color-sky-300: #ffffff;
+  --color-sky-400: #ffffff;
+  --color-sky-500: #e4e4e7;
+  --color-sky-600: #a1a1aa;
 }
-.dark[data-accent="mono"] {
+.dark[data-accent="bw"] {
   --background: 0 0% 0%;
-  --border: 0 0% 18%;
-  --primary: 0 0% 90%;
-  --ring: 0 0% 85%;
-  --color-blue-500: #a1a1aa;
-  --color-blue-600: #27272a;
-  --color-blue-700: #18181b;
-  --color-sky-400: #f4f4f5;
+  --foreground: 0 0% 100%;
+  --border: 0 0% 20%;
+  --primary: 0 0% 100%;
+  --ring: 0 0% 100%;
+  --color-blue-400: #ffffff;
+  --color-blue-500: #3f3f46;
+  --color-blue-600: #18181b;
+  --color-blue-700: #000000;
+  --color-sky-400: #ffffff;
+  --color-sky-500: #d4d4d8;
+}
+
+:root[data-accent="wb"] {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 0%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 0%;
+  --primary: 0 0% 0%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 0 0% 10%;
+  --ring: 0 0% 0%;
+  --border: 0 0% 84%;
+  --secondary: 0 0% 95%;
+  --muted: 0 0% 94%;
+  --muted-foreground: 0 0% 34%;
+  --color-blue-50: #ffffff;
+  --color-blue-100: #fafafa;
+  --color-blue-200: #f4f4f5;
+  --color-blue-300: #e4e4e7;
+  --color-blue-400: #27272a;
+  --color-blue-500: #18181b;
+  --color-blue-600: #09090b;
+  --color-blue-700: #000000;
+  --color-blue-800: #000000;
+  --color-blue-900: #000000;
+  --color-blue-950: #000000;
+  --color-sky-50: #ffffff;
+  --color-sky-100: #f4f4f5;
+  --color-sky-200: #d4d4d8;
+  --color-sky-300: #3f3f46;
+  --color-sky-400: #18181b;
+  --color-sky-500: #09090b;
+  --color-sky-600: #000000;
+}
+:root[data-accent="wb"] body::before {
+  background: linear-gradient(180deg, #ffffff 0%, #fafafa 60%, #f4f4f5 100%);
+}
+.dark[data-accent="wb"] {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 0%;
+  --border: 0 0% 84%;
+  --primary: 0 0% 0%;
+  --ring: 0 0% 0%;
 }
 
 :root[data-accent="orange"] {
