@@ -53,7 +53,7 @@ export function ParallaxLayer({ children, offset = 36, className = "" }: Paralla
     <motion.div
       ref={ref}
       style={disableMotion ? undefined : { y, scale, opacity }}
-      className={`will-change-transform ${className}`}
+      className={className}
     >
       {children}
     </motion.div>

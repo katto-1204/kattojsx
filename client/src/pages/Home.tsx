@@ -1,4 +1,4 @@
-import { lazy, startTransition, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, startTransition, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useScroll } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { TopHeader } from "@/components/layout/TopHeader";
@@ -55,8 +55,73 @@ const Footer = lazy(() =>
   import("@/components/sections/Footer").then((m) => ({ default: m.Footer }))
 );
 
-function SectionPlaceholder({ height = "min-h-[50vh]" }: { height?: string }) {
-  return <div className={`w-full ${height}`} aria-hidden="true" />;
+function SectionPlaceholder({ height = "min-h-[50vh]", id }: { height?: string; id?: string }) {
+  return <div id={id} className={`w-full ${height}`} aria-hidden="true" />;
+}
+
+/**
+ * Viewport-gated lazy section wrapper:
+ * Defers downloading and hydrating heavy below-the-fold chunks until the user
+ * scrolls within `rootMargin` (800px) of the section (or jumps directly via hash).
+ * While unmounted, keeps `anchorId` on the placeholder so Navbar / Menu scrollIntoView
+ * always lands cleanly and triggers immediate hydration.
+ */
+function LazySection({
+  anchorId,
+  height = "min-h-[70vh]",
+  children,
+}: {
+  anchorId?: string;
+  height?: string;
+  children: ReactNode;
+}) {
+  const [mounted, setMounted] = useState(() => {
+    if (typeof window === "undefined") return true;
+    if (anchorId && window.location.hash === `#${anchorId}`) return true;
+    return false;
+  });
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (mounted) return;
+    const el = sentinelRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setMounted(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          startTransition(() => setMounted(true));
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "800px 0px" }
+    );
+    observer.observe(el);
+
+    const onHash = () => {
+      if (anchorId && window.location.hash === `#${anchorId}`) {
+        startTransition(() => setMounted(true));
+        observer.disconnect();
+      }
+    };
+    window.addEventListener("hashchange", onHash);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("hashchange", onHash);
+    };
+  }, [mounted, anchorId]);
+
+  if (!mounted) {
+    return (
+      <div ref={sentinelRef} id={anchorId} className={`w-full ${height}`} aria-hidden="true" />
+    );
+  }
+
+  return <Suspense fallback={<SectionPlaceholder height={height} id={anchorId} />}>{children}</Suspense>;
 }
 
 // Play the TFT welcome cluster once per full page load; skip when returning via in-app Back buttons
@@ -210,62 +275,62 @@ export default function Home() {
           <MarqueeSection />
         </Suspense>
 
-        <Suspense fallback={<SectionPlaceholder height="min-h-[90vh]" />}>
+        <LazySection anchorId="experience" height="min-h-[90vh]">
           <Experience />
-        </Suspense>
+        </LazySection>
 
-        <Suspense fallback={<SectionPlaceholder height="min-h-[90vh]" />}>
+        <LazySection anchorId="works" height="min-h-[90vh]">
           <div className="cv-section">
             <ParallaxLayer offset={46}>
               <SelectedWorks onRequestBrief={(title) => openProjectBrief(title)} />
             </ParallaxLayer>
           </div>
-        </Suspense>
+        </LazySection>
 
-        <Suspense fallback={<SectionPlaceholder height="min-h-[120vh]" />}>
+        <LazySection height="min-h-[120vh]">
           <MacbookShowcase />
-        </Suspense>
+        </LazySection>
 
-        <Suspense fallback={<SectionPlaceholder height="min-h-[90vh]" />}>
+        <LazySection anchorId="visual" height="min-h-[90vh]">
           <div className="cv-section">
             <ParallaxLayer offset={48}>
               <VisualPortfolio />
             </ParallaxLayer>
           </div>
-        </Suspense>
+        </LazySection>
 
-        <Suspense fallback={<SectionPlaceholder height="min-h-[70vh]" />}>
+        <LazySection anchorId="certification" height="min-h-[70vh]">
           <div className="cv-section">
             <ParallaxLayer offset={42}>
               <Certifications />
             </ParallaxLayer>
           </div>
-        </Suspense>
+        </LazySection>
 
-        <Suspense fallback={<SectionPlaceholder height="min-h-[100vh]" />}>
+        <LazySection anchorId="artifacts" height="min-h-[100vh]">
           <ArtifactWall />
-        </Suspense>
+        </LazySection>
 
-        <Suspense fallback={<SectionPlaceholder height="min-h-[70vh]" />}>
+        <LazySection height="min-h-[70vh]">
           <div className="cv-section">
             <ParallaxLayer offset={44}>
               <GithubAndNotes />
             </ParallaxLayer>
           </div>
-        </Suspense>
+        </LazySection>
 
-        <Suspense fallback={<SectionPlaceholder height="min-h-[70vh]" />}>
+        <LazySection anchorId="gateway" height="min-h-[70vh]">
           <ParallaxLayer offset={38}>
             <GatewaySection />
           </ParallaxLayer>
-        </Suspense>
+        </LazySection>
       </main>
 
-        <div className="relative z-[10] cv-section">
-          <Suspense fallback={<SectionPlaceholder height="min-h-[40vh]" />}>
-            <Footer onOpenBrief={() => openProjectBrief()} />
-          </Suspense>
-        </div>
+      <div className="relative z-[10] cv-section">
+        <LazySection anchorId="contact" height="min-h-[40vh]">
+          <Footer onOpenBrief={() => openProjectBrief()} />
+        </LazySection>
       </div>
-      );
+    </div>
+  );
 }

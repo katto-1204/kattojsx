@@ -4,10 +4,12 @@ import { Logo3D } from "./Logo3D";
 import { Suspense, useEffect, useState } from "react";
 import type { MotionValue } from "framer-motion";
 import { useTheme } from "@/components/theme-provider";
+import { useAnimations } from "@/lib/motion";
 
     export function HeroScene({ scrollProgress }: { scrollProgress?: MotionValue<number> }) {
         const [isTabVisible, setIsTabVisible] = useState(true);
         const { palette } = useTheme();
+        const { enabled: animationsEnabled } = useAnimations();
 
         useEffect(() => {
             const onVis = () => setIsTabVisible(!document.hidden);
@@ -23,8 +25,8 @@ import { useTheme } from "@/components/theme-provider";
                 <Canvas
                     className="pointer-events-none touch-none"
                     style={{ pointerEvents: "none" }}
-                    dpr={[1, 1.5]}
-                    frameloop={isTabVisible ? "always" : "never"}
+                    dpr={[1, 1.25]}
+                    frameloop={isTabVisible && animationsEnabled ? "always" : "never"}
                     gl={{
                         antialias: true,
                         alpha: true,
@@ -38,7 +40,7 @@ import { useTheme } from "@/components/theme-provider";
                     <pointLight position={[0, -5, 5]} intensity={1.6} color={palette.primary} />
                     <Suspense fallback={null}>
                         {/* Procedural studio environment — crisp chrome & accent reflections */}
-                        <Environment resolution={128}>
+                        <Environment resolution={64}>
                             <Lightformer intensity={3.0} position={[0, 5, 5]} scale={[12, 2.5, 1]} color="#ffffff" />
                             <Lightformer intensity={2.2} position={[-6, 2, 4]} scale={[5, 5, 1]} color="#f8fafc" />
                             <Lightformer intensity={2.0} position={[6, -2, 4]} scale={[5, 5, 1]} color={palette.bright} />
