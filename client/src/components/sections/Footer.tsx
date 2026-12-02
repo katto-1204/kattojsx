@@ -28,7 +28,7 @@ export function Footer({ onOpenBrief }: { onOpenBrief?: () => void } = {}) {
             <h1 className="w-full h-[96px] sm:h-[120px] md:h-[140px] text-white">
               <TechText
                 text="LET'S TALK SHOP"
-                fontFamily="'Syne', sans-serif"
+                fontFamily="'Brier', sans-serif"
                 fontWeight={800}
                 fontSize={92}
                 align="left"

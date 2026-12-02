@@ -1,6 +1,63 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Brier Font Family (Global Regular & Bold) */
+@font-face {
+  font-family: 'Brier';
+  src: url('/FONTS/Brier-Regular.otf') format('opentype');
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Brier';
+  src: url('/FONTS/Brier-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Brier';
+  src: url('/FONTS/Brier-Regular.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Brier';
+  src: url('/FONTS/Brier-Bold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Brier';
+  src: url('/FONTS/Brier-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Brier';
+  src: url('/FONTS/Brier-Bold.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Brier';
+  src: url('/FONTS/Brier-Bold.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Raider Crusader Font Family */
 @font-face {
   font-family: 'Raider Crusader';
@@ -59,9 +116,10 @@
   --color-brand-sky: hsl(var(--brand-sky));
   --color-brand-black: hsl(var(--brand-black));
 
-  --font-sans: 'Inter', 'Space Grotesk', system-ui, -apple-system, sans-serif;
-  --font-display: 'Syne', 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-display: 'Brier', 'Manrope', sans-serif;
+  --font-brier: 'Brier', 'Manrope', sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --animate-float: float 6s ease-in-out infinite;
@@ -539,10 +597,17 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
+    font-family: var(--font-brier);
   }
 
-  p {
+  h4,
+  h5,
+  h6,
+  p,
+  a,
+  button,
+  input,
+  textarea {
     font-family: var(--font-sans);
   }
 

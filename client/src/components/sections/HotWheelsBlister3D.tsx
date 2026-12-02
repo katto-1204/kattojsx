@@ -31,7 +31,7 @@ function useHotWheelsCardTexture(casting: HotWheelsCasting, accentColor: string)
 
       // Crisp casting nameplate clamped cleanly inside card width
       fctx.save();
-      fctx.font = `900 ${Math.round(cropW * 0.056)}px "Syne", sans-serif`;
+      fctx.font = `900 ${Math.round(cropW * 0.056)}px "Brier", sans-serif`;
       fctx.fillStyle = "#082f49";
       fctx.textAlign = "left";
       fctx.textBaseline = "bottom";
@@ -72,7 +72,7 @@ function useHotWheelsCardTexture(casting: HotWheelsCasting, accentColor: string)
       bctx.fillText("KATTO.JSX // 1:64 HALL OF FAME", cropW / 2, cropH * 0.28, cropW * 0.86);
 
       bctx.fillStyle = "#ffffff";
-      bctx.font = `900 ${Math.round(cropW * 0.068)}px "Syne", sans-serif`;
+      bctx.font = `900 ${Math.round(cropW * 0.068)}px "Brier", sans-serif`;
       bctx.fillText(casting.name, cropW / 2, cropH * 0.36, cropW * 0.86);
 
       bctx.fillStyle = "rgba(255,255,255,0.78)";

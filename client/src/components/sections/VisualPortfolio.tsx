@@ -279,7 +279,7 @@ export function VisualPortfolio() {
         <h1 className="w-full h-[76px] sm:h-[96px] md:h-[112px] mb-2 text-foreground">
           <TechText
             text="VISUAL PORTFOLIO"
-            fontFamily="'Syne', sans-serif"
+            fontFamily="'Brier', sans-serif"
             fontWeight={800}
             fontSize={72}
             align="center"

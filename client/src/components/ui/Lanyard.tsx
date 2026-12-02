@@ -513,7 +513,7 @@ const paintCardDesignOverlay = (
     ctx.fillText("FULL-STACK ENGINEER  ×  VISUAL DESIGNER", 66, H - 314);
 
     // Giant Stacked Name Lockup
-    ctx.font = '900 92px "Syne", "Space Grotesk", sans-serif';
+    ctx.font = '900 92px "Brier", "Manrope", sans-serif';
     ctx.fillStyle = "#ffffff";
     ctx.fillText("CATHERINE", 62, H - 224);
 
@@ -629,7 +629,7 @@ const paintCardDesignOverlay = (
     // Wordmark & tagline
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = '900 72px "Syne", "Space Grotesk", sans-serif';
+    ctx.font = '900 72px "Brier", "Manrope", sans-serif';
     ctx.fillStyle = "#ffffff";
     ctx.fillText("KATTO.JSX", W / 2, H * 0.50);
 
@@ -662,7 +662,7 @@ const paintCardDesignOverlay = (
       ctx.font = '700 17px "JetBrains Mono", monospace';
       ctx.fillStyle = palette.bright;
       ctx.fillText(s.k, s.x, s.y);
-      ctx.font = '800 24px "Space Grotesk", sans-serif';
+      ctx.font = '800 24px "Manrope", sans-serif';
       ctx.fillStyle = "#ffffff";
       ctx.fillText(s.v, s.x, s.y + 30);
     });
@@ -1401,6 +1401,23 @@ const Lanyard = ({
       backDesignTexture.needsUpdate = true;
       start();
     };
+
+    if (typeof document !== "undefined" && document.fonts) {
+      Promise.all([
+        document.fonts.load('900 92px "Brier"'),
+        document.fonts.load('800 24px "Manrope"'),
+        document.fonts.load('700 22px "JetBrains Mono"'),
+      ])
+        .then(() => {
+          if (!frontDesignCanvas.width) return;
+          paintCardDesignOverlay(frontDesignCanvas, "front", paletteRef.current);
+          paintCardDesignOverlay(backDesignCanvas, "back", paletteRef.current);
+          frontDesignTexture.needsUpdate = true;
+          backDesignTexture.needsUpdate = true;
+          start();
+        })
+        .catch(() => {});
+    }
 
     const repaintStrap = () => {
       const s = settingsRef.current;

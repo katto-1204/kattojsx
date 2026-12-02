@@ -261,7 +261,7 @@ export function ArtifactWall() {
               <h1 className="w-full h-[70px] sm:h-[90px] md:h-[104px] text-foreground">
                 <TechText
                   text="ARTIFACT WALL"
-                  fontFamily="'Syne', sans-serif"
+                  fontFamily="'Brier', sans-serif"
                   fontWeight={800}
                   fontSize={72}
                   align="left"

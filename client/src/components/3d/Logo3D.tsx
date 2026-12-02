@@ -199,12 +199,12 @@ function createFrontFaceTexture(palette: AccentPalette): THREE.CanvasTexture {
     ctx.textAlign = "left";
 
     // Subtle eyebrow
-    ctx.font = '700 34px "Space Grotesk", "Inter", system-ui, sans-serif';
+    ctx.font = '700 34px "Manrope", system-ui, sans-serif';
     ctx.fillStyle = palette.bright;
     ctx.fillText("CREATIVE FULL-STACK", 590, 162);
 
     // Bold metallic-white KATTO wordmark
-    ctx.font = '900 172px "Syne", "Space Grotesk", system-ui, sans-serif';
+    ctx.font = '900 172px "Brier", "Manrope", sans-serif';
     const textGrad = ctx.createLinearGradient(0, 220, 0, 390);
     textGrad.addColorStop(0, "#ffffff");
     textGrad.addColorStop(0.65, "#f1f5f9");
@@ -234,7 +234,7 @@ function createFrontFaceTexture(palette: AccentPalette): THREE.CanvasTexture {
     ctx.lineWidth = 4;
     ctx.stroke();
 
-    ctx.font = '800 62px "Space Grotesk", monospace';
+    ctx.font = '800 62px "JetBrains Mono", monospace';
     ctx.fillStyle = "#ffffff";
     ctx.textAlign = "center";
     ctx.fillText(".JSX", tagX + tagW / 2, tagY + tagH / 2 + 3);
@@ -276,11 +276,11 @@ function createBackFaceTexture(palette: AccentPalette): THREE.CanvasTexture {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    ctx.font = '700 38px "Space Grotesk", "Inter", system-ui, sans-serif';
+    ctx.font = '700 38px "Manrope", system-ui, sans-serif';
     ctx.fillStyle = palette.bright;
     ctx.fillText("AVAILABLE FOR PROJECTS", W / 2, 165);
 
-    ctx.font = '900 164px "Syne", "Space Grotesk", system-ui, sans-serif';
+    ctx.font = '900 164px "Brier", "Manrope", sans-serif';
     ctx.fillStyle = "#ffffff";
     ctx.shadowColor = `rgba(${palette.glowRgb}, 0.35)`;
     ctx.shadowBlur = 22;
@@ -311,8 +311,25 @@ export function Logo3D({
     const heroSlotNdcYRef = useRef<number>(-0.02);
     const audioCtxRef = useRef<AudioContext | null>(null);
     const [hovered, setHover] = useState(false);
+    const [fontTick, setFontTick] = useState(0);
     const { viewport } = useThree();
     const { palette } = useTheme();
+
+    useEffect(() => {
+        if (typeof document === "undefined" || !document.fonts) return;
+        let alive = true;
+        Promise.all([
+            document.fonts.load('900 172px "Brier"'),
+            document.fonts.load('700 34px "Manrope"'),
+        ])
+            .then(() => {
+                if (alive) setFontTick((n) => n + 1);
+            })
+            .catch(() => {});
+        return () => {
+            alive = false;
+        };
+    }, []);
 
     const W = 5.2;
     const H = 1.3;
@@ -345,7 +362,7 @@ export function Logo3D({
             frontTex: createFrontFaceTexture(palette),
             backTex: createBackFaceTexture(palette),
         };
-    }, [palette]);
+    }, [palette, fontTick]);
 
     useEffect(() => {
         return () => {

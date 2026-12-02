@@ -49,7 +49,7 @@ export function Certifications() {
           <h1 className="w-full h-[72px] sm:h-[90px] md:h-[104px] mb-6 sm:mb-10 text-foreground">
             <TechText
               text="CERTIFICATIONS"
-              fontFamily="'Syne', sans-serif"
+              fontFamily="'Brier', sans-serif"
               fontWeight={800}
               fontSize={68}
               align="left"

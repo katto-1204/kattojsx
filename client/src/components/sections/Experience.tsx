@@ -338,7 +338,7 @@ export function Experience() {
         <h1 className="w-full h-[72px] sm:h-[92px] md:h-[108px] text-foreground">
           <TechText
             text="EXPERIENCE"
-            fontFamily="'Syne', sans-serif"
+            fontFamily="'Brier', sans-serif"
             fontWeight={800}
             fontSize={72}
             align="center"

@@ -26,6 +26,7 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
   const revealOpacity = useTransform(heroRunwayProgress, [0.34, 0.62], [0, 1]);
   const revealScale = useTransform(heroRunwayProgress, [0.34, 0.64], [0.88, 1]);
   const revealY = useTransform(heroRunwayProgress, [0.34, 0.64], [36, 0]);
+  const scrollCueOpacity = useTransform(heroRunwayProgress, [0.2, 0.42], [1, 0]);
   const [heroInteractive, setHeroInteractive] = useState(false);
   const [mountLanyard, setMountLanyard] = useState(false);
 
@@ -77,7 +78,7 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
       </div>
 
       {/* Sticky 100svh Hero Viewport — stays pinned while Lanyard & Chip clear out and reveal CATHERINE ARNADO */}
-      <div className="sticky top-0 h-[100svh] flex flex-col items-center justify-center overflow-x-clip pt-12 pb-20 sm:pt-14 sm:pb-24">
+      <div className="sticky top-0 h-[100svh] flex flex-col items-center justify-center overflow-x-clip pt-12 pb-28 sm:pt-14 sm:pb-32">
         {/* Hidden anchor slot for 3D Chip starting position (dead center of Hero) */}
         <div
           id="hero-logo-slot"
@@ -97,7 +98,7 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
         >
           <div className="flex flex-col items-center text-center">
             {/* Stylized 3D Beveled CATHERINE ARNADO Logo across both Dark & Light Mode */}
-            <div className="relative w-full -my-8 sm:-my-14 lg:-my-20 max-w-[360px] sm:max-w-[600px] lg:max-w-[720px] xl:max-w-[760px]">
+            <div className="relative flex justify-center w-full -my-4 sm:-my-8 lg:-my-12 max-w-[340px] sm:max-w-[540px] lg:max-w-[660px] xl:max-w-[720px]">
               <img
                 id="hero-title-img"
                 src="/assets/catherinehero.webp"
@@ -109,12 +110,12 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
                 style={{
                   filter: `drop-shadow(0 12px 38px rgba(${palette.glowRgb}, 0.36))`,
                 }}
-                className="w-full h-auto hover:scale-[1.03] transition-transform duration-500"
+                className="w-full max-h-[46svh] sm:max-h-[52svh] object-contain hover:scale-[1.03] transition-transform duration-500"
               />
             </div>
 
             {/* Primary & Secondary CTAs with Magnet pull */}
-            <div className="flex flex-col sm:flex-row flex-wrap gap-3.5 justify-center items-center w-full sm:w-auto">
+            <div className="mt-4 sm:mt-6 flex flex-col sm:flex-row flex-wrap gap-3.5 justify-center items-center w-full sm:w-auto">
               <Magnet className="w-full sm:w-auto">
                 <Button
                   size="default"
@@ -149,12 +150,12 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
           </div>
         </motion.div>
 
-        {/* Minimal Scroll Cue & GitHub Link (visible from start so visitors know to scroll to reveal) */}
+        {/* Minimal Scroll Cue & GitHub Link (visible before reveal, fades smoothly out so it never overlaps CTAs) */}
         <motion.div
-          className="absolute bottom-20 sm:bottom-16 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center gap-5 sm:gap-7"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.45, duration: 0.6 }}
+          style={{ opacity: scrollCueOpacity }}
+          className={`absolute bottom-24 sm:bottom-24 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center gap-5 sm:gap-7 ${
+            heroInteractive ? "pointer-events-none" : "pointer-events-auto"
+          }`}
         >
           <a
             href="https://github.com/katto-1204"

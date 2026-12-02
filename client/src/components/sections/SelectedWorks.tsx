@@ -264,7 +264,7 @@ export function SelectedWorks({ onRequestBrief }: { onRequestBrief?: (projectTit
           <h1 className="flex-1 min-w-0 w-full h-[76px] sm:h-[96px] md:h-[110px] text-foreground">
             <TechText
               text="SELECTED WORKS"
-              fontFamily="'Syne', sans-serif"
+              fontFamily="'Brier', sans-serif"
               fontWeight={800}
               fontSize={72}
               align="left"

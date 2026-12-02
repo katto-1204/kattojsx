@@ -18,7 +18,7 @@ export function Personal() {
           <h1 className="w-full h-[76px] sm:h-[96px] md:h-[110px] text-foreground">
             <TechText
               text="PERSONAL PROFILE"
-              fontFamily="'Syne', sans-serif"
+              fontFamily="'Brier', sans-serif"
               fontWeight={800}
               fontSize={72}
               align="left"
