@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { useLocation } from "wouter";
-import { playTick, playConfirm } from "@/lib/sound";
 
 interface MenuItem {
   num: string;
@@ -94,7 +93,6 @@ export function MenuOverlay({
   }, [open, onClose]);
 
   const handleSelect = (item: MenuItem) => {
-    playConfirm();
     onClose();
     if (item.isRoute) {
       setLocation(item.href);
@@ -163,7 +161,6 @@ export function MenuOverlay({
                     transition={{ delay: idx * 0.035, duration: 0.3 }}
                     onMouseEnter={() => {
                       setHoveredIdx(idx);
-                      playTick();
                     }}
                     onClick={() => handleSelect(item)}
                     className="group flex items-baseline justify-between gap-4 py-3.5 sm:py-4 text-left cursor-pointer"

@@ -1,9 +1,8 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Download, Calendar, Github, ArrowDown } from "lucide-react";
+import { Download, Calendar, Github, ArrowDown, ArrowUpRight } from "lucide-react";
+import { Link } from "wouter";
 import { Magnet } from "@/components/ui/Magnet";
-import { DecryptedText } from "@/components/ui/DecryptedText";
 import { useTheme } from "@/components/theme-provider";
 
 // Lazy-load 3D WebGL Lanyard so Three.js (~1MB) & WebGL shader compilation never block initial paint or Back-to-Home INP
@@ -98,7 +97,7 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
         >
           <div className="flex flex-col items-center text-center">
             {/* Stylized 3D Beveled CATHERINE ARNADO Logo across both Dark & Light Mode */}
-            <div className="relative flex justify-center w-full -my-4 sm:-my-8 lg:-my-12 max-w-[340px] sm:max-w-[540px] lg:max-w-[660px] xl:max-w-[720px]">
+            <div className="relative flex justify-center w-full -my-6 sm:-my-10 lg:-my-14 max-w-[390px] sm:max-w-[640px] lg:max-w-[780px] xl:max-w-[860px]">
               <img
                 id="hero-title-img"
                 src="/assets/catherinehero.webp"
@@ -110,41 +109,57 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
                 style={{
                   filter: `drop-shadow(0 12px 38px rgba(${palette.glowRgb}, 0.36))`,
                 }}
-                className="w-full max-h-[46svh] sm:max-h-[52svh] object-contain hover:scale-[1.03] transition-transform duration-500"
+                className="w-full max-h-[54svh] sm:max-h-[62svh] object-contain hover:scale-[1.03] transition-transform duration-500"
               />
             </div>
 
-            {/* Primary & Secondary CTAs with Magnet pull */}
-            <div className="mt-4 sm:mt-6 flex flex-col sm:flex-row flex-wrap gap-3.5 justify-center items-center w-full sm:w-auto">
-              <Magnet className="w-full sm:w-auto">
-                <Button
-                  size="default"
-                  className="relative overflow-hidden w-full sm:w-auto rounded-full px-7 sm:px-9 h-11 sm:h-12 text-xs sm:text-[13px] font-black tracking-[0.18em] group bg-primary-gradient border border-sky-300/30 hover:scale-[1.04] transition-all shadow-[0_10px_28px_rgba(37,99,235,0.35)] text-white"
-                  asChild
+            {/* Compact Hardware-Glass CTA Dock */}
+            <div
+              className="mt-4 sm:mt-5 inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-full bg-white/65 dark:bg-black/80 border border-black/10 dark:border-white/12 backdrop-blur-2xl"
+              style={{
+                boxShadow: isDark
+                  ? `inset 0 1px 0 rgba(255,255,255,0.12), 0 14px 34px rgba(0,0,0,0.6), 0 0 24px rgba(${palette.glowRgb}, 0.14)`
+                  : `inset 0 1px 0 rgba(255,255,255,0.9), 0 12px 28px rgba(${palette.glowRgb}, 0.18)`,
+              }}
+            >
+              <Magnet>
+                <Link
+                  href="/cv"
+                  data-cursor="view cv"
+                  className="group relative inline-flex items-center gap-2 h-9 px-4 sm:px-5 rounded-full bg-primary-gradient text-white text-[11px] font-bold uppercase tracking-[0.16em] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
+                  style={{
+                    boxShadow: `inset 0 1px 1px rgba(255,255,255,0.42), 0 6px 18px rgba(${palette.glowRgb}, 0.36)`,
+                  }}
                 >
-                  <a href="/assets/Arnado Catherine.pdf" download data-cursor="download cv">
-                    <Download className="mr-2 w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
-                    DOWNLOAD CV
-                  </a>
-                </Button>
+                  <span className="flex items-center justify-center w-5 h-5 rounded-full bg-white/18">
+                    <Download className="w-3 h-3 group-hover:translate-y-0.5 transition-transform" />
+                  </span>
+                  <span>View CV</span>
+                </Link>
               </Magnet>
-              <Magnet className="w-full sm:w-auto">
-                <Button
-                  size="default"
-                  variant="outline"
-                  className="w-full sm:w-auto rounded-full px-7 sm:px-9 h-11 sm:h-12 text-xs sm:text-[13px] font-black tracking-[0.18em] border-blue-500/45 bg-white/60 dark:bg-black/55 hover:bg-blue-500/10 hover:border-blue-400 hover:scale-[1.04] backdrop-blur-md transition-all"
-                  asChild
+
+              <Magnet>
+                <a
+                  href="https://cal.com/catherine-arnado-qjp0c2"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-cursor="book call"
+                  className="group inline-flex items-center gap-2 h-9 px-4 sm:px-5 rounded-full bg-black/[0.04] dark:bg-white/[0.05] hover:bg-black/[0.08] dark:hover:bg-white/[0.11] border border-black/10 dark:border-white/10 text-foreground text-[11px] font-bold uppercase tracking-[0.16em] transition-all duration-200 hover:scale-[1.03] active:scale-[0.97]"
                 >
-                  <a
-                    href="https://cal.com/catherine-arnado-qjp0c2"
-                    target="_blank"
-                    rel="noreferrer"
-                    data-cursor="book call"
-                  >
-                    <Calendar className="mr-2 w-4 h-4 text-blue-500 dark:text-sky-400" />
-                    BOOK CALL
-                  </a>
-                </Button>
+                  <span className="relative flex h-2 w-2 shrink-0">
+                    <span
+                      className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60"
+                      style={{ backgroundColor: palette.bright }}
+                    />
+                    <span
+                      className="relative inline-flex rounded-full h-2 w-2"
+                      style={{ backgroundColor: palette.bright }}
+                    />
+                  </span>
+                  <Calendar className="w-3.5 h-3.5 opacity-80" style={{ color: palette.bright }} />
+                  <span>Book Call</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-55 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                </a>
               </Magnet>
             </div>
           </div>
@@ -153,9 +168,8 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
         {/* Minimal Scroll Cue & GitHub Link (visible before reveal, fades smoothly out so it never overlaps CTAs) */}
         <motion.div
           style={{ opacity: scrollCueOpacity }}
-          className={`absolute bottom-24 sm:bottom-24 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center gap-5 sm:gap-7 ${
-            heroInteractive ? "pointer-events-none" : "pointer-events-auto"
-          }`}
+          className={`absolute bottom-24 sm:bottom-24 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center gap-5 sm:gap-7 ${heroInteractive ? "pointer-events-none" : "pointer-events-auto"
+            }`}
         >
           <a
             href="https://github.com/katto-1204"
@@ -176,15 +190,6 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
             <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
           </a>
         </motion.div>
-
-        {/* Quiet Editorial Corner Coordinates with DecryptedText */}
-        <div
-          aria-hidden="true"
-          className="hidden lg:flex items-center justify-between absolute inset-x-10 bottom-10 pointer-events-auto text-[10px] font-mono uppercase tracking-[0.26em] text-muted-foreground/75"
-        >
-          <DecryptedText text="DAVAO CITY, PH · 7.19° N" />
-          <DecryptedText text="PORTFOLIO // 2025" />
-        </div>
       </div>
     </section>
   );

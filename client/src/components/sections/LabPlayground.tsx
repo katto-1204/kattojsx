@@ -12,7 +12,6 @@ import {
   Play,
 } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
-import { playConfirm, playPaletteShift, playSwitch, playTick, playUnbox, playWheelRev } from "@/lib/sound";
 import { HOTWHEELS_CASTINGS, RARITY_META, type RarityTier } from "./hotwheels-data";
 
 const HotWheelsBlister3D = lazy(() =>
@@ -61,7 +60,6 @@ export function LabPlayground() {
   }, []);
 
   const triggerRev = () => {
-    playWheelRev();
     setRevving(true);
     window.setTimeout(() => setRevving(false), 1600);
   };

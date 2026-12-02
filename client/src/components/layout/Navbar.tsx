@@ -15,7 +15,6 @@ import {
 import { cn } from "@/lib/utils";
 import { useState, useEffect, useCallback } from "react";
 import { useTheme } from "@/components/theme-provider";
-import { playSwitch, playTick } from "@/lib/sound";
 
 const navItems = [
   { name: "HOME", icon: Home, href: "#home" },
@@ -164,10 +163,8 @@ export function Navbar() {
 
         <button
           type="button"
-          data-sfx="custom"
           aria-label="Toggle theme"
           onClick={() => {
-            playSwitch(theme !== "dark");
             setTheme(theme === "dark" ? "light" : "dark");
           }}
           className="relative z-10 flex items-center justify-center p-2 sm:px-3 sm:py-2 rounded-full hover:bg-white/35 dark:hover:bg-white/[0.14] text-foreground/80 dark:text-white/75 hover:text-foreground dark:hover:text-white transition-colors duration-200 cursor-pointer"

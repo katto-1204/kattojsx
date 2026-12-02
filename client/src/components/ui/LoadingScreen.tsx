@@ -323,7 +323,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               fontSize="24"
               fontWeight="500"
               letterSpacing="1.5"
-              fontFamily="'Space Grotesk', monospace"
+              fontFamily="'Manrope', sans-serif"
               style={{ fontVariantNumeric: "tabular-nums" }}
             >
               {timeLabel}
@@ -337,7 +337,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               fontSize="22"
               fontWeight="500"
               letterSpacing="1.2"
-              fontFamily="'Space Grotesk', monospace"
+              fontFamily="'Manrope', sans-serif"
               style={{ fontVariantNumeric: "tabular-nums" }}
             >
               <tspan fill="#94a3b8" fontSize="16" fontWeight="600">
@@ -362,7 +362,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
                 fontSize="136"
                 fontWeight="500"
                 letterSpacing="-3"
-                fontFamily="'Space Grotesk', 'Inter', sans-serif"
+                fontFamily="'Brier', 'Manrope', sans-serif"
                 style={{ fontVariantNumeric: "tabular-nums" }}
               >
                 0
@@ -375,7 +375,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
                 fontSize="22"
                 fontWeight="500"
                 letterSpacing="1"
-                fontFamily="'Space Grotesk', sans-serif"
+                fontFamily="'Manrope', sans-serif"
               >
                 km/h
               </text>
@@ -388,7 +388,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               fill="#94a3b8"
               fontSize="15"
               fontWeight="600"
-              fontFamily="'Space Grotesk', monospace"
+              fontFamily="'Manrope', sans-serif"
             >
               AVG
             </text>
@@ -399,7 +399,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               fill="#e2e8f0"
               fontSize="16"
               fontWeight="500"
-              fontFamily="'Space Grotesk', monospace"
+              fontFamily="'Manrope', sans-serif"
               style={{ fontVariantNumeric: "tabular-nums" }}
             >
               <tspan ref={avgTextRef}>0</tspan>{" "}
@@ -415,7 +415,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               fill="#ffffff"
               fontSize="15"
               fontWeight="700"
-              fontFamily="'Space Grotesk', monospace"
+              fontFamily="'Manrope', sans-serif"
             >
               TRIP
             </text>
@@ -426,7 +426,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               fill="#ffffff"
               fontSize="16"
               fontWeight="700"
-              fontFamily="'Space Grotesk', monospace"
+              fontFamily="'Manrope', sans-serif"
               style={{ fontVariantNumeric: "tabular-nums" }}
             >
               <tspan ref={tripTextRef}>0.0</tspan>{" "}
@@ -494,7 +494,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
             />
 
             {/* ==================== RPM SCALE NUMBERS (0..10) ==================== */}
-            <g fontFamily="'Space Grotesk', monospace" fontStyle="italic">
+            <g fontFamily="'Manrope', sans-serif" fontStyle="italic">
               {SCALE_LABELS.map((lbl) => {
                 const p = sampleRibbon(lbl.u);
                 if (lbl.pos === "top") {
@@ -568,7 +568,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
                 fill="#e2e8f0"
                 fontSize="16"
                 fontWeight="600"
-                fontFamily="'Space Grotesk', monospace"
+                fontFamily="'Manrope', sans-serif"
               >
                 60 °C
               </text>
@@ -607,8 +607,8 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
                 textAnchor="middle"
                 fill="#ffffff"
                 fontSize="60"
-                fontWeight="500"
-                fontFamily="'Space Grotesk', sans-serif"
+                fontWeight="700"
+                fontFamily="'Brier', 'Manrope', sans-serif"
               >
                 1
               </text>
@@ -624,7 +624,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               fontSize="14"
               fontWeight="600"
               letterSpacing="2.4"
-              fontFamily="'Space Grotesk', monospace"
+              fontFamily="'Manrope', sans-serif"
             >
               KATTO.JSX // SYSTEM READY
             </text>
@@ -637,7 +637,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               fontSize="18"
               fontWeight="500"
               letterSpacing="0.8"
-              fontFamily="'Space Grotesk', monospace"
+              fontFamily="'Manrope', sans-serif"
             >
               <tspan fill="#94a3b8">FW </tspan>
               2.5 <tspan fontSize="13" fill="#cbd5e1">Bar </tspan>

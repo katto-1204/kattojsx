@@ -524,25 +524,6 @@ const paintCardDesignOverlay = (
     ctx.fillStyle = nameGrad;
     ctx.fillText("ARNADO", 62, H - 140);
 
-    // Bottom Credential Footer Row: Spec pills on left, Barcode + Serial on right
-    const chips = ["REACT · 3D", "UI · BRAND"];
-    let chipX = 66;
-    ctx.font = '700 19px "JetBrains Mono", monospace';
-    ctx.textBaseline = "middle";
-    chips.forEach((label) => {
-      const tw = ctx.measureText(label).width + 34;
-      tracePill(chipX, H - 108, tw, 40, 20);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
-      ctx.fill();
-      ctx.strokeStyle = `rgba(${palette.glowRgb}, 0.5)`;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#e2e8f0";
-      ctx.fillText(label, chipX + tw / 2, H - 87);
-      chipX += tw + 14;
-    });
-
     // Miniature scannable-style barcode + serial on bottom-right
     drawBarcode(W - 252, H - 110, 186, 36, "rgba(255, 255, 255, 0.85)");
     ctx.textAlign = "right";
@@ -756,8 +737,8 @@ const attachHoverCardShader = (
           vec3 holoRgb = lanyardHoloPalette(holoPhase);
           float holoMask = clamp(spotGloss * 0.72 + diagBand * 0.52, 0.0, 1.0);
 
-          vec3 glossColor = vec3(0.92, 0.97, 1.0) * (spotGloss * 0.28 + diagBand * 0.18 + thinGlint * 0.34);
-          vec3 smallHolo = holoRgb * holoMask * 0.17;
+          vec3 glossColor = vec3(0.92, 0.97, 1.0) * (spotGloss * 0.06 + diagBand * 0.045 + thinGlint * 0.08);
+          vec3 smallHolo = holoRgb * holoMask * 0.05;
 
           gl_FragColor.rgb += (glossColor + smallHolo) * uHover;
         }
@@ -1257,7 +1238,7 @@ const Lanyard = ({
     const environment = buildEnvironment(renderer);
     scene.environment = environment.texture;
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
     keyLight.position.set(-2.5, 4, 6);
     const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.5);
     fillLight.position.set(3, -1, 4);
@@ -1416,7 +1397,7 @@ const Lanyard = ({
           backDesignTexture.needsUpdate = true;
           start();
         })
-        .catch(() => {});
+        .catch(() => { });
     }
 
     const repaintStrap = () => {
@@ -1673,14 +1654,20 @@ const Lanyard = ({
       const rawStage = clamp(window.scrollY / (stickyRunway * 0.6), 0, 1);
       const eased = Math.pow(rawStage, 2.15);
 
-      let dockedOffsetX = view.worldWidth * 0.32;
+      let dockedOffsetX = view.worldWidth * 0.38;
       let targetAnchorY = view.baseAnchorY;
       targetCardScale = 1;
 
       if (slotEl && window.innerWidth >= 1024) {
         const slotRect = slotEl.getBoundingClientRect();
         const slotCenterNormX = (slotRect.left + slotRect.width / 2) / window.innerWidth - 0.5;
-        dockedOffsetX = slotCenterNormX * view.worldWidth;
+        const slotDockX = slotCenterNormX * view.worldWidth;
+        // Sit slightly further right during the Hero showcase so CATHERINE ARNADO stays clear,
+        // then glide seamlessly into the exact #personal-lanyard-slot center as Personal rises
+        const heroRightX = Math.max(slotDockX + view.worldWidth * 0.085, view.worldWidth * 0.385);
+        const dockReturnBlend = clamp((window.scrollY - stickyRunway * 0.85) / (window.innerHeight * 0.45), 0, 1);
+        const dockReturnEase = dockReturnBlend * dockReturnBlend * (3 - 2 * dockReturnBlend);
+        dockedOffsetX = mix(heroRightX, slotDockX, dockReturnEase);
 
         // Compute exact pixel size of card at scale=1, then target snap-fit scale for #personal-lanyard-slot
         const baseCardPxW = (layout.width / Math.max(view.worldWidth, 0.001)) * window.innerWidth;

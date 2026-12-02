@@ -113,77 +113,88 @@ function createFrontFaceTexture(palette: AccentPalette): THREE.CanvasTexture {
     const cy = H / 2;
     const r = 152;
 
-    // Outer luminous accent ring
-    ctx.beginPath();
-    ctx.arc(cx, cy, r + 10, 0, Math.PI * 2);
-    const ringGrad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-    ringGrad.addColorStop(0, "#ffffff");
-    ringGrad.addColorStop(0.5, palette.primary);
-    ringGrad.addColorStop(1, palette.bright);
-    ctx.strokeStyle = ringGrad;
-    ctx.lineWidth = 8;
-    ctx.stroke();
+    // 5. Scuderia Ferrari-Inspired Racing Shield Crest Emblem
+    const traceShield = (x: number, y: number, w: number, h: number) => {
+        const halfW = w / 2;
+        const topY = y - h / 2;
+        const midY = topY + h * 0.42;
+        const botY = y + h / 2;
+        ctx.beginPath();
+        ctx.moveTo(x - halfW, topY);
+        ctx.lineTo(x + halfW, topY);
+        ctx.lineTo(x + halfW, midY);
+        ctx.bezierCurveTo(x + halfW, topY + h * 0.74, x + halfW * 0.52, topY + h * 0.91, x, botY);
+        ctx.bezierCurveTo(x - halfW * 0.52, topY + h * 0.91, x - halfW, topY + h * 0.74, x - halfW, midY);
+        ctx.closePath();
+    };
 
-    // Inner glossy accent badge fill
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    const badgeGrad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-    badgeGrad.addColorStop(0, palette.bright);
-    badgeGrad.addColorStop(0.45, palette.primary);
-    badgeGrad.addColorStop(1, palette.deep);
-    ctx.fillStyle = badgeGrad;
-    ctx.fill();
+    const sw = 248;
+    const sh = 304;
 
-    // Glossy inner top crescent highlight on the badge
+    // Metallic obsidian & chrome outer shield rim
     ctx.save();
-    ctx.beginPath();
-    ctx.arc(cx, cy, r - 4, 0, Math.PI * 2);
-    ctx.clip();
-    const gloss = ctx.createLinearGradient(cx, cy - r, cx, cy);
-    gloss.addColorStop(0, "rgba(255,255,255,0.42)");
-    gloss.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.fillStyle = gloss;
-    ctx.fillRect(cx - r, cy - r, r * 2, r);
+    traceShield(cx, cy + 4, sw + 18, sh + 18);
+    ctx.fillStyle = "#09090b";
+    ctx.shadowColor = "rgba(0, 0, 0, 0.65)";
+    ctx.shadowBlur = 22;
+    ctx.shadowOffsetY = 8;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    const rimGrad = ctx.createLinearGradient(cx - sw / 2, cy - sh / 2, cx + sw / 2, cy + sh / 2);
+    rimGrad.addColorStop(0, "#ffffff");
+    rimGrad.addColorStop(0.5, "#94a3b8");
+    rimGrad.addColorStop(1, "#e2e8f0");
+    ctx.strokeStyle = rimGrad;
+    ctx.lineWidth = 6;
+    ctx.stroke();
     ctx.restore();
 
-    // Custom sharp geometric chrome-white "K" monogram inside badge
+    // Inner Modena Racing Yellow Shield + Tricolor Band + Sculpted Brier "K"
     ctx.save();
-    ctx.translate(cx, cy);
-    const kGrad = ctx.createLinearGradient(0, -90, 0, 90);
-    kGrad.addColorStop(0, "#ffffff");
-    kGrad.addColorStop(0.6, "#f8fafc");
-    kGrad.addColorStop(1, "#e2e8f0");
-    ctx.fillStyle = kGrad;
-    ctx.shadowColor = "rgba(2, 6, 23, 0.45)";
-    ctx.shadowBlur = 14;
-    ctx.shadowOffsetY = 6;
+    traceShield(cx, cy + 4, sw, sh);
+    ctx.clip();
 
-    // Vertical stem of K (with sleek slanted top/bottom cuts)
-    ctx.beginPath();
-    ctx.moveTo(-64, -84);
-    ctx.lineTo(-22, -84);
-    ctx.lineTo(-22, 84);
-    ctx.lineTo(-64, 84);
-    ctx.closePath();
-    ctx.fill();
+    const shieldGrad = ctx.createLinearGradient(cx - sw / 2, cy - sh / 2, cx + sw / 2, cy + sh / 2);
+    shieldGrad.addColorStop(0, "#fef08a");
+    shieldGrad.addColorStop(0.45, "#facc15");
+    shieldGrad.addColorStop(1, "#ca8a04");
+    ctx.fillStyle = shieldGrad;
+    ctx.fillRect(cx - sw / 2, cy - sh / 2 + 4, sw, sh);
 
-    // Upper diagonal blade of K
-    ctx.beginPath();
-    ctx.moveTo(-16, -6);
-    ctx.lineTo(44, -84);
-    ctx.lineTo(86, -84);
-    ctx.lineTo(18, 2);
-    ctx.closePath();
-    ctx.fill();
+    // Classic Scuderia Tricolor Top Stripes (Green · White · Red)
+    const stripeTop = cy - sh / 2 + 4;
+    ctx.fillStyle = "#16a34a";
+    ctx.fillRect(cx - sw / 2, stripeTop, sw, 18);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(cx - sw / 2, stripeTop + 18, sw, 16);
+    ctx.fillStyle = "#dc2626";
+    ctx.fillRect(cx - sw / 2, stripeTop + 34, sw, 18);
+    ctx.fillStyle = "#09090b";
+    ctx.fillRect(cx - sw / 2, stripeTop + 52, sw, 5);
 
-    // Lower diagonal blade of K
-    ctx.beginPath();
-    ctx.moveTo(-10, -2);
-    ctx.lineTo(24, -18);
-    ctx.lineTo(88, 84);
-    ctx.lineTo(40, 84);
-    ctx.closePath();
-    ctx.fill();
+    // Subtle curved glass highlight across upper shield
+    const gloss = ctx.createLinearGradient(cx, stripeTop + 57, cx, cy + 40);
+    gloss.addColorStop(0, "rgba(255,255,255,0.34)");
+    gloss.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = gloss;
+    ctx.fillRect(cx - sw / 2, stripeTop + 57, sw, 110);
+
+    // Jet-black sculpted Brier "K" centerpiece
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = '900 178px "Brier", "Manrope", sans-serif';
+    ctx.fillStyle = "#09090b";
+    ctx.shadowColor = "rgba(0, 0, 0, 0.22)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
+    ctx.fillText("K", cx, cy + 32);
+    ctx.shadowBlur = 0;
+
+    // Micro racing initials flanking bottom apex (K · X)
+    ctx.font = '800 24px "JetBrains Mono", monospace';
+    ctx.fillStyle = "#09090b";
+    ctx.fillText("S · K", cx, cy + sh / 2 - 36);
     ctx.restore();
 
     // 6. Clean Vertical Divider
@@ -199,28 +210,28 @@ function createFrontFaceTexture(palette: AccentPalette): THREE.CanvasTexture {
     ctx.textAlign = "left";
 
     // Subtle eyebrow
-    ctx.font = '700 34px "Manrope", system-ui, sans-serif';
+    ctx.font = '800 46px "Manrope", system-ui, sans-serif';
     ctx.fillStyle = palette.bright;
-    ctx.fillText("CREATIVE FULL-STACK", 590, 162);
+    ctx.fillText("CREATIVE FULL-STACK", 588, 134);
 
-    // Bold metallic-white KATTO wordmark
-    ctx.font = '900 172px "Brier", "Manrope", sans-serif';
-    const textGrad = ctx.createLinearGradient(0, 220, 0, 390);
+    // Bold metallic-white KATTO wordmark (expanded to fill the 3D pill cleanly in Brier)
+    ctx.font = '900 248px "Brier", "Manrope", sans-serif';
+    const textGrad = ctx.createLinearGradient(0, 190, 0, 410);
     textGrad.addColorStop(0, "#ffffff");
     textGrad.addColorStop(0.65, "#f1f5f9");
     textGrad.addColorStop(1, "#cbd5e1");
     ctx.fillStyle = textGrad;
     ctx.shadowColor = `rgba(${palette.glowRgb}, 0.28)`;
     ctx.shadowBlur = 18;
-    ctx.fillText("KATTO", 582, 314);
+    ctx.fillText("KATTO", 580, 314);
     ctx.shadowBlur = 0;
 
-    // Measure KATTO width dynamically so .JSX pill NEVER overlaps!
+    // Measure KATTO width dynamically so .JSX pill NEVER overlaps and fills right side cleanly!
     const kattoWidth = ctx.measureText("KATTO").width;
-    const tagX = 582 + kattoWidth + 34;
-    const tagY = 256;
-    const tagW = 290;
-    const tagH = 112;
+    const tagX = 580 + kattoWidth + 46;
+    const tagW = Math.max(330, Math.min(430, W - tagX - 110));
+    const tagH = 142;
+    const tagY = 236;
 
     // Accent glowing .JSX capsule tag
     drawRoundedRectPath(ctx, tagX, tagY, tagW, tagH, tagH / 2);
@@ -234,10 +245,10 @@ function createFrontFaceTexture(palette: AccentPalette): THREE.CanvasTexture {
     ctx.lineWidth = 4;
     ctx.stroke();
 
-    ctx.font = '800 62px "JetBrains Mono", monospace';
+    ctx.font = '800 78px "JetBrains Mono", monospace';
     ctx.fillStyle = "#ffffff";
     ctx.textAlign = "center";
-    ctx.fillText(".JSX", tagX + tagW / 2, tagY + tagH / 2 + 3);
+    ctx.fillText(".JSX", tagX + tagW / 2, tagY + tagH / 2 + 4);
 
     ctx.restore();
 
@@ -276,15 +287,15 @@ function createBackFaceTexture(palette: AccentPalette): THREE.CanvasTexture {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    ctx.font = '700 38px "Manrope", system-ui, sans-serif';
+    ctx.font = '800 46px "Manrope", system-ui, sans-serif';
     ctx.fillStyle = palette.bright;
-    ctx.fillText("AVAILABLE FOR PROJECTS", W / 2, 165);
+    ctx.fillText("AVAILABLE FOR PROJECTS", W / 2, 138);
 
-    ctx.font = '900 164px "Brier", "Manrope", sans-serif';
+    ctx.font = '900 228px "Brier", "Manrope", sans-serif';
     ctx.fillStyle = "#ffffff";
     ctx.shadowColor = `rgba(${palette.glowRgb}, 0.35)`;
     ctx.shadowBlur = 22;
-    ctx.fillText("HIRE ME →", W / 2, 315);
+    ctx.fillText("HIRE ME →", W / 2, 318);
 
     ctx.restore();
 

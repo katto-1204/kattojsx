@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Calendar, Check, Mail, Sparkles, X } from "lucide-react";
-import { playConfirm, playTick } from "@/lib/sound";
 
 const PROJECT_TYPES = [
   "Full-Stack Web App",
@@ -43,7 +42,6 @@ export function ProjectBriefDrawer({
   }, [open, onClose]);
 
   const handleSend = () => {
-    playConfirm();
     const subject = encodeURIComponent(`[Project Brief] ${projectType} — ${name || "New Inquiry"}`);
     const body = encodeURIComponent(
       `Hi Catherine,\n\nProject Type: ${projectType}\nTimeline: ${timeline}\nName / Org: ${name || "—"}\n\nDetails:\n${notes || "Let's discuss scope and next steps!"}\n`
@@ -106,7 +104,6 @@ export function ProjectBriefDrawer({
                         type="button"
                         onClick={() => {
                           setProjectType(type);
-                          playTick();
                         }}
                         className={`rounded-xl border px-3.5 py-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
                           active
@@ -135,7 +132,6 @@ export function ProjectBriefDrawer({
                         type="button"
                         onClick={() => {
                           setTimeline(tl);
-                          playTick();
                         }}
                         className={`rounded-full border px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
                           active

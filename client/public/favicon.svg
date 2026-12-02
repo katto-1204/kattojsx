@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="shieldGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="45%" stop-color="#facc15" />
+      <stop offset="100%" stop-color="#ca8a04" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="50%" stop-color="#18181b" />
+      <stop offset="100%" stop-color="#52525b" />
+    </linearGradient>
+    <clipPath id="shieldClip">
+      <path d="M10 6 H54 V27 C54 44 43 54 32 60 C21 54 10 44 10 27 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer Shield Border -->
+  <path d="M8 4 H56 V27 C56 45.5 44 56 32 62 C20 56 8 45.5 8 27 Z" fill="#09090b" stroke="url(#rim)" stroke-width="1.6" />
+
+  <!-- Inner Modena Yellow Shield -->
+  <g clip-path="url(#shieldClip)">
+    <rect x="10" y="6" width="44" height="54" fill="url(#shieldGold)" />
+
+    <!-- Classic Racing Tricolor Top Band -->
+    <rect x="10" y="6" width="44" height="3.2" fill="#16a34a" />
+    <rect x="10" y="9.2" width="44" height="3" fill="#ffffff" />
+    <rect x="10" y="12.2" width="44" height="3.2" fill="#dc2626" />
+    <rect x="10" y="15.4" width="44" height="1" fill="#09090b" fill-opacity="0.8" />
+
+    <!-- Subtle Gloss Highlight -->
+    <path d="M10 16 H54 V28 C42 24 22 24 10 28 Z" fill="#ffffff" fill-opacity="0.24" />
+
+    <!-- Sculpted Racing K Monogram -->
+    <g fill="#09090b">
+      <path d="M21 22 H27.5 V48 H21 Z" />
+      <path d="M28 34.5 L39.5 22 H46.5 L34.2 35.2 Z" />
+      <path d="M30 33.8 L35 31.2 L47 48 H39.5 Z" />
+    </g>
+
+    <!-- Bottom Micro Racing Accents -->
+    <circle cx="32" cy="53.5" r="1.6" fill="#09090b" />
+  </g>
+</svg>

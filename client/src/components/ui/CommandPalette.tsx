@@ -95,8 +95,8 @@ export function CommandPalette({
         run: () => {
           onOpenChange(false);
           const a = document.createElement("a");
-          a.href = "/assets/Arnado Catherine.pdf";
-          a.download = "Arnado Catherine.pdf";
+          a.href = "/assets/Catherine-Arnado-Resume-Clean.pdf";
+          a.download = "Catherine-Arnado-Resume-Clean.pdf";
           a.click();
         },
       },

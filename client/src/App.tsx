@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense } from "react";
 import { Switch, Route } from "wouter";
 import { MotionConfig } from "framer-motion";
 import { queryClient } from "./lib/queryClient";
@@ -6,7 +6,6 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CustomCursor } from "@/components/ui/CustomCursor";
-import { initGlobalUISounds } from "@/lib/sound";
 import { useAnimations } from "@/lib/motion";
 import Home from "@/pages/Home";
 
@@ -15,6 +14,7 @@ const Bohol = lazy(() => import("@/pages/Bohol"));
 const InCode = lazy(() => import("@/pages/InCode"));
 const BeyondCode = lazy(() => import("@/pages/BeyondCode"));
 const TourAndJournal = lazy(() => import("@/pages/TourAndJournal"));
+const Resume = lazy(() => import("@/pages/Resume"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 function PageFallback() {
@@ -35,6 +35,7 @@ function Router() {
         <Route path="/bohol" component={Bohol} />
         <Route path="/incode" component={InCode} />
         <Route path="/beyondcode" component={BeyondCode} />
+        <Route path="/cv" component={Resume} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>
@@ -43,10 +44,6 @@ function Router() {
 
 function App() {
   const { enabled: animationsEnabled } = useAnimations();
-
-  useEffect(() => {
-    initGlobalUISounds();
-  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

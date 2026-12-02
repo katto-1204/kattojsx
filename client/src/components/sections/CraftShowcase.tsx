@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import { MoveHorizontal, Layers, Shirt, Code2 } from "lucide-react";
-import { playTick } from "@/lib/sound";
 
 interface CraftSlide {
   id: string;
@@ -130,7 +129,6 @@ export function CraftShowcase() {
                 onClick={() => {
                   setSlideIdx(idx);
                   setPercent(50);
-                  playTick();
                 }}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] transition-all cursor-pointer ${
                   active

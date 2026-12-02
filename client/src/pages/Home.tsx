@@ -6,7 +6,6 @@ import { BackgroundPatterns } from "@/components/BackgroundPatterns";
 import { Hero } from "@/components/sections/Hero";
 import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
-import { playDrawer } from "@/lib/sound";
 import { useAnimations } from "@/lib/motion";
 
 // Lazy-load 3D scene, overlays, and below-the-fold sections so first paint is instant
@@ -79,7 +78,6 @@ export default function Home() {
   }, []);
 
   const openProjectBrief = useCallback((projectTitle?: string) => {
-    playDrawer(true);
     startTransition(() => {
       setBriefProject(projectTitle);
       setBriefOpen(true);
@@ -91,7 +89,6 @@ export default function Home() {
   }, []);
 
   const openCommand = useCallback(() => {
-    playDrawer(true);
     startTransition(() => setCommandOpen(true));
   }, []);
 

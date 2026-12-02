@@ -26,7 +26,7 @@
   <a href="mailto:g11arnadoc@gmail.com">
     <img src="https://img.shields.io/badge/EMAIL_ME-1D4ED8?style=for-the-badge&logo=gmail&logoColor=FFFFFF" alt="Email" />
   </a>
-  <a href="client/public/assets/Arnado%20Catherine.pdf">
+  <a href="client/public/assets/Catherine-Arnado-Resume-Clean.pdf">
     <img src="https://img.shields.io/badge/DOWNLOAD_CV-0A0F1C?style=for-the-badge&logo=adobeacrobatreader&logoColor=38BDF8" alt="Download CV" />
   </a>
 </p>
