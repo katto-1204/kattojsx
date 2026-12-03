@@ -527,16 +527,26 @@ export function Logo3D({
         const rawBreakup = Math.min(Math.max(window.scrollY / (stickyRunway * 0.6), 0), 1);
         const breakup = Math.pow(rawBreakup, 2.15);
 
-        // Phase 2: Dock cleanly inside #tools-logo-slot (My Tools header) while viewing Personal Profile
-        // so the chip never blocks the bio description, then glide to top-left once My Tools scrolls past!
+        // Phase 2: In the first two scrolls, hold on the LEFT; once My Tools enters the viewport,
+        // glide into #tools-logo-slot and rest there; when going deeper, move to the RIGHT standing vertically!
         const toolsSlot = document.getElementById("tools-logo-slot");
         const toolsRect =
             toolsSlot && window.innerHeight > 0 && window.innerWidth > 0
                 ? toolsSlot.getBoundingClientRect()
                 : null;
 
+        let rawDockTools = 0;
         let rawSettle = 0;
         if (toolsRect && toolsRect.width > 0) {
+            // Stay on the left until My Tools rises into the upper-middle viewport
+            const startDockY = window.innerHeight * 0.88;
+            const endDockY = window.innerHeight * 0.56;
+            rawDockTools = THREE.MathUtils.clamp(
+                (startDockY - toolsRect.top) / Math.max(1, startDockY - endDockY),
+                0,
+                1
+            );
+            // Once My Tools scrolls past the top header area, glide to the right edge as a rotated cylinder
             if (toolsRect.top < 96) {
                 rawSettle = Math.min(Math.max((96 - toolsRect.top) / (window.innerHeight * 0.55), 0), 1);
             }
@@ -546,20 +556,24 @@ export function Logo3D({
                 rawSettle = Math.min(Math.max((window.innerHeight * 0.05 - pRect.top) / (window.innerHeight * 0.65), 0), 1);
             }
         }
+        const dockTools = rawDockTools * rawDockTools * (3 - 2 * rawDockTools);
         const settle = rawSettle * rawSettle * (3 - 2 * rawSettle);
 
         const isCompact = viewport.width < 4.8;
         const parentScale = typeof scale === "number" ? scale : 0.4;
-        const marginX = isCompact ? Math.min(0.68, viewport.width * 0.23) : Math.min(1.15, viewport.width * 0.22);
-        const marginY = isCompact ? 0.48 : 0.56;
-        const topLeftX = (-viewport.width / 2 + marginX) / parentScale;
-        const topLeftY = (viewport.height / 2 - marginY) / parentScale;
+        const rightMarginX = isCompact
+            ? Math.min(0.32, viewport.width * 0.1)
+            : Math.min(0.46, viewport.width * 0.085);
+        const restRightX = (viewport.width / 2 - rightMarginX) / parentScale;
+        const restRightY = 0;
 
         const heroY = (viewport.height * heroSlotNdcYRef.current) / parentScale;
+        const midLeftX = (-viewport.width * (isCompact ? 0.25 : 0.31)) / parentScale;
+        const midLeftY = heroY - (viewport.height * 0.04) / parentScale;
 
         // Compute live target in the My Tools header slot (#tools-logo-slot)
-        let midToolsX = (viewport.width * (isCompact ? 0.14 : 0.05)) / parentScale;
-        let midToolsY = heroY - (viewport.height * 0.04) / parentScale;
+        let midToolsX = midLeftX;
+        let midToolsY = midLeftY;
         let slotFitScale = isCompact ? 0.31 : 0.39;
         let isDockedInTools = false;
 
@@ -573,7 +587,7 @@ export function Logo3D({
 
             const desiredWorldW = (toolsRect.width / window.innerWidth) * viewport.width;
             slotFitScale = THREE.MathUtils.clamp(desiredWorldW / (5.3 * parentScale), 0.26, 0.44);
-            isDockedInTools = rawBreakup > 0.85 && rawNdcY >= -0.32 && rawSettle < 0.15;
+            isDockedInTools = dockTools > 0.88 && rawNdcY >= -0.32 && rawSettle < 0.15;
         }
 
         const totalScrollFactor = Math.min(rawBreakup * 0.5 + rawSettle * 0.5, 1);
@@ -582,14 +596,12 @@ export function Logo3D({
         const mouseY = mouseRef.current.y * 0.35 * mouseEffect;
 
         const targetScale = hovered ? 1.07 : 1;
-        // Larger presence in Hero, compact fit inside My Tools slot, then crisp pinned size
         const heroScale = isCompact ? 0.32 : 0.44;
-        const midScale = slotFitScale;
+        const leftScale = isCompact ? 0.34 : 0.45;
         const pinnedScale = isCompact ? 0.35 : 0.46;
-        const scrollScale =
-            rawSettle > 0
-                ? THREE.MathUtils.lerp(midScale, pinnedScale, settle)
-                : THREE.MathUtils.lerp(heroScale, midScale, breakup);
+        const phase1Scale = THREE.MathUtils.lerp(heroScale, leftScale, breakup);
+        const phase2Scale = THREE.MathUtils.lerp(phase1Scale, slotFitScale, dockTools);
+        const scrollScale = THREE.MathUtils.lerp(phase2Scale, pinnedScale, settle);
         const finalScale = targetScale * scrollScale;
 
         const footerSlot = document.getElementById("footer-logo-slot");
@@ -628,12 +640,15 @@ export function Logo3D({
             group.rotation.x = THREE.MathUtils.lerp(group.rotation.x, 0, dampFast);
             group.rotation.y += 1.2 * delta;
         } else {
-            // 1) Center -> My Tools header slot (#tools-logo-slot) during Hero breakup,
-            // 2) My Tools slot -> Pinned Top-Left once My Tools scrolls past
-            const breakupX = THREE.MathUtils.lerp(0, midToolsX, breakup);
-            const breakupY = THREE.MathUtils.lerp(heroY, midToolsY, breakup);
-            const targetX = THREE.MathUtils.lerp(breakupX, topLeftX, settle);
-            const targetY = THREE.MathUtils.lerp(breakupY, topLeftY, settle);
+            // 1) Center -> Left during Hero breakup (first two scrolls),
+            // 2) Left -> My Tools header slot (#tools-logo-slot) when My Tools arrives,
+            // 3) My Tools slot -> Right edge standing upright like a vertical cylinder
+            const phase1X = THREE.MathUtils.lerp(0, midLeftX, breakup);
+            const phase1Y = THREE.MathUtils.lerp(heroY, midLeftY, breakup);
+            const phase2X = THREE.MathUtils.lerp(phase1X, midToolsX, dockTools);
+            const phase2Y = THREE.MathUtils.lerp(phase1Y, midToolsY, dockTools);
+            const targetX = THREE.MathUtils.lerp(phase2X, restRightX, settle);
+            const targetY = THREE.MathUtils.lerp(phase2Y, restRightY, settle);
 
             const posDamp = isDockedInTools ? 1 - Math.exp(-16 * delta) : dampFast;
             group.position.x = THREE.MathUtils.lerp(group.position.x, targetX, posDamp);
@@ -643,10 +658,23 @@ export function Logo3D({
             TARGET_SCALE_VEC.set(finalScale, finalScale, finalScale);
             group.scale.lerp(TARGET_SCALE_VEC, dampFast);
 
-            group.rotation.x = THREE.MathUtils.lerp(group.rotation.x, -mouseY, dampFast);
-            const targetRotationY = mouseX + Math.PI * 2 * (breakup * 0.5 + settle * 0.5);
-            group.rotation.y = THREE.MathUtils.lerp(group.rotation.y, targetRotationY, dampFast);
-            group.rotation.z = THREE.MathUtils.lerp(group.rotation.z, 0, dampFast);
+            group.rotation.x = THREE.MathUtils.lerp(
+                group.rotation.x,
+                -mouseY * (1 - settle * 0.85),
+                dampFast
+            );
+            group.rotation.z = THREE.MathUtils.lerp(
+                group.rotation.z,
+                (-Math.PI / 2) * settle,
+                dampFast
+            );
+
+            if (settle > 0.85) {
+                group.rotation.y += (hovered ? 1.6 : 0.95) * delta;
+            } else {
+                const targetRotationY = mouseX + Math.PI * 2 * (breakup * 0.5 + dockTools * 0.5);
+                group.rotation.y = THREE.MathUtils.lerp(group.rotation.y, targetRotationY, dampFast);
+            }
         }
     });
 

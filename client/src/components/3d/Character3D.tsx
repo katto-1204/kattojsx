@@ -11,18 +11,22 @@ function ArnadoStage({
   isZoomed,
   onModelHoverChange,
   fullBodyCamZ,
+  restCamY,
+  restLookY,
 }: {
   isHovered: boolean;
   isZoomed: boolean;
   onModelHoverChange: (hovered: boolean) => void;
   fullBodyCamZ: number;
+  restCamY: number;
+  restLookY: number;
 }) {
   const { scene } = useGLTF("/assets/ARNADO3D.glb");
   const { camera } = useThree();
 
   const groupRef = useRef<THREE.Group>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
-  const lookTargetRef = useRef(new THREE.Vector3(0, -0.02, 0));
+  const lookTargetRef = useRef(new THREE.Vector3(0, restLookY, 0));
 
   // Clone once per Canvas instance; ARNADO3D.glb is natively centered at [0,0,0]
   // with exact vertex Y bounds [-0.956 (shoes), +0.954 (crown)] and face at y ~ +0.83.
@@ -65,13 +69,13 @@ function ArnadoStage({
       );
     }
 
-    // 2. Smoothly transition camera between Full-Body view and Face Close-Up
+    // 2. Smoothly transition camera between rest framing (Full-Body or Face-to-Chest) and Face Close-Up
     const targetCamX = isZoomed ? mx * 0.08 : mx * 0.12;
-    const targetCamY = isZoomed ? 0.83 + my * 0.03 : -0.02 + my * 0.05;
-    const targetCamZ = isZoomed ? 1.22 : fullBodyCamZ;
+    const targetCamY = isZoomed ? 0.83 + my * 0.03 : restCamY + my * 0.05;
+    const targetCamZ = isZoomed ? 1.12 : fullBodyCamZ;
 
     const targetLookX = 0;
-    const targetLookY = isZoomed ? 0.82 : -0.02;
+    const targetLookY = isZoomed ? 0.82 : restLookY;
     const targetLookZ = isZoomed ? 0.12 : 0;
 
     camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetCamX, camDamp);
@@ -135,12 +139,16 @@ useGLTF.preload("/assets/ARNADO3D.glb");
 
 export interface Character3DProps {
   fullBodyCamZ?: number;
+  restCamY?: number;
+  restLookY?: number;
   fov?: number;
   accentColor?: string;
 }
 
 export function Character3D({
   fullBodyCamZ = 4.95,
+  restCamY = -0.02,
+  restLookY = -0.02,
   fov = 34,
   accentColor = "#38bdf8",
 }: Character3DProps = {}) {
@@ -188,7 +196,7 @@ export function Character3D({
     >
       <Canvas
         dpr={[1, 1.5]}
-        camera={{ position: [0, -0.02, fullBodyCamZ], fov }}
+        camera={{ position: [0, restCamY, fullBodyCamZ], fov }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         onCreated={({ gl }) => {
           gl.setClearColor(0x000000, 0);
@@ -216,6 +224,8 @@ export function Character3D({
               }
             }}
             fullBodyCamZ={fullBodyCamZ}
+            restCamY={restCamY}
+            restLookY={restLookY}
           />
         </Suspense>
       </Canvas>

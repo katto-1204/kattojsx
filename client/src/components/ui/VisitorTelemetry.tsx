@@ -261,12 +261,12 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
   return (
     <div
       ref={containerRef}
-      className="fixed bottom-7 left-5 xl:left-7 z-40 hidden lg:flex flex-col items-start"
+      className="fixed bottom-5 left-4 xl:left-5 z-40 hidden lg:flex flex-col items-start"
     >
       {/* Expandable Live Viewer Popover */}
       {open && (
         <div
-          className="mb-2.5 w-64 rounded-2xl bg-black/92 text-white border border-white/14 backdrop-blur-2xl p-4 shadow-[0_20px_50px_rgba(0,0,0,0.65)] animate-in fade-in slide-in-from-bottom-2 duration-200"
+          className="mb-2 w-56 rounded-2xl bg-black/92 text-white border border-white/14 backdrop-blur-2xl p-3 shadow-[0_20px_50px_rgba(0,0,0,0.65)] animate-in fade-in slide-in-from-bottom-2 duration-200"
           style={{
             boxShadow: `inset 0 1px 0 rgba(255,255,255,0.12), 0 20px 50px rgba(0,0,0,0.65), 0 0 24px rgba(${palette.glowRgb}, 0.14)`,
           }}
@@ -380,24 +380,24 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label="Live visitor count and viewers"
-        className="group inline-flex items-center gap-2.5 h-9 px-3.5 rounded-full bg-black/85 hover:bg-black text-white border border-white/14 backdrop-blur-2xl transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+        className="group inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-black/85 hover:bg-black text-white border border-white/14 backdrop-blur-2xl transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
         style={{
-          boxShadow: `inset 0 1px 0 rgba(255,255,255,0.14), 0 12px 30px rgba(0,0,0,0.45), 0 0 18px rgba(${palette.glowRgb}, 0.14)`,
+          boxShadow: `inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 20px rgba(0,0,0,0.45), 0 0 14px rgba(${palette.glowRgb}, 0.12)`,
         }}
       >
-        <span className="relative flex h-2 w-2 shrink-0">
+        <span className="relative flex h-1.5 w-1.5 shrink-0">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+          <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
         </span>
 
-        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] tabular-nums text-white/90">
+        <span className="font-mono text-[9px] font-bold uppercase tracking-[0.12em] tabular-nums text-white/90">
           {liveCount} LIVE
         </span>
 
-        <span aria-hidden="true" className="w-px h-3 bg-white/15" />
+        <span aria-hidden="true" className="w-px h-2.5 bg-white/15" />
 
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] tabular-nums text-white/75 group-hover:text-white transition-colors">
-          <Eye className="w-3 h-3" style={{ color: palette.bright }} />
+        <span className="inline-flex items-center gap-1 font-mono text-[9px] font-bold uppercase tracking-[0.1em] tabular-nums text-white/75 group-hover:text-white transition-colors">
+          <Eye className="w-2.5 h-2.5" style={{ color: palette.bright }} />
           <span>{formatVisits(visits)}</span>
         </span>
       </button>
