@@ -31,6 +31,9 @@ const MarqueeSection = lazy(() =>
 const Experience = lazy(() =>
   import("@/components/sections/Experience").then((m) => ({ default: m.Experience }))
 );
+const Affiliations = lazy(() =>
+  import("@/components/sections/Affiliations").then((m) => ({ default: m.Affiliations }))
+);
 const SelectedWorks = lazy(() =>
   import("@/components/sections/SelectedWorks").then((m) => ({ default: m.SelectedWorks }))
 );
@@ -278,6 +281,10 @@ export default function Home() {
 
         <LazySection anchorId="experience" height="min-h-[90vh]">
           <Experience />
+        </LazySection>
+
+        <LazySection anchorId="affiliations" height="min-h-[75vh]">
+          <Affiliations />
         </LazySection>
 
         <LazySection anchorId="works" height="min-h-[90vh]">
