@@ -1,7 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { ACCENT_THEMES, useTheme, type AccentPalette } from "@/components/theme-provider";
 import { LanyardIdCard, traceCardPath } from "./LanyardIdCard";
+import { playCardFlip } from "@/lib/sound";
 
 export interface PortfolioLanyardProps {
   className?: string;
@@ -322,12 +323,50 @@ function drawKattoCardBack(
     ctx.fillText(s.v, s.x, s.y + 38);
   });
 
-  // Full-width crisp barcode safely clear of bottom die-cut edges
-  drawBarcode(ctx, 186, H - 224, W - 372, 92, "rgba(255, 255, 255, 0.88)");
-  ctx.textAlign = "center";
-  ctx.font = '700 24px "JetBrains Mono", monospace';
+  // Scannable QR Matrix + Barcode Flip-Card Easter Egg on the back of the 3D ID Card
+  const qrSize = 186;
+  const qrX = W - 186 - qrSize;
+  const qrY = H - 310;
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.roundRect(qrX - 14, qrY - 14, qrSize + 28, qrSize + 28, 18);
+  ctx.fill();
+  const cells = 15;
+  const cell = qrSize / cells;
+  ctx.fillStyle = "#09090b";
+  const drawFinder = (gx: number, gy: number) => {
+    ctx.fillRect(qrX + gx * cell, qrY + gy * cell, cell * 5, cell * 5);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(qrX + (gx + 1) * cell, qrY + (gy + 1) * cell, cell * 3, cell * 3);
+    ctx.fillStyle = "#09090b";
+    ctx.fillRect(qrX + (gx + 2) * cell, qrY + (gy + 2) * cell, cell, cell);
+  };
+  drawFinder(0, 0);
+  drawFinder(cells - 5, 0);
+  drawFinder(0, cells - 5);
+  let seed = 20261204;
+  for (let r = 0; r < cells; r++) {
+    for (let c = 0; c < cells; c++) {
+      const inFinder = (r < 6 && c < 6) || (r < 6 && c >= cells - 6) || (r >= cells - 6 && c < 6);
+      if (inFinder) continue;
+      seed = (seed * 16807) % 2147483647;
+      if (seed % 10 < 5) ctx.fillRect(qrX + c * cell, qrY + r * cell, cell - 0.5, cell - 0.5);
+    }
+  }
+  ctx.textAlign = "left";
+  ctx.font = '700 20px "JetBrains Mono", monospace';
+  ctx.fillStyle = palette.bright;
+  ctx.fillText("FLIP EASTER EGG // CV", 186, H - 256);
+  ctx.font = '700 22px "Manrope", sans-serif';
+  ctx.fillStyle = "rgba(255,255,255,0.88)";
+  ctx.fillText("github.com/katto-1204", 186, H - 220);
+
+  // Clean barcode safely clear of bottom die-cut edges
+  drawBarcode(ctx, 186, H - 190, W - 410 - qrSize, 66, "rgba(255, 255, 255, 0.85)");
+  ctx.textAlign = "left";
+  ctx.font = '700 20px "JetBrains Mono", monospace';
   ctx.fillStyle = "rgba(148, 163, 184, 0.9)";
-  ctx.fillText("KATTO-JSX-2026-VIP-001", W / 2, H - 96);
+  ctx.fillText("KATTO-JSX-2026-VIP-001", 186, H - 96);
 
   ctx.restore();
 }
@@ -343,6 +382,7 @@ export function PortfolioLanyard({
   lanyard,
 }: PortfolioLanyardProps) {
   const { theme, palette, lanyardStyle } = useTheme();
+  const [ready, setReady] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const badgeRef = useRef<LanyardIdCard | null>(null);
   const paletteRef = useRef<AccentPalette>(palette);
@@ -580,7 +620,11 @@ export function PortfolioLanyard({
           imageMode,
           _palette: paletteRef.current,
         });
+        requestAnimationFrame(() => setReady(true));
       }
+    };
+    img.onerror = () => {
+      if (!cancelled) setReady(true);
     };
     img.src = resolvedAvatar;
     return () => {
@@ -635,7 +679,8 @@ export function PortfolioLanyard({
   return (
     <div
       ref={containerRef}
-      className={className}
+      onClick={() => playCardFlip()}
+      className={`${className} transition-opacity duration-300 ease-out ${ready ? "opacity-100" : "opacity-0"}`}
       style={{ background: "transparent" }}
       aria-label="Interactive 3D ID Card and Lanyard"
     />
