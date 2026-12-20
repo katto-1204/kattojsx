@@ -52,8 +52,10 @@ export function Footer({ onOpenBrief }: { onOpenBrief?: () => void } = {}) {
   const colors = getFooterPalette(accent, palette.primary, palette.bright);
 
   const handleCopyEmail = () => {
+    playTick();
     navigator.clipboard?.writeText("g11arnadoc@gmail.com").catch(() => { });
     setCopied(true);
+    window.dispatchEvent(new CustomEvent("katto-announce", { detail: "Email copied to clipboard" }));
     window.setTimeout(() => setCopied(false), 1800);
   };
 
