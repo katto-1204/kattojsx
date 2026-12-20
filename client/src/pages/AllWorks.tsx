@@ -782,6 +782,38 @@ export default function AllWorks() {
                       {selectedProject.tags.join("  ·  ")}
                     </div>
 
+                    {selectedProject.caseStudy && (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/10">
+                        <div className="rounded-lg bg-white/[0.025] border border-white/[0.06] p-3">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+                            01 · Challenge
+                          </span>
+                          <p className="mt-1.5 text-xs text-zinc-300 leading-relaxed">
+                            {selectedProject.caseStudy.challenge}
+                          </p>
+                        </div>
+                        <div className="rounded-lg bg-white/[0.025] border border-white/[0.06] p-3">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+                            02 · Architecture
+                          </span>
+                          <p className="mt-1.5 text-xs text-zinc-300 leading-relaxed">
+                            {selectedProject.caseStudy.architecture}
+                          </p>
+                        </div>
+                        <div className="rounded-lg bg-white/[0.025] border border-white/[0.06] p-3">
+                          <span
+                            className="font-mono text-[10px] uppercase tracking-[0.2em]"
+                            style={{ color: palette.bright }}
+                          >
+                            03 · Outcome
+                          </span>
+                          <p className="mt-1.5 text-xs text-zinc-200 leading-relaxed">
+                            {selectedProject.caseStudy.outcome}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+
                     <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider">
                       {selectedProject.link && (
                         <a
