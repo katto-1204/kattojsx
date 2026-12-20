@@ -1,193 +1,80 @@
-<div align="center">
+# Catherine Arnado
+
+**katto.jsx** — Full-Stack Developer & AI Engineer in the making.  
+Davao City, Philippines · Building since 2023.
+
+[Website ↗](https://kattojsx.vercel.app) &nbsp;·&nbsp; [All Works ↗](https://kattojsx.vercel.app/works) &nbsp;·&nbsp; [CV ↗](client/public/assets/Catherine-Arnado-Resume-Clean.pdf) &nbsp;·&nbsp; [Book a Call ↗](https://cal.com/catherine-arnado-qjp0c2) &nbsp;·&nbsp; [GitHub ↗](https://github.com/katto-1204) &nbsp;·&nbsp; [Email ↗](mailto:g11arnadoc@gmail.com)
 
 <br />
 
-<img src="client/public/assets/catherinehero.webp" alt="Catherine Arnado — katto.jsx 3D" width="560" />
-
-<br />
-
-<a href="https://github.com/katto-1204/kattojsx">
-  <img src="docs/readme-hero.svg" alt="KATTO.JSX — Pure-Black Dynamic Notch & Electric-Blue Portfolio Banner" width="100%" />
-</a>
-
-<br />
-
-<a href="https://cal.com/catherine-arnado-qjp0c2">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=16&duration=2600&pause=900&color=38BDF8&center=true&vCenter=true&width=760&lines=Building+high-craft+full-stack+apps+%26+interactive+3D+web+experiences;Pure+Web+Audio+V10+SFX+%E2%80%A2+Hardware+Dynamic+Notch+%E2%80%A2+10+Live+Themes;BSIT+3rd+Year+%E2%80%A2+Creative+Developer+%26+Visual+Designer+from+Davao%2C+PH" alt="Typing SVG" />
-</a>
-
-<p>
-  <a href="https://cal.com/catherine-arnado-qjp0c2">
-    <img src="https://img.shields.io/badge/BOOK_A_CALL-000000?style=for-the-badge&logo=caldotcom&logoColor=38BDF8" alt="Book a Call" />
-  </a>
-  <a href="https://github.com/katto-1204">
-    <img src="https://img.shields.io/badge/GITHUB-000000?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="GitHub" />
-  </a>
-  <a href="mailto:g11arnadoc@gmail.com">
-    <img src="https://img.shields.io/badge/EMAIL_ME-1D4ED8?style=for-the-badge&logo=gmail&logoColor=FFFFFF" alt="Email" />
-  </a>
-  <a href="client/public/assets/Catherine-Arnado-Resume-Clean.pdf">
-    <img src="https://img.shields.io/badge/DOWNLOAD_CV-0A0F1C?style=for-the-badge&logo=adobeacrobatreader&logoColor=38BDF8" alt="Download CV" />
-  </a>
-</p>
-
-<img src="docs/readme-telemetry.svg" alt="10 Live Theme Palettes and Performance Telemetry" width="100%" />
-
-</div>
-
-<br />
-
-> [!TIP]
-> **Built like a hardware instrument, shipped as a pure static site.** Every micro-interaction has a procedural studio Web Audio sound (`0 KB` of MP3/WAV downloads), a live **10-palette theme engine**, a pure-black **Dynamic Notch** with one-click **SFX** & **Animations** toggles, and a 360° **Hot Wheels 1:64 3D Hall of Fame**.
+<img src="client/public/og-kattojsx.svg" alt="katto.jsx — Catherine Arnado Portfolio" width="100%" />
 
 ---
 
-## Dual Identity — In Code × Beyond Code
+### 01 — about
 
-<div align="center">
-<table>
-  <tr>
-    <td align="center" width="33%" valign="bottom">
-      <img src="client/public/assets/kat%20beyond%20the%20code.webp" alt="Beyond Code" height="255" /><br />
-      <h3>BEYOND CODE</h3>
-      <sub>Branding · Pubmats · Merch · 1:64 Hot Wheels 3D Vault</sub>
-    </td>
-    <td align="center" width="34%" valign="bottom">
-      <img src="client/public/assets/katcardgrowling3d.webp" alt="Catherine Arnado 3D Hero Card" height="295" /><br />
-      <h3>KATTO.JSX</h3>
-      <sub>Creative Full Stack Developer &amp; 3D UI Engineer</sub>
-    </td>
-    <td align="center" width="33%" valign="bottom">
-      <img src="client/public/assets/kat%20in%20code.webp" alt="In Code" height="255" /><br />
-      <h3>IN CODE</h3>
-      <sub>Full-Stack Web Apps · Systems · Three.js / WebGL</sub>
-    </td>
-  </tr>
-</table>
-</div>
+I build maintainable full-stack and applied AI products with clear architecture, clean implementation, and practical user experience.
+
+My work spans responsive web platforms, mobile tools, applied computer vision (CNN, YOLO & VLMs), and real-time 3D web interfaces.
 
 ---
 
-## Featured Builds — In Code
+### 02 — selected works
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://cetso-voting.vercel.app/">
-        <img src="client/public/assets/projects/cetsoofficialvoting.webp" alt="CETSO Official Voting System" width="100%" />
-      </a>
-      <br />
-      <strong>CETSO Official Voting System</strong> &nbsp;<code>2025</code> · <code>LEAD DEV</code><br />
-      High-concurrency student election &amp; live tallying platform.<br />
-      <a href="https://cetso-voting.vercel.app/">Live ↗</a> &nbsp;·&nbsp; <a href="https://github.com/katto-1204/cetso-voting">Repo ↗</a>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://u-are-dormed.vercel.app/">
-        <img src="client/public/assets/projects/URDORMED.webp" alt="U-Are Dormed" width="100%" />
-      </a>
-      <br />
-      <strong>U-ARE DORMED</strong> &nbsp;<code>2025</code> · <code>FULL STACK</code><br />
-      Student dorm discovery, map filtering, booking &amp; owner portal.<br />
-      <a href="https://u-are-dormed.vercel.app/">Live ↗</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://hci-interactiveshapes.vercel.app/">
-        <img src="client/public/assets/projects/HCISHAPES.webp" alt="HCI Three.js" width="100%" />
-      </a>
-      <br />
-      <strong>HCI THREE.JS</strong> &nbsp;<code>2025</code> · <code>3D / WEBGL</code><br />
-      Real-time 3D geometry, raycasting, lighting &amp; material sandbox.<br />
-      <a href="https://hci-interactiveshapes.vercel.app/">Live ↗</a>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://empowered-technofair.vercel.app/">
-        <img src="client/public/assets/projects/cetso%20technofair.webp" alt="CETSO Technofair Empowered" width="100%" />
-      </a>
-      <br />
-      <strong>CETSO Technofair [EMPOWERED]</strong> &nbsp;<code>2025</code> · <code>FRONTEND LEAD</code><br />
-      Festival landing experience with live schedules &amp; interactive maps.<br />
-      <a href="https://empowered-technofair.vercel.app/">Live ↗</a>
-    </td>
-  </tr>
-</table>
+Six featured builds from the portfolio. View all 17 projects on [`/works`](https://kattojsx.vercel.app/works).
 
-<details>
-<summary><strong>Explore More Builds</strong> — Qrafter, HCDC ITS Website, Kielentines, HCDC iArchive, CheckITS, Grabbr</summary>
-<br />
-
-| Project | Role | Focus | Link |
-| :--- | :--- | :--- | :--- |
-| **QRAFTER** | Sole Creator | Stylized & trackable QR code studio | [Live ↗](https://qraftr.vercel.app/) |
-| **HCDC ITS Official Website** | UI/UX Contributor | Organization hub, events & portal | [Live ↗](https://hcdcits.vercel.app/) |
-| **HCDC iArchive** | Lead Full Stack | Digital institutional archive | [Live ↗](https://iarchivehcdc.vercel.app/) |
-| **CheckITS** | Backend Architect | Attendance & org tracking system | [Live ↗](https://checkits.vercel.app/login) |
-| **Kielentines (My Babby)** | Creative Director | Interactive animated memory capsule | [GitHub ↗](https://github.com/katto-1204/my-babby) |
-| **Grabbr Extension** | Developer | Browser productivity extension | [GitHub ↗](https://github.com/katto-1204/grabbr) |
-
-</details>
+| Year | Project | Summary | Stack | Links |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026` | **TunaEye Kiosk** | Real-time tuna quality grading kiosk powered by custom CNN & YOLO models | `React` `Python` `CNN & YOLO` | [Live ↗](https://kiosktunaeye.vercel.app) · [Repo ↗](https://github.com/katto-1204/tunaeye-kiosk) |
+| `2026` | **PrepCIT-2026** | Offline-first TOPCIT IBT exam simulator with SQLite & Python lab runner | `React` `TypeScript` `SQLite` | [Live ↗](https://prepcit-2026.netlify.app) · [Repo ↗](https://github.com/katto-1204/precit-2026) |
+| `2025` | **CETSO Official Voting System** | Verified campus election platform — 500+ ballots cast, zero downtime | `Next.js` `TypeScript` `PostgreSQL` | [Live ↗](https://cetso-voting.vercel.app/) · [Repo ↗](https://github.com/katto-1204/cetso-voting) |
+| `2025` | **CROSSCERT** | Event management, attendance tracking & automated certificate platform | `Next.js` `Django REST` `TypeScript` | [Live ↗](https://crosscert.vercel.app) · [Repo ↗](https://github.com/katto-1204/CROSSCERT-A-Web-Based-Event-Management-and-Certificate-Automation-Platform) |
+| `2026` | **TunCam** | Field capture & dataset labeling PWA for CNN/YOLO training pipelines | `React` `TypeScript` `PWA` | [Live ↗](https://tuncam.vercel.app) · [Repo ↗](https://github.com/katto-1204/TUNCAM) |
+| `2026` | **Gee POS** | Retail-first jersey point-of-sale PWA built for Gee Graphics | `React 19` `TypeScript` `Vite` | [Live ↗](https://gfrxpos.vercel.app) · [Repo ↗](https://github.com/katto-1204/gee-pos) |
 
 ---
 
-## Visual Craft — Beyond Code
+### 03 — stack & tools
 
-<details open>
-<summary><strong>Campaign Pubmats &amp; Apparel Merch</strong></summary>
-<br />
-<table>
-  <tr>
-    <td align="center" width="25%"><img src="client/public/assets/pubmats/FINAL%20PROJECT%20PITCHING%20CET.webp" alt="CET Project Pitching" width="100%" /></td>
-    <td align="center" width="25%"><img src="client/public/assets/pubmats/dp%20blast.webp" alt="DP Blast" width="100%" /></td>
-    <td align="center" width="25%"><img src="client/public/assets/merch/CIPHERS.webp" alt="CIPHERS Merch" width="100%" /></td>
-    <td align="center" width="25%"><img src="client/public/assets/merch/entry%206%20(black).webp" alt="Black Shirt Design" width="100%" /></td>
-  </tr>
-</table>
-</details>
-
-<details>
-<summary><strong>Logofolio, Esports Banners &amp; Certifications</strong></summary>
-<br />
-<table>
-  <tr>
-    <td align="center" width="25%"><img src="client/public/assets/logos/logo1.webp" alt="Logo 1" width="100%" /></td>
-    <td align="center" width="25%"><img src="client/public/assets/logos/logo2.webp" alt="Logo 2" width="100%" /></td>
-    <td align="center" width="25%"><img src="client/public/assets/teamrosters/ban1.webp" alt="Banner 1" width="100%" /></td>
-    <td align="center" width="25%"><img src="client/public/assets/teamrosters/ros1.webp" alt="Roster 1" width="100%" /></td>
-  </tr>
-  <tr>
-    <td align="center" width="25%"><img src="client/public/assets/certificates/GDG%20CERT.webp" alt="GDG Davao" width="100%" /><br /><sub><strong>GDG Davao</strong> (2025)</sub></td>
-    <td align="center" width="25%"><img src="client/public/assets/certificates/codechum%20cert.webp" alt="CodeChum" width="100%" /><br /><sub><strong>CodeChum</strong> (2024)</sub></td>
-    <td align="center" width="25%"><img src="client/public/assets/certificates/TOUR%20CERT.webp" alt="Educational Tour" width="100%" /><br /><sub><strong>Educ Tour</strong> (2025)</sub></td>
-    <td align="center" width="25%"><img src="client/public/assets/certificates/CETSO.webp" alt="CETSO" width="100%" /><br /><sub><strong>CETSO</strong> (2026)</sub></td>
-  </tr>
-</table>
-</details>
+| Area | Technologies |
+| :--- | :--- |
+| **Core Stack** | `React` · `Next.js` · `TypeScript` · `TanStack (Query / Router)` · `Tailwind CSS` · `Zustand` |
+| **Backend & Data** | `FastAPI` · `Python` · `PostgreSQL` · `Django REST` · `SQLite` |
+| **Applied AI / ML** | `CNN & YOLO` · `Ultralytics` · `VLMs` · `Google Colab` |
+| **Interactive 3D** | `Three.js` · `React Three Fiber` · `Framer Motion` · `GSAP` · `Lenis` |
+| **Tools** | `Codex` · `Antigravity` · `Figma` · `Git` · `Vercel` |
 
 ---
 
-## Light & Dark Mode Personas
+### 04 — awards & recognition
 
-<div align="center">
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="client/public/profile-day.webp" alt="Light Mode Persona" width="210" /><br />
-      <strong>LIGHT MODE</strong><br />
-      <sub>Atmospheric accent wash · Crisp frosted glass</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="client/public/profile-dark.webp" alt="Dark Mode Persona" width="210" /><br />
-      <strong>DARK MODE</strong><br />
-      <sub>Pure obsidian · Live-morphing neon side rails</sub>
-    </td>
-  </tr>
-</table>
-</div>
+| Year | Recognition |
+| :--- | :--- |
+| `2026` | **DICE DS4 Hackathon** — Overall Champion |
+| `2026` | **MCITS Pitching Competition** — Participant |
+| `2026` | **HCDC-SAO** — Strategic Planning Implementor |
 
 ---
 
-## Run Locally
+### 05 — routes & interactive details
+
+| Route | View |
+| :--- | :--- |
+| `/` | Main editorial portfolio with 3D Hero, About, Experience, Selected Works, Certifications & Awards |
+| `/works` | Full 17-project archive with Index & Gallery views + category filters |
+| `/bentolio` | Compact bento-grid layout edition |
+| `/win98` | `Katto98.exe` — interactive retro desktop mode |
+| `/cv` | Printable curriculum vitae (`/resume`) |
+| `/tour-journal` | Educational tour documentation |
+
+**Notable details:**
+- **3D Motocross Helmet** — Custom Three.js helmet with hinged MX goggles, CAD wireframe hover, smooth scroll morphing, and a clickable 360° **Helmet Garage** inspector in the footer.
+- **3D Physics Lanyard** — Real-time Verlet rope physics ID card with 7 switchable multi-font straps (including *HCDC Classic*, *Scuderia Pit*, and *Editorial*), reload theme/strap rotation, and a scannable QR code on the back.
+- **Dynamic Notch & Controls** — Top tray for live theme palette switching, strap selection, optional Web Audio micro-SFX (muted by default), `⌘K` command palette, guided tour, and a 1-click `TL;DR` summary.
+
+---
+
+### 06 — run locally
 
 ```bash
 git clone https://github.com/katto-1204/kattojsx.git
@@ -196,23 +83,13 @@ npm install
 npm run dev
 ```
 
-| Script | Action |
+| Script | Description |
 | :--- | :--- |
 | `npm run dev` | Start Vite dev server on `http://localhost:5000` |
-| `npm run check` | Run strict TypeScript typecheck (`tsc`) |
-| `npm run build` | Compile pure static production bundle into `dist/` |
-| `npm run preview` | Preview the production build locally on port `4173` |
+| `npm run check` | Run TypeScript typecheck (`tsc`) |
+| `npm run build` | Build production static bundle into `dist/` |
+| `npm run preview` | Preview production build on port `4173` |
 
 ---
 
-<div align="center">
-
-<h3>Let's Build Something Unforgettable</h3>
-
-**[g11arnadoc@gmail.com](mailto:g11arnadoc@gmail.com)** &nbsp;·&nbsp; **[Book a Call](https://cal.com/catherine-arnado-qjp0c2)** &nbsp;·&nbsp; **[GitHub](https://github.com/katto-1204)** &nbsp;·&nbsp; **[Facebook](https://facebook.com/katto.jsx)** &nbsp;·&nbsp; **[Instagram](https://instagram.com/katto.jsx)**
-
-<br />
-
-<sub>© 2025–2026 Catherine Arnado (`katto.jsx`) · Designed &amp; engineered with precision.</sub>
-
-</div>
+<sub>Catherine Arnado (`katto.jsx`) · Davao City, PH · [g11arnadoc@gmail.com](mailto:g11arnadoc@gmail.com)</sub>
