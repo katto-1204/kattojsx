@@ -2,6 +2,8 @@ import { useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Link } from "wouter";
 import { useTheme, type AccentColor } from "@/components/theme-provider";
+import { HelmetGarageModal } from "@/components/ui/HelmetGarageModal";
+import { playTick } from "@/lib/sound";
 
 const PAGE_LINKS = [
   { label: "HOME", href: "#home" },
@@ -45,6 +47,7 @@ function getFooterPalette(accent: AccentColor, primary: string, bright: string) 
 
 export function Footer({ onOpenBrief }: { onOpenBrief?: () => void } = {}) {
   const [copied, setCopied] = useState(false);
+  const [garageOpen, setGarageOpen] = useState(false);
   const { accent, palette } = useTheme();
   const colors = getFooterPalette(accent, palette.primary, palette.bright);
 
@@ -296,12 +299,21 @@ export function Footer({ onOpenBrief }: { onOpenBrief?: () => void } = {}) {
                   </nav>
                 </div>
 
-                {/* Center Stage: Live-measured anchor (#footer-logo-slot) for the floating 3D pill */}
-                <div
+                {/* Center Stage: Clickable anchor (#footer-logo-slot) opening the 360° Helmet Garage */}
+                <button
+                  type="button"
                   id="footer-logo-slot"
-                  aria-hidden="true"
-                  className="col-span-2 md:col-span-1 order-first md:order-none h-36 sm:h-44 lg:h-52 pointer-events-none select-none"
-                />
+                  aria-label="Open 360 Helmet Garage Inspector"
+                  onClick={() => {
+                    playTick();
+                    setGarageOpen(true);
+                  }}
+                  className="group col-span-2 md:col-span-1 order-first md:order-none h-36 sm:h-44 lg:h-52 relative flex items-end justify-center cursor-pointer select-none focus:outline-none"
+                >
+                  <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/35 group-hover:text-white/80 transition-colors pb-1">
+                    click helmet · 360° garage
+                  </span>
+                </button>
 
                 {/* Right Column: FOLLOW ON */}
                 <div className="flex flex-col items-center text-center">
@@ -377,6 +389,7 @@ export function Footer({ onOpenBrief }: { onOpenBrief?: () => void } = {}) {
           </div>
         </div>
       </div>
+      <HelmetGarageModal open={garageOpen} onClose={() => setGarageOpen(false)} />
     </footer>
   );
 }
