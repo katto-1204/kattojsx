@@ -9,10 +9,15 @@ import {
   Sparkles,
   PauseCircle,
   IdCard,
+  Volume2,
+  VolumeX,
+  FileText,
 } from "lucide-react";
 import { Link } from "wouter";
 import { ACCENT_LIST, LANYARD_STYLES, LANYARD_STYLE_LIST, useTheme } from "@/components/theme-provider";
 import { useAnimations } from "@/lib/motion";
+import { isSoundEnabled, playTick, setSoundEnabled, subscribeSound } from "@/lib/sound";
+import { TldrDrawer } from "@/components/ui/TldrDrawer";
 
 /** Circular SVG telemetry arc ring */
 function StatusArc({
@@ -73,7 +78,11 @@ export function TopHeader({
   const [pinned, setPinned] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [strapOpen, setStrapOpen] = useState(false);
+  const [tldrOpen, setTldrOpen] = useState(false);
+  const [sfxOn, setSfxOn] = useState(() => isSoundEnabled());
   const [hint, setHint] = useState<string | null>(null);
+
+  useEffect(() => subscribeSound(() => setSfxOn(isSoundEnabled())), []);
 
   const notchRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
@@ -461,6 +470,7 @@ export function TopHeader({
                   onMouseEnter={() => setHint("SCULPTED BENTO PORTFOLIO")}
                   onMouseLeave={() => setHint(null)}
                   onClick={() => {
+                    playTick();
                     setPinned(false);
                     setHovered(false);
                     setHint(null);
@@ -481,13 +491,32 @@ export function TopHeader({
                     ↗
                   </span>
                 </Link>
-              </div>
 
-              {/* Live Micro-Telemetry Readout Footer */}
-              <div className="pb-2.5 pt-0.5 text-center whitespace-nowrap">
-                <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.24em] text-white/45">
-                  {hint ?? `${palette.label.toUpperCase()} · ${animOn ? "60FPS" : "STATIC"}`}
-                </span>
+                {/* Tactile Micro-Audio Toggle (Muted by default) */}
+                <button
+                  type="button"
+                  tabIndex={isOpen ? 0 : -1}
+                  aria-label={sfxOn ? "Mute micro audio" : "Enable micro audio"}
+                  aria-pressed={sfxOn}
+                  onMouseEnter={() => setHint(sfxOn ? "MICRO AUDIO · ON" : "MICRO AUDIO · MUTED")}
+                  onMouseLeave={() => setHint(null)}
+                  onClick={() => {
+                    const next = !sfxOn;
+                    setSoundEnabled(next);
+                    window.dispatchEvent(
+                      new CustomEvent("katto-announce", {
+                        detail: next ? "Micro audio enabled" : "Micro audio muted",
+                      })
+                    );
+                  }}
+                  className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/15 text-white/80 hover:text-white cursor-pointer transition-colors"
+                >
+                  {sfxOn ? (
+                    <Volume2 className="w-3.5 h-3.5" style={{ color: palette.bright }} />
+                  ) : (
+                    <VolumeX className="w-3.5 h-3.5 text-white/45" />
+                  )}
+                </button>
               </div>
             </div>
           </div>
@@ -534,8 +563,14 @@ export function TopHeader({
                       role="menuitemradio"
                       aria-checked={active}
                       onClick={() => {
+                        playTick();
                         setAccent(item.id);
                         setPaletteOpen(false);
+                        window.dispatchEvent(
+                          new CustomEvent("katto-announce", {
+                            detail: `Theme switched to ${item.label}`,
+                          })
+                        );
                       }}
                       className={`flex items-center justify-between gap-1.5 w-full rounded-xl px-2.5 py-2 text-left text-[11px] font-medium transition-all cursor-pointer ${active
                         ? "bg-white/12 text-white font-bold border border-white/20"
@@ -605,8 +640,14 @@ export function TopHeader({
                       role="menuitemradio"
                       aria-checked={active}
                       onClick={() => {
+                        playTick();
                         setLanyardStyle(item.id);
                         setStrapOpen(false);
+                        window.dispatchEvent(
+                          new CustomEvent("katto-announce", {
+                            detail: `Lanyard strap switched to ${item.label}`,
+                          })
+                        );
                       }}
                       className={`flex items-start justify-between gap-1.5 w-full rounded-xl px-2.5 py-2 text-left transition-all cursor-pointer ${
                         active
@@ -641,7 +682,22 @@ export function TopHeader({
             </motion.div>
           )}
         </AnimatePresence>
+        <TldrDrawer open={tldrOpen} onClose={() => setTldrOpen(false)} />
       </div>
+
+      {/* Standalone Top-Right TL;DR Quick Button */}
+      <button
+        type="button"
+        onClick={() => {
+          playTick();
+          setTldrOpen(true);
+        }}
+        aria-label="Open TL;DR summary"
+        className="pointer-events-auto fixed top-3 right-4 z-40 inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-background/80 hover:bg-background backdrop-blur-md border border-border/70 hover:border-foreground/30 font-mono text-[11px] font-bold uppercase tracking-wider text-foreground transition-colors cursor-pointer"
+      >
+        <FileText className="w-3.5 h-3.5" style={{ color: palette.bright }} />
+        <span>TL;DR</span>
+      </button>
     </header>
   );
 }
