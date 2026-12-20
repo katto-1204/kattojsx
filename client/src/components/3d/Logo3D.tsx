@@ -2692,7 +2692,12 @@ export function Logo3D({
         0.06 - mouseRef.current.y * 0.14,
         dampFast
       );
-      group.rotation.y += (hovered ? 1.35 : 0.85) * delta;
+      const reducedMotion =
+        typeof window !== "undefined" &&
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      if (!reducedMotion) {
+        group.rotation.y += (hovered ? 1.35 : 0.85) * delta;
+      }
     } else {
       const phase1X = THREE.MathUtils.lerp(heroX, midLeftX, breakup);
       const phase1Y = THREE.MathUtils.lerp(heroY, midLeftY, breakup);
