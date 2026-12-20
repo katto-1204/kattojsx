@@ -26,13 +26,6 @@ const INSIDE_SCHOOL: AffiliationItem[] = [
     scope: "Inside School",
   },
   {
-    acronym: "HCDC ELITS",
-    name: "Holy Cross of Davao College ELITS",
-    role: "Pioneering Member",
-    period: "2026 – Present",
-    scope: "Inside School",
-  },
-  {
     acronym: "HCDC-SAO",
     name: "Student Affairs Office",
     role: "Strategic Planning Implementor",
