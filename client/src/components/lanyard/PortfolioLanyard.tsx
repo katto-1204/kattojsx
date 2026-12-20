@@ -342,12 +342,14 @@ export function PortfolioLanyard({
   card,
   lanyard,
 }: PortfolioLanyardProps) {
-  const { theme, palette } = useTheme();
+  const { theme, palette, lanyardStyle } = useTheme();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const badgeRef = useRef<LanyardIdCard | null>(null);
   const paletteRef = useRef<AccentPalette>(palette);
+  const lanyardStyleRef = useRef(lanyardStyle);
   const syncedPaletteOnceRef = useRef(false);
   paletteRef.current = palette;
+  lanyardStyleRef.current = lanyardStyle;
 
   const resolvedAvatar =
     avatarSrc ?? (theme === "dark" ? "/profile-dark.webp" : "/profile-day.webp");
@@ -492,6 +494,7 @@ export function PortfolioLanyard({
         ...card,
       },
       lanyard: {
+        style: lanyardStyleRef.current,
         label: "KATTO",
         lines: ["CATHERINE ARNADO", "FULL-STACK & AI", "DAVAO CITY, PH"],
         stamp: "KATTO.JSX  •  2026",
@@ -511,9 +514,17 @@ export function PortfolioLanyard({
       instance.playAnimation("dropIn");
     }
 
-    // Re-render canvas textures once custom web fonts (Brier, JetBrains Mono, Manrope) finish loading
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(() => {
+    // Re-render canvas textures once custom web fonts (including lanyard display fonts) finish loading
+    if (document.fonts) {
+      Promise.allSettled([
+        document.fonts.ready,
+        document.fonts.load('400 72px "Racing Sans One"'),
+        document.fonts.load('800 72px "Syne"'),
+        document.fonts.load('italic 400 40px "Instrument Serif"'),
+        document.fonts.load('700 44px "Dancing Script"'),
+        document.fonts.load('900 56px "Orbitron"'),
+        document.fonts.load('400 84px "Anton"'),
+      ]).then(() => {
         badgeRef.current?.updateCard({});
         badgeRef.current?.updateLanyard({});
       });
@@ -577,7 +588,7 @@ export function PortfolioLanyard({
     };
   }, [resolvedAvatar, imageMode]);
 
-  // Sync card & lanyard colors when accent palette or custom overrides change (skip redundant initial mount repaint)
+  // Sync card & lanyard colors + strap style when accent palette, lanyardStyle, or overrides change
   useEffect(() => {
     if (!syncedPaletteOnceRef.current) {
       syncedPaletteOnceRef.current = true;
@@ -592,12 +603,30 @@ export function PortfolioLanyard({
       _palette: palette,
       ...card,
     });
-    badgeRef.current?.updateLanyard({
+    const nextLanyard = {
+      style: lanyardStyle,
       accentPrimary: palette.primary,
       accentSecondary: palette.deep,
       ...lanyard,
-    });
-  }, [palette, card, lanyard]);
+    };
+    badgeRef.current?.updateLanyard(nextLanyard);
+
+    // Ensure the chosen strap's Google Font is loaded in Canvas 2D and repaint once ready
+    const styleFontMap: Record<string, string[]> = {
+      scuderia: ['400 82px "Racing Sans One"'],
+      editorial: ['800 78px "Syne"', 'italic 400 40px "Instrument Serif"'],
+      collegiate: ['700 48px "Dancing Script"'],
+      heritage: ['700 44px "Dancing Script"'],
+      neural: ['900 56px "Orbitron"'],
+      streetwear: ['400 92px "Anton"'],
+    };
+    const toLoad = styleFontMap[lanyardStyle];
+    if (toLoad && document.fonts) {
+      Promise.allSettled(toLoad.map((f) => document.fonts.load(f))).then(() => {
+        badgeRef.current?.updateLanyard(nextLanyard);
+      });
+    }
+  }, [palette, lanyardStyle, card, lanyard]);
 
   useEffect(() => {
     badgeRef.current?.setShowCase(showCase);
