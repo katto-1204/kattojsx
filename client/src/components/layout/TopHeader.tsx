@@ -8,10 +8,10 @@ import {
   Check,
   Sparkles,
   PauseCircle,
-  ChevronDown,
+  IdCard,
 } from "lucide-react";
 import { Link } from "wouter";
-import { ACCENT_LIST, useTheme } from "@/components/theme-provider";
+import { ACCENT_LIST, LANYARD_STYLES, LANYARD_STYLE_LIST, useTheme } from "@/components/theme-provider";
 import { useAnimations } from "@/lib/motion";
 
 /** Circular SVG telemetry arc ring */
@@ -66,18 +66,20 @@ export function TopHeader({
   onOpenCommand?: () => void;
   onOpenMenu?: () => void;
 }) {
-  const { theme, setTheme, accent, setAccent, palette } = useTheme();
+  const { theme, setTheme, accent, setAccent, palette, lanyardStyle, setLanyardStyle } = useTheme();
   const { enabled: animOn, toggleAnimations } = useAnimations();
 
   const [hovered, setHovered] = useState(false);
   const [pinned, setPinned] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [strapOpen, setStrapOpen] = useState(false);
   const [hint, setHint] = useState<string | null>(null);
 
   const notchRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
 
-  const isOpen = hovered || pinned || paletteOpen;
+  const isOpen = hovered || pinned || paletteOpen || strapOpen;
+  const activeStrapMeta = LANYARD_STYLES[lanyardStyle];
 
   const clearCloseTimer = () => {
     if (closeTimerRef.current !== null) {
@@ -108,6 +110,7 @@ export function TopHeader({
     const onPointerDown = (e: MouseEvent) => {
       if (notchRef.current && !notchRef.current.contains(e.target as Node)) {
         setPaletteOpen(false);
+        setStrapOpen(false);
         setPinned(false);
         setHovered(false);
         setHint(null);
@@ -116,6 +119,7 @@ export function TopHeader({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setPaletteOpen(false);
+        setStrapOpen(false);
         setPinned(false);
         setHovered(false);
         setHint(null);
@@ -141,7 +145,7 @@ export function TopHeader({
         <div
           className="relative bg-black text-white rounded-b-[26px]"
           style={{
-            width: isOpen ? "min(92vw, 356px)" : "156px",
+            width: isOpen ? "min(94vw, 412px)" : "156px",
             paddingLeft: isOpen ? "18px" : "14px",
             paddingRight: isOpen ? "18px" : "14px",
             transition:
@@ -192,6 +196,7 @@ export function TopHeader({
                 const next = !prev;
                 if (!next) {
                   setPaletteOpen(false);
+                  setStrapOpen(false);
                   setHovered(false);
                   setHint(null);
                 }
@@ -297,6 +302,7 @@ export function TopHeader({
                   onMouseEnter={() => setHint(`PALETTE · ${palette.label.toUpperCase()}`)}
                   onMouseLeave={() => setHint(null)}
                   onClick={() => {
+                    setStrapOpen(false);
                     setPaletteOpen((prev) => !prev);
                     setPinned(true);
                   }}
@@ -322,6 +328,38 @@ export function TopHeader({
                       }`}
                   >
                     COLOR
+                  </span>
+                </button>
+
+                {/* 3b. Lanyard Strap Design Picker */}
+                <button
+                  type="button"
+                  tabIndex={isOpen ? 0 : -1}
+                  aria-label="Choose lanyard strap design"
+                  aria-expanded={strapOpen}
+                  onMouseEnter={() => setHint(`LANYARD · ${activeStrapMeta.label.toUpperCase()}`)}
+                  onMouseLeave={() => setHint(null)}
+                  onClick={() => {
+                    setPaletteOpen(false);
+                    setStrapOpen((prev) => !prev);
+                    setPinned(true);
+                  }}
+                  className="group flex flex-col items-center gap-1.5 cursor-pointer"
+                >
+                  <span
+                    className="relative w-11 h-11 rounded-full bg-white/[0.06] flex items-center justify-center text-white/85 group-hover:text-white transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-105 active:scale-95"
+                    style={{
+                      boxShadow: "inset 0 1px 1px rgba(255,255,255,0.14), 0 6px 14px rgba(0,0,0,0.5)",
+                    }}
+                  >
+                    <StatusArc active={strapOpen} color={palette.bright} fraction={1} />
+                    <IdCard className="w-[17px] h-[17px]" style={{ color: strapOpen ? palette.bright : undefined }} />
+                  </span>
+                  <span
+                    className={`font-mono text-[9px] font-bold uppercase tracking-[0.14em] transition-colors ${strapOpen ? "text-white" : "text-white/60 group-hover:text-white"
+                      }`}
+                  >
+                    STRAP
                   </span>
                 </button>
 
@@ -365,6 +403,7 @@ export function TopHeader({
                     onMouseLeave={() => setHint(null)}
                     onClick={() => {
                       setPaletteOpen(false);
+                      setStrapOpen(false);
                       setPinned(false);
                       setHovered(false);
                       setHint(null);
@@ -516,6 +555,83 @@ export function TopHeader({
                         <Check
                           className="w-3 h-3 shrink-0"
                           style={{ color: item.bright }}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Floating Pure Black Popover Card for Lanyard Strap Designs */}
+        <AnimatePresence>
+          {strapOpen && (
+            <motion.div
+              role="menu"
+              aria-label="Lanyard strap designs"
+              initial={{ opacity: 0, y: -8, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -6, scale: 0.97 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="relative mt-3 w-[320px] sm:w-[360px] rounded-2xl border border-white/12 bg-black p-3 text-white z-50"
+              style={{
+                boxShadow: `0 16px 40px rgba(0,0,0,0.72)`,
+              }}
+            >
+              <div
+                aria-hidden="true"
+                className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 bg-black border-l border-t border-white/12"
+              />
+              <div className="flex items-center justify-between px-1.5 pb-2 mb-2 border-b border-white/10">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-white/55">
+                  Lanyard Strap ({LANYARD_STYLE_LIST.length})
+                </span>
+                <span
+                  className="text-[10px] font-mono font-bold"
+                  style={{ color: palette.bright }}
+                >
+                  {activeStrapMeta.label}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {LANYARD_STYLE_LIST.map((item) => {
+                  const active = item.id === lanyardStyle;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={active}
+                      onClick={() => {
+                        setLanyardStyle(item.id);
+                        setStrapOpen(false);
+                      }}
+                      className={`flex items-start justify-between gap-1.5 w-full rounded-xl px-2.5 py-2 text-left transition-all cursor-pointer ${
+                        active
+                          ? "bg-white/12 text-white border border-white/20"
+                          : "text-white/75 hover:bg-white/[0.06] hover:text-white border border-transparent"
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span
+                            className="font-mono text-[9px] font-bold"
+                            style={{ color: active ? palette.bright : "rgba(255,255,255,0.4)" }}
+                          >
+                            {item.badge}
+                          </span>
+                          <span className="text-[11px] font-bold truncate">{item.label}</span>
+                        </div>
+                        <p className="text-[9.5px] font-mono text-white/45 truncate mt-0.5">
+                          {item.tagline}
+                        </p>
+                      </div>
+                      {active && (
+                        <Check
+                          className="w-3 h-3 shrink-0 mt-0.5"
+                          style={{ color: palette.bright }}
                         />
                       )}
                     </button>
