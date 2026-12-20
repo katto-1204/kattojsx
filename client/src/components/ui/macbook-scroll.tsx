@@ -178,7 +178,7 @@ export const Lid = ({
           transformStyle: "preserve-3d",
           transformOrigin: "top",
         }}
-        className="absolute inset-0 h-96 w-[32rem] rounded-2xl bg-[#050507] p-2 ring-1 ring-white/15 shadow-[0_28px_80px_rgba(37,99,235,0.22)]"
+        className="absolute inset-0 h-96 w-[32rem] rounded-2xl bg-[#050507] p-2 ring-1 ring-white/15 shadow-2xl"
       >
         <div className="relative h-full w-full overflow-hidden rounded-lg bg-black">
           {screenContent ? (

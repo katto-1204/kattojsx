@@ -1,7 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import TechText from "@/components/ui/TechText";
 import { BlurText } from "@/components/ui/BlurText";
 
 type Variant = "square" | "landscape" | "portrait";
@@ -234,7 +233,13 @@ const MarqueeRow = memo(
     const doubled = useMemo(() => [...images, ...images], [images]);
 
     return (
-      <div className="overflow-hidden py-4 px-4 md:px-8 marquee-hover-pause">
+      <div
+        className="overflow-hidden py-4 px-4 md:px-8 marquee-hover-pause"
+        style={{
+          maskImage: "linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)",
+        }}
+      >
         <div
           className={`gap-4 ${direction === "left" ? "marquee-track" : "marquee-track-reverse"}`}
           style={{ ["--marquee-duration" as string]: `${speed}s` }}
@@ -277,23 +282,9 @@ export function VisualPortfolio() {
       </div>
 
       <div className="container mx-auto px-6 md:px-12 mb-20 text-center relative z-10">
-        <h1 className="w-full h-[76px] sm:h-[96px] md:h-[112px] mb-2 text-foreground">
-          <TechText
-            text="VISUAL PORTFOLIO"
-            fontFamily="'Brier', sans-serif"
-            fontWeight={800}
-            fontSize={72}
-            align="center"
-            accentColor="#38bdf8"
-            reveal="letter"
-            dashLength={4}
-            dashGap={2}
-            specks={15}
-            intro="none"
-            clickKick
-            guides={false}
-          />
-        </h1>
+        <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.94] mb-4 text-foreground">
+          Visual Portfolio<span className="text-blue-500">.</span>
+        </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto">
           <BlurText text="A curated collection of my graphic design works, ranging from digital marketing materials to brand identities." />
         </p>
@@ -313,14 +304,6 @@ export function VisualPortfolio() {
                     {cat.desc}
                   </p>
                 </div>
-                <span className="text-base md:text-lg font-mono border border-border px-4 py-2 rounded hidden md:block bg-background/80 z-40">
-                  {cat.images.length} ITEMS
-                </span>
-              </div>
-
-              <div className="pointer-events-none">
-                <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-background via-background/60 to-transparent z-10" />
-                <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-background via-background/60 to-transparent z-10" />
               </div>
 
               <MarqueeRow

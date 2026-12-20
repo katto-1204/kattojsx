@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { motion, AnimatePresence, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Plane, X } from "lucide-react";
-import TechText from "@/components/ui/TechText";
 import { BlurText } from "@/components/ui/BlurText";
 import TiltedCard, { TiltedCardLayer } from "@/components/ui/TiltedCard";
 import { useTheme } from "@/components/theme-provider";
@@ -173,19 +172,13 @@ export function ArtifactWall() {
     offset: ["start start", "end end"],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 26,
-    mass: 0.35,
-  });
-
   const stripX = useTransform(
-    smoothProgress,
+    scrollYProgress,
     [0, 1],
     animationsEnabled ? ["0%", "-78%"] : ["0%", "0%"]
   );
-  const planeLeft = useTransform(smoothProgress, [0, 1], ["4%", "96%"]);
-  const planeBank = useTransform(smoothProgress, [0, 0.25, 0.5, 0.75, 1], [-8, -2, 0, 3, 6]);
+  const planeLeft = useTransform(scrollYProgress, [0, 1], ["4%", "96%"]);
+  const planeBank = useTransform(scrollYProgress, [0, 0.25, 0.5, 0.75, 1], [-8, -2, 0, 3, 6]);
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -253,23 +246,9 @@ export function ArtifactWall() {
         <div className="container max-w-7xl mx-auto px-5 sm:px-6 mb-8 sm:mb-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="flex-1 min-w-0">
-              <h1 className="w-full h-[70px] sm:h-[90px] md:h-[104px] text-foreground">
-                <TechText
-                  text="ARTIFACT WALL"
-                  fontFamily="'Brier', sans-serif"
-                  fontWeight={800}
-                  fontSize={72}
-                  align="left"
-                  accentColor="#38bdf8"
-                  reveal="letter"
-                  dashLength={4}
-                  dashGap={2}
-                  specks={15}
-                  intro="none"
-                  clickKick
-                  guides={false}
-                />
-              </h1>
+              <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.94] text-foreground">
+                Artifact Wall<span className="text-blue-500">.</span>
+              </h2>
             </div>
 
             <div className="flex flex-col items-start lg:items-end gap-4">
@@ -305,7 +284,7 @@ export function ArtifactWall() {
                   href="/tour-journal"
                   className="group inline-flex items-center gap-2 h-9 px-4 rounded-full bg-primary-gradient btn-hw-primary text-white text-[10px] font-mono font-bold uppercase tracking-[0.16em] transition-transform duration-200 hover:scale-[1.04] active:scale-[0.97] whitespace-nowrap"
                   style={{
-                    boxShadow: `inset 0 1px 1px rgba(255,255,255,0.42), 0 6px 18px rgba(${palette.glowRgb}, 0.36)`,
+                    boxShadow: `inset 0 1px 1px rgba(255,255,255,0.28), 0 4px 12px rgba(${palette.glowRgb}, 0.14)`,
                   }}
                 >
                   <span className="flex items-center justify-center w-5 h-5 rounded-full bg-white/18 shrink-0">
@@ -364,27 +343,17 @@ export function ArtifactWall() {
                   href="/tour-journal"
                   className="group relative flex flex-col justify-between overflow-hidden rounded-[1.6rem] border border-blue-500/45 bg-card/90 dark:bg-black/90 p-7 xl:p-8 text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-400 shrink-0 w-[440px] xl:w-[500px] cursor-pointer"
                   style={{
-                    boxShadow: `inset 0 1px 1px rgba(255,255,255,0.14), 0 24px 60px rgba(${palette.glowRgb}, 0.22)`,
+                    boxShadow: `inset 0 1px 1px rgba(255,255,255,0.1), 0 14px 36px rgba(0,0,0,0.45)`,
                   }}
                 >
-                  {/* Ambient theme glow */}
+                  {/* Ambient theme glow (subtle, understated) */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full blur-3xl opacity-35 group-hover:opacity-55 transition-opacity duration-500"
-                    style={{ backgroundColor: palette.bright }}
+                    className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full opacity-20 group-hover:opacity-35 transition-opacity duration-500"
+                    style={{
+                      background: `radial-gradient(circle, rgba(${palette.glowRgb}, 0.28) 0%, rgba(${palette.glowRgb}, 0.08) 45%, transparent 72%)`,
+                    }}
                   />
-
-                  <div className="relative z-10 flex items-center justify-between gap-3">
-                    <span
-                      className="font-mono text-[10px] font-bold uppercase tracking-[0.26em]"
-                      style={{ color: palette.bright }}
-                    >
-                      DVO → CEB · BOHOL
-                    </span>
-                    <span className="w-10 h-10 rounded-full border border-white/15 bg-white/[0.06] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                      <Plane className="w-4 h-4" style={{ color: palette.bright }} />
-                    </span>
-                  </div>
 
                   <div className="relative z-10 my-auto py-4">
                     <h3 className="font-display text-5xl xl:text-6xl font-bold uppercase tracking-tight leading-[0.92] text-foreground dark:text-white">
@@ -397,18 +366,15 @@ export function ArtifactWall() {
                     </p>
                   </div>
 
-                  <div className="relative z-10 flex items-center justify-between pt-4 border-t border-border/50 dark:border-white/10">
+                  <div className="relative z-10 flex items-center justify-start pt-4 border-t border-border/50 dark:border-white/10">
                     <span
                       className="inline-flex items-center gap-2 h-9 px-5 rounded-full bg-primary-gradient btn-hw-primary text-white text-[11px] font-mono font-bold uppercase tracking-[0.16em] group-hover:scale-[1.03] transition-transform"
                       style={{
-                        boxShadow: `inset 0 1px 1px rgba(255,255,255,0.42), 0 6px 18px rgba(${palette.glowRgb}, 0.36)`,
+                        boxShadow: `inset 0 1px 1px rgba(255,255,255,0.28), 0 4px 12px rgba(${palette.glowRgb}, 0.14)`,
                       }}
                     >
                       <span>Board Flight</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
-                    </span>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
-                      FLIGHT 5J596
                     </span>
                   </div>
                 </Link>
@@ -425,18 +391,9 @@ export function ArtifactWall() {
                 href="/tour-journal"
                 className="snap-center group relative flex flex-col justify-between overflow-hidden rounded-[1.5rem] border border-blue-500/45 bg-card/90 dark:bg-black/90 p-6 text-left shrink-0 w-[78vw] sm:w-[340px]"
                 style={{
-                  boxShadow: `inset 0 1px 1px rgba(255,255,255,0.14), 0 18px 40px rgba(${palette.glowRgb}, 0.2)`,
+                  boxShadow: `inset 0 1px 1px rgba(255,255,255,0.1), 0 12px 28px rgba(0,0,0,0.4)`,
                 }}
               >
-                <div className="flex items-center justify-between">
-                  <span
-                    className="font-mono text-[10px] font-bold uppercase tracking-[0.22em]"
-                    style={{ color: palette.bright }}
-                  >
-                    DVO → CEB · BOHOL
-                  </span>
-                  <Plane className="w-4 h-4" style={{ color: palette.bright }} />
-                </div>
                 <div className="my-4">
                   <h3 className="font-display text-4xl font-bold uppercase tracking-tight leading-[0.94] text-foreground dark:text-white">
                     START <span style={{ color: palette.bright }}>TOUR</span>
@@ -480,7 +437,7 @@ export function ArtifactWall() {
                   exit={{ opacity: 0, scale: 0.95, y: 12 }}
                   transition={{ duration: 0.25 }}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative w-full max-w-4xl overflow-hidden rounded-[2rem] border border-white/15 bg-black shadow-[0_30px_100px_rgba(37,99,235,0.28)]"
+                  className="relative w-full max-w-4xl overflow-hidden rounded-[2rem] border border-white/15 bg-black shadow-2xl"
                 >
                   <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
                     <div className="flex items-center gap-3 min-w-0">

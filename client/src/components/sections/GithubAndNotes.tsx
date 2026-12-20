@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Github, GitBranch, Code2, Quote, ArrowUpRight, Star, FolderGit2 } from "lucide-react";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { useEffect, useState, type CSSProperties } from "react";
+import { ArrowUpRight, Github } from "lucide-react";
+import { useTheme } from "@/components/theme-provider";
 
 interface GithubRepo {
   name: string;
@@ -22,6 +21,26 @@ interface LanguageSegment {
   color: string;
 }
 
+interface MonthlyBar {
+  key: string; // YYYY-MM
+  label: string; // e.g. "Aug"
+  fullLabel: string; // e.g. "Aug 2026"
+  count: number;
+}
+
+interface GitWrappedStats {
+  totalYear: number;
+  activeDays: number;
+  longestStreak: number;
+  bestDayCount: number;
+  bestDayLabel: string;
+  topWeekday: string;
+  topWeekdayCount: number;
+  topMonthLabel: string;
+  topMonthCount: number;
+  monthlyBars: MonthlyBar[];
+}
+
 interface GithubStats {
   publicRepos: number;
   followers: number;
@@ -33,24 +52,63 @@ interface GithubStats {
   repos: GithubRepo[];
   languages: LanguageSegment[];
   contributions: ContributionCell[];
+  wrapped: GitWrappedStats;
 }
 
 const GITHUB_USERNAME = "katto-1204";
-const CACHE_KEY = "katto-github-live-v1";
+const CACHE_KEY = "katto-github-live-v3";
+const GRID_WEEKS = 26;
+const GRID_DAYS = GRID_WEEKS * 7;
+
+const MONTH_NAMES = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+const WEEKDAY_NAMES = [
+  "Sundays", "Mondays", "Tuesdays", "Wednesdays",
+  "Thursdays", "Fridays", "Saturdays",
+];
 
 const FALLBACK_REPOS: GithubRepo[] = [
-  { name: "cetso-voting", language: "TypeScript", url: `https://github.com/${GITHUB_USERNAME}`, updated: "2025" },
-  { name: "u-are-dormed", language: "TypeScript", url: `https://github.com/${GITHUB_USERNAME}`, updated: "2025" },
-  { name: "kattojsx", language: "TypeScript", url: `https://github.com/${GITHUB_USERNAME}`, updated: "2026" },
+  { name: "id-cardlanyard", language: "HTML", url: `https://github.com/${GITHUB_USERNAME}/id-cardlanyard`, updated: "2026" },
+  { name: "tunaeye-kiosk", language: "TypeScript", url: `https://github.com/${GITHUB_USERNAME}/tunaeye-kiosk`, updated: "2026" },
+  { name: "precit-2026", language: "TypeScript", url: `https://github.com/${GITHUB_USERNAME}/precit-2026`, updated: "2026" },
 ];
 
 const FALLBACK_LANGUAGES: LanguageSegment[] = [
-  { label: "TypeScript", pct: 48, color: "bg-blue-500" },
-  { label: "JavaScript", pct: 32, color: "bg-sky-400" },
-  { label: "HTML / CSS", pct: 20, color: "bg-indigo-400" },
+  { label: "TypeScript", pct: 62, color: "bg-blue-500" },
+  { label: "HTML", pct: 27, color: "bg-blue-400" },
+  { label: "Python", pct: 11, color: "bg-indigo-400" },
 ];
 
-const LANG_COLORS = ["bg-blue-500", "bg-sky-400", "bg-indigo-400"];
+const LANG_COLORS = ["bg-blue-500", "bg-blue-400", "bg-indigo-400"];
+
+const FALLBACK_WRAPPED: GitWrappedStats = {
+  totalYear: 1904,
+  activeDays: 151,
+  longestStreak: 16,
+  bestDayCount: 80,
+  bestDayLabel: "Aug 3, 2026",
+  topWeekday: "Wednesdays",
+  topWeekdayCount: 363,
+  topMonthLabel: "Aug 2026",
+  topMonthCount: 336,
+  monthlyBars: [
+    { key: "2026-01", label: "Jan", fullLabel: "Jan 2026", count: 112 },
+    { key: "2026-02", label: "Feb", fullLabel: "Feb 2026", count: 148 },
+    { key: "2026-03", label: "Mar", fullLabel: "Mar 2026", count: 190 },
+    { key: "2026-04", label: "Apr", fullLabel: "Apr 2026", count: 124 },
+    { key: "2026-05", label: "May", fullLabel: "May 2026", count: 165 },
+    { key: "2026-06", label: "Jun", fullLabel: "Jun 2026", count: 138 },
+    { key: "2026-07", label: "Jul", fullLabel: "Jul 2026", count: 175 },
+    { key: "2026-08", label: "Aug", fullLabel: "Aug 2026", count: 336 },
+    { key: "2026-09", label: "Sep", fullLabel: "Sep 2026", count: 110 },
+    { key: "2026-10", label: "Oct", fullLabel: "Oct 2026", count: 128 },
+    { key: "2026-11", label: "Nov", fullLabel: "Nov 2026", count: 108 },
+    { key: "2026-12", label: "Dec", fullLabel: "Dec 2026", count: 170 },
+  ],
+};
 
 function shortenLanguage(lang: string): string {
   const map: Record<string, string> = {
@@ -70,8 +128,110 @@ function shortenLanguage(lang: string): string {
   return map[lang] ?? lang.slice(0, 4).toUpperCase();
 }
 
+function computeContributionLevel(count: number): 0 | 1 | 2 | 3 | 4 {
+  if (count <= 0) return 0;
+  if (count <= 2) return 1;
+  if (count <= 6) return 2;
+  if (count <= 14) return 3;
+  return 4;
+}
+
+function formatDateReadable(isoDate: string): string {
+  const parts = isoDate.split("-");
+  if (parts.length !== 3) return isoDate;
+  const year = Number(parts[0]);
+  const monthIdx = Number(parts[1]) - 1;
+  const day = Number(parts[2]);
+  if (Number.isNaN(year) || monthIdx < 0 || monthIdx > 11 || Number.isNaN(day)) {
+    return isoDate;
+  }
+  return `${MONTH_NAMES[monthIdx]} ${day}, ${year}`;
+}
+
+function computeWrapped(
+  allContribs: Array<{ date?: string; count?: number }>,
+  apiTotalLastYear?: number
+): GitWrappedStats {
+  if (!allContribs.length) return FALLBACK_WRAPPED;
+
+  let activeDays = 0;
+  let longestStreak = 0;
+  let currentStreak = 0;
+  let bestDayCount = 0;
+  let bestDayDate = "";
+  let sumCount = 0;
+
+  const weekdayTotals = [0, 0, 0, 0, 0, 0, 0];
+  const monthMap = new Map<string, number>();
+
+  for (const item of allContribs) {
+    const count = typeof item.count === "number" ? item.count : 0;
+    const date = String(item.date || "");
+    sumCount += count;
+
+    if (count > 0) {
+      activeDays += 1;
+      currentStreak += 1;
+      if (currentStreak > longestStreak) longestStreak = currentStreak;
+    } else {
+      currentStreak = 0;
+    }
+
+    if (count > bestDayCount) {
+      bestDayCount = count;
+      bestDayDate = date;
+    }
+
+    if (date.length >= 10) {
+      const mKey = date.slice(0, 7);
+      monthMap.set(mKey, (monthMap.get(mKey) ?? 0) + count);
+      const dt = new Date(`${date}T12:00:00Z`);
+      const dow = dt.getUTCDay();
+      if (!Number.isNaN(dow)) {
+        weekdayTotals[dow] += count;
+      }
+    }
+  }
+
+  let topDowIdx = 0;
+  for (let i = 1; i < 7; i++) {
+    if (weekdayTotals[i] > weekdayTotals[topDowIdx]) topDowIdx = i;
+  }
+
+  const sortedMonthKeys = Array.from(monthMap.keys()).sort();
+  const last12Keys = sortedMonthKeys.slice(-12);
+  const monthlyBars: MonthlyBar[] = last12Keys.map((key) => {
+    const [yr, mo] = key.split("-");
+    const mIdx = Math.max(0, Math.min(11, Number(mo) - 1));
+    return {
+      key,
+      label: MONTH_NAMES[mIdx],
+      fullLabel: `${MONTH_NAMES[mIdx]} ${yr}`,
+      count: monthMap.get(key) ?? 0,
+    };
+  });
+
+  let topMonth = monthlyBars[0] ?? { fullLabel: "2026", count: 0 };
+  for (const b of monthlyBars) {
+    if (b.count > topMonth.count) topMonth = b;
+  }
+
+  return {
+    totalYear: typeof apiTotalLastYear === "number" ? apiTotalLastYear : sumCount,
+    activeDays,
+    longestStreak,
+    bestDayCount,
+    bestDayLabel: bestDayDate ? formatDateReadable(bestDayDate) : "2026",
+    topWeekday: WEEKDAY_NAMES[topDowIdx],
+    topWeekdayCount: weekdayTotals[topDowIdx],
+    topMonthLabel: topMonth.fullLabel,
+    topMonthCount: topMonth.count,
+    monthlyBars: monthlyBars.length > 0 ? monthlyBars : FALLBACK_WRAPPED.monthlyBars,
+  };
+}
+
 function buildEmptyGrid(): ContributionCell[] {
-  return Array.from({ length: 16 * 7 }, (_, i) => ({
+  return Array.from({ length: GRID_DAYS }, (_, i) => ({
     date: `Day ${i + 1}`,
     count: 0,
     level: 0 as const,
@@ -79,16 +239,17 @@ function buildEmptyGrid(): ContributionCell[] {
 }
 
 const FALLBACK_STATS: GithubStats = {
-  publicRepos: 101,
-  followers: 13,
-  bio: "katto.jsx — Creative Full-Stack Developer & Visual Designer",
+  publicRepos: 107,
+  followers: 15,
+  bio: "katto.jsx — Full-Stack Developer & AI Engineer in the making",
   avatarUrl: null,
   primaryCode: "TS",
-  totalContributions: null,
+  totalContributions: 1904,
   live: false,
   repos: FALLBACK_REPOS,
   languages: FALLBACK_LANGUAGES,
   contributions: buildEmptyGrid(),
+  wrapped: FALLBACK_WRAPPED,
 };
 
 function readCachedStats(): GithubStats | null {
@@ -96,7 +257,12 @@ function readCachedStats(): GithubStats | null {
     const raw = window.sessionStorage.getItem(CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as GithubStats;
-    if (typeof parsed.publicRepos === "number" && Array.isArray(parsed.contributions)) {
+    if (
+      typeof parsed.publicRepos === "number" &&
+      Array.isArray(parsed.contributions) &&
+      parsed.wrapped &&
+      Array.isArray(parsed.wrapped.monthlyBars)
+    ) {
       return parsed;
     }
   } catch {
@@ -105,34 +271,13 @@ function readCachedStats(): GithubStats | null {
   return null;
 }
 
-const ENDORSEMENTS = [
-  {
-    quote:
-      "Catherine delivered the CETSO Official Voting system under a tight election deadline — zero downtime, real-time tallying, and a UI students immediately trusted.",
-    author: "Student Election Committee",
-    role: "CETSO · Holy Cross of Davao College",
-    tag: "FULL-STACK DELIVERY",
-  },
-  {
-    quote:
-      "Rare mix of someone who can architect a React app in the morning and art-direct an entire event merch drop and stage motion loop by evening.",
-    author: "Executive Board",
-    role: "HCDC Information Technology Society",
-    tag: "CREATIVE LEADERSHIP",
-  },
-  {
-    quote:
-      "Fast turnaround, sharp visual instincts, and clean communication. Every campaign pubmat and brand layout elevated our engagement right away.",
-    author: "Creative Lead",
-    role: "GEE Graphics",
-    tag: "VISUAL CAMPAIGNS",
-  },
-];
-
 export function GithubAndNotes() {
+  const { theme, palette } = useTheme();
+  const isDark = theme === "dark";
   const [stats, setStats] = useState<GithubStats>(() =>
     typeof window !== "undefined" ? readCachedStats() ?? FALLBACK_STATS : FALLBACK_STATS
   );
+  const [hoveredMonth, setHoveredMonth] = useState<MonthlyBar | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -149,7 +294,6 @@ export function GithubAndNotes() {
       .then(([user, repoList, contribData]) => {
         if (!active) return;
 
-        // 1. Recent repositories + real top-3 language distribution
         const validRepos = Array.isArray(repoList) ? repoList : [];
         const mappedRepos: GithubRepo[] =
           validRepos.length > 0
@@ -190,24 +334,26 @@ export function GithubAndNotes() {
 
         const primaryCode = top3.length > 0 ? shortenLanguage(top3[0][0]) : "TS";
 
-        // 2. Real GitHub contributions calendar (last 16 weeks = 112 days)
         let contributions: ContributionCell[] = buildEmptyGrid();
         let totalContributions: number | null = null;
+        let wrapped: GitWrappedStats = FALLBACK_WRAPPED;
+
         if (contribData && Array.isArray(contribData.contributions) && contribData.contributions.length > 0) {
-          const slice = contribData.contributions.slice(-112);
-          contributions = slice.map((c: any) => ({
-            date: String(c.date || ""),
-            count: typeof c.count === "number" ? c.count : 0,
-            level: (Math.min(4, Math.max(0, Number(c.level) || 0)) as 0 | 1 | 2 | 3 | 4),
-          }));
-          if (contribData.total && typeof contribData.total.lastYear === "number") {
-            totalContributions = contribData.total.lastYear;
-          } else {
-            totalContributions = contribData.contributions.reduce(
-              (acc: number, c: any) => acc + (typeof c.count === "number" ? c.count : 0),
-              0
-            );
-          }
+          const slice = contribData.contributions.slice(-GRID_DAYS);
+          contributions = slice.map((c: any) => {
+            const count = typeof c.count === "number" ? c.count : 0;
+            return {
+              date: String(c.date || ""),
+              count,
+              level: computeContributionLevel(count),
+            };
+          });
+          const apiTotal =
+            contribData.total && typeof contribData.total.lastYear === "number"
+              ? contribData.total.lastYear
+              : undefined;
+          wrapped = computeWrapped(contribData.contributions, apiTotal);
+          totalContributions = wrapped.totalYear;
         }
 
         const nextStats: GithubStats = {
@@ -223,6 +369,7 @@ export function GithubAndNotes() {
           repos: mappedRepos,
           languages,
           contributions,
+          wrapped,
         };
 
         setStats(nextStats);
@@ -241,166 +388,175 @@ export function GithubAndNotes() {
     };
   }, []);
 
-  const levelClasses = [
-    "bg-border/40 dark:bg-white/[0.06]",
-    "bg-blue-900/50 dark:bg-blue-950",
-    "bg-blue-700/75 dark:bg-blue-800",
-    "bg-blue-500 dark:bg-blue-500",
-    "bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.75)]",
-  ];
+  const getCellStyle = (level: 0 | 1 | 2 | 3 | 4): CSSProperties => {
+    if (level === 0) {
+      return {
+        backgroundColor: isDark ? "rgba(255, 255, 255, 0.055)" : "rgba(15, 23, 42, 0.08)",
+      };
+    }
+    if (level === 1) {
+      return { backgroundColor: `rgba(${palette.glowRgb}, ${isDark ? 0.3 : 0.26})` };
+    }
+    if (level === 2) {
+      return { backgroundColor: `rgba(${palette.glowRgb}, ${isDark ? 0.56 : 0.5})` };
+    }
+    if (level === 3) {
+      return { backgroundColor: `rgba(${palette.glowRgb}, ${isDark ? 0.82 : 0.78})` };
+    }
+    return {
+      backgroundColor: palette.bright,
+    };
+  };
+
+  const { wrapped } = stats;
+  const maxMonthCount = Math.max(1, ...wrapped.monthlyBars.map((b) => b.count));
 
   return (
     <section
-      aria-label="GitHub Activity and Collaborator Notes"
-      className="py-16 sm:py-24 container max-w-7xl mx-auto px-5 sm:px-6"
+      aria-label="GitHub Activity and Git Wrapped"
+      className="py-16 sm:py-24 container max-w-6xl mx-auto px-5 sm:px-6"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-        {/* Left: Live GitHub Telemetry Card (5 cols) */}
-        <SpotlightCard className="lg:col-span-5 rounded-[2rem] border border-border/60 dark:border-blue-500/25 glass-card p-6 sm:p-7 flex flex-col justify-between gap-5">
-          <div className="space-y-5">
-            {/* Header */}
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                {stats.avatarUrl ? (
-                  <img
-                    src={stats.avatarUrl}
-                    alt="@katto-1204 avatar"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-10 w-10 shrink-0 rounded-2xl object-cover border border-white/15 shadow-lg"
-                  />
-                ) : (
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary-gradient text-white shadow-lg shadow-blue-600/30">
-                    <Github className="w-5 h-5" />
-                  </span>
-                )}
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <h3 className="truncate font-sans text-base sm:text-lg font-black tracking-tight text-foreground">
-                      @katto-1204
-                    </h3>
-                    {stats.live && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-wider text-emerald-400">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        LIVE
-                      </span>
-                    )}
-                  </div>
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                    GitHub Activity
-                  </span>
-                </div>
-              </div>
-
-              <a
-                href="https://github.com/katto-1204"
-                target="_blank"
-                rel="noreferrer"
-                className="shrink-0 inline-flex items-center gap-1 rounded-full border border-border/60 dark:border-white/15 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground hover:border-blue-500 hover:text-blue-500 transition-colors"
-              >
-                PROFILE <ArrowUpRight className="w-3 h-3" />
-              </a>
-            </div>
-
-            {/* Clean Proportional Stat Tiles (Inter tabular numerals — zero overflow!) */}
-            <div className="grid grid-cols-3 gap-2.5">
-              <div className="rounded-2xl border border-border/50 dark:border-white/10 bg-background/60 dark:bg-black/75 px-3 py-3.5 text-center overflow-hidden">
-                <div className="font-sans text-xl sm:text-2xl font-black text-foreground tabular-nums leading-none">
-                  {stats.publicRepos}
-                </div>
-                <div className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground mt-1.5 flex items-center justify-center gap-1">
-                  <GitBranch className="w-2.5 h-2.5 text-blue-500 shrink-0" /> REPOS
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-border/50 dark:border-white/10 bg-background/60 dark:bg-black/75 px-3 py-3.5 text-center overflow-hidden">
-                <div className="font-sans text-xl sm:text-2xl font-black text-foreground tabular-nums leading-none">
-                  {stats.followers}
-                </div>
-                <div className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground mt-1.5 flex items-center justify-center gap-1">
-                  <Star className="w-2.5 h-2.5 text-blue-500 shrink-0" /> FOLLOWERS
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-border/50 dark:border-white/10 bg-background/60 dark:bg-black/75 px-3 py-3.5 text-center overflow-hidden">
-                <div className="font-sans text-xl sm:text-2xl font-black text-blue-600 dark:text-sky-400 leading-none">
-                  {stats.primaryCode}
-                </div>
-                <div className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground mt-1.5 flex items-center justify-center gap-1">
-                  <Code2 className="w-2.5 h-2.5 text-blue-500 shrink-0" /> PRIMARY
-                </div>
-              </div>
-            </div>
-
-            {/* Real GitHub Contribution Activity Grid (last 16 weeks, column-major like GitHub) */}
-            <div className="rounded-2xl border border-border/50 dark:border-white/10 bg-background/50 dark:bg-black/75 p-4">
-              <div className="flex items-center justify-between mb-2.5 font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
-                <span>CONTRIBUTION ACTIVITY</span>
-                <span className="text-blue-600 dark:text-sky-400 font-bold tabular-nums">
-                  {stats.totalContributions !== null
-                    ? `${stats.totalContributions.toLocaleString()} / YR`
-                    : "ACTIVE 2026"}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        {/* Left 5 cols: Clean De-Boxed GitHub Activity */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-7">
+          {/* Profile Header */}
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              {stats.avatarUrl ? (
+                <img
+                  src={stats.avatarUrl}
+                  alt="@katto-1204 avatar"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-10 w-10 shrink-0 rounded-full object-cover border border-border/60"
+                />
+              ) : (
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-gradient text-white">
+                  <Github className="w-5 h-5" />
+                </span>
+              )}
+              <div className="min-w-0">
+                <h3 className="truncate font-sans text-base font-bold tracking-tight text-foreground">
+                  @katto-1204
+                </h3>
+                <span className="block font-mono text-[11px] text-muted-foreground">
+                  github activity
                 </span>
               </div>
-              <div
-                className="grid grid-flow-col grid-rows-7 gap-1"
-                style={{ gridTemplateColumns: "repeat(16, minmax(0, 1fr))" }}
-              >
-                {stats.contributions.map((cell, i) => (
-                  <span
-                    key={`${cell.date}-${i}`}
-                    title={
-                      cell.date.startsWith("Day ")
-                        ? undefined
-                        : `${cell.date}: ${cell.count} contribution${cell.count === 1 ? "" : "s"}`
-                    }
-                    className={`aspect-square rounded-[3px] transition-transform duration-150 hover:scale-125 ${levelClasses[cell.level]}`}
-                  />
-                ))}
-              </div>
             </div>
 
-            {/* Recent Repositories Feed (fills lower card with real live GitHub repos) */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between px-1 font-mono text-[9px] uppercase tracking-[0.22em] text-muted-foreground">
-                <span>RECENT REPOSITORIES</span>
-                <span>UPDATED</span>
+            <a
+              href="https://github.com/katto-1204"
+              target="_blank"
+              rel="noreferrer"
+              className="shrink-0 inline-flex items-center gap-1 font-mono text-xs text-muted-foreground hover:text-foreground transition-colors"
+            >
+              profile <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          {/* Open Stat Strip (no nested boxes) */}
+          <div className="grid grid-cols-3 divide-x divide-border/60 py-4 border-y border-border/60">
+            <div className="pr-3">
+              <div className="font-sans text-2xl font-bold text-foreground tabular-nums leading-none">
+                {stats.publicRepos}
               </div>
-              <div className="space-y-1.5">
-                {stats.repos.map((repo) => (
-                  <a
-                    key={repo.name}
-                    href={repo.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group flex items-center justify-between gap-3 rounded-xl border border-border/50 dark:border-white/10 bg-background/50 dark:bg-black/65 px-3.5 py-2.5 hover:border-blue-500/50 transition-colors"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <FolderGit2 className="w-3.5 h-3.5 text-blue-500 shrink-0" />
-                      <span className="truncate font-mono text-xs font-bold text-foreground group-hover:text-blue-500 dark:group-hover:text-sky-400 transition-colors">
-                        {repo.name}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <span className="rounded-full bg-blue-600/10 border border-blue-500/25 px-2 py-0.5 font-mono text-[9px] font-bold text-blue-600 dark:text-sky-400">
-                        {repo.language || "Code"}
-                      </span>
-                      <ArrowUpRight className="w-3 h-3 text-muted-foreground group-hover:text-foreground transition-colors" />
-                    </div>
-                  </a>
-                ))}
+              <div className="font-mono text-[10px] text-muted-foreground mt-1.5">
+                repos
+              </div>
+            </div>
+            <div className="px-4">
+              <div className="font-sans text-2xl font-bold text-foreground tabular-nums leading-none">
+                {stats.followers}
+              </div>
+              <div className="font-mono text-[10px] text-muted-foreground mt-1.5">
+                followers
+              </div>
+            </div>
+            <div className="pl-4">
+              <div
+                className="font-sans text-2xl font-bold leading-none"
+                style={{ color: palette.bright }}
+              >
+                {stats.primaryCode}
+              </div>
+              <div className="font-mono text-[10px] text-muted-foreground mt-1.5">
+                primary
               </div>
             </div>
           </div>
 
-          {/* Bottom Language Stack Distribution Bar (computed live from @katto-1204 repos) */}
-          <div className="pt-3 border-t border-border/50 dark:border-white/10 space-y-2">
+          {/* 26-Week Contribution Heatmap */}
+          <div>
+            <div className="flex items-center justify-between mb-2.5 font-mono text-[10px] text-muted-foreground">
+              <span>last 6 months</span>
+              <span className="font-semibold tabular-nums" style={{ color: palette.bright }}>
+                {stats.totalContributions !== null
+                  ? `${stats.totalContributions.toLocaleString()} / yr`
+                  : "active 2026"}
+              </span>
+            </div>
+            <div
+              className="grid grid-flow-col grid-rows-7 gap-[3px]"
+              style={{ gridTemplateColumns: `repeat(${GRID_WEEKS}, minmax(0, 1fr))` }}
+            >
+              {stats.contributions.map((cell, i) => (
+                <span
+                  key={`${cell.date}-${i}`}
+                  title={
+                    cell.date.startsWith("Day ")
+                      ? undefined
+                      : `${cell.date}: ${cell.count} contribution${cell.count === 1 ? "" : "s"}`
+                  }
+                  style={getCellStyle(cell.level)}
+                  className="aspect-square rounded-[2px] transition-transform duration-150 hover:scale-125"
+                />
+              ))}
+            </div>
+            <div className="mt-2.5 flex items-center justify-end gap-1 font-mono text-[9px] text-muted-foreground">
+              <span>less</span>
+              {([0, 1, 2, 3, 4] as const).map((lvl) => (
+                <span key={lvl} style={getCellStyle(lvl)} className="h-2 w-2 rounded-[2px]" />
+              ))}
+              <span>more</span>
+            </div>
+          </div>
+
+          {/* Clean Hairline Recent Repositories */}
+          <div>
+            <div className="flex items-center justify-between pb-2 font-mono text-[10px] text-muted-foreground border-b border-border/60">
+              <span>recent repositories</span>
+              <span>language</span>
+            </div>
+            <div className="divide-y divide-border/50">
+              {stats.repos.map((repo) => (
+                <a
+                  key={repo.name}
+                  href={repo.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center justify-between gap-3 py-3 transition-colors"
+                >
+                  <span className="truncate font-mono text-xs font-semibold text-foreground group-hover:text-blue-500 transition-colors">
+                    {repo.name}
+                  </span>
+                  <span className="inline-flex items-center gap-2 shrink-0 font-mono text-[11px] text-muted-foreground group-hover:text-foreground transition-colors">
+                    <span>{repo.language || "Code"}</span>
+                    <ArrowUpRight className="w-3 h-3 opacity-60 group-hover:opacity-100" />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Language Distribution Bar */}
+          <div className="space-y-2 pt-1">
             <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-border/40 dark:bg-white/10">
               {stats.languages.map((seg) => (
                 <div key={seg.label} style={{ width: `${seg.pct}%` }} className={seg.color} />
               ))}
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-muted-foreground">
               {stats.languages.map((seg) => (
                 <span key={seg.label} className="inline-flex items-center gap-1.5">
                   <span className={`h-2 w-2 rounded-full ${seg.color}`} />
@@ -409,47 +565,154 @@ export function GithubAndNotes() {
               ))}
             </div>
           </div>
-        </SpotlightCard>
+        </div>
 
-        {/* Right: Collaborator & Client Endorsements (7 cols) */}
-        <div className="lg:col-span-7 flex flex-col justify-between gap-4">
-          <div className="flex items-end justify-between gap-4 px-1">
+        {/* Right 7 cols: Live Editorial Git Wrapped */}
+        <div className="lg:col-span-7 lg:pl-10 lg:border-l border-border/60 flex flex-col justify-between gap-8">
+          {/* Masthead */}
+          <div className="flex items-baseline justify-between gap-4">
             <div>
-              <h2 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight text-foreground">
-                What Teams Say
+              <h2 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-tight text-foreground leading-none">
+                Git Wrapped
               </h2>
+              <p className="mt-1.5 font-mono text-xs text-muted-foreground">
+                last 12 months · live from @katto-1204
+              </p>
             </div>
-            <Quote className="w-7 h-7 text-blue-500/40 shrink-0" />
+            <span
+              className="font-mono text-xs font-bold tabular-nums"
+              style={{ color: palette.bright }}
+            >
+              2026
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 flex-1">
-            {ENDORSEMENTS.map((item, idx) => (
-              <motion.div
-                key={item.author}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="rounded-[1.5rem] border border-border/60 dark:border-white/10 glass-card p-5 sm:p-6 flex flex-col justify-between hover:border-blue-500/45 transition-colors"
+          {/* Hero Total Contributions Callout */}
+          <div className="py-2">
+            <div className="flex items-baseline gap-3 flex-wrap">
+              <span
+                className="font-display text-6xl sm:text-7xl md:text-8xl font-black tracking-tighter tabular-nums leading-[0.88]"
+                style={{ color: palette.bright }}
               >
-                <p className="text-sm sm:text-[15px] text-foreground/90 leading-relaxed font-medium">
-                  &ldquo;{item.quote}&rdquo;
-                </p>
-                <div className="mt-4 pt-3 border-t border-border/50 dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <span className="block text-xs font-black uppercase tracking-tight text-foreground">
-                      {item.author}
-                    </span>
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                      {item.role}
-                    </span>
+                {wrapped.totalYear.toLocaleString()}
+              </span>
+              <span className="font-mono text-xs sm:text-sm text-muted-foreground">
+                contributions shipped
+              </span>
+            </div>
+            <p className="mt-3 text-sm text-muted-foreground max-w-md leading-relaxed">
+              Active on <strong className="text-foreground">{wrapped.activeDays} days</strong> across the past year — peaking at{" "}
+              <strong className="text-foreground">{wrapped.bestDayCount} commits</strong> in a single day.
+            </p>
+          </div>
+
+          {/* Interactive 12-Month Rhythm Bar Chart */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between font-mono text-[11px] text-muted-foreground">
+              <span>monthly cadence</span>
+              <span className="text-foreground font-semibold tabular-nums">
+                {hoveredMonth
+                  ? `${hoveredMonth.fullLabel} · ${hoveredMonth.count} commits`
+                  : `Peak: ${wrapped.topMonthLabel} · ${wrapped.topMonthCount} commits`}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-12 items-end gap-1.5 sm:gap-2 h-32 pt-4 border-b border-border/60 pb-2">
+              {wrapped.monthlyBars.map((bar) => {
+                const heightPct = Math.max(8, Math.round((bar.count / maxMonthCount) * 100));
+                const isPeak = bar.count === maxMonthCount && bar.count > 0;
+                const isHovered = hoveredMonth?.key === bar.key;
+                return (
+                  <div
+                    key={bar.key}
+                    onMouseEnter={() => setHoveredMonth(bar)}
+                    onMouseLeave={() => setHoveredMonth(null)}
+                    className="h-full flex flex-col items-center justify-end gap-1.5 group cursor-pointer"
+                  >
+                    <div
+                      className="w-full rounded-t-sm transition-all duration-200"
+                      style={{
+                        height: `${heightPct}%`,
+                        backgroundColor:
+                          isPeak || isHovered
+                            ? palette.bright
+                            : `rgba(${palette.glowRgb}, ${isDark ? 0.35 : 0.32})`,
+                        boxShadow:
+                          isPeak || isHovered
+                            ? `0 0 6px rgba(${palette.glowRgb}, 0.22)`
+                            : "none",
+                      }}
+                    />
                   </div>
-                  <span className="rounded-full border border-blue-500/30 bg-blue-600/10 px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-blue-600 dark:text-sky-400">
-                    {item.tag}
-                  </span>
-                </div>
-              </motion.div>
-            ))}
+                );
+              })}
+            </div>
+
+            <div className="grid grid-cols-12 gap-1.5 sm:gap-2 text-center font-mono text-[9px] text-muted-foreground">
+              {wrapped.monthlyBars.map((bar) => (
+                <span
+                  key={bar.key}
+                  className={
+                    hoveredMonth?.key === bar.key
+                      ? "text-foreground font-bold"
+                      : undefined
+                  }
+                >
+                  {bar.label}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Open Hairline 2x2 Wrapped Stats (zero nested boxes) */}
+          <div className="grid grid-cols-2 gap-x-8 gap-y-6 pt-5 border-t border-border/60">
+            <div>
+              <div className="font-mono text-[10px] text-muted-foreground">
+                longest streak
+              </div>
+              <div className="mt-1 font-display text-2xl sm:text-3xl font-black text-foreground tabular-nums">
+                {wrapped.longestStreak} days
+              </div>
+              <div className="mt-0.5 text-xs text-muted-foreground">
+                consecutive shipping
+              </div>
+            </div>
+
+            <div>
+              <div className="font-mono text-[10px] text-muted-foreground">
+                busiest day
+              </div>
+              <div className="mt-1 font-display text-2xl sm:text-3xl font-black text-foreground tabular-nums">
+                {wrapped.bestDayCount} commits
+              </div>
+              <div className="mt-0.5 text-xs text-muted-foreground">
+                {wrapped.bestDayLabel}
+              </div>
+            </div>
+
+            <div>
+              <div className="font-mono text-[10px] text-muted-foreground">
+                most active weekday
+              </div>
+              <div className="mt-1 font-display text-2xl sm:text-3xl font-black text-foreground">
+                {wrapped.topWeekday}
+              </div>
+              <div className="mt-0.5 text-xs text-muted-foreground tabular-nums">
+                {wrapped.topWeekdayCount} commits total
+              </div>
+            </div>
+
+            <div>
+              <div className="font-mono text-[10px] text-muted-foreground">
+                top month
+              </div>
+              <div className="mt-1 font-display text-2xl sm:text-3xl font-black text-foreground">
+                {wrapped.topMonthLabel}
+              </div>
+              <div className="mt-0.5 text-xs text-muted-foreground tabular-nums">
+                {wrapped.topMonthCount} commits shipped
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Code2, Palette, ArrowRight, Flame } from "lucide-react";
+import { ArrowRight, Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
@@ -140,13 +140,6 @@ export function GatewaySection() {
                   />
                 </div>
 
-                <motion.div
-                  animate={{ y: hoveredSide === "creative" ? -10 : 0 }}
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl sm:rounded-3xl bg-primary-gradient flex items-center justify-center mb-6 sm:mb-8 text-white shadow-[0_20px_40px_rgba(59,130,246,0.2)]"
-                >
-                  <Palette className="w-8 h-8 sm:w-10 sm:h-10" />
-                </motion.div>
-
                 <h2 className="text-5xl sm:text-7xl xl:text-9xl font-display font-black tracking-tighter mb-4 sm:mb-6 group-hover:text-primary-gradient transition-all duration-500 uppercase leading-[0.82] text-foreground dark:text-white">
                   BEYOND<br />CODE
                 </h2>
@@ -208,13 +201,6 @@ export function GatewaySection() {
                     }}
                   />
                 </div>
-
-                <motion.div
-                  animate={{ y: hoveredSide === "code" ? -10 : 0 }}
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl sm:rounded-3xl bg-primary-gradient flex items-center justify-center mb-6 sm:mb-8 text-white shadow-[0_20px_40px_rgba(59,130,246,0.2)]"
-                >
-                  <Code2 className="w-8 h-8 sm:w-10 sm:h-10" />
-                </motion.div>
 
                 <h2 className="text-5xl sm:text-7xl xl:text-9xl font-display font-black tracking-tighter mb-4 sm:mb-6 group-hover:text-primary-gradient transition-all duration-500 uppercase leading-[0.82] text-foreground dark:text-white">
                   IN<br />CODE

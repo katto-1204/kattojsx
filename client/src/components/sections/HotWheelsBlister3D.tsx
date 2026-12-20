@@ -324,35 +324,59 @@ export function HotWheelsBlister3D({
   unboxed: boolean;
   revving: boolean;
 }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(true);
+  const [isTabVisible, setIsTabVisible] = useState(true);
+
+  useEffect(() => {
+    const onVis = () => setIsTabVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onVis, { passive: true });
+    const el = wrapRef.current;
+    const io =
+      el && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(([entry]) => setIsVisible(entry.isIntersecting), {
+            rootMargin: "150px 0px",
+          })
+        : null;
+    if (io && el) io.observe(el);
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      io?.disconnect();
+    };
+  }, []);
+
   return (
-    <Canvas
-      dpr={[1, 1.5]}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance", stencil: false }}
-      className="w-full h-full cursor-grab active:cursor-grabbing"
-    >
-      <PerspectiveCamera makeDefault position={[0, 0.1, 6.0]} fov={38} />
-      <ambientLight intensity={1.5} />
-      <directionalLight position={[5, 7, 6]} intensity={2.4} />
-      <pointLight position={[-4, -2, 4]} intensity={1.6} color={accentColor} />
-      <Environment resolution={128}>
-        <Lightformer intensity={3.2} position={[0, 6, 5]} scale={[12, 3, 1]} color="#ffffff" />
-        <Lightformer intensity={2.2} position={[-6, 1, 4]} scale={[5, 5, 1]} color={accentColor} />
-        <Lightformer intensity={2.0} position={[6, -2, 4]} scale={[5, 5, 1]} color="#ffffff" />
-      </Environment>
-      <AuthenticHotWheelsPack
-        casting={casting}
-        paintColor={paintColor}
-        accentColor={accentColor}
-        unboxed={unboxed}
-        revving={revving}
-      />
-      <OrbitControls
-        enablePan={false}
-        enableZoom={false}
-        rotateSpeed={0.85}
-        dampingFactor={0.08}
-        enableDamping
-      />
-    </Canvas>
+    <div ref={wrapRef} className="w-full h-full">
+      <Canvas
+        dpr={[1, 1.25]}
+        frameloop={isVisible && isTabVisible ? "always" : "never"}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance", stencil: false }}
+        className="w-full h-full cursor-grab active:cursor-grabbing"
+      >
+        <PerspectiveCamera makeDefault position={[0, 0.1, 6.0]} fov={38} />
+        <ambientLight intensity={1.5} />
+        <directionalLight position={[5, 7, 6]} intensity={2.4} />
+        <pointLight position={[-4, -2, 4]} intensity={1.6} color={accentColor} />
+        <Environment resolution={64}>
+          <Lightformer intensity={3.2} position={[0, 6, 5]} scale={[12, 3, 1]} color="#ffffff" />
+          <Lightformer intensity={2.2} position={[-6, 1, 4]} scale={[5, 5, 1]} color={accentColor} />
+          <Lightformer intensity={2.0} position={[6, -2, 4]} scale={[5, 5, 1]} color="#ffffff" />
+        </Environment>
+        <AuthenticHotWheelsPack
+          casting={casting}
+          paintColor={paintColor}
+          accentColor={accentColor}
+          unboxed={unboxed}
+          revving={revving}
+        />
+        <OrbitControls
+          enablePan={false}
+          enableZoom={false}
+          rotateSpeed={0.85}
+          dampingFactor={0.08}
+          enableDamping
+        />
+      </Canvas>
+    </div>
   );
 }
