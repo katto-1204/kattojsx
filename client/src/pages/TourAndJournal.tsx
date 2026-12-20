@@ -199,8 +199,8 @@ export default function TourAndJournal() {
                 <div
                   className="w-16 h-16 rounded-full flex items-center justify-center mb-5 border border-white/15"
                   style={{
-                    backgroundColor: `rgba(${palette.glowRgb}, 0.16)`,
-                    boxShadow: `0 0 36px rgba(${palette.glowRgb}, 0.35)`,
+                    backgroundColor: `rgba(${palette.glowRgb}, 0.12)`,
+                    boxShadow: `0 0 14px rgba(${palette.glowRgb}, 0.14)`,
                   }}
                 >
                   <PlaneLanding className="w-8 h-8" style={{ color: palette.bright }} />
@@ -347,8 +347,8 @@ export default function TourAndJournal() {
                     <div
                       className="w-18 h-18 rounded-full flex items-center justify-center mb-6 border border-white/15"
                       style={{
-                        backgroundColor: `rgba(${palette.glowRgb}, 0.18)`,
-                        boxShadow: `0 0 44px rgba(${palette.glowRgb}, 0.4)`,
+                        backgroundColor: `rgba(${palette.glowRgb}, 0.14)`,
+                        boxShadow: `0 0 16px rgba(${palette.glowRgb}, 0.16)`,
                       }}
                     >
                       <PlaneLanding className="w-9 h-9" style={{ color: palette.bright }} />

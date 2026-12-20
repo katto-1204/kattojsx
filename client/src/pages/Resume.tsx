@@ -50,7 +50,7 @@ export default function Resume() {
           <div
             className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-white/70 dark:bg-black/80 border border-black/10 dark:border-white/12 backdrop-blur-2xl self-start md:self-auto"
             style={{
-              boxShadow: `0 12px 32px rgba(0,0,0,0.35), 0 0 22px rgba(${palette.glowRgb}, 0.14)`,
+              boxShadow: `0 10px 24px rgba(0,0,0,0.28)`,
             }}
           >
             <a
@@ -58,7 +58,7 @@ export default function Resume() {
               download="Catherine-Arnado-Resume-Clean.pdf"
               className="inline-flex items-center gap-2 h-9 px-4 sm:px-5 rounded-full bg-primary-gradient text-white text-[11px] font-bold uppercase tracking-[0.16em] hover:scale-[1.03] active:scale-[0.97] transition-transform"
               style={{
-                boxShadow: `inset 0 1px 1px rgba(255,255,255,0.4), 0 6px 16px rgba(${palette.glowRgb}, 0.35)`,
+                boxShadow: `inset 0 1px 1px rgba(255,255,255,0.28), 0 4px 10px rgba(${palette.glowRgb}, 0.14)`,
               }}
             >
               <Download className="w-3.5 h-3.5" />
@@ -94,7 +94,7 @@ export default function Resume() {
           transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="relative rounded-[1.75rem] border border-border/70 dark:border-white/15 bg-white/85 dark:bg-[#06080f]/92 backdrop-blur-xl p-2.5 sm:p-4 overflow-hidden"
           style={{
-            boxShadow: `0 28px 80px rgba(0,0,0,0.45), 0 0 36px rgba(${palette.glowRgb}, 0.16)`,
+            boxShadow: `0 20px 54px rgba(0,0,0,0.38)`,
           }}
         >
           {/* Top Document Bar */}

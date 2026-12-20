@@ -1,46 +1,84 @@
-import { lazy, Suspense, useEffect, type CSSProperties } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import {
   ArrowLeft,
   ArrowUpRight,
   Award,
   Briefcase,
+  Check,
   Code2,
+  Copy,
+  Download,
   FileText,
   FolderGit2,
   Home,
-  Info,
   Layers,
   Mail,
   MapPin,
+  Maximize2,
+  Minimize2,
   Monitor,
   Palette,
+  Pause,
   Plane,
+  Play,
   Sparkles,
 } from "lucide-react";
+import { useTheme } from "@/components/theme-provider";
 
 const Character3D = lazy(() =>
   import("@/components/3d/Character3D").then((m) => ({ default: m.Character3D }))
 );
 
+type DisciplineId = "fullstack" | "visual" | "3d";
+
+const DISCIPLINES: Record<
+  DisciplineId,
+  {
+    label: string;
+    stack: string;
+    ctaLabel: string;
+    href: string;
+  }
+> = {
+  fullstack: {
+    label: "Full-Stack",
+    stack: "React · TypeScript · Next.js · Node · Supabase",
+    ctaLabel: "Open InCode",
+    href: "/incode",
+  },
+  visual: {
+    label: "Visual Design",
+    stack: "Brand Identity · Pubmats · Apparel · Motion",
+    ctaLabel: "Open Beyond",
+    href: "/beyondcode",
+  },
+  "3d": {
+    label: "3D & Interactive",
+    stack: "Three.js · React Three Fiber · WebGL · Framer",
+    ctaLabel: "View Works",
+    href: "/#works",
+  },
+};
+
 const QUICK_TILES = [
   {
     title: "Selected Works",
-    subtitle: "Featured Apps",
+    subtitle: "Web & Product Builds",
     href: "/#works",
     icon: "works",
   },
   {
-    title: "Certifications",
-    subtitle: "Credentials",
-    href: "/#certification",
-    icon: "certs",
+    title: "Experience",
+    subtitle: "Freelance · ITS · CETSO",
+    href: "/#experience",
+    icon: "experience",
   },
   {
-    title: "3D Lab",
-    subtitle: "Interactive",
-    href: "/#lab",
-    icon: "lab",
+    title: "Certifications",
+    subtitle: "Verified Credentials",
+    href: "/#certification",
+    icon: "certs",
   },
   {
     title: "GitHub",
@@ -69,9 +107,30 @@ const DUAL_PORTALS = [
 
 export default function Bentolio() {
   const [, setLocation] = useLocation();
+  const { palette } = useTheme();
+  const [spinEnabled, setSpinEnabled] = useState(true);
+  const [cameraMode, setCameraMode] = useState<"portrait" | "full">("portrait");
+  const [activeDiscipline, setActiveDiscipline] = useState<DisciplineId>("fullstack");
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
+  }, []);
+
+  // Keyboard ergonomics: Space toggles 3D spin, V toggles Portrait / Full-Body camera
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON" || tag === "A") return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        setSpinEnabled((prev) => !prev);
+      } else if (e.key.toLowerCase() === "v") {
+        setCameraMode((prev) => (prev === "portrait" ? "full" : "portrait"));
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   const navigateTo = (target: string) => {
@@ -91,171 +150,184 @@ export default function Bentolio() {
     setLocation(target);
   };
 
+  const handleCopyEmail = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    navigator.clipboard?.writeText("g11arnadoc@gmail.com").catch(() => {});
+    setCopiedEmail(true);
+    window.setTimeout(() => setCopiedEmail(false), 1800);
+  };
+
+  const handleDownloadResume = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const a = document.createElement("a");
+    a.href = "/assets/Catherine-Arnado-Resume-Clean.pdf";
+    a.download = "Catherine-Arnado-Resume.pdf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+
+  const discipline = DISCIPLINES[activeDiscipline];
+  const camConfig =
+    cameraMode === "portrait"
+      ? { fullBodyCamZ: 2.2, restCamY: 0.44, restLookY: 0.44 }
+      : { fullBodyCamZ: 4.15, restCamY: -0.02, restLookY: -0.02 };
+
   return (
-    <div
-      className="min-h-screen w-full bg-black flex items-center justify-center px-3 sm:px-6 lg:px-10 py-4 sm:py-6 select-none"
-      style={
-        {
-          "--color-blue-50": "#eff6ff",
-          "--color-blue-100": "#dbeafe",
-          "--color-blue-200": "#bfdbfe",
-          "--color-blue-300": "#93c5fd",
-          "--color-blue-400": "#60a5fa",
-          "--color-blue-500": "#3b82f6",
-          "--color-blue-600": "#2563eb",
-          "--color-blue-700": "#1d4ed8",
-          "--color-blue-800": "#1e40af",
-          "--color-blue-900": "#1e3a8a",
-          "--color-blue-950": "#172554",
-          "--color-sky-50": "#f0f9ff",
-          "--color-sky-100": "#e0f2fe",
-          "--color-sky-200": "#bae6fd",
-          "--color-sky-300": "#7dd3fc",
-          "--color-sky-400": "#38bdf8",
-          "--color-sky-500": "#0ea5e9",
-          "--color-sky-600": "#0284c7",
-        } as CSSProperties
-      }
-    >
-      {/* Single White Sculpted Bento Container — Everything Lives Inside */}
-      <main className="w-full max-w-[1280px] rounded-[30px] sm:rounded-[36px] p-3 sm:p-4 bg-white text-slate-900">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
-          {/* 1. LEFT VERTICAL DOCK RAIL */}
-          <aside className="lg:col-span-1 rounded-[24px] sm:rounded-[26px] px-3 py-3.5 bg-[#eef4ff] flex lg:flex-col items-center justify-between gap-3">
+    <div className="min-h-screen w-full bg-[#02040a] text-white flex items-center justify-center px-3 sm:px-5 lg:px-8 py-4 sm:py-6 select-none relative overflow-x-clip">
+      {/* Subtle theme-synced ambient studio aura (pure radial gradients, zero blur filters) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0"
+        style={{
+          background: `radial-gradient(circle at 18% 20%, rgba(${palette.glowRgb}, 0.08) 0%, transparent 45%), radial-gradient(circle at 84% 82%, rgba(${palette.glowRgb}, 0.07) 0%, transparent 48%)`,
+        }}
+      />
+
+      {/* Sculpted Obsidian Bento Shell — fills large viewports cleanly without dead margins */}
+      <main
+        className="relative z-10 w-full max-w-[1440px] lg:min-h-[min(86vh,760px)] rounded-[28px] sm:rounded-[34px] p-3 sm:p-4 bg-[#070b14] border border-white/[0.09] flex"
+        style={{
+          boxShadow: `inset 0 1px 0 rgba(255,255,255,0.08), 0 24px 64px rgba(0,0,0,0.65)`,
+        }}
+      >
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
+          {/* 1. LEFT VERTICAL DOCK RAIL WITH INSTANT TOOLTIPS */}
+          <aside className="lg:col-span-1 rounded-[24px] px-3 py-3.5 bg-[#0c1220] border border-white/[0.07] flex lg:flex-col items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => navigateTo("/")}
-              title="Full Portfolio"
-              className="w-10 h-10 rounded-2xl bg-[#1d4ed8] text-white flex items-center justify-center font-['Brier',sans-serif] text-xl tracking-tight hover:bg-[#1e40af] transition-colors cursor-pointer"
+              aria-label="Back to Full Portfolio"
+              className="group relative w-10 h-10 rounded-2xl text-white flex items-center justify-center font-['Brier',sans-serif] text-xl tracking-tight transition-transform hover:scale-105 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              style={{
+                background: `linear-gradient(135deg, ${palette.deep}, ${palette.primary})`,
+                boxShadow: `inset 0 1px 1px rgba(255,255,255,0.28), 0 4px 12px rgba(0,0,0,0.35)`,
+              }}
             >
               K
+              <span className="hidden lg:block pointer-events-none absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-black/95 border border-white/15 text-[11px] font-sans font-semibold text-white whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-40">
+                Full Portfolio
+              </span>
             </button>
 
-            <div className="flex lg:flex-col items-center gap-2 sm:gap-3 text-slate-600">
-              <button
-                type="button"
-                onClick={() => navigateTo("/")}
-                title="Full Portfolio"
-                className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-[#1d4ed8] hover:text-white transition-colors cursor-pointer"
-              >
-                <Home className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigateTo("/#works")}
-                title="Selected Works"
-                className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-[#1d4ed8] hover:text-white transition-colors cursor-pointer"
-              >
-                <Layers className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigateTo("/beyondcode")}
-                title="Beyond The Code"
-                className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-[#1d4ed8] hover:text-white transition-colors cursor-pointer"
-              >
-                <Palette className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigateTo("/incode")}
-                title="InCode"
-                className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-[#1d4ed8] hover:text-white transition-colors cursor-pointer"
-              >
-                <Code2 className="w-4 h-4" />
-              </button>
-            </div>
+            <nav aria-label="Primary sections" className="flex lg:flex-col items-center gap-1.5 sm:gap-2 text-white/60">
+              {[
+                { icon: Home, label: "Full Site", href: "/" },
+                { icon: Layers, label: "Works", href: "/#works" },
+                { icon: Palette, label: "Beyond Code", href: "/beyondcode" },
+                { icon: Code2, label: "In Code", href: "/incode" },
+              ].map(({ icon: Icon, label, href }) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => navigateTo(href)}
+                  aria-label={label}
+                  className="group relative w-9 h-9 rounded-xl flex items-center justify-center hover:bg-white/[0.1] hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                >
+                  <Icon className="w-4 h-4" />
+                  <span className="hidden lg:block pointer-events-none absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-black/95 border border-white/15 text-[11px] font-semibold text-white whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-40">
+                    {label}
+                  </span>
+                </button>
+              ))}
+            </nav>
 
             {/* Portrait Avatar */}
             <button
               type="button"
               onClick={() => navigateTo("/#personal")}
-              title="Personal Profile"
-              className="w-11 h-11 rounded-full overflow-hidden border-2 border-[#1d4ed8] shrink-0 hover:scale-105 transition-transform cursor-pointer"
+              aria-label="Personal Profile"
+              className="group relative w-11 h-11 rounded-full shrink-0 hover:scale-105 transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              style={{
+                boxShadow: `0 0 0 1.5px ${palette.bright}`,
+              }}
             >
               <img
                 src="/profile-dark.webp"
                 alt="Catherine Arnado"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover rounded-full"
               />
+              <span className="hidden lg:block pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-black/95 border border-white/15 text-[11px] font-semibold text-white whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-40">
+                About Me
+              </span>
             </button>
 
             {/* Lower Links + Win98 Switcher */}
-            <div className="hidden sm:flex lg:flex-col items-center gap-2 text-slate-600">
-              <button
-                type="button"
-                onClick={() => navigateTo("/#experience")}
-                title="Experience"
-                className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-[#1d4ed8] hover:text-white transition-colors cursor-pointer"
-              >
-                <Briefcase className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigateTo("/tour-journal")}
-                title="Educational Tour"
-                className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-[#1d4ed8] hover:text-white transition-colors cursor-pointer"
-              >
-                <Plane className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigateTo("/#certification")}
-                title="Certifications"
-                className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-[#1d4ed8] hover:text-white transition-colors cursor-pointer"
-              >
-                <Award className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigateTo("/cv")}
-                title="Resume / CV"
-                className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-[#1d4ed8] hover:text-white transition-colors cursor-pointer"
-              >
-                <FileText className="w-4 h-4" />
-              </button>
+            <div className="hidden sm:flex lg:flex-col items-center gap-1.5 text-white/60">
+              {[
+                { icon: Briefcase, label: "Experience", href: "/#experience" },
+                { icon: Plane, label: "Educ Tour", href: "/tour-journal" },
+                { icon: Award, label: "Certifications", href: "/#certification" },
+                { icon: FileText, label: "Resume / CV", href: "/cv" },
+              ].map(({ icon: Icon, label, href }) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => navigateTo(href)}
+                  aria-label={label}
+                  className="group relative w-9 h-9 rounded-xl flex items-center justify-center hover:bg-white/[0.1] hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                >
+                  <Icon className="w-4 h-4" />
+                  <span className="hidden lg:block pointer-events-none absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-black/95 border border-white/15 text-[11px] font-semibold text-white whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-40">
+                    {label}
+                  </span>
+                </button>
+              ))}
               <button
                 type="button"
                 onClick={() => navigateTo("/win98")}
-                title="Win98 Version"
-                className="w-9 h-9 rounded-xl flex items-center justify-center bg-white text-[#1d4ed8] hover:bg-[#1d4ed8] hover:text-white transition-colors cursor-pointer"
+                aria-label="Switch to Windows 98 Desktop"
+                className="group relative w-9 h-9 rounded-xl flex items-center justify-center bg-white/[0.08] border border-white/[0.12] text-sky-300 hover:bg-blue-600 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
               >
                 <Monitor className="w-4 h-4" />
+                <span className="hidden lg:block pointer-events-none absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-black/95 border border-white/15 text-[11px] font-semibold text-white whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-40">
+                  Win98 Mode
+                </span>
               </button>
             </div>
           </aside>
 
-          {/* 2. CENTER SCULPTED BLUE 3D CHARACTER STAGE */}
-          <section className="lg:col-span-7 relative flex flex-col">
+          {/* 2. CENTER SCULPTED 3D CHARACTER STAGE */}
+          <section className="lg:col-span-6 relative flex flex-col">
             <div
-              className="relative flex-1 min-h-[500px] sm:min-h-[580px] lg:min-h-[630px] rounded-[26px] sm:rounded-[30px] overflow-hidden"
+              className="relative flex-1 min-h-[540px] sm:min-h-[620px] lg:min-h-[680px] rounded-[26px] sm:rounded-[30px] overflow-hidden border border-white/[0.08]"
               style={{
-                background: "linear-gradient(180deg, #1d4ed8 0%, #102a78 58%, #091742 100%)",
+                background: `radial-gradient(circle at 50% 38%, rgba(${palette.glowRgb}, 0.30) 0%, ${palette.midBg} 44%, #050914 100%)`,
               }}
             >
-              {/* TOP-LEFT PILL: Full Portfolio */}
+              {/* Soft bottom studio scrim so typography stays effortlessly legible */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-56 z-10"
+                style={{
+                  background:
+                    "linear-gradient(to top, rgba(5,9,20,0.96) 0%, rgba(5,9,20,0.48) 52%, transparent 100%)",
+                }}
+              />
+
+              {/* TOP-LEFT PILL: Back to Full Portfolio */}
               <button
                 type="button"
                 onClick={() => navigateTo("/")}
-                className="absolute top-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-slate-900 text-[11px] font-semibold hover:bg-slate-100 transition cursor-pointer"
+                className="absolute top-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-black/70 hover:bg-black border border-white/[0.14] text-white text-[11px] font-semibold backdrop-blur-md transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
               >
-                <ArrowLeft className="w-3.5 h-3.5 text-[#1d4ed8]" />
-                <span>Full Portfolio</span>
+                <ArrowLeft className="w-3.5 h-3.5" style={{ color: palette.bright }} />
+                <span>Full Site</span>
               </button>
 
-              {/* TOP-CENTER SCULPTED WHITE NOTCH: Mode & Resume */}
-              <div className="hidden sm:flex absolute top-0 left-1/2 -translate-x-1/2 z-20 px-4 pt-1.5 pb-2.5 rounded-b-[22px] bg-white items-center gap-1.5">
+              {/* TOP-CENTER SCULPTED OBSIDIAN NOTCH */}
+              <div className="hidden sm:flex absolute top-0 left-1/2 -translate-x-1/2 z-20 px-3.5 pt-1.5 pb-2.5 rounded-b-[20px] bg-[#070b14] items-center gap-1.5 border-x border-b border-white/[0.07]">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 20 20"
-                  className="pointer-events-none absolute -left-[19px] top-0 w-5 h-5 fill-white"
+                  className="pointer-events-none absolute -left-[19px] top-0 w-5 h-5 fill-[#070b14]"
                 >
                   <path d="M20 0H0C11.046 0 20 8.954 20 20V0Z" />
                 </svg>
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 20 20"
-                  className="pointer-events-none absolute -right-[19px] top-0 w-5 h-5 fill-white"
+                  className="pointer-events-none absolute -right-[19px] top-0 w-5 h-5 fill-[#070b14]"
                 >
                   <path d="M0 0H20C8.954 0 0 8.954 0 20V0Z" />
                 </svg>
@@ -263,389 +335,361 @@ export default function Bentolio() {
                 <button
                   type="button"
                   onClick={() => navigateTo("/win98")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eef4ff] text-[#1d4ed8] hover:bg-[#1d4ed8] hover:text-white text-[11px] font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] hover:bg-white/[0.14] text-white/90 text-[11px] font-semibold transition-colors cursor-pointer"
                 >
-                  <Monitor className="w-3 h-3" />
+                  <Monitor className="w-3 h-3" style={{ color: palette.bright }} />
                   <span>Win98</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => navigateTo("/cv")}
-                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 text-slate-800 hover:bg-slate-200 text-[11px] font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/[0.06] hover:bg-white/[0.14] text-white/90 text-[11px] font-semibold transition-colors cursor-pointer"
                 >
                   <span>Resume</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadResume}
+                  title="Download PDF Resume"
+                  aria-label="Download PDF Resume"
+                  className="w-6 h-6 rounded-full bg-white/[0.06] hover:bg-white/[0.16] text-white/85 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <Download className="w-3 h-3" />
+                </button>
               </div>
 
-              {/* TOP-RIGHT PILL: Hire Me */}
-              <button
-                type="button"
-                onClick={() => navigateTo("/#contact")}
-                className="absolute top-3.5 right-3.5 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#1d4ed8] hover:bg-slate-100 text-[11px] font-bold transition cursor-pointer"
-              >
-                <span>Hire Me</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
-
-              {/* "I'm not a robot" Blue Bounding Reticle around face */}
-              <div className="pointer-events-none absolute top-[11%] left-1/2 -translate-x-1/2 z-10 flex flex-col items-center">
-                <div className="px-3 py-0.5 bg-[#1d4ed8] text-white font-mono text-[10px] sm:text-[11px] font-bold italic tracking-wide">
-                  I&apos;m not a robot
-                </div>
-                <div className="w-32 sm:w-40 h-28 sm:h-36 border-[1.5px] border-sky-400 relative mt-0.5">
-                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-[1.5px] bg-sky-400" />
-                  <span className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-[1.5px] bg-sky-400" />
-                </div>
-              </div>
-
-              {/* "DETECTED" Profile Callout Card */}
-              <div
-                onClick={() => navigateTo("/#personal")}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    navigateTo("/#personal");
+              {/* TOP-RIGHT 3D CONTROLS: Camera Framing + Spin Toggle */}
+              <div className="absolute top-3.5 right-3.5 z-20 inline-flex items-center gap-1 p-1 rounded-full bg-black/70 border border-white/[0.14] backdrop-blur-md">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCameraMode((prev) => (prev === "portrait" ? "full" : "portrait"))
                   }
-                }}
-                className="hidden sm:flex flex-col w-[154px] absolute right-4 top-[18%] z-20 transition-transform hover:scale-[1.03] cursor-pointer"
-              >
-                <div className="self-start px-2.5 py-0.5 bg-[#1d4ed8] text-white font-mono text-[9px] font-extrabold uppercase tracking-wider">
-                  DETECTED
-                </div>
-                <div className="border-2 border-[#1d4ed8] bg-[#06102e] overflow-hidden">
-                  <img
-                    src="/profile-dark.webp"
-                    alt="Catherine Arnado portrait"
-                    className="w-full h-24 object-cover"
-                  />
-                  <div className="px-2 py-1 bg-[#1d4ed8] text-white font-mono text-[10px] font-bold italic truncate">
-                    Design Engineer
-                  </div>
-                  <div className="p-2 bg-[#0a1638] text-white space-y-1.5">
-                    <div className="flex items-center justify-between font-mono text-[9px] text-blue-200">
-                      <span>Class: Builder</span>
-                      <span>95%</span>
-                    </div>
-                    <div className="h-2 w-full bg-blue-950 border border-blue-500/40 p-[1px]">
-                      <div className="h-full bg-blue-500" style={{ width: "95%" }} />
-                    </div>
-                    <div className="pt-0.5 text-center font-mono text-[9px] font-bold text-sky-300 underline tracking-wider">
-                      CLICK HERE
-                    </div>
-                  </div>
-                </div>
+                  title="Switch camera view (V)"
+                  className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full hover:bg-white/[0.12] text-white/90 text-[11px] font-semibold transition-colors cursor-pointer"
+                >
+                  {cameraMode === "portrait" ? (
+                    <Maximize2 className="w-3 h-3" style={{ color: palette.bright }} />
+                  ) : (
+                    <Minimize2 className="w-3 h-3" style={{ color: palette.bright }} />
+                  )}
+                  <span className="hidden sm:inline">
+                    {cameraMode === "portrait" ? "Full" : "Close"}
+                  </span>
+                </button>
+
+                <span aria-hidden="true" className="w-px h-3.5 bg-white/15" />
+
+                <button
+                  type="button"
+                  onClick={() => setSpinEnabled((prev) => !prev)}
+                  title="Toggle 3D rotation (Space)"
+                  aria-label={spinEnabled ? "Pause 3D rotation" : "Resume 3D rotation"}
+                  className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full hover:bg-white/[0.12] text-white/90 text-[11px] font-semibold transition-colors cursor-pointer"
+                >
+                  {spinEnabled ? (
+                    <Pause className="w-3 h-3" style={{ color: palette.bright }} />
+                  ) : (
+                    <Play className="w-3 h-3" style={{ color: palette.bright }} />
+                  )}
+                  <span>{spinEnabled ? "Spin" : "Paused"}</span>
+                </button>
               </div>
 
-              {/* CENTER 3D MODEL: ARNADO3D.glb */}
+              {/* CENTER 3D MODEL: ARNADO3D.glb with smooth slow 360° spin & dynamic camera glide */}
               <div className="absolute inset-0 z-[5]">
                 <Suspense
                   fallback={
-                    <div className="w-full h-full flex items-center justify-center font-mono text-xs uppercase tracking-widest text-white/80">
+                    <div className="w-full h-full flex items-center justify-center font-mono text-xs uppercase tracking-widest text-white/70">
                       Loading 3D...
                     </div>
                   }
                 >
                   <Character3D
-                    fullBodyCamZ={1.72}
-                    restCamY={0.62}
-                    restLookY={0.62}
+                    fullBodyCamZ={camConfig.fullBodyCamZ}
+                    restCamY={camConfig.restCamY}
+                    restLookY={camConfig.restLookY}
                     fov={34}
-                    accentColor="#93c5fd"
+                    accentColor={palette.bright}
+                    autoRotate={spinEnabled}
+                    autoRotateSpeed={0.26}
                   />
                 </Suspense>
               </div>
 
-              {/* BOTTOM-LEFT SCULPTED WHITE POCKET: Name + Experience */}
-              <div
-                onClick={() => navigateTo("/#experience")}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    navigateTo("/#experience");
-                  }
-                }}
-                className="absolute bottom-0 left-0 z-20 w-[210px] sm:w-[232px] rounded-tr-[28px] pt-3 pr-4 pb-3 pl-3.5 bg-white text-slate-900 cursor-pointer group"
-              >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="pointer-events-none absolute -top-[23px] left-0 w-6 h-6 fill-white"
+              {/* BOTTOM EDITORIAL GLASS DOCK */}
+              <div className="absolute inset-x-3.5 bottom-3.5 z-20 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                {/* Identity Lockup */}
+                <button
+                  type="button"
+                  onClick={() => navigateTo("/#personal")}
+                  className="text-left rounded-2xl px-4 py-3 bg-black/75 border border-white/[0.12] hover:border-white/25 backdrop-blur-md cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                 >
-                  <path d="M0 24V0C0 13.255 10.745 24 24 24H0Z" />
-                </svg>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="pointer-events-none absolute bottom-0 -right-[23px] w-6 h-6 fill-white"
-                >
-                  <path d="M0 24V0C0 13.255 10.745 24 24 24H0Z" />
-                </svg>
-
-                <span className="w-7 h-7 rounded-full bg-[#1d4ed8] text-white flex items-center justify-center absolute -top-2.5 right-3 group-hover:scale-110 transition-transform">
-                  <Info className="w-4 h-4" />
-                </span>
-
-                <div className="text-xs font-bold text-slate-900 truncate">
-                  Catherine Arnado
-                </div>
-                <div className="text-[11px] text-[#1d4ed8] font-semibold">
-                  Design Engineer
-                </div>
-
-                <div className="mt-2.5 flex items-baseline gap-2">
-                  <span className="font-['Brier',sans-serif] text-2xl sm:text-3xl leading-none text-[#1d4ed8]">
-                    04
-                  </span>
-                  <div className="text-[10px] leading-tight text-slate-600 font-medium">
-                    <div>Freelance · ITS</div>
-                    <div>CETSO · GEE</div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="relative flex h-2 w-2 shrink-0">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                    </span>
+                    <span className="text-[11px] font-semibold text-white/80">
+                      Available for projects
+                    </span>
                   </div>
-                </div>
-              </div>
+                  <h1 className="font-['Brier',sans-serif] text-2xl sm:text-3xl leading-[0.95] tracking-tight text-white uppercase">
+                    CATHERINE ARNADO
+                  </h1>
+                  <p className="text-xs font-medium mt-1" style={{ color: palette.bright }}>
+                    Creative Full-Stack &amp; Design Engineer
+                  </p>
+                </button>
 
-              {/* BOTTOM-RIGHT FROSTED SIGNATURE CARD */}
-              <div className="absolute bottom-3.5 right-3.5 z-20 w-[212px] sm:w-[250px] rounded-[26px] p-4 bg-blue-950/55 backdrop-blur-xl border border-sky-400/30">
-                <div className="relative text-center py-1">
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-2.5 -top-1 font-['Brier',sans-serif] text-5xl text-sky-400/75 select-none"
-                  >
-                    ×
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo("/#personal")}
-                    className="relative z-10 font-['Brier',sans-serif] text-2xl sm:text-3xl leading-[0.95] tracking-tight text-white uppercase cursor-pointer"
-                  >
-                    CATHERINE
-                    <br />
-                    ARNADO
-                  </button>
-                </div>
-
-                <div className="mt-3 rounded-2xl bg-[#060e26]/90 border border-blue-500/25 text-white px-2.5 py-2 grid grid-cols-3 divide-x divide-blue-400/20 text-center">
-                  <button
-                    type="button"
-                    onClick={() => navigateTo("/#works")}
-                    className="flex flex-col items-center gap-0.5 hover:text-sky-300 transition cursor-pointer"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-                    <span className="font-mono text-[9px]">WORKS</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo("/#certification")}
-                    className="flex flex-col items-center gap-0.5 hover:text-sky-300 transition cursor-pointer"
-                  >
-                    <Award className="w-3.5 h-3.5 text-sky-400" />
-                    <span className="font-mono text-[9px]">CERTS</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo("/cv")}
-                    className="flex flex-col items-center gap-0.5 hover:text-sky-300 transition cursor-pointer"
-                  >
-                    <FileText className="w-3.5 h-3.5 text-sky-400" />
-                    <span className="font-mono text-[9px]">CV</span>
-                  </button>
+                {/* Quick Action Strip */}
+                <div className="inline-flex items-center gap-1 p-1.5 rounded-2xl bg-black/75 border border-white/[0.12] backdrop-blur-md self-start sm:self-end">
+                  {[
+                    { icon: Sparkles, label: "Works", href: "/#works" },
+                    { icon: Award, label: "Certs", href: "/#certification" },
+                    { icon: FileText, label: "CV", href: "/cv" },
+                  ].map(({ icon: Icon, label, href }) => (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => navigateTo(href)}
+                      className="flex flex-col items-center justify-center gap-1 w-14 py-1.5 rounded-xl hover:bg-white/[0.1] text-white/80 hover:text-white transition-colors cursor-pointer"
+                    >
+                      <Icon className="w-3.5 h-3.5" style={{ color: palette.bright }} />
+                      <span className="text-[10px] font-semibold">{label}</span>
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
           </section>
 
-          {/* 3. RIGHT CLEAN BENTO COLUMN */}
-          <aside className="lg:col-span-4 flex flex-col justify-between gap-3">
-            {/* Location & Disciplines Card */}
-            <div className="rounded-[24px] p-3.5 bg-[#f4f7ff] space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-['Brier',sans-serif] text-base uppercase tracking-wide text-slate-900">
-                  Davao City
-                </span>
+          {/* 3. RIGHT INTERACTIVE BENTO COLUMN */}
+          <aside className="lg:col-span-5 flex flex-col justify-between gap-3.5">
+            {/* Interactive Discipline Spotlight + Location Card */}
+            <div className="relative overflow-hidden rounded-[24px] p-4 bg-[#0c1220] border border-white/[0.08] space-y-3">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full opacity-40"
+                style={{
+                  background: `radial-gradient(circle, rgba(${palette.glowRgb}, 0.45) 0%, transparent 70%)`,
+                }}
+              />
+
+              <div className="relative z-10 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="w-7 h-7 rounded-xl flex items-center justify-center"
+                    style={{
+                      backgroundColor: `rgba(${palette.glowRgb}, 0.16)`,
+                      color: palette.bright,
+                    }}
+                  >
+                    <MapPin className="w-3.5 h-3.5" />
+                  </span>
+                  <span className="font-['Brier',sans-serif] text-lg uppercase tracking-wide text-white">
+                    Davao City, PH
+                  </span>
+                </div>
                 <button
                   type="button"
                   onClick={() => navigateTo("/#personal")}
-                  className="inline-flex items-center gap-1 text-[#1d4ed8] hover:underline text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold hover:underline cursor-pointer"
+                  style={{ color: palette.bright }}
                 >
-                  <MapPin className="w-3.5 h-3.5 shrink-0" />
-                  <span>About</span>
+                  <span>Profile</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5">
+              {/* Interactive Discipline Tabs */}
+              <div role="tablist" aria-label="Core disciplines" className="relative z-10 flex flex-wrap items-center gap-1.5">
+                {(Object.keys(DISCIPLINES) as DisciplineId[]).map((key) => {
+                  const item = DISCIPLINES[key];
+                  const active = key === activeDiscipline;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveDiscipline(key)}
+                      className={`px-3 py-1.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                        active
+                          ? "text-white font-bold shadow-sm"
+                          : "bg-white/[0.05] hover:bg-white/[0.11] border border-white/[0.08] text-white/75 hover:text-white"
+                      }`}
+                      style={
+                        active
+                          ? {
+                              background: `linear-gradient(135deg, ${palette.deep}, ${palette.primary})`,
+                            }
+                          : undefined
+                      }
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Live Stack Readout + Direct Explore Link */}
+              <div className="relative z-10 flex items-center justify-between gap-2 rounded-xl bg-white/[0.035] border border-white/[0.07] px-3 py-2">
+                <span className="text-[11px] text-white/75 truncate font-medium">
+                  {discipline.stack}
+                </span>
                 <button
                   type="button"
-                  onClick={() => navigateTo("/incode")}
-                  className="px-3 py-1 rounded-full bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-[11px] font-bold transition-colors cursor-pointer"
+                  onClick={() => navigateTo(discipline.href)}
+                  className="inline-flex items-center gap-1 text-[11px] font-bold shrink-0 hover:underline cursor-pointer"
+                  style={{ color: palette.bright }}
                 >
-                  Full-Stack
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigateTo("/beyondcode")}
-                  className="px-3 py-1 rounded-full bg-white text-[#1d4ed8] hover:bg-blue-50 text-[11px] font-bold transition-colors cursor-pointer"
-                >
-                  Visuals
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigateTo("/#works")}
-                  className="px-3 py-1 rounded-full bg-white text-slate-700 hover:text-[#1d4ed8] text-[11px] font-semibold transition-colors cursor-pointer"
-                >
-                  3D Web
+                  <span>{discipline.ctaLabel}</span>
+                  <ArrowUpRight className="w-3 h-3" />
                 </button>
               </div>
             </div>
 
-            {/* Dual Visual Portals (BEYOND left, IN CODE right) */}
-            <div className="grid grid-cols-2 gap-3">
+            {/* Dual Portrait Portals (BEYOND / IN CODE) */}
+            <div className="grid grid-cols-2 gap-3.5">
               {DUAL_PORTALS.map((portal) => (
-                <div
+                <button
                   key={portal.title}
+                  type="button"
                   onClick={() => navigateTo(portal.href)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      navigateTo(portal.href);
-                    }
-                  }}
-                  className="group relative h-44 rounded-[24px] overflow-hidden cursor-pointer bg-[#0f2b7a]"
+                  className="group relative h-44 rounded-[24px] overflow-hidden text-left cursor-pointer bg-[#0a1430] border border-white/[0.08] hover:border-white/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                 >
                   <img
                     src={portal.image}
                     alt={portal.alt}
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#081744] via-[#0d2468]/35 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050914] via-[#050914]/35 to-transparent" />
 
-                  {/* Sculpted White Top-Right Corner Notch */}
-                  <div className="absolute top-0 right-0 pl-2 pb-2 rounded-bl-[18px] bg-white">
+                  {/* Sculpted Top-Right Action Notch */}
+                  <div className="absolute top-0 right-0 pl-2 pb-2 rounded-bl-[18px] bg-[#070b14]">
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 16 16"
-                      className="pointer-events-none absolute -left-[15px] top-0 w-4 h-4 fill-white"
+                      className="pointer-events-none absolute -left-[15px] top-0 w-4 h-4 fill-[#070b14]"
                     >
                       <path d="M16 0H0C8.837 0 16 7.163 16 16V0Z" />
                     </svg>
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 16 16"
-                      className="pointer-events-none absolute right-0 -bottom-[15px] w-4 h-4 fill-white"
+                      className="pointer-events-none absolute right-0 -bottom-[15px] w-4 h-4 fill-[#070b14]"
                     >
                       <path d="M16 0H0C8.837 0 16 7.163 16 16V0Z" />
                     </svg>
-                    <span className="w-7 h-7 rounded-full bg-[#1d4ed8] group-hover:bg-[#1e40af] text-white flex items-center justify-center transition-colors">
+                    <span
+                      className="w-7 h-7 rounded-full text-white flex items-center justify-center transition-transform group-hover:scale-105"
+                      style={{ backgroundColor: palette.primary }}
+                    >
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
 
-                  <div className="absolute inset-x-3 bottom-3">
-                    <div className="font-['Brier',sans-serif] text-lg leading-none uppercase text-white tracking-wide">
+                  <div className="absolute inset-x-3.5 bottom-3">
+                    <div className="font-['Brier',sans-serif] text-xl leading-none uppercase text-white tracking-wide">
                       {portal.title}
                     </div>
-                    <p className="text-[10px] text-blue-100 font-medium mt-1">
+                    <p className="text-[11px] text-white/75 font-medium mt-1">
                       {portal.subtitle}
                     </p>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
 
-            {/* Wide Educ Tour Card */}
-            <div
+            {/* Wide Educational Tour Card */}
+            <button
+              type="button"
               onClick={() => navigateTo("/tour-journal")}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  navigateTo("/tour-journal");
-                }
-              }}
-              className="group relative h-28 rounded-[24px] overflow-hidden cursor-pointer bg-[#0f2b7a]"
+              className="group relative h-28 w-full rounded-[24px] overflow-hidden text-left cursor-pointer bg-[#0a1430] border border-white/[0.08] hover:border-white/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
             >
               <img
                 src="/assets/cebubohol/day1/image.webp"
                 alt="Cebu and Bohol Educational Tour"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#081744]/95 via-[#0f2b7a]/75 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#050914]/95 via-[#050914]/70 to-transparent" />
 
-              <div className="absolute inset-0 z-10 px-4 py-3 flex flex-col justify-end">
+              <div className="absolute inset-0 z-10 px-4 py-3.5 flex flex-col justify-end">
                 <div className="font-['Brier',sans-serif] text-xl leading-none uppercase text-white tracking-wide">
                   EDUC TOUR
                 </div>
-                <p className="text-[11px] text-blue-100 mt-1">
-                  Cebu &amp; Bohol · 70 Photos
+                <p className="text-[11px] text-white/75 mt-1">
+                  Cebu &amp; Bohol · 70 Field Photos
                 </p>
               </div>
 
-              {/* Sculpted White Bottom-Right Cutout Pocket */}
-              <div className="absolute bottom-0 right-0 z-10 pt-2 pl-2.5 rounded-tl-[20px] bg-white">
+              {/* Sculpted Bottom-Right Cutout Pocket */}
+              <div className="absolute bottom-0 right-0 z-10 pt-2 pl-2.5 rounded-tl-[20px] bg-[#070b14]">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 16 16"
-                  className="pointer-events-none absolute -top-[15px] right-0 w-4 h-4 fill-white"
+                  className="pointer-events-none absolute -top-[15px] right-0 w-4 h-4 fill-[#070b14]"
                 >
                   <path d="M16 16V0C16 8.837 8.837 16 0 16H16Z" />
                 </svg>
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 16 16"
-                  className="pointer-events-none absolute bottom-0 -left-[15px] w-4 h-4 fill-white"
+                  className="pointer-events-none absolute bottom-0 -left-[15px] w-4 h-4 fill-[#070b14]"
                 >
                   <path d="M16 16V0C16 8.837 8.837 16 0 16H16Z" />
                 </svg>
-                <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#1d4ed8] group-hover:bg-[#1e40af] text-white text-[10px] font-bold transition-colors">
-                  <span>Open</span>
+                <span
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-white text-[11px] font-bold transition-transform group-hover:scale-105"
+                  style={{ backgroundColor: palette.primary }}
+                >
+                  <span>Board</span>
                   <ArrowUpRight className="w-3 h-3" />
                 </span>
               </div>
-            </div>
+            </button>
 
-            {/* Relevant Portfolio Bento Tiles (Works, Certs, 3D Lab, GitHub) */}
-            <div className="grid grid-cols-2 gap-2.5">
+            {/* 2x2 Quick Bento Tiles */}
+            <div className="grid grid-cols-2 gap-3">
               {QUICK_TILES.map((tile) => (
-                <div
+                <button
                   key={tile.title}
+                  type="button"
                   onClick={() => navigateTo(tile.href)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      navigateTo(tile.href);
-                    }
-                  }}
-                  className="group rounded-[20px] p-3 bg-[#f4f7ff] hover:bg-[#eaf0ff] flex items-center justify-between gap-2 cursor-pointer transition-colors"
+                  className="group rounded-[20px] p-3 text-left bg-[#0c1220] hover:bg-[#11192c] border border-white/[0.07] hover:border-white/[0.2] flex items-center justify-between gap-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-8 h-8 rounded-xl bg-white text-[#1d4ed8] group-hover:bg-[#1d4ed8] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                    <span
+                      className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors"
+                      style={{
+                        backgroundColor: `rgba(${palette.glowRgb}, 0.14)`,
+                        color: palette.bright,
+                      }}
+                    >
                       {tile.icon === "works" && <Layers className="w-4 h-4" />}
+                      {tile.icon === "experience" && <Briefcase className="w-4 h-4" />}
                       {tile.icon === "certs" && <Award className="w-4 h-4" />}
-                      {tile.icon === "lab" && <Sparkles className="w-4 h-4" />}
                       {tile.icon === "github" && <FolderGit2 className="w-4 h-4" />}
                     </span>
                     <div className="min-w-0">
-                      <div className="text-[11px] font-bold text-slate-900 truncate leading-tight">
+                      <div className="text-xs font-bold text-white truncate leading-tight">
                         {tile.title}
                       </div>
-                      <div className="text-[10px] text-slate-500 truncate">
+                      <div className="text-[10px] text-white/55 truncate mt-0.5">
                         {tile.subtitle}
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1d4ed8] shrink-0 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                </div>
+                  <ArrowUpRight
+                    className="w-3.5 h-3.5 shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                    style={{ color: palette.bright }}
+                  />
+                </button>
               ))}
             </div>
 
-            {/* Direct Contact Strip */}
+            {/* Direct Contact Strip with One-Click Copy */}
             <div
               onClick={() => navigateTo("/#contact")}
               role="button"
@@ -656,19 +700,34 @@ export default function Bentolio() {
                   navigateTo("/#contact");
                 }
               }}
-              className="rounded-[24px] px-4 py-3 bg-[#1d4ed8] hover:bg-[#1e40af] text-white flex items-center justify-between gap-3 cursor-pointer transition-colors"
+              className="rounded-[24px] px-4 py-3.5 text-white flex items-center justify-between gap-3 cursor-pointer transition-transform hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              style={{
+                background: `linear-gradient(135deg, ${palette.deep} 0%, ${palette.primary} 60%, ${palette.bright} 145%)`,
+                boxShadow: `inset 0 1px 1px rgba(255,255,255,0.35), 0 14px 32px rgba(${palette.glowRgb}, 0.28)`,
+              }}
             >
               <div className="min-w-0">
-                <div className="font-['Brier',sans-serif] text-sm sm:text-base uppercase tracking-wider">
+                <div className="font-['Brier',sans-serif] text-base uppercase tracking-wider">
                   Start a Project
                 </div>
-                <div className="text-[11px] text-blue-100 truncate">
+                <div className="text-xs text-white/85 truncate">
                   g11arnadoc@gmail.com
                 </div>
               </div>
-              <span className="w-9 h-9 rounded-full bg-white text-[#1d4ed8] flex items-center justify-center shrink-0">
-                <Mail className="w-4 h-4" />
-              </span>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  title="Copy email"
+                  className="h-9 px-3 rounded-full bg-black/25 hover:bg-black/40 border border-white/25 text-white inline-flex items-center gap-1.5 text-[11px] font-bold transition-colors cursor-pointer"
+                >
+                  {copiedEmail ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedEmail ? "Copied" : "Copy"}</span>
+                </button>
+                <span className="w-9 h-9 rounded-full bg-white text-slate-950 flex items-center justify-center shrink-0">
+                  <Mail className="w-4 h-4" />
+                </span>
+              </div>
             </div>
           </aside>
         </div>

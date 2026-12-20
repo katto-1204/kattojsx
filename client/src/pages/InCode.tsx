@@ -17,177 +17,68 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
 import { useTheme } from "@/components/theme-provider";
+import { SELECTED_WORKS, type WorkCategory } from "@/components/sections/SelectedWorks";
 
-  interface DevProject {
-    id: number;
-    title: string;
-    category: "Orgs" | "School" | "Contributions" | "Commissions" | "Personal";
-    year: string;
-    role: string;
-    tech: string[];
-    description: string;
-    features: string[];
-    image?: string;
-    link: string;
-    github?: string;
-  }
-
-const PROJECTS: DevProject[] = [
-  {
-    id: 1,
-    title: "CETSO Official Voting System (UNDM)",
-    category: "Orgs",
-    year: "2025",
-    role: "Lead Developer",
-    tech: ["React", "Express", "Drizzle", "Auth"],
-    description:
-      "Secure, high-concurrency election and real-time tallying platform built for student organization elections with multi-factor authentication and tamper-proof ballot receipts.",
-    features: ["Real-time Dashboard", "Multi-factor Auth", "Encrypted Ballots", "Admin Center"],
-    image: "/assets/projects/cetsoofficialvoting.webp",
-    link: "https://cetso-voting.vercel.app/",
-    github: "https://github.com/katto-1204/cetso-voting",
-  },
-  {
-    id: 2,
-    title: "U-ARE DORMED",
-    category: "School",
-    year: "2025",
-    role: "Full Stack Developer",
-    tech: ["Next.js", "Tailwind", "Supabase"],
-    description:
-      "Dorm discovery and management system bridging students and dorm owners with proximity filtering, booking workflows, messaging, and owner listing dashboards.",
-    features: ["Map Integration", "Booking System", "In-app Messaging", "Owner Dashboard"],
-    image: "/assets/projects/URDORMED.webp",
-    link: "https://u-are-dormed.vercel.app/",
-  },
-  {
-    id: 3,
-    title: "HCI THREE.JS",
-    category: "School",
-    year: "2025",
-    role: "Creative Developer",
-    tech: ["Three.js", "WebGL", "JavaScript"],
-    description:
-      "Experimental human-computer interaction sandbox for manipulating procedural 3D geometry, shaders, lighting, and raycasted materials in real time.",
-    features: ["Raycasting", "Procedural Geometry", "Shader Effects", "Orbit Camera"],
-    image: "/assets/projects/HCISHAPES.webp",
-    link: "https://hci-interactiveshapes.vercel.app/",
-  },
-  {
-    id: 4,
-    title: "HCDC ITS Official Website",
-    category: "Contributions",
-    year: "2024",
-    role: "UI/UX Contributor",
-    tech: ["Vite", "React", "Framer Motion"],
-    description:
-      "Central community portal for the HCDC Information Technology Society featuring event registrations, member directories, and announcements.",
-    features: ["Event Registration", "Member Portal", "News Feed", "Responsive UI"],
-    image: "/assets/projects/hcdc its official website.webp",
-    link: "https://hcdcits.vercel.app/",
-  },
-  {
-    id: 5,
-    title: "HCDC iArchive",
-    category: "Commissions",
-    year: "2024",
-    role: "Lead Full Stack",
-    tech: ["Next.js", "Archival API", "TypeScript"],
-    description:
-      "Institutional digital archival solution for Holy Cross of Davao College focused on secure student record persistence, batch uploads, and role-based access.",
-    features: ["Batch Uploading", "Advanced Search", "Role-based Access", "Audit Logs"],
-    link: "https://iarchivehcdc.vercel.app/",
-  },
-  {
-    id: 6,
-    title: "QRAFTER",
-    category: "Personal",
-    year: "2025",
-    role: "Sole Creator",
-    tech: ["React", "QR API", "Tailwind"],
-    description:
-      "Stylized and trackable QR code generator designed for creatives and brands who want custom-branded scannable assets.",
-    features: ["Custom Branding", "Analytics Tracking", "Multi-Format Export", "Cloud Save"],
-    image: "/assets/projects/qrafter.webp",
-    link: "https://qraftr.vercel.app/",
-  },
-  {
-    id: 7,
-    title: "CHECKITS",
-    category: "Orgs",
-    year: "2025",
-    role: "Backend Architect",
-    tech: ["QR Scanner", "API", "Database"],
-    description:
-      "Automated QR attendance tracking and live reporting system synced with the ITS member database for organization events.",
-    features: ["QR Scanner", "Live Reports", "CSV Export", "Member Validation"],
-    link: "https://checkits.vercel.app/login",
-  },
-  {
-    id: 8,
-    title: "CETSO Technofair [EMPOWERED]",
-    category: "Orgs",
-    year: "2025",
-    role: "Frontend Lead",
-    tech: ["React", "Motion", "Tailwind"],
-    description:
-      "High-impact event landing page for the annual CETSO Technofair with interactive schedules, festival map, and live announcements.",
-    features: ["Interactive Map", "Event Schedule", "Live Updates", "Social Share"],
-    image: "/assets/projects/cetso technofair.webp",
-    link: "https://empowered-technofair.vercel.app/",
-  },
-  {
-    id: 9,
-    title: "Kielentines (My Babby)",
-    category: "Personal",
-    year: "2024",
-    role: "Creative Director",
-    tech: ["React", "Animations", "Audio"],
-    description:
-      "Interactive digital time-capsule blending custom web animations, music integration, and a password-protected memory timeline.",
-    features: ["Custom Animations", "Music Player", "Interactive Timeline", "Passcode Lock"],
-    image: "/assets/projects/kielentines.webp",
-    link: "https://github.com/katto-1204/my-babby",
-    github: "https://github.com/katto-1204/my-babby",
-  },
-  {
-    id: 10,
-    title: "Grabbr Extension",
-    category: "Personal",
-    year: "2025",
-    role: "Developer",
-    tech: ["Chrome API", "TypeScript", "Design"],
-    description:
-      "Browser extension for designers and developers to instantly capture UI inspiration, palettes, and web assets into moodboards.",
-    features: ["Color Picker", "Asset Scraper", "Cloud Sync", "Moodboard Builder"],
-    link: "https://github.com/katto-1204/grabbr",
-    github: "https://github.com/katto-1204/grabbr",
-  },
+const CATEGORIES: WorkCategory[] = [
+  "All",
+  "Academic",
+  "Design Centered",
+  "Contributions",
+  "Commissions",
+  "Personal",
 ];
 
-const CATEGORIES = ["All", "Orgs", "School", "Contributions", "Commissions", "Personal"] as const;
-
 const STACK_GROUPS = [
-  { label: "Frontend", items: ["React", "Next.js", "Vue", "Svelte", "TypeScript", "Tailwind CSS"] },
-  { label: "Backend & Data", items: ["Node / Express", "Django", "Flask", "Supabase", "Firebase", "MySQL / Drizzle / Prisma"] },
-  { label: "3D & Interactive", items: ["Three.js", "React Three Fiber", "Framer Motion", "GSAP", "Lenis"] },
+  {
+    label: "Frontend & State",
+    items: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Zustand",
+      "TanStack Query",
+      "TanStack Router",
+    ],
+  },
+  {
+    label: "Backend, Data & AI",
+    items: [
+      "FastAPI",
+      "PostgreSQL",
+      "Django",
+      "Node / Express",
+      "Supabase",
+      "CNN & YOLO (ML)",
+    ],
+  },
+  {
+    label: "3D, Interactive & ADEs",
+    items: [
+      "Three.js",
+      "React Three Fiber",
+      "Framer Motion",
+      "Antigravity",
+      "Codex",
+    ],
+  },
 ];
 
 export default function InCode() {
   const { theme, setTheme } = useTheme();
-  const [activeCategory, setActiveCategory] = useState<(typeof CATEGORIES)[number]>("All");
-  const [selectedId, setSelectedId] = useState<number>(PROJECTS[0].id);
+  const [activeCategory, setActiveCategory] = useState<WorkCategory>("All");
+  const [selectedId, setSelectedId] = useState<number>(SELECTED_WORKS[0].id);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, []);
 
-  const filtered = PROJECTS.filter(
+  const filtered = SELECTED_WORKS.filter(
     (p) => activeCategory === "All" || p.category === activeCategory
   );
 
   const selectedProject =
-    filtered.find((p) => p.id === selectedId) ?? filtered[0] ?? PROJECTS[0];
+    filtered.find((p) => p.id === selectedId) ?? filtered[0] ?? SELECTED_WORKS[0];
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-blue-500/30">
@@ -252,7 +143,7 @@ export default function InCode() {
                     <Terminal className="w-5 h-5" />
                     <Cpu className="w-5 h-5" />
                     <span className="text-xs font-mono uppercase tracking-widest">
-                      {PROJECTS.length} Shipped Projects
+                      {SELECTED_WORKS.length} Shipped Projects
                     </span>
                   </div>
                 </div>
@@ -272,7 +163,7 @@ export default function InCode() {
                                   type="button"
                                   onClick={() => {
                                     setActiveCategory(cat);
-                                    const first = PROJECTS.find((p) => cat === "All" || p.category === cat);
+                                    const first = SELECTED_WORKS.find((p) => cat === "All" || p.category === cat);
                                     if (first) setSelectedId(first.id);
                                   }}
                                   className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-all ${activeCategory === cat
@@ -318,7 +209,7 @@ export default function InCode() {
                                       </div>
 
                   <div className="flex flex-wrap gap-1.5 shrink-0">
-                    {project.tech.slice(0, 3).map((t) => (
+                    {project.tags.slice(0, 3).map((t) => (
                       <span
                         key={t}
                         className="text-[10px] font-mono px-2.5 py-1 bg-muted/80 rounded-md uppercase"
@@ -349,7 +240,7 @@ export default function InCode() {
                                             <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center">
                                               <Layers className="w-12 h-12 text-blue-500 mb-3 opacity-80" />
                                               <span className="text-[10px] font-mono tracking-[0.35em] text-sky-400 uppercase mb-2">
-                                                {selectedProject.tech.join(" • ")}
+                                                {selectedProject.tags.join(" • ")}
                                               </span>
                                               <span className="text-2xl font-display font-black uppercase tracking-tight">
                                                 {selectedProject.title}
@@ -371,7 +262,7 @@ export default function InCode() {
                                       <div className="p-7 md:p-8 space-y-6">
                                         <div>
                                           <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-sky-400 mb-1">
-                                            {selectedProject.role}
+                                            {selectedProject.impact}
                                           </p>
                                           <h3 className="text-2xl md:text-3xl font-display font-black uppercase tracking-tight">
                                             {selectedProject.title}
@@ -383,30 +274,32 @@ export default function InCode() {
 
                                         <div>
                                           <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-500 mb-3">
-                                            Core Capabilities
+                                            Stack &amp; Focus
                                           </p>
                                           <div className="flex flex-wrap gap-2">
-                                            {selectedProject.features.map((feat) => (
+                                            {selectedProject.tags.map((tag) => (
                                               <span
-                                                key={feat}
+                                                key={tag}
                                                 className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-zinc-200 flex items-center gap-2"
                                               >
                                                 <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                                                {feat}
+                                                {tag}
                                               </span>
                                             ))}
                                           </div>
                                         </div>
 
                                         <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                                          <a
-                                            href={selectedProject.link}
-                                            target="_blank"
-                                            rel="noreferrer"
-                                            className="flex-1 py-3.5 px-6 rounded-full bg-primary-gradient hover:opacity-90 text-white font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-opacity shadow-lg shadow-blue-500/20"
-                                          >
-                                            Live Preview <ExternalLink className="w-4 h-4" />
-                                          </a>
+                                          {selectedProject.link && (
+                                            <a
+                                              href={selectedProject.link}
+                                              target="_blank"
+                                              rel="noreferrer"
+                                              className="flex-1 py-3.5 px-6 rounded-full bg-primary-gradient hover:opacity-90 text-white font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-opacity shadow-lg shadow-blue-500/20"
+                                            >
+                                              Project Link <ExternalLink className="w-4 h-4" />
+                                            </a>
+                                          )}
                                           {selectedProject.github && (
                                             <a
                                               href={selectedProject.github}
@@ -414,7 +307,7 @@ export default function InCode() {
                                               rel="noreferrer"
                                               className="flex-1 py-3.5 px-6 rounded-full border border-white/15 bg-white/5 hover:border-blue-500/60 text-white font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors"
                                             >
-                                              Code Repo <Github className="w-4 h-4" />
+                                              GitHub Repo <Github className="w-4 h-4" />
                                             </a>
                                           )}
                                         </div>
