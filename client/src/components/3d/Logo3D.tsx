@@ -2038,11 +2038,17 @@ export function Logo3D({
   scale = 1,
   scrollProgress,
   isStatic = false,
+  garageMode = false,
+  garageWireframe = false,
+  garageVisorOpen = false,
   ...props
 }: {
   scale?: number;
   scrollProgress?: MotionValue<number>;
   isStatic?: boolean;
+  garageMode?: boolean;
+  garageWireframe?: boolean;
+  garageVisorOpen?: boolean;
   [key: string]: any;
 }) {
   const { palette } = useTheme();
@@ -2346,6 +2352,72 @@ export function Logo3D({
     if (!group || isStatic) return;
 
     const delta = Math.min(rawDelta, 0.05);
+
+    // Interactive 360° Helmet Garage Inspector Mode
+    if (garageMode) {
+      if (pillGroupRef.current) pillGroupRef.current.visible = false;
+      if (helmetGroupRef.current) {
+        helmetGroupRef.current.visible = true;
+        helmetGroupRef.current.scale.set(1.18, 1.18, 1.18);
+      }
+      group.position.set(0, 0, 0);
+      group.rotation.set(0.06, 0, 0);
+
+      visorOpenRef.current = THREE.MathUtils.lerp(
+        visorOpenRef.current,
+        garageVisorOpen ? 1 : 0,
+        1 - Math.exp(-9 * delta)
+      );
+      const vo = visorOpenRef.current;
+      if (visorPivotRef.current) {
+        visorPivotRef.current.rotation.x = -0.46 * vo;
+        visorPivotRef.current.position.set(
+          VISOR_PIVOT[0],
+          VISOR_PIVOT[1] + 0.02 * vo,
+          VISOR_PIVOT[2] + 0.12 * vo
+        );
+      }
+      if (strapPivotRef.current) {
+        strapPivotRef.current.rotation.x = -0.26 * vo;
+        strapPivotRef.current.position.set(STRAP_PIVOT[0], STRAP_PIVOT[1] + 0.015 * vo, STRAP_PIVOT[2]);
+      }
+
+      skeletonMixRef.current = THREE.MathUtils.lerp(
+        skeletonMixRef.current,
+        garageWireframe ? 1 : 0,
+        1 - Math.exp(-10 * delta)
+      );
+      const skel = skeletonMixRef.current;
+      const solidAlpha = Math.max(0, 1 - skel * 1.12);
+      const isSolidFading = solidAlpha < 0.99;
+      for (const mat of [
+        helmetShellMatRef.current,
+        helmetPeakMatRef.current,
+        helmetTrimMatRef.current,
+        helmetChinCageMatRef.current,
+        helmetGoggleFrameMatRef.current,
+        helmetGoggleFoamMatRef.current,
+        helmetStrapMatRef.current,
+      ]) {
+        if (!mat) continue;
+        if (mat.transparent !== isSolidFading) {
+          mat.transparent = isSolidFading;
+          mat.needsUpdate = true;
+        }
+        mat.opacity = solidAlpha;
+        mat.depthWrite = !isSolidFading;
+      }
+      if (helmetGoggleLensMatRef.current) {
+        helmetGoggleLensMatRef.current.opacity = 0.56 * solidAlpha;
+      }
+      const showSkel = skel > 0.015;
+      if (helmetSkelMeshRef.current) helmetSkelMeshRef.current.visible = showSkel;
+      if (helmetSkelLinesRef.current) helmetSkelLinesRef.current.visible = showSkel;
+      if (helmetSkelMatRef.current) helmetSkelMatRef.current.opacity = skel;
+      if (helmetSkelLineMatRef.current) helmetSkelLineMatRef.current.opacity = skel * 0.92;
+      return;
+    }
+
     const sp = scrollProgress ? scrollProgress.get() : 0;
 
     const dampFast = 1 - Math.exp(-6.5 * delta);
