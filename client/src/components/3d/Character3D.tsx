@@ -9,6 +9,8 @@ const LOOK_AT_VEC = new THREE.Vector3();
 function ArnadoStage({
   isHovered,
   isZoomed,
+  autoRotate,
+  autoRotateSpeed,
   onModelHoverChange,
   fullBodyCamZ,
   restCamY,
@@ -16,6 +18,8 @@ function ArnadoStage({
 }: {
   isHovered: boolean;
   isZoomed: boolean;
+  autoRotate: boolean;
+  autoRotateSpeed: number;
   onModelHoverChange: (hovered: boolean) => void;
   fullBodyCamZ: number;
   restCamY: number;
@@ -26,6 +30,7 @@ function ArnadoStage({
 
   const groupRef = useRef<THREE.Group>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
+  const spinAngleRef = useRef(0);
   const lookTargetRef = useRef(new THREE.Vector3(0, restLookY, 0));
 
   // Clone once per Canvas instance; ARNADO3D.glb is natively centered at [0,0,0]
@@ -50,18 +55,37 @@ function ArnadoStage({
     const mx = mouseRef.current.x;
     const my = mouseRef.current.y;
 
-    // 1. Smoothly rotate 3D character to follow mouse cursor
+    // 1. Slow continuous 360° turntable spin + subtle mouse look; smoothly faces front on face-zoom
     if (groupRef.current) {
-      const maxYaw = isZoomed ? 0.28 : 0.56;
-      const maxPitch = isZoomed ? 0.08 : 0.14;
-      const targetYaw = mx * maxYaw;
+      if (autoRotate && !isZoomed) {
+        const speedFactor = isHovered ? 0.35 : 1;
+        spinAngleRef.current += delta * autoRotateSpeed * speedFactor;
+        if (spinAngleRef.current > Math.PI * 2) {
+          spinAngleRef.current -= Math.PI * 2;
+        }
+      }
+
+      const maxYaw = isZoomed ? 0.24 : 0.38;
+      const maxPitch = isZoomed ? 0.07 : 0.11;
       const targetPitch = -my * maxPitch;
 
-      groupRef.current.rotation.y = THREE.MathUtils.lerp(
-        groupRef.current.rotation.y,
-        targetYaw,
-        rotDamp
-      );
+      if (isZoomed) {
+        // Normalize current yaw into [-PI, PI] so turning toward the camera always takes the shortest arc
+        let currentY = groupRef.current.rotation.y % (Math.PI * 2);
+        if (currentY > Math.PI) currentY -= Math.PI * 2;
+        if (currentY < -Math.PI) currentY += Math.PI * 2;
+        groupRef.current.rotation.y = THREE.MathUtils.lerp(currentY, mx * maxYaw, rotDamp);
+        spinAngleRef.current = groupRef.current.rotation.y;
+      } else {
+        const targetYaw = spinAngleRef.current + mx * maxYaw;
+        let currentY = groupRef.current.rotation.y;
+        // Prevent wrap-around jump when spinAngleRef wraps 2*PI -> 0
+        let diff = targetYaw - currentY;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        groupRef.current.rotation.y = currentY + diff * rotDamp;
+      }
+
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
         targetPitch,
@@ -143,6 +167,8 @@ export interface Character3DProps {
   restLookY?: number;
   fov?: number;
   accentColor?: string;
+  autoRotate?: boolean;
+  autoRotateSpeed?: number;
 }
 
 export function Character3D({
@@ -151,19 +177,43 @@ export function Character3D({
   restLookY = -0.02,
   fov = 34,
   accentColor = "#38bdf8",
+  autoRotate = true,
+  autoRotateSpeed = 0.28,
 }: Character3DProps = {}) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const chargeHudRef = useRef<HTMLDivElement>(null);
+  const chargeLabelRef = useRef<HTMLSpanElement>(null);
+  const chargeBarRef = useRef<HTMLDivElement>(null);
   const [modelHovered, setModelHovered] = useState(false);
   const [faceZoomed, setFaceZoomed] = useState(false);
-  const [chargePct, setChargePct] = useState(0);
+  const [isVisible, setIsVisible] = useState(true);
+  const [isTabVisible, setIsTabVisible] = useState(true);
 
   useEffect(() => {
-    if (!modelHovered && !faceZoomed) {
-      setChargePct(0);
-      return;
-    }
+    const onVis = () => setIsTabVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onVis, { passive: true });
+    const el = wrapRef.current;
+    const io =
+      el && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(([entry]) => setIsVisible(entry.isIntersecting), {
+            rootMargin: "120px 0px",
+          })
+        : null;
+    if (io && el) io.observe(el);
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      io?.disconnect();
+    };
+  }, []);
 
-    if (faceZoomed) {
-      setChargePct(100);
+  useEffect(() => {
+    const hud = chargeHudRef.current;
+    const bar = chargeBarRef.current;
+    const label = chargeLabelRef.current;
+
+    if (!modelHovered || faceZoomed) {
+      if (hud) hud.style.opacity = "0";
+      if (bar) bar.style.transform = "scaleX(0)";
       return;
     }
 
@@ -172,8 +222,13 @@ export function Character3D({
 
     const tick = (now: number) => {
       const elapsed = now - start;
-      const pct = Math.min(100, (elapsed / HOVER_ZOOM_DELAY_MS) * 100);
-      setChargePct(pct);
+      const ratio = Math.min(1, elapsed / HOVER_ZOOM_DELAY_MS);
+      if (hud) hud.style.opacity = ratio > 0.06 ? "1" : "0";
+      if (bar) bar.style.transform = `scaleX(${ratio})`;
+      if (label) {
+        const secs = Math.max(1, Math.ceil((1 - ratio) * 2.6));
+        label.textContent = `FACE LOCK · ${secs}S`;
+      }
       if (elapsed >= HOVER_ZOOM_DELAY_MS) {
         setFaceZoomed(true);
         return;
@@ -187,17 +242,18 @@ export function Character3D({
 
   return (
     <div
+      ref={wrapRef}
       className="relative w-full h-full"
       onPointerLeave={() => {
         setModelHovered(false);
         setFaceZoomed(false);
-        setChargePct(0);
       }}
     >
       <Canvas
-        dpr={[1, 1.5]}
+        dpr={[1, 1.25]}
+        frameloop={isVisible && isTabVisible ? "always" : "never"}
         camera={{ position: [0, restCamY, fullBodyCamZ], fov }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance", stencil: false }}
         onCreated={({ gl }) => {
           gl.setClearColor(0x000000, 0);
         }}
@@ -207,7 +263,7 @@ export function Character3D({
         <directionalLight position={[4, 6, 5]} intensity={2.15} />
         <directionalLight position={[-4, 2, -3]} intensity={1.05} color={accentColor} />
         <Suspense fallback={null}>
-          <Environment resolution={64}>
+          <Environment resolution={32}>
             <Lightformer intensity={2.4} position={[0, 5, 5]} scale={[10, 3, 1]} color="#ffffff" />
             <Lightformer intensity={1.4} position={[-5, 2, 3]} scale={[4, 4, 1]} color={accentColor} />
             <Lightformer intensity={1.2} position={[5, -2, 3]} scale={[4, 4, 1]} color="#e0e7ff" />
@@ -215,13 +271,10 @@ export function Character3D({
           <ArnadoStage
             isHovered={modelHovered || faceZoomed}
             isZoomed={faceZoomed}
+            autoRotate={autoRotate}
+            autoRotateSpeed={autoRotateSpeed}
             onModelHoverChange={(hovered) => {
               setModelHovered(hovered);
-              // If not yet zoomed and user moves off the character, reset timer;
-              // once zoomed, stay zoomed until pointer leaves the stage wrapper or character area!
-              if (!hovered && !faceZoomed) {
-                setChargePct(0);
-              }
             }}
             fullBodyCamZ={fullBodyCamZ}
             restCamY={restCamY}
@@ -230,20 +283,26 @@ export function Character3D({
         </Suspense>
       </Canvas>
 
-      {/* Subtle lock-on indicator while hovering toward the ~2.6s face zoom */}
-      {modelHovered && !faceZoomed && chargePct > 6 && (
-        <div className="pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1">
-          <span className="px-2 py-0.5 bg-blue-950/85 border border-sky-400/50 text-sky-200 font-mono text-[9px] font-bold uppercase tracking-widest">
-            FACE LOCK · {Math.ceil(((100 - chargePct) / 100) * 2.6)}S
-          </span>
-          <div className="w-20 h-1 bg-black/50 rounded-full overflow-hidden border border-sky-400/30">
-            <div
-              className="h-full bg-sky-400 transition-none"
-              style={{ width: `${chargePct}%` }}
-            />
-          </div>
+      {/* Subtle lock-on indicator updated directly via DOM refs (zero React re-renders during hover) */}
+      <div
+        ref={chargeHudRef}
+        style={{ opacity: 0 }}
+        className="pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1 transition-opacity duration-150"
+      >
+        <span
+          ref={chargeLabelRef}
+          className="px-2 py-0.5 bg-blue-950/85 border border-sky-400/50 text-sky-200 font-mono text-[9px] font-bold uppercase tracking-widest"
+        >
+          FACE LOCK · 3S
+        </span>
+        <div className="w-20 h-1 bg-black/50 rounded-full overflow-hidden border border-sky-400/30">
+          <div
+            ref={chargeBarRef}
+            className="h-full w-full origin-left bg-sky-400 will-change-transform"
+            style={{ transform: "scaleX(0)" }}
+          />
         </div>
-      )}
+      </div>
     </div>
   );
 }
