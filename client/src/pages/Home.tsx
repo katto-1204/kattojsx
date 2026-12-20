@@ -6,7 +6,7 @@ import { VisitorTelemetry } from "@/components/ui/VisitorTelemetry";
 import { BackgroundPatterns } from "@/components/BackgroundPatterns";
 import { Hero } from "@/components/sections/Hero";
 import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
-import { LoadingScreen } from "@/components/ui/LoadingScreen";
+import { CursorTour } from "@/components/ui/CursorTour";
 import { useAnimations } from "@/lib/motion";
 
 // Lazy-load 3D scene, overlays, and below-the-fold sections so first paint is instant
@@ -37,6 +37,9 @@ const Affiliations = lazy(() =>
 const SelectedWorks = lazy(() =>
   import("@/components/sections/SelectedWorks").then((m) => ({ default: m.SelectedWorks }))
 );
+// Toggle to re-enable the interactive MacBook AI Workbench section on the homepage anytime
+const SHOW_MACBOOK_WORKBENCH = false;
+
 const MacbookShowcase = lazy(() =>
   import("@/components/sections/MacbookShowcase").then((m) => ({ default: m.MacbookShowcase }))
 );
@@ -198,7 +201,7 @@ export default function Home() {
     import("lenis").then(({ default: Lenis }) => {
       if (cancelled) return;
       const lenis = new Lenis({
-        duration: 1.0,
+        duration: 0.72,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
       });
@@ -222,8 +225,8 @@ export default function Home() {
 
   return (
     <div className="min-h-screen text-foreground selection:bg-primary/30 relative">
-      {/* Electric-Blue TFT Telemetry Welcome / Loading Screen */}
-      {showLoader && <LoadingScreen onComplete={handleLoaderComplete} />}
+      {/* Bryl Lim-style Blurred Prompt + Autonomous Guided Cursor Tour */}
+      {showLoader && <CursorTour onComplete={handleLoaderComplete} />}
 
       {/* Dynamic GPU-friendly SVG background patterns */}
       <BackgroundPatterns />
@@ -287,17 +290,15 @@ export default function Home() {
           <Affiliations />
         </LazySection>
 
-        <LazySection anchorId="works" height="min-h-[90vh]">
-          <div className="cv-section">
-            <ParallaxLayer offset={46}>
-              <SelectedWorks onRequestBrief={(title) => openProjectBrief(title)} />
-            </ParallaxLayer>
-          </div>
+        <LazySection anchorId="works" height="min-h-[120vh]">
+          <SelectedWorks onRequestBrief={(title) => openProjectBrief(title)} />
         </LazySection>
 
-        <LazySection height="min-h-[120vh]">
-          <MacbookShowcase />
-        </LazySection>
+        {SHOW_MACBOOK_WORKBENCH && (
+          <LazySection height="min-h-[120vh]">
+            <MacbookShowcase />
+          </LazySection>
+        )}
 
         <LazySection anchorId="visual" height="min-h-[90vh]">
           <div className="cv-section">

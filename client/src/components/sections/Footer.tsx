@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { ArrowUpRight, ArrowUp, Check } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { Link } from "wouter";
 import { useTheme, type AccentColor } from "@/components/theme-provider";
-import { VisitorTelemetry } from "@/components/ui/VisitorTelemetry";
 
 const PAGE_LINKS = [
   { label: "HOME", href: "#home" },
@@ -17,9 +16,6 @@ const SOCIAL_LINKS = [
   { label: "INSTAGRAM", href: "https://instagram.com/katto.jsx" },
   { label: "CAL.COM", href: "https://cal.com/catherine-arnado-qjp0c2" },
 ] as const;
-
-const STACK_LEFT = ["REACT", "TYPESCRIPT", "THREE.JS"] as const;
-const STACK_RIGHT = ["TAILWIND", "FRAMER", "FIGMA"] as const;
 
 // Deterministic 60x7 pixel-dither matrix (1 = filled theme block, 0 = transparent)
 // Creates the crisp blocky pixel-wave transition from the top reference image.
@@ -40,8 +36,6 @@ function getFooterPalette(accent: AccentColor, primary: string, bright: string) 
       return { frameBg: "#d2ff1f", frameInk: "#0c0d0c", cardAccent: "#d2ff1f", ctaInk: "#0c0d0c" };
     case "bw":
       return { frameBg: "#f4f4f5", frameInk: "#09090b", cardAccent: "#ffffff", ctaInk: "#09090b" };
-    case "wb":
-      return { frameBg: "#09090b", frameInk: "#f4f4f5", cardAccent: "#ffffff", ctaInk: "#09090b" };
     case "amber":
       return { frameBg: bright, frameInk: "#0c0d0c", cardAccent: bright, ctaInk: "#0c0d0c" };
     default:
@@ -154,8 +148,8 @@ export function Footer({ onOpenBrief }: { onOpenBrief?: () => void } = {}) {
             className="font-display font-bold uppercase tracking-[-0.05em] leading-[0.82] whitespace-nowrap"
             style={{
               fontSize: "clamp(16rem, 38vw, 62rem)",
-              color: accent === "wb" ? "#ffffff" : "#000000",
-              opacity: accent === "wb" ? 0.94 : 0.92,
+              color: "#000000",
+              opacity: 0.92,
             }}
           >
             KATTO
@@ -345,21 +339,8 @@ export function Footer({ onOpenBrief }: { onOpenBrief?: () => void } = {}) {
                 </div>
               </div>
 
-              {/* Bottom Strip inside Dark Card: Tech Marks flanking centered Primary CTA */}
-              <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 pt-4 border-t border-white/[0.06]">
-                {/* Left Tech Marks */}
-                <div className="hidden md:flex items-center gap-6 lg:gap-8">
-                  {STACK_LEFT.map((tech) => (
-                    <span
-                      key={tech}
-                      className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] opacity-65"
-                      style={{ color: colors.cardAccent }}
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
+              {/* Bottom Strip inside Dark Card: Centered Primary CTA */}
+              <div className="relative z-10 flex items-center justify-center pt-4 border-t border-white/[0.06]">
                 {/* Centered Business Enquiries CTA Pill (Hardware-Glass style) */}
                 <div className="flex flex-wrap items-center justify-center gap-2">
                   {onOpenBrief ? (
@@ -370,7 +351,7 @@ export function Footer({ onOpenBrief }: { onOpenBrief?: () => void } = {}) {
                       style={{
                         backgroundColor: colors.cardAccent,
                         color: colors.ctaInk,
-                        boxShadow: `inset 0 1px 1px rgba(255,255,255,0.45), 0 8px 24px rgba(${palette.glowRgb}, 0.35)`,
+                        boxShadow: `inset 0 1px 1px rgba(255,255,255,0.28), 0 4px 12px rgba(${palette.glowRgb}, 0.14)`,
                       }}
                     >
                       <span>BUSINESS ENQUIRIES</span>
@@ -383,7 +364,7 @@ export function Footer({ onOpenBrief }: { onOpenBrief?: () => void } = {}) {
                       style={{
                         backgroundColor: colors.cardAccent,
                         color: colors.ctaInk,
-                        boxShadow: `inset 0 1px 1px rgba(255,255,255,0.45), 0 8px 24px rgba(${palette.glowRgb}, 0.35)`,
+                        boxShadow: `inset 0 1px 1px rgba(255,255,255,0.28), 0 4px 12px rgba(${palette.glowRgb}, 0.14)`,
                       }}
                     >
                       <span>BUSINESS ENQUIRIES</span>
@@ -391,49 +372,7 @@ export function Footer({ onOpenBrief }: { onOpenBrief?: () => void } = {}) {
                     </a>
                   )}
                 </div>
-
-                {/* Right Tech Marks */}
-                <div className="hidden md:flex items-center gap-6 lg:gap-8">
-                  {STACK_RIGHT.map((tech) => (
-                    <span
-                      key={tech}
-                      className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] opacity-65"
-                      style={{ color: colors.cardAccent }}
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
               </div>
-            </div>
-          </div>
-
-          {/* ==================== 4. OUTER FRAME COLOPHON BAR ==================== */}
-          <div className="pt-4 sm:pt-5 px-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-            <span className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] opacity-85">
-              © 2026 Catherine Arnado. All rights reserved.
-            </span>
-
-            <div className="lg:hidden">
-              <VisitorTelemetry variant="inline" />
-            </div>
-
-            <div className="flex items-center gap-4 sm:gap-6">
-              <a
-                href="mailto:g11arnadoc@gmail.com"
-                className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] opacity-85 hover:opacity-100 transition-opacity"
-              >
-                g11arnadoc@gmail.com
-              </a>
-              <button
-                type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                aria-label="Back to top"
-                className="inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.16em] opacity-90 hover:opacity-100 transition-opacity cursor-pointer"
-              >
-                <span>TOP</span>
-                <ArrowUp className="w-3 h-3" />
-              </button>
             </div>
           </div>
         </div>
