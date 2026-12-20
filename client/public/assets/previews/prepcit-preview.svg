@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <rect width="1200" height="675" fill="#090b10"/>
+  <rect x="48" y="44" width="1104" height="587" rx="22" fill="#0f121a" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+  <rect x="48" y="44" width="1104" height="56" rx="22" fill="#141824"/>
+  <circle cx="84" cy="72" r="7" fill="#ef4444"/><circle cx="108" cy="72" r="7" fill="#f59e0b"/><circle cx="132" cy="72" r="7" fill="#22c55e"/>
+  <text x="168" y="78" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="16">prepcit-2026.netlify.app // TOPCIT IBT SIMULATOR</text>
+  <rect x="84" y="132" width="320" height="460" rx="16" fill="#131722" stroke="rgba(255,255,255,0.08)"/>
+  <text x="112" y="176" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="15" font-weight="700">EXAM MODULES · OFFLINE PWA</text>
+  <rect x="112" y="202" width="264" height="52" rx="10" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
+  <text x="132" y="234" fill="#ffffff" font-family="system-ui, sans-serif" font-size="17" font-weight="700">01 · Live SQLite Sandbox</text>
+  <rect x="112" y="270" width="264" height="52" rx="10" fill="rgba(255,255,255,0.04)"/>
+  <text x="132" y="302" fill="#d4d4d8" font-family="system-ui, sans-serif" font-size="17">02 · Python Runtime Lab</text>
+  <rect x="112" y="338" width="264" height="52" rx="10" fill="rgba(255,255,255,0.04)"/>
+  <text x="132" y="370" fill="#d4d4d8" font-family="system-ui, sans-serif" font-size="17">03 · Timed IBT Mock Exam</text>
+  <rect x="112" y="406" width="264" height="52" rx="10" fill="rgba(255,255,255,0.04)"/>
+  <text x="132" y="438" fill="#d4d4d8" font-family="system-ui, sans-serif" font-size="17">04 · ERD &amp; Diagram Labs</text>
+  <rect x="432" y="132" width="684" height="292" rx="16" fill="#0b0e16" stroke="rgba(255,255,255,0.08)"/>
+  <text x="464" y="178" fill="#ffffff" font-family="Georgia, serif" font-size="44" font-weight="900">PrepCIT-2026</text>
+  <text x="464" y="218" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="20">Offline-first TOPCIT 2026 IBT exam &amp; sandbox workspace</text>
+  <rect x="464" y="250" width="620" height="142" rx="12" fill="#111622"/>
+  <text x="488" y="290" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="16">SELECT student_id, score FROM topcit_attempts</text>
+  <text x="488" y="322" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="16">WHERE domain = 'Database' ORDER BY score DESC;</text>
+  <text x="488" y="362" fill="#4ade80" font-family="ui-monospace, monospace" font-size="15">✓ Executed locally in SQLite WASM · 4ms</text>
+  <rect x="432" y="448" width="214" height="144" rx="14" fill="#131722"/><text x="458" y="492" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="13">STORAGE</text><text x="458" y="544" fill="#ffffff" font-family="system-ui, sans-serif" font-size="28" font-weight="800">IndexedDB</text>
+  <rect x="667" y="448" width="214" height="144" rx="14" fill="#131722"/><text x="693" y="492" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="13">RUNTIME</text><text x="693" y="544" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="28" font-weight="800">SQLite</text>
+  <rect x="902" y="448" width="214" height="144" rx="14" fill="#131722"/><text x="928" y="492" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="13">MODE</text><text x="928" y="544" fill="#4ade80" font-family="system-ui, sans-serif" font-size="28" font-weight="800">100% Offline</text>
+</svg>
