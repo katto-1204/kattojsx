@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07080c"/>
+      <stop offset="55%" stop-color="#110406"/>
+      <stop offset="100%" stop-color="#050608"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <path d="M0 0 L240 0 L0 320 Z" fill="#b91c1c" opacity="0.22"/>
+  <path d="M1200 630 L940 630 L1200 280 Z" fill="#b91c1c" opacity="0.22"/>
+  <rect x="72" y="72" width="1056" height="486" rx="28" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+  <text x="120" y="158" fill="#dc2626" font-family="ui-monospace, monospace" font-size="20" font-weight="700" letter-spacing="6">PORTFOLIO // 2026 EDITION</text>
+  <text x="120" y="290" fill="#ffffff" font-family="Georgia, serif" font-size="112" font-weight="900" letter-spacing="-3">KATTO.JSX</text>
+  <text x="120" y="362" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="34" font-weight="600">Catherine Arnado — Full-Stack &amp; AI Engineer</text>
+  <text x="120" y="416" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="21">React · Next.js · FastAPI · PostgreSQL · CNN &amp; YOLO · Three.js</text>
+  <rect x="120" y="462" width="290" height="44" rx="22" fill="url(#accent)"/>
+  <text x="265" y="491" fill="#ffffff" font-family="ui-monospace, monospace" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="2">DAVAO CITY, PH · EST. 2023</text>
+  <!-- Stylized Lanyard & Helmet Emblem on Right -->
+  <g transform="translate(940, 315)">
+    <circle r="118" fill="rgba(185,28,28,0.12)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+    <path d="M-78 8 C-78 -56 -36 -84 8 -84 C54 -84 88 -48 88 6 L72 56 L-24 68 L-72 42 Z" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <path d="M-54 -14 L54 -14 L46 28 L-48 28 Z" fill="#09090b" stroke="#facc15" stroke-width="3"/>
+    <path d="M-66 -48 L48 -84 L96 -42" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
