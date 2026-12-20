@@ -1,62 +1,85 @@
 import { startTransition, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ExternalLink } from "lucide-react";
+import { X, ExternalLink, Trophy, Mic, Compass, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useTheme } from "@/components/theme-provider";
 import CardSwap, { Card } from "./CardSwap";
 
 interface CertItem {
   id: string;
   title: string;
   year: string;
-  kind?: "Award" | "Leadership" | "Certification";
-  subtitle?: string;
-  image?: string;
+  image: string;
   verificationUrl?: string;
 }
 
+interface AwardItem {
+  id: string;
+  title: string;
+  category: "Champion" | "Competition" | "Leadership" | "Pioneer";
+  role: string;
+  organization: string;
+  summary: string;
+  year: string;
+  featured?: boolean;
+}
+
 const certifications: CertItem[] = [
-  { id: "bitdegree", title: "BITDEGREE", year: "2023", kind: "Certification", image: "/assets/certificates/bitdegree.webp", verificationUrl: "https://www.bitdegree.org/certificate/check" },
-  { id: "codechum", title: "CODECHUM", year: "2024", kind: "Certification", image: "/assets/certificates/codechum cert.webp", verificationUrl: "https://codechum.com/verify" },
-  { id: "psits", title: "PSITS NIKOLODEONS", year: "2024", kind: "Certification", image: "/assets/certificates/NIKOLODEONS.webp" },
-  { id: "google", title: "GOOGLE DEVELOPER GROUP DAVAO", year: "2025", kind: "Certification", image: "/assets/certificates/GDG CERT.webp" },
-  { id: "tour", title: "EDUCATIONAL TOUR 2025", year: "2025", kind: "Certification", image: "/assets/certificates/TOUR CERT.webp" },
-  { id: "its", title: "ITS", year: "2025", kind: "Certification", image: "/assets/certificates/ITS CERT.webp" },
-  { id: "gee", title: "GEE GRAPHICS", year: "2025", kind: "Certification", image: "/assets/certificates/gee graphics cert.webp" },
-  { id: "cetso", title: "CETSO", year: "2026", kind: "Certification", image: "/assets/certificates/CETSO.webp" },
+  { id: "bitdegree", title: "BITDEGREE", year: "2023", image: "/assets/certificates/bitdegree.webp", verificationUrl: "https://www.bitdegree.org/certificate/check" },
+  { id: "codechum", title: "CODECHUM", year: "2024", image: "/assets/certificates/codechum cert.webp", verificationUrl: "https://codechum.com/verify" },
+  { id: "psits", title: "PSITS NIKOLODEONS", year: "2024", image: "/assets/certificates/NIKOLODEONS.webp" },
+  { id: "google", title: "GOOGLE DEVELOPER GROUP DAVAO", year: "2025", image: "/assets/certificates/GDG CERT.webp" },
+  { id: "tour", title: "EDUCATIONAL TOUR 2025", year: "2025", image: "/assets/certificates/TOUR CERT.webp" },
+  { id: "its", title: "ITS", year: "2025", image: "/assets/certificates/ITS CERT.webp" },
+  { id: "gee", title: "GEE GRAPHICS", year: "2025", image: "/assets/certificates/gee graphics cert.webp" },
+  { id: "cetso", title: "CETSO", year: "2026", image: "/assets/certificates/CETSO.webp" },
+];
+
+const awards: AwardItem[] = [
   {
     id: "dice-ds4",
     title: "DICE DS4 HACKATHON OVERALL CHAMPION",
+    category: "Champion",
+    role: "Overall Champion",
+    organization: "DICE DS4 Hackathon",
+    summary: "Top overall finish delivering an end-to-end working product under competition constraints.",
     year: "2026",
-    kind: "Award",
-    subtitle: "Overall Champion · DICE DS4 Hackathon",
+    featured: true,
   },
   {
     id: "mcits-pitching",
-    title: "MCITS PITCHING COMPETITION PARTICIPANT",
+    title: "MCITS PITCHING COMPETITION",
+    category: "Competition",
+    role: "Official Participant",
+    organization: "MCITS Pitching Competition",
+    summary: "Pitched product architecture, technical feasibility, and real-world impact before industry judges.",
     year: "2026",
-    kind: "Award",
-    subtitle: "Official Participant · MCITS Pitching Competition",
   },
   {
     id: "hcdc-sao",
-    title: "HCDC-SAO STRATEGIC PLANNING IMPLEMENTOR",
+    title: "HCDC-SAO STRATEGIC PLANNING",
+    category: "Leadership",
+    role: "Strategic Planning Implementor",
+    organization: "HCDC Student Affairs Office",
+    summary: "Helped translate institutional student-affairs initiatives into structured campus execution plans.",
     year: "2026",
-    kind: "Leadership",
-    subtitle: "Student Affairs Office · Holy Cross of Davao College",
-  },
-  {
-    id: "hcdc-elits",
-    title: "HCDC ELITS PIONEERING MEMBER",
-    year: "2026–Present",
-    kind: "Leadership",
-    subtitle: "Pioneering Member · HCDC ELITS",
   },
 ];
 
+function AwardIcon({ category, color }: { category: AwardItem["category"]; color: string }) {
+  const cls = "w-4 h-4 shrink-0";
+  if (category === "Champion") return <Trophy className={cls} style={{ color }} />;
+  if (category === "Competition") return <Mic className={cls} style={{ color }} />;
+  if (category === "Leadership") return <Compass className={cls} style={{ color }} />;
+  return <Sparkles className={cls} style={{ color }} />;
+}
+
 export function Certifications() {
+  const { palette } = useTheme();
   const [activeId, setActiveId] = useState(certifications[0].id);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [featuredAward, ...otherAwards] = awards;
 
   const activeCert = certifications.find((c) => c.id === activeId) || certifications[0];
 
@@ -84,7 +107,7 @@ export function Certifications() {
         {/* Left Side: Clean Minimalist List */}
         <div>
           <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.94] mb-8 sm:mb-10 text-foreground">
-            Awards &amp; Certs<span className="text-blue-500">.</span>
+            Certifications<span className="text-blue-500">.</span>
           </h2>
           <div className="border-y border-border/60 divide-y divide-border/60">
             {certifications.map((cert) => {
@@ -131,34 +154,18 @@ export function Certifications() {
             className="rounded-3xl overflow-hidden border border-border/60 shadow-2xl bg-black cursor-pointer"
           >
             <div className="relative aspect-[16/11]">
-              {activeCert.image ? (
-                <img
-                  src={activeCert.image}
-                  alt={activeCert.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full bg-gradient-to-br from-zinc-900 via-zinc-950 to-black flex flex-col justify-between p-6">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/50">
-                    {activeCert.kind || "Recognition"} // {activeCert.year}
-                  </span>
-                  <div className="space-y-1.5">
-                    <p className="font-display text-2xl font-black uppercase tracking-tight text-white leading-tight">
-                      {activeCert.title}
-                    </p>
-                    {activeCert.subtitle && (
-                      <p className="font-mono text-xs text-white/60">{activeCert.subtitle}</p>
-                    )}
-                  </div>
-                </div>
-              )}
+              <img
+                src={activeCert.image}
+                alt={activeCert.title}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
                 <div>
                   <p className="text-[10px] font-black text-white/60 tracking-[0.25em] uppercase mb-1">
-                    {activeCert.image ? "Tap to inspect" : activeCert.kind || "Recognition"}
+                    Tap to inspect
                   </p>
                   <h3 className="text-lg font-black text-white uppercase tracking-tight">
                     {activeCert.title}
@@ -187,34 +194,18 @@ export function Certifications() {
               {certifications.map((cert) => (
                 <Card key={cert.id} className="overflow-hidden border border-white/10 shadow-2xl bg-zinc-950">
                   <div className="relative w-full h-full">
-                    {cert.image ? (
-                      <img
-                        src={cert.image}
-                        alt={cert.title}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-zinc-900 via-zinc-950 to-black p-7 flex flex-col justify-between">
-                        <div className="flex items-center justify-between">
-                          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50">
-                            KATTO.JSX // {cert.kind || "AWARD"}
-                          </span>
-                          <span className="h-2 w-2 rounded-full bg-primary-gradient" />
-                        </div>
-                        <div className="pb-14">
-                          <p className="font-display text-2xl font-black text-white/90 uppercase tracking-tight leading-snug">
-                            {cert.subtitle || cert.title}
-                          </p>
-                        </div>
-                      </div>
-                    )}
+                    <img
+                      src={cert.image}
+                      alt={cert.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                     <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between gap-3">
                       <div>
                         <p className="text-[10px] font-black text-white/60 tracking-[0.3em] uppercase mb-1">
-                          {cert.kind || "Certification"}
+                          Certification
                         </p>
                         <h3 className="text-xl font-black text-white leading-tight uppercase tracking-tight">
                           {cert.title}
@@ -229,6 +220,136 @@ export function Certifications() {
               ))}
             </CardSwap>
           </div>
+        </div>
+      </div>
+
+      {/* Dedicated Editorial Awards & Honors Showcase */}
+      <div id="awards" className="mt-28 sm:mt-36 pt-16 sm:pt-20 border-t border-border/60">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
+          <div>
+            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.94] text-foreground">
+              Awards<span style={{ color: palette.bright }}>.</span>
+            </h2>
+          </div>
+          <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-muted-foreground tabular-nums">
+            <span>0{awards.length} Honors &amp; Distinctions</span>
+            <span className="h-3 w-px bg-border" />
+            <span style={{ color: palette.bright }}>2026</span>
+          </div>
+        </div>
+
+        {/* 01 · Featured Overall Champion Banner */}
+        {featuredAward && (
+          <div className="group relative overflow-hidden rounded-2xl border border-border/70 bg-card/40 backdrop-blur-xs p-6 sm:p-8 lg:p-10 mb-6 transition-colors duration-300 hover:border-foreground/30">
+            {/* Subtle theme accent left rail */}
+            <span
+              aria-hidden="true"
+              className="absolute left-0 top-6 bottom-6 w-[3px] rounded-r-full"
+              style={{ backgroundColor: palette.bright }}
+            />
+
+            {/* Subtle oversized background ghost year */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none select-none hidden md:block absolute right-6 top-1/2 -translate-y-1/2 font-display text-[8.5rem] lg:text-[10.5rem] font-black leading-none tracking-tighter text-foreground/[0.035]"
+            >
+              {featuredAward.year}
+            </span>
+
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div className="space-y-4 max-w-2xl">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="font-mono text-[11px] text-muted-foreground tabular-nums">01</span>
+                  <span
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wider border"
+                    style={{
+                      borderColor: `rgba(${palette.glowRgb}, 0.35)`,
+                      color: palette.bright,
+                      backgroundColor: `rgba(${palette.glowRgb}, 0.08)`,
+                    }}
+                  >
+                    <Trophy className="w-3.5 h-3.5" />
+                    {featuredAward.role}
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                    {featuredAward.organization}
+                  </span>
+                </div>
+
+                <h3 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] font-black uppercase tracking-tight leading-[0.98] text-foreground">
+                  {featuredAward.title}
+                </h3>
+
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
+                  {featuredAward.summary}
+                </p>
+              </div>
+
+              <div className="flex items-center lg:flex-col lg:items-end justify-between gap-2 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-border/50">
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                  Top Recognition
+                </span>
+                <span
+                  className="font-mono text-sm sm:text-base font-bold tabular-nums"
+                  style={{ color: palette.bright }}
+                >
+                  {featuredAward.year}
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* 02–03 · 2-Column Editorial Honors Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 border-y border-border/70 divide-y md:divide-y-0 md:divide-x divide-border/70">
+          {otherAwards.map((award, i) => (
+            <div
+              key={award.id}
+              className="group py-7 md:py-8 md:px-6 first:md:pl-2 last:md:pr-2 flex flex-col justify-between gap-6 transition-colors duration-200 hover:bg-foreground/[0.02]"
+            >
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-mono text-[11px] text-muted-foreground/75 tabular-nums">
+                      {String(i + 2).padStart(2, "0")}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                      <AwardIcon category={award.category} color={palette.bright} />
+                      {award.category}
+                    </span>
+                  </div>
+                  <span
+                    className="font-mono text-[11px] font-semibold tabular-nums"
+                    style={{ color: palette.bright }}
+                  >
+                    {award.year}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="font-display text-xl sm:text-2xl font-black uppercase tracking-tight leading-[1.04] text-foreground transition-transform duration-200 group-hover:translate-x-0.5">
+                    {award.title}
+                  </h3>
+                  <p className="mt-1.5 font-mono text-xs uppercase tracking-wider text-foreground/75">
+                    {award.role}
+                  </p>
+                </div>
+
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  {award.summary}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-border/50 flex items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
+                <span className="truncate">{award.organization}</span>
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 rounded-full shrink-0 opacity-70 group-hover:opacity-100 transition-opacity"
+                  style={{ backgroundColor: palette.bright }}
+                />
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -262,27 +383,11 @@ export function Certifications() {
               </Button>
 
               <div className="h-full overflow-auto p-4 lg:p-8 bg-zinc-900/30 no-scrollbar">
-                {activeCert.image ? (
-                  <img
-                    src={activeCert.image}
-                    alt={activeCert.title}
-                    className="w-full h-auto rounded-3xl shadow-2xl border border-white/10"
-                  />
-                ) : (
-                  <div className="w-full min-h-[280px] rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-900 via-zinc-950 to-black p-8 lg:p-14 flex flex-col justify-between gap-8">
-                    <span className="font-mono text-xs uppercase tracking-[0.3em] text-white/50">
-                      {activeCert.kind || "Recognition"} // {activeCert.year}
-                    </span>
-                    <div className="space-y-3">
-                      <h4 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-tight text-white leading-tight">
-                        {activeCert.title}
-                      </h4>
-                      {activeCert.subtitle && (
-                        <p className="font-mono text-sm text-white/65">{activeCert.subtitle}</p>
-                      )}
-                    </div>
-                  </div>
-                )}
+                <img
+                  src={activeCert.image}
+                  alt={activeCert.title}
+                  className="w-full h-auto rounded-3xl shadow-2xl border border-white/10"
+                />
               </div>
 
               <div className="p-8 lg:p-12 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-6 bg-zinc-950">
