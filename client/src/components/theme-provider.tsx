@@ -5,7 +5,6 @@ export type AccentColor =
   | "blue"
   | "red"
   | "bw"
-  | "wb"
   | "violet"
   | "amber"
   | "lime";
@@ -27,16 +26,16 @@ export interface AccentPalette {
 export const ACCENT_THEMES: Record<AccentColor, AccentPalette> = {
   blue: {
     id: "blue",
-    label: "Electric Blue",
-    swatch: "#2563eb",
-    primary: "#2563eb",
-    deep: "#1d4ed8",
-    bright: "#38bdf8",
-    darkBg: "#030b24",
-    midBg: "#071738",
-    skyTop: "#2563eb",
-    skyBottom: "#8cbfe8",
-    glowRgb: "56, 189, 248",
+    label: "Royal Blue",
+    swatch: "#254edb",
+    primary: "#254edb",
+    deep: "#162d8a",
+    bright: "#5b7cfa",
+    darkBg: "#03061a",
+    midBg: "#09143d",
+    skyTop: "#1d3b9e",
+    skyBottom: "#7292e6",
+    glowRgb: "65, 105, 225",
   },
   red: {
     id: "red",
@@ -63,19 +62,6 @@ export const ACCENT_THEMES: Record<AccentColor, AccentPalette> = {
     skyTop: "#000000",
     skyBottom: "#ffffff",
     glowRgb: "255, 255, 255",
-  },
-  wb: {
-    id: "wb",
-    label: "White & Black",
-    swatch: "#ffffff",
-    primary: "#09090b",
-    deep: "#000000",
-    bright: "#18181b",
-    darkBg: "#09090b",
-    midBg: "#18181b",
-    skyTop: "#ffffff",
-    skyBottom: "#e4e4e7",
-    glowRgb: "0, 0, 0",
   },
   violet: {
     id: "violet",
@@ -136,7 +122,7 @@ palette: AccentPalette;
 };
 
 const initialState: ThemeProviderState = {
-  theme: "system",
+  theme: "dark",
   setTheme: () => null,
 accent: "blue",
   setAccent: () => null,
@@ -147,7 +133,7 @@ const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
 export function ThemeProvider({
   children,
-  defaultTheme = "system",
+  defaultTheme = "dark",
   storageKey = "vite-ui-theme",
   accentStorageKey = "katto-accent-theme",
   ...props
@@ -210,9 +196,7 @@ const handleSetAccent = useCallback(
     } else {
       root.setAttribute("data-accent", nextAccent);
     }
-    if (nextAccent === "wb") {
-      handleSetTheme("light");
-    } else if (nextAccent === "bw") {
+    if (nextAccent === "bw") {
       handleSetTheme("dark");
     }
     window.setTimeout(() => {

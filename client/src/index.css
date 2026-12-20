@@ -187,76 +187,98 @@
   }
 }
 
-/* LIGHT MODE — Dominant Blue with Crisp Black & White Text */
+/* LIGHT MODE — Dominant Royal Blue with Crisp Black & White Text */
 :root {
-  --background: 214 95% 88%;
+  --background: 224 85% 91%;
   --foreground: 0 0% 4%;
 
-  --card: 214 100% 96%;
+  --card: 224 100% 97%;
   --card-foreground: 0 0% 5%;
 
-  --popover: 214 100% 97%;
+  --popover: 224 100% 98%;
   --popover-foreground: 0 0% 5%;
 
-  --primary: 221 88% 48%;
+  --primary: 227 74% 46%;
   /* Dominant Royal Blue */
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 214 85% 82%;
+  --secondary: 225 75% 84%;
   --secondary-foreground: 0 0% 5%;
 
-  --muted: 214 82% 84%;
-  --muted-foreground: 222 45% 20%;
+  --muted: 225 72% 86%;
+  --muted-foreground: 228 45% 20%;
 
-  --accent: 217 91% 56%;
+  --accent: 226 82% 58%;
   --accent-foreground: 0 0% 100%;
 
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 217 75% 70%;
-  --input: 214 80% 82%;
-  --ring: 221 88% 48%;
+  --border: 226 68% 72%;
+  --input: 225 72% 84%;
+  --ring: 227 74% 46%;
 
   --radius: 0.75rem;
 
-  --brand-blue: 221 88% 48%;
-  --brand-sky: 199 89% 48%;
+  --brand-blue: 227 74% 46%;
+  --brand-sky: 226 82% 64%;
   --brand-black: 0 0% 0%;
 }
 
-/* DARK MODE — Black & Electric-Blue Gradient */
+/* Default Royal Blue Tailwind scale (when no alternate [data-accent] is selected) */
+:root:not([data-accent]) {
+  --color-blue-50: #eef2ff;
+  --color-blue-100: #dce4ff;
+  --color-blue-200: #bdccff;
+  --color-blue-300: #91abff;
+  --color-blue-400: #5b7cfa;
+  --color-blue-500: #4169e1;
+  --color-blue-600: #254edb;
+  --color-blue-700: #1b3bb5;
+  --color-blue-800: #162d8a;
+  --color-blue-900: #12236b;
+  --color-blue-950: #09133d;
+  --color-sky-50: #eef2ff;
+  --color-sky-100: #dce4ff;
+  --color-sky-200: #c3d2ff;
+  --color-sky-300: #8ea7ff;
+  --color-sky-400: #5b7cfa;
+  --color-sky-500: #4169e1;
+  --color-sky-600: #254edb;
+}
+
+/* DARK MODE — Black & Royal-Blue Gradient */
 .dark {
   --background: 0 0% 0%;
   --foreground: 0 0% 100%;
 
-  --card: 222 47% 5%;
+  --card: 228 48% 5%;
   --card-foreground: 0 0% 100%;
 
-  --popover: 222 47% 5%;
+  --popover: 228 48% 5%;
   --popover-foreground: 0 0% 100%;
 
-  --primary: 217 91% 60%;
+  --primary: 226 76% 56%;
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 222 35% 11%;
+  --secondary: 228 36% 11%;
   --secondary-foreground: 0 0% 100%;
 
-  --muted: 222 30% 12%;
-  --muted-foreground: 215 20% 72%;
+  --muted: 228 30% 12%;
+  --muted-foreground: 222 20% 72%;
 
-  --accent: 199 89% 55%;
+  --accent: 227 88% 66%;
   --accent-foreground: 0 0% 100%;
 
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 217 32% 18%;
-  --input: 217 32% 18%;
-  --ring: 217 91% 60%;
+  --border: 227 34% 19%;
+  --input: 227 34% 19%;
+  --ring: 226 76% 56%;
 
-  --brand-blue: 217 91% 60%;
-  --brand-sky: 199 89% 55%;
+  --brand-blue: 226 76% 56%;
+  --brand-sky: 227 88% 66%;
   --brand-black: 0 0% 0%;
 }
 
@@ -512,55 +534,13 @@
   --border: 0 0% 20%;
   --primary: 0 0% 100%;
   --ring: 0 0% 100%;
+  --color-blue-300: #ffffff;
   --color-blue-400: #ffffff;
-  --color-blue-500: #3f3f46;
-  --color-blue-600: #18181b;
-  --color-blue-700: #000000;
+  --color-blue-500: #d4d4d8;
+  --color-blue-600: #52525b;
+  --color-blue-700: #27272a;
   --color-sky-400: #ffffff;
-  --color-sky-500: #d4d4d8;
-}
-
-:root[data-accent="wb"] {
-  --background: 0 0% 100%;
-  --foreground: 0 0% 0%;
-  --card: 0 0% 100%;
-  --card-foreground: 0 0% 0%;
-  --primary: 0 0% 0%;
-  --primary-foreground: 0 0% 100%;
-  --accent: 0 0% 10%;
-  --ring: 0 0% 0%;
-  --border: 0 0% 84%;
-  --secondary: 0 0% 95%;
-  --muted: 0 0% 94%;
-  --muted-foreground: 0 0% 34%;
-  --color-blue-50: #ffffff;
-  --color-blue-100: #fafafa;
-  --color-blue-200: #f4f4f5;
-  --color-blue-300: #e4e4e7;
-  --color-blue-400: #27272a;
-  --color-blue-500: #18181b;
-  --color-blue-600: #09090b;
-  --color-blue-700: #000000;
-  --color-blue-800: #000000;
-  --color-blue-900: #000000;
-  --color-blue-950: #000000;
-  --color-sky-50: #ffffff;
-  --color-sky-100: #f4f4f5;
-  --color-sky-200: #d4d4d8;
-  --color-sky-300: #3f3f46;
-  --color-sky-400: #18181b;
-  --color-sky-500: #09090b;
-  --color-sky-600: #000000;
-}
-:root[data-accent="wb"] body::before {
-  background: linear-gradient(180deg, #ffffff 0%, #fafafa 60%, #f4f4f5 100%);
-}
-.dark[data-accent="wb"] {
-  --background: 0 0% 100%;
-  --foreground: 0 0% 0%;
-  --border: 0 0% 84%;
-  --primary: 0 0% 0%;
-  --ring: 0 0% 0%;
+  --color-sky-500: #e4e4e7;
 }
 
 :root[data-accent="orange"] {
@@ -632,7 +612,7 @@
 }
 
 /* Prevent light-mode pastel --muted/--secondary from leaking into dark mode on non-blue accents */
-:root.dark[data-accent]:not([data-accent="wb"]) {
+:root.dark[data-accent] {
   --secondary: 222 18% 11%;
   --muted: 222 16% 12%;
   --muted-foreground: 215 16% 72%;
@@ -720,13 +700,13 @@
   }
 
   .glass-card {
-    @apply bg-white/82 dark:bg-[#080808]/90 backdrop-blur-md border border-blue-400/55 dark:border-white/12 dark:shadow-xl;
-    box-shadow: 0 10px 30px color-mix(in srgb, var(--color-blue-700) 14%, transparent);
+    @apply bg-white/82 dark:bg-[#080808]/90 backdrop-blur-md border border-blue-400/55 dark:border-white/12;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
   }
 
   .glass-strong {
-    @apply bg-white/90 dark:bg-black/92 backdrop-blur-md border border-blue-400/60 dark:border-white/15 dark:shadow-xl;
-    box-shadow: 0 12px 32px color-mix(in srgb, var(--color-blue-700) 16%, transparent);
+    @apply bg-white/90 dark:bg-black/92 backdrop-blur-md border border-blue-400/60 dark:border-white/15;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
   }
 
   .gradient-text {
@@ -742,7 +722,7 @@
   }
 
   .glow-subtle {
-    box-shadow: 0 12px 35px rgba(59, 130, 246, 0.18);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
   }
 
   .text-stroke {
@@ -768,29 +748,42 @@
     @apply bg-gradient-to-br from-blue-700 via-blue-500 to-sky-400;
   }
 
-  /* Hardware-glass button system (signature top specular sheen + theme-synced glow) */
+  /* Hardware-glass button system (subtle crisp elevation, restrained glow) */
   .btn-hw-dock {
-    @apply inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-full bg-white/65 dark:bg-black/80 border border-black/10 dark:border-white/12 backdrop-blur-2xl;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 34px rgba(0, 0, 0, 0.52), 0 0 22px color-mix(in srgb, var(--color-blue-500) 16%, transparent);
+    @apply inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-full bg-white/70 dark:bg-black/82 border border-black/10 dark:border-white/12 backdrop-blur-md;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 24px rgba(0, 0, 0, 0.38);
   }
 
   .btn-hw-primary,
   button.bg-primary-gradient,
   a.bg-primary-gradient {
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42), 0 6px 18px color-mix(in srgb, var(--color-blue-500) 36%, transparent);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28), 0 4px 12px color-mix(in srgb, var(--color-blue-500) 14%, transparent);
   }
 
   .btn-hw-secondary {
-    @apply bg-black/[0.04] dark:bg-white/[0.05] hover:bg-black/[0.08] dark:hover:bg-white/[0.11] border border-black/10 dark:border-white/12 backdrop-blur-xl;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 16px rgba(0, 0, 0, 0.22);
+    @apply bg-black/[0.04] dark:bg-white/[0.05] hover:bg-black/[0.08] dark:hover:bg-white/[0.11] border border-black/10 dark:border-white/12 backdrop-blur-md;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 10px rgba(0, 0, 0, 0.16);
   }
 
   .text-primary-gradient {
     @apply bg-gradient-to-br from-blue-700 via-blue-500 to-sky-400 bg-clip-text text-transparent;
   }
 
+  .dark .gradient-text,
+  .dark .text-primary-gradient {
+    background-image: linear-gradient(135deg, var(--color-sky-400) 0%, var(--color-blue-400) 52%, var(--color-blue-300) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .dark[data-accent="bw"] .gradient-text,
+  .dark[data-accent="bw"] .text-primary-gradient {
+    background-image: linear-gradient(135deg, #ffffff 0%, #e4e4e7 55%, #a1a1aa 100%);
+  }
+
   .border-primary-gradient {
-    border-image: linear-gradient(to bottom right, #1d4ed8, #3b82f6, #38bdf8) 1;
+    border-image: linear-gradient(to bottom right, #162d8a, #254edb, #5b7cfa) 1;
   }
 
   /* Pure-CSS GPU-composited marquee tracks */
