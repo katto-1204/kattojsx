@@ -107,7 +107,7 @@ export function ProjectBriefDrawer({
                         }}
                         className={`rounded-xl border px-3.5 py-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
                           active
-                            ? "border-blue-500 bg-blue-600 text-white shadow-md shadow-blue-600/25"
+                            ? "border-primary bg-primary text-primary-foreground"
                             : "border-border/60 dark:border-white/12 bg-card/60 dark:bg-zinc-950 text-foreground hover:border-blue-500/50"
                         }`}
                       >
@@ -173,7 +173,7 @@ export function ProjectBriefDrawer({
               <button
                 type="button"
                 onClick={handleSend}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary-gradient px-6 py-3.5 text-xs font-black uppercase tracking-[0.2em] text-white shadow-lg shadow-blue-600/30 hover:scale-[1.01] transition-transform cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary-gradient px-6 py-3.5 text-xs font-black uppercase tracking-[0.2em] text-white hover:scale-[1.01] transition-transform cursor-pointer"
               >
                 {sent ? (
                   <>

@@ -242,7 +242,7 @@ export function CommandPalette({
                         <span
                           className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                             active
-                              ? "bg-primary-gradient text-white shadow-sm shadow-blue-500/30"
+                              ? "bg-primary-gradient text-white"
                               : "bg-muted text-muted-foreground"
                           }`}
                         >
