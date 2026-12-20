@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <rect width="1200" height="675" fill="#070912"/>
+  <rect x="48" y="44" width="1104" height="587" rx="22" fill="#0d111e" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+  <text x="92" y="114" fill="#dc2626" font-family="ui-monospace, monospace" font-size="16" font-weight="700" letter-spacing="3">HCDC EVENT &amp; CERTIFICATE AUTOMATION PLATFORM</text>
+  <text x="92" y="182" fill="#ffffff" font-family="Georgia, serif" font-size="56" font-weight="900">CROSSCERT</text>
+  <text x="92" y="220" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="20">QR check-in attendance, automated PDF certificate generation &amp; instant verification</text>
+  <rect x="92" y="264" width="600" height="320" rx="18" fill="#13192b" stroke="rgba(220,38,38,0.45)"/>
+  <text x="136" y="324" fill="#dc2626" font-family="ui-monospace, monospace" font-size="14" font-weight="700" letter-spacing="3">CERTIFICATE OF PARTICIPATION</text>
+  <text x="136" y="388" fill="#ffffff" font-family="Georgia, serif" font-size="38" font-weight="900">CATHERINE ARNADO</text>
+  <text x="136" y="432" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="18">Verified via QR Attendance · Auto-issued in 0.4s</text>
+  <rect x="136" y="484" width="210" height="44" rx="22" fill="#22c55e" fill-opacity="0.16" stroke="#22c55e"/>
+  <text x="241" y="512" fill="#4ade80" font-family="ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">✓ VERIFIED HASH</text>
+  <rect x="724" y="264" width="388" height="148" rx="16" fill="#13192b"/>
+  <text x="756" y="308" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="13">STACK</text>
+  <text x="756" y="356" fill="#ffffff" font-family="system-ui, sans-serif" font-size="26" font-weight="800">Next.js + Django REST</text>
+  <rect x="724" y="436" width="388" height="148" rx="16" fill="#13192b"/>
+  <text x="756" y="480" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="13">AUTOMATION PIPELINE</text>
+  <text x="756" y="528" fill="#dc2626" font-family="system-ui, sans-serif" font-size="26" font-weight="800">QR → Check-In → PDF</text>
+</svg>
