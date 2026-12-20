@@ -163,12 +163,16 @@ export function Hero({ scrollProgress: _scrollProgress }: { scrollProgress?: Mot
           </div>
         </motion.div>
 
-        {/* Minimal Scroll Cue & GitHub Link (visible before reveal, fades smoothly out so it never overlaps CTAs) */}
+        {/* Minimal Scroll Cue & Interactive 3D Hint (fades smoothly out so it never overlaps CTAs) */}
         <motion.div
           style={{ opacity: scrollCueOpacity }}
-          className={`absolute bottom-24 sm:bottom-24 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center gap-5 sm:gap-7 ${heroInteractive ? "pointer-events-none" : "pointer-events-auto"
+          className={`absolute bottom-24 sm:bottom-24 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2.5 ${heroInteractive ? "pointer-events-none" : "pointer-events-auto"
             }`}
         >
+          <span className="hidden sm:inline-block font-mono text-[10px] tracking-[0.22em] text-muted-foreground/55 uppercase select-none">
+            drag card · hover helmet · scroll
+          </span>
+          <div className="flex items-center justify-center gap-5 sm:gap-7">
           <a
             href="https://github.com/katto-1204"
             target="_blank"
@@ -187,6 +191,7 @@ export function Hero({ scrollProgress: _scrollProgress }: { scrollProgress?: Mot
             <span>Scroll</span>
             <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
           </a>
+          </div>
         </motion.div>
       </div>
     </section>
