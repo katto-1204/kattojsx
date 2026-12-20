@@ -19,12 +19,12 @@ const experiences: ExperienceItem[] = [
   {
     index: "01",
     role: "FREELANCE DEVELOPER",
-    period: "2023 – 2025",
-    company: "Self-employed",
+    period: "2023 – Present",
+    company: "Independent · HCDC BLIS",
     location: "Davao City, PH",
     description:
-      "Developing custom web solutions, interactive 3D interfaces, and production apps for clients using React, Next.js, and TypeScript.",
-    skills: ["React", "Next.js", "TypeScript", "Three.js"],
+      "Building full-stack web platforms, mobile apps, and interactive 3D interfaces since 2023. Consistent 2-year developer for HCDC BLIS and contributor to 5 capstone projects specializing in mobile application development and applied AI/ML model training.",
+    skills: ["Since 2023", "HCDC BLIS (2 Yrs)", "5 Capstones", "Mobile Dev", "Full-Stack"],
   },
   {
     index: "02",
@@ -79,39 +79,24 @@ function ExperienceMilestoneCard({
   const [isHovered, setIsHovered] = useState(false);
   const { palette } = useTheme();
 
-  // Continuous scroll progress for THIS card: gradually fills from subtle gradient -> rich solid royal blue as it enters center!
+  // Continuous scroll progress for THIS card: GPU-composited radial liquid expansion (zero clip-path / blur repaints)
   const { scrollYProgress } = useScroll({
     target: rowRef,
     offset: ["start 92%", "center 48%"],
   });
 
-  // Extra-smooth slow spring so the liquid blue spread feels fluid & organic
-  const smoothFill = useSpring(scrollYProgress, {
-    stiffness: 65,
-    damping: 22,
-    mass: 0.75,
-  });
-
   const originX = isLeft ? "100%" : "0%";
 
-  // Layer 1: Soft organic ink-drop puddle spreading ahead of the liquid front
-  const puddleOpacity = useTransform(smoothFill, [0, 0.25, 0.9], [0, 0.9, 1]);
-  const puddleScale = useTransform(smoothFill, [0, 1], [0.12, 2.75]);
+  // Layer 1: Soft organic ink-drop puddle spreading ahead of the liquid front (pure transform + opacity)
+  const puddleOpacity = useTransform(scrollYProgress, [0, 0.25, 0.9], [0, 0.85, 1]);
+  const puddleScale = useTransform(scrollYProgress, [0, 1], [0.15, 2.7]);
 
-  // Layer 2: Curved luminous liquid wave spreading organically from the timeline node
-  const liquidWaveClip = useTransform(
-    smoothFill,
-    (v) =>
-      `ellipse(${(v * 145).toFixed(1)}% ${(v * 190).toFixed(1)}% at ${originX} 50%)`
-  );
-  const liquidWaveOpacity = useTransform(smoothFill, [0, 0.18], [0, 1]);
+  // Layer 2: Luminous liquid wave expanding outward via GPU transform scale (no clip-path mask repainting!)
+  const liquidWaveScale = useTransform(scrollYProgress, [0, 1], [0.05, 2.4]);
+  const liquidWaveOpacity = useTransform(scrollYProgress, [0, 0.22], [0, 1]);
 
-  // Layer 3: Trailing solid royal-blue core that settles behind the glowing liquid wave
-  const solidCoreClip = useTransform(smoothFill, (v) => {
-    const t = Math.max(0, (v - 0.16) / 0.84);
-    return `ellipse(${(t * 148).toFixed(1)}% ${(t * 195).toFixed(1)}% at ${originX} 50%)`;
-  });
-  const solidOpacity = useTransform(smoothFill, [0.22, 0.92], [0, 1]);
+  // Layer 3: Trailing solid royal-blue core settling smoothly behind the wave
+  const solidOpacity = useTransform(scrollYProgress, [0.22, 0.92], [0, 1]);
 
   const lit = isActive || isReached || isClicked;
   const expanded = lit || isHovered;
@@ -129,7 +114,7 @@ function ExperienceMilestoneCard({
       <div
         aria-hidden="true"
         className={`absolute left-[7px] md:left-1/2 md:-translate-x-1/2 top-8 md:top-1/2 md:-translate-y-1/2 z-20 flex h-5 w-5 items-center justify-center rounded-full border-2 transition-all duration-500 ${isActive
-          ? "border-sky-300 bg-blue-600 shadow-[0_0_22px_rgba(56,189,248,1)] scale-115"
+          ? "border-white/70 bg-primary scale-110"
           : isReached
             ? "border-blue-500 bg-blue-600/85"
             : "border-border dark:border-white/20 bg-background"
@@ -161,35 +146,34 @@ function ExperienceMilestoneCard({
           className="w-full cursor-pointer"
         >
           <div
-            className={`group relative overflow-hidden rounded-[1.75rem] border transition-all duration-700 hover:-translate-y-1 ${lit
-              ? "border-sky-400/65 shadow-[0_24px_70px_rgba(37,99,235,0.4)] blur-0 opacity-100 scale-100"
+            className={`group relative overflow-hidden rounded-[1.75rem] border transition-[transform,opacity,border-color,box-shadow] duration-500 hover:-translate-y-1 ${lit
+              ? "border-white/25 shadow-xl opacity-100 scale-100"
               : isHovered
-                ? "glass-card border-blue-500/45 blur-0 opacity-100 scale-100"
-                : "glass-card border-border/60 dark:border-white/10 blur-[6px] opacity-35 scale-[0.98]"
+                ? "glass-card border-white/20 opacity-100 scale-100"
+                : "glass-card border-border/60 dark:border-white/10 opacity-50 scale-[0.985]"
               }`}
           >
-            {/* LAYER 1: Soft Diffused Liquid Ink Bloom expanding organically from the timeline node */}
+            {/* LAYER 1: Soft Diffused Liquid Ink Bloom (pure radial-gradient + GPU transform, zero blur filter) */}
             <motion.div
               aria-hidden="true"
               style={{
                 opacity: isClicked ? 1 : puddleOpacity,
-                scale: isClicked ? 2.75 : puddleScale,
+                scale: isClicked ? 2.7 : puddleScale,
                 left: isLeft ? "auto" : "-18%",
                 right: isLeft ? "-18%" : "auto",
-                background: `radial-gradient(circle at center, rgba(${palette.glowRgb},0.85) 0%, ${palette.primary}b8 42%, ${palette.deep}59 70%, rgba(15,23,42,0) 100%)`,
+                background: `radial-gradient(circle at center, rgba(${palette.glowRgb},0.78) 0%, ${palette.primary}a6 40%, ${palette.deep}4d 68%, rgba(15,23,42,0) 100%)`,
               }}
-              className="pointer-events-none absolute top-1/2 -translate-y-1/2 h-[140%] aspect-square rounded-[46%_54%_52%_48%/50%_44%_56%_50%] blur-2xl"
+              className="pointer-events-none absolute top-1/2 -translate-y-1/2 h-[145%] aspect-square rounded-full"
             />
 
-            {/* LAYER 2: Curved Liquid Gradient Wave flowing outward with luminous meniscus */}
+            {/* LAYER 2: Curved Liquid Gradient Wave (GPU-composited scale from timeline node) */}
             <motion.div
               aria-hidden="true"
               style={{
                 opacity: isClicked ? 1 : liquidWaveOpacity,
-                clipPath: isClicked
-                  ? `ellipse(150% 200% at ${originX} 50%)`
-                  : liquidWaveClip,
-                background: `radial-gradient(ellipse 115% 130% at ${originX} 50%, ${palette.deep} 0%, ${palette.primary} 52%, ${palette.bright} 84%, rgba(${palette.glowRgb},0.45) 100%)`,
+                scale: isClicked ? 2.4 : liquidWaveScale,
+                transformOrigin: `${originX} 50%`,
+                background: `radial-gradient(ellipse 115% 130% at ${originX} 50%, ${palette.deep} 0%, ${palette.primary} 52%, ${palette.bright} 84%, rgba(${palette.glowRgb},0) 100%)`,
               }}
               className="pointer-events-none absolute inset-0"
             />
@@ -199,9 +183,6 @@ function ExperienceMilestoneCard({
               aria-hidden="true"
               style={{
                 opacity: isClicked ? 1 : solidOpacity,
-                clipPath: isClicked
-                  ? `ellipse(150% 200% at ${originX} 50%)`
-                  : solidCoreClip,
               }}
               className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-600 via-blue-600 to-blue-700"
             />
@@ -330,7 +311,7 @@ export function Experience() {
             fontWeight={800}
             fontSize={72}
             align="center"
-            accentColor="#38bdf8"
+            accentColor="#5b7cfa"
             reveal="letter"
             dashLength={4}
             dashGap={2}
@@ -354,7 +335,7 @@ export function Experience() {
         <motion.div
           aria-hidden="true"
           style={{ scaleY: smoothProgress, transformOrigin: "top" }}
-          className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-4 bottom-4 w-[2px] bg-primary-gradient rounded-full shadow-[0_0_18px_rgba(59,130,246,0.9)]"
+          className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-4 bottom-4 w-[2px] bg-primary-gradient rounded-full"
         />
 
         <div className="space-y-8 md:space-y-12">
