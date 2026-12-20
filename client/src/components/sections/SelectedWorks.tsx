@@ -488,21 +488,34 @@ export function SelectedWorks({
       if (hoveringRef.current) startLoop();
     };
 
-    const onScroll = () => {
-      if (!hoveringRef.current) return;
-      const { x, y } = lastPointerRef.current;
-      if (!isInsideList(x, y)) {
-        clearHover();
-      }
+    const onScrollOrWheel = () => {
+      if (hoveringRef.current) clearHover();
     };
 
+    const sectionEl = runwayRef.current;
+    const io =
+      sectionEl && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              if (!entries[0]?.isIntersecting && hoveringRef.current) {
+                clearHover();
+              }
+            },
+            { threshold: 0.02 }
+          )
+        : null;
+    if (io && sectionEl) io.observe(sectionEl);
+
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScrollOrWheel, { passive: true });
+    window.addEventListener("wheel", onScrollOrWheel, { passive: true });
     window.addEventListener("blur", clearHover);
     document.addEventListener("mouseleave", clearHover);
     return () => {
+      io?.disconnect();
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onScrollOrWheel);
+      window.removeEventListener("wheel", onScrollOrWheel);
       window.removeEventListener("blur", clearHover);
       document.removeEventListener("mouseleave", clearHover);
       if (rafId) cancelAnimationFrame(rafId);
