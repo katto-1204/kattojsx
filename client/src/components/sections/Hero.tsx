@@ -5,14 +5,13 @@ import { Link } from "wouter";
 import { Magnet } from "@/components/ui/Magnet";
 import { useTheme } from "@/components/theme-provider";
 
-// Lazy-load 3D WebGL Lanyard so Three.js (~1MB) & WebGL shader compilation never block initial paint or Back-to-Home INP
-const Lanyard = lazy(() => import("@/components/ui/Lanyard"));
+// Lazy-load true-3D WebGL Lanyard & Die-Cut ID Card so Three.js (~1MB) never blocks initial paint
+const PortfolioLanyard = lazy(() => import("@/components/lanyard/PortfolioLanyard"));
 
-export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> }) {
+export function Hero({ scrollProgress: _scrollProgress }: { scrollProgress?: MotionValue<number> }) {
   const { theme, palette } = useTheme();
   const isDark = theme === "dark";
   const frontCard = isDark ? "/profile-dark.webp" : "/profile-day.webp";
-  const backCard = isDark ? "/profile-day.webp" : "/profile-dark.webp";
 
   const heroSectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress: heroRunwayProgress } = useScroll({
@@ -20,12 +19,12 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
     offset: ["start start", "end end"],
   });
 
-  // Keep CATHERINE ARNADO & CTAs hidden while the Lanyard + 3D Chip occupy the Hero center;
-  // reveal by ~62% of the runway, then HOLD for 1 full extra scroll (62% -> 100%) to showcase the Hero before scrolling down!
-  const revealOpacity = useTransform(heroRunwayProgress, [0.34, 0.62], [0, 1]);
-  const revealScale = useTransform(heroRunwayProgress, [0.34, 0.64], [0.88, 1]);
-  const revealY = useTransform(heroRunwayProgress, [0.34, 0.64], [36, 0]);
-  const scrollCueOpacity = useTransform(heroRunwayProgress, [0.2, 0.42], [1, 0]);
+  // Keep CATHERINE ARNADO & CTAs hidden while Scroll 1 opens the helmet goggles over the centered Lanyard;
+  // reveal on Scroll 2 (~36% -> 66%) as helmet & lanyard glide aside, then HOLD (66% -> 100%) to showcase the Hero!
+  const revealOpacity = useTransform(heroRunwayProgress, [0.36, 0.66], [0, 1]);
+  const revealScale = useTransform(heroRunwayProgress, [0.36, 0.68], [0.88, 1]);
+  const revealY = useTransform(heroRunwayProgress, [0.36, 0.68], [36, 0]);
+  const scrollCueOpacity = useTransform(heroRunwayProgress, [0.24, 0.44], [1, 0]);
   const [heroInteractive, setHeroInteractive] = useState(false);
   const [mountLanyard, setMountLanyard] = useState(false);
 
@@ -43,34 +42,25 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
 
   useEffect(() => {
     return heroRunwayProgress.on("change", (v) => {
-      setHeroInteractive(v > 0.45);
+      setHeroInteractive(v > 0.5);
     });
   }, [heroRunwayProgress]);
 
   return (
-    /* Sticky Hero Runway (235svh):
-       Scroll 1 = slow break-away, Scroll 2 = clears & reveals CATHERINE ARNADO, Scroll 3 = 1-scroll hold to showcase Hero, then scrolls down! */
-    <section id="home" ref={heroSectionRef} className="relative h-[235svh]">
-      {/* LAYER 2 (Middle — z-20): Larger Glossy Lanyard occupying the Hero centerpiece */}
-      <div id="lanyard-fixed-wrap" className="fixed inset-0 z-20 pointer-events-none will-change-transform">
+    /* Sticky Hero Runway (275svh):
+       Scroll 1 = opens MX helmet goggles over Catherine's eyes, Scroll 2 = helmet & lanyard glide aside revealing CATHERINE ARNADO, Scroll 3 = showcase hold! */
+    <section id="home" ref={heroSectionRef} className="relative h-[275svh]">
+      {/* LAYER 2 (Middle — z-20): True-3D WebGL Die-Cut ID Card, Polycarbonate Case, Black-Chrome Carabiner & Woven Satin Lanyard */}
+      <div id="lanyard-fixed-wrap" className="fixed inset-0 z-20 pointer-events-none will-change-transform bg-transparent">
         {mountLanyard && (
           <Suspense fallback={null}>
-            <Lanyard
-              frontImage={frontCard}
-              backImage={backCard}
-              cardColor="#050b1c"
-              finish="glossy"
-              strapColor={palette.deep}
-              metal="silver"
-              anchor="center"
-              size={0.48}
-              strapLength={0.27}
-              cornerRadius={0.28}
-              damping={0.85}
-              breeze={0}
-              scrollProgress={scrollProgress}
-              interactive
-              intro={false}
+            <PortfolioLanyard
+              className="w-full h-full bg-transparent"
+              avatarSrc={frontCard}
+              imageMode="cover"
+              showCase={true}
+              playDropIn={true}
+              dockToPersonalSlot={true}
             />
           </Suspense>
         )}
@@ -78,10 +68,10 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
 
       {/* Sticky 100svh Hero Viewport — stays pinned while Lanyard & Chip clear out and reveal CATHERINE ARNADO */}
       <div className="sticky top-0 h-[100svh] flex flex-col items-center justify-center overflow-x-clip pt-12 pb-28 sm:pt-14 sm:pb-32">
-        {/* Hidden anchor slot for 3D Chip starting position (dead center of Hero) */}
+        {/* Hidden anchor slot for 3D Bell HP77 F1 Helmet — bullseye over Catherine's eyes & glasses on the ID card */}
         <div
           id="hero-logo-slot"
-          className="absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 w-full h-10 pointer-events-none"
+          className="absolute left-[49.4%] top-[45.8%] -translate-x-1/2 -translate-y-1/2 w-24 h-24 pointer-events-none"
           aria-hidden="true"
         />
 
@@ -107,7 +97,7 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
                 fetchPriority="high"
                 decoding="async"
                 style={{
-                  filter: `drop-shadow(0 12px 38px rgba(${palette.glowRgb}, 0.36))`,
+                  filter: `drop-shadow(0 8px 18px rgba(${palette.glowRgb}, 0.14))`,
                 }}
                 className="w-full max-h-[54svh] sm:max-h-[62svh] object-contain hover:scale-[1.03] transition-transform duration-500"
               />
@@ -115,11 +105,11 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
 
             {/* Compact Hardware-Glass CTA Dock */}
             <div
-              className="mt-4 sm:mt-5 inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-full bg-white/65 dark:bg-black/80 border border-black/10 dark:border-white/12 backdrop-blur-2xl"
+              className="mt-4 sm:mt-5 inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-full bg-white/70 dark:bg-black/82 border border-black/10 dark:border-white/12 backdrop-blur-md"
               style={{
                 boxShadow: isDark
-                  ? `inset 0 1px 0 rgba(255,255,255,0.12), 0 14px 34px rgba(0,0,0,0.6), 0 0 24px rgba(${palette.glowRgb}, 0.14)`
-                  : `inset 0 1px 0 rgba(255,255,255,0.9), 0 12px 28px rgba(${palette.glowRgb}, 0.18)`,
+                  ? `inset 0 1px 0 rgba(255,255,255,0.1), 0 10px 26px rgba(0,0,0,0.48)`
+                  : `inset 0 1px 0 rgba(255,255,255,0.85), 0 8px 20px rgba(0,0,0,0.08)`,
               }}
             >
               <Magnet>
@@ -136,7 +126,7 @@ export function Hero({ scrollProgress }: { scrollProgress?: MotionValue<number> 
                   }}
                   className="group relative inline-flex items-center gap-2 h-9 px-4 sm:px-5 rounded-full bg-primary-gradient text-white text-[11px] font-bold uppercase tracking-[0.16em] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
                   style={{
-                    boxShadow: `inset 0 1px 1px rgba(255,255,255,0.42), 0 6px 18px rgba(${palette.glowRgb}, 0.36)`,
+                    boxShadow: `inset 0 1px 1px rgba(255,255,255,0.28), 0 4px 12px rgba(${palette.glowRgb}, 0.14)`,
                   }}
                 >
                   <span className="flex items-center justify-center w-5 h-5 rounded-full bg-white/18">
