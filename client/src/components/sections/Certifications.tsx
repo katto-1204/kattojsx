@@ -4,18 +4,54 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import CardSwap, { Card } from "./CardSwap";
-import TechText from "@/components/ui/TechText";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
-const certifications = [
-  { id: "bitdegree", title: "BITDEGREE", year: "2023", image: "/assets/certificates/bitdegree.webp", verificationUrl: "https://www.bitdegree.org/certificate/check" },
-  { id: "codechum", title: "CODECHUM", year: "2024", image: "/assets/certificates/codechum cert.webp", verificationUrl: "https://codechum.com/verify" },
-  { id: "psits", title: "PSITS NIKOLODEONS", year: "2024", image: "/assets/certificates/NIKOLODEONS.webp" },
-  { id: "google", title: "GOOGLE DEVELOPER GROUP DAVAO", year: "2025", image: "/assets/certificates/GDG CERT.webp" },
-  { id: "tour", title: "EDUCATIONAL TOUR 2025", year: "2025", image: "/assets/certificates/TOUR CERT.webp" },
-  { id: "its", title: "ITS", year: "2025", image: "/assets/certificates/ITS CERT.webp" },
-  { id: "gee", title: "GEE GRAPHICS", year: "2025", image: "/assets/certificates/gee graphics cert.webp" },
-  { id: "cetso", title: "CETSO", year: "2026", image: "/assets/certificates/CETSO.webp" },
+interface CertItem {
+  id: string;
+  title: string;
+  year: string;
+  kind?: "Award" | "Leadership" | "Certification";
+  subtitle?: string;
+  image?: string;
+  verificationUrl?: string;
+}
+
+const certifications: CertItem[] = [
+  { id: "bitdegree", title: "BITDEGREE", year: "2023", kind: "Certification", image: "/assets/certificates/bitdegree.webp", verificationUrl: "https://www.bitdegree.org/certificate/check" },
+  { id: "codechum", title: "CODECHUM", year: "2024", kind: "Certification", image: "/assets/certificates/codechum cert.webp", verificationUrl: "https://codechum.com/verify" },
+  { id: "psits", title: "PSITS NIKOLODEONS", year: "2024", kind: "Certification", image: "/assets/certificates/NIKOLODEONS.webp" },
+  { id: "google", title: "GOOGLE DEVELOPER GROUP DAVAO", year: "2025", kind: "Certification", image: "/assets/certificates/GDG CERT.webp" },
+  { id: "tour", title: "EDUCATIONAL TOUR 2025", year: "2025", kind: "Certification", image: "/assets/certificates/TOUR CERT.webp" },
+  { id: "its", title: "ITS", year: "2025", kind: "Certification", image: "/assets/certificates/ITS CERT.webp" },
+  { id: "gee", title: "GEE GRAPHICS", year: "2025", kind: "Certification", image: "/assets/certificates/gee graphics cert.webp" },
+  { id: "cetso", title: "CETSO", year: "2026", kind: "Certification", image: "/assets/certificates/CETSO.webp" },
+  {
+    id: "dice-ds4",
+    title: "DICE DS4 HACKATHON OVERALL CHAMPION",
+    year: "2026",
+    kind: "Award",
+    subtitle: "Overall Champion · DICE DS4 Hackathon",
+  },
+  {
+    id: "mcits-pitching",
+    title: "MCITS PITCHING COMPETITION PARTICIPANT",
+    year: "2026",
+    kind: "Award",
+    subtitle: "Official Participant · MCITS Pitching Competition",
+  },
+  {
+    id: "hcdc-sao",
+    title: "HCDC-SAO STRATEGIC PLANNING IMPLEMENTOR",
+    year: "2026",
+    kind: "Leadership",
+    subtitle: "Student Affairs Office · Holy Cross of Davao College",
+  },
+  {
+    id: "hcdc-elits",
+    title: "HCDC ELITS PIONEERING MEMBER",
+    year: "2026–Present",
+    kind: "Leadership",
+    subtitle: "Pioneering Member · HCDC ELITS",
+  },
 ];
 
 export function Certifications() {
@@ -45,56 +81,46 @@ export function Certifications() {
   return (
     <section id="certification" className="py-24 container mx-auto px-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        {/* Left Side: List */}
+        {/* Left Side: Clean Minimalist List */}
         <div>
-          <h1 className="w-full h-[72px] sm:h-[90px] md:h-[104px] mb-6 sm:mb-10 text-foreground">
-            <TechText
-              text="CERTIFICATIONS"
-              fontFamily="'Brier', sans-serif"
-              fontWeight={800}
-              fontSize={68}
-              align="left"
-              accentColor="#38bdf8"
-              reveal="letter"
-              dashLength={4}
-              dashGap={2}
-              specks={15}
-              intro="none"
-              clickKick
-              guides={false}
-            />
-          </h1>
-          <div className="flex flex-col gap-3 sm:gap-4">
-            {certifications.map((cert) => (
-              <SpotlightCard
-                key={cert.id}
-                spotlightColor="rgba(56, 189, 248, 0.22)"
-                className={`group cursor-pointer rounded-2xl border transition-all duration-300 ${activeId === cert.id
-                    ? "bg-primary-gradient text-white border-none shadow-xl shadow-blue-500/20 scale-[1.01]"
-                    : "bg-card/70 dark:bg-zinc-900/60 backdrop-blur-sm border-border/40 dark:border-white/10 hover:border-blue-500/40"
-                  }`}
-              >
-                <div
-                  className="p-4 sm:p-6 flex justify-between items-center gap-3"
+          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.94] mb-8 sm:mb-10 text-foreground">
+            Awards &amp; Certs<span className="text-blue-500">.</span>
+          </h2>
+          <div className="border-y border-border/60 divide-y divide-border/60">
+            {certifications.map((cert) => {
+              const isActive = activeId === cert.id;
+              return (
+                <button
+                  key={cert.id}
+                  type="button"
                   onClick={() => {
                     startTransition(() => {
                       setActiveId(cert.id);
                       setIsModalOpen(true);
                     });
                   }}
+                  onMouseEnter={() => setActiveId(cert.id)}
+                  className="group w-full py-5 px-2 text-left flex justify-between items-center gap-4 cursor-pointer transition-colors"
                 >
-                  <h3 className="text-base sm:text-xl font-black uppercase tracking-tight leading-snug">
+                  <h3
+                    className={`text-base sm:text-lg font-semibold tracking-tight leading-snug transition-colors ${
+                      isActive
+                        ? "text-blue-500"
+                        : "text-foreground group-hover:text-blue-500"
+                    }`}
+                  >
                     {cert.title}
                   </h3>
                   <span
-                    className={`px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-[10px] font-black tracking-widest shrink-0 ${activeId === cert.id ? "bg-white/20 text-white" : "bg-primary-gradient/10 text-blue-500"
-                      }`}
+                    className={`font-mono text-xs tabular-nums shrink-0 transition-colors ${
+                      isActive ? "text-blue-500 font-semibold" : "text-muted-foreground"
+                    }`}
                   >
                     {cert.year}
                   </span>
-                </div>
-              </SpotlightCard>
-            ))}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -105,18 +131,34 @@ export function Certifications() {
             className="rounded-3xl overflow-hidden border border-border/60 shadow-2xl bg-black cursor-pointer"
           >
             <div className="relative aspect-[16/11]">
-              <img
-                src={activeCert.image}
-                alt={activeCert.title}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover"
-              />
+              {activeCert.image ? (
+                <img
+                  src={activeCert.image}
+                  alt={activeCert.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-gradient-to-br from-zinc-900 via-zinc-950 to-black flex flex-col justify-between p-6">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/50">
+                    {activeCert.kind || "Recognition"} // {activeCert.year}
+                  </span>
+                  <div className="space-y-1.5">
+                    <p className="font-display text-2xl font-black uppercase tracking-tight text-white leading-tight">
+                      {activeCert.title}
+                    </p>
+                    {activeCert.subtitle && (
+                      <p className="font-mono text-xs text-white/60">{activeCert.subtitle}</p>
+                    )}
+                  </div>
+                </div>
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
                 <div>
                   <p className="text-[10px] font-black text-white/60 tracking-[0.25em] uppercase mb-1">
-                    Tap to inspect
+                    {activeCert.image ? "Tap to inspect" : activeCert.kind || "Recognition"}
                   </p>
                   <h3 className="text-lg font-black text-white uppercase tracking-tight">
                     {activeCert.title}
@@ -145,24 +187,40 @@ export function Certifications() {
               {certifications.map((cert) => (
                 <Card key={cert.id} className="overflow-hidden border border-white/10 shadow-2xl bg-zinc-950">
                   <div className="relative w-full h-full">
-                    <img
-                      src={cert.image}
-                      alt={cert.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover"
-                    />
+                    {cert.image ? (
+                      <img
+                        src={cert.image}
+                        alt={cert.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-zinc-900 via-zinc-950 to-black p-7 flex flex-col justify-between">
+                        <div className="flex items-center justify-between">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50">
+                            KATTO.JSX // {cert.kind || "AWARD"}
+                          </span>
+                          <span className="h-2 w-2 rounded-full bg-primary-gradient" />
+                        </div>
+                        <div className="pb-14">
+                          <p className="font-display text-2xl font-black text-white/90 uppercase tracking-tight leading-snug">
+                            {cert.subtitle || cert.title}
+                          </p>
+                        </div>
+                      </div>
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                     <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between gap-3">
                       <div>
                         <p className="text-[10px] font-black text-white/60 tracking-[0.3em] uppercase mb-1">
-                          Certification
+                          {cert.kind || "Certification"}
                         </p>
                         <h3 className="text-xl font-black text-white leading-tight uppercase tracking-tight">
                           {cert.title}
                         </h3>
                       </div>
-                      <span className="px-4 py-1.5 rounded-full bg-primary-gradient text-white text-[10px] font-black tracking-widest border border-white/20 shadow-lg shadow-blue-500/30">
+                      <span className="px-4 py-1.5 rounded-full bg-primary-gradient text-white text-[10px] font-black tracking-widest border border-white/20 shrink-0">
                         {cert.year}
                       </span>
                     </div>
@@ -187,7 +245,7 @@ export function Certifications() {
             onClick={() => setIsModalOpen(false)}
           >
             <motion.div
-              className="bg-zinc-950 border border-white/10 rounded-[2.5rem] overflow-hidden max-w-5xl w-full max-h-[90vh] flex flex-col shadow-[0_0_80px_rgba(59,130,246,0.12)] relative"
+              className="bg-zinc-950 border border-white/10 rounded-[2.5rem] overflow-hidden max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl relative"
               initial={{ scale: 0.94, opacity: 0, y: 16 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.94, opacity: 0, y: 16 }}
@@ -204,11 +262,27 @@ export function Certifications() {
               </Button>
 
               <div className="h-full overflow-auto p-4 lg:p-8 bg-zinc-900/30 no-scrollbar">
-                <img
-                  src={activeCert.image}
-                  alt={activeCert.title}
-                  className="w-full h-auto rounded-3xl shadow-2xl border border-white/10"
-                />
+                {activeCert.image ? (
+                  <img
+                    src={activeCert.image}
+                    alt={activeCert.title}
+                    className="w-full h-auto rounded-3xl shadow-2xl border border-white/10"
+                  />
+                ) : (
+                  <div className="w-full min-h-[280px] rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-900 via-zinc-950 to-black p-8 lg:p-14 flex flex-col justify-between gap-8">
+                    <span className="font-mono text-xs uppercase tracking-[0.3em] text-white/50">
+                      {activeCert.kind || "Recognition"} // {activeCert.year}
+                    </span>
+                    <div className="space-y-3">
+                      <h4 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-tight text-white leading-tight">
+                        {activeCert.title}
+                      </h4>
+                      {activeCert.subtitle && (
+                        <p className="font-mono text-sm text-white/65">{activeCert.subtitle}</p>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="p-8 lg:p-12 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-6 bg-zinc-950">
@@ -220,7 +294,7 @@ export function Certifications() {
                 </div>
                 {activeCert.verificationUrl && (
                   <Button
-                    className="bg-primary-gradient hover:opacity-90 text-white rounded-full px-10 h-14 font-black tracking-widest text-xs shadow-xl shadow-blue-500/20"
+                    className="bg-primary-gradient hover:opacity-90 text-white rounded-full px-10 h-14 font-black tracking-widest text-xs"
                     asChild
                   >
                     <a href={activeCert.verificationUrl} target="_blank" rel="noreferrer">
