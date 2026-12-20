@@ -104,29 +104,138 @@ export const ACCENT_THEMES: Record<AccentColor, AccentPalette> = {
   },
 };
 
-export const ACCENT_LIST: AccentPalette[] = Object.values(ACCENT_THEMES);
+export const ACCENT_ROTATION: AccentColor[] = [
+  "red",
+  "bw",
+  "blue",
+  "amber",
+  "violet",
+  "lime",
+];
+
+export const ACCENT_LIST: AccentPalette[] = ACCENT_ROTATION.map((id) => ACCENT_THEMES[id]);
+
+export type LanyardStyle =
+  | "hcdc"
+  | "collegiate"
+  | "scuderia"
+  | "editorial"
+  | "heritage"
+  | "neural"
+  | "streetwear";
+
+export interface LanyardStyleMeta {
+  id: LanyardStyle;
+  label: string;
+  tagline: string;
+  badge: string;
+}
+
+export const LANYARD_STYLES: Record<LanyardStyle, LanyardStyleMeta> = {
+  hcdc: {
+    id: "hcdc",
+    label: "HCDC Classic",
+    tagline: "Holy Cross · Ex Fide",
+    badge: "01",
+  },
+  collegiate: {
+    id: "collegiate",
+    label: "Collegiate",
+    tagline: "Painterly waves · Serif + Script",
+    badge: "02",
+  },
+  scuderia: {
+    id: "scuderia",
+    label: "Scuderia Pit",
+    tagline: "Carbon racing · Racing Sans",
+    badge: "03",
+  },
+  editorial: {
+    id: "editorial",
+    label: "Editorial",
+    tagline: "Obsidian grid · Syne + Serif",
+    badge: "04",
+  },
+  heritage: {
+    id: "heritage",
+    label: "Davao Weave",
+    tagline: "Geometric weave · Gold foil",
+    badge: "05",
+  },
+  neural: {
+    id: "neural",
+    label: "Neural Vision",
+    tagline: "YOLO blueprint · Orbitron",
+    badge: "06",
+  },
+  streetwear: {
+    id: "streetwear",
+    label: "Streetwear",
+    tagline: "Woven nylon · Anton Bold",
+    badge: "07",
+  },
+};
+
+export const LANYARD_ROTATION: LanyardStyle[] = [
+  "hcdc",
+  "collegiate",
+  "scuderia",
+  "editorial",
+  "heritage",
+  "neural",
+  "streetwear",
+];
+
+export const LANYARD_STYLE_LIST: LanyardStyleMeta[] = LANYARD_ROTATION.map(
+  (id) => LANYARD_STYLES[id]
+);
+
+// Advance accent & lanyard strap once per real browser page load (StrictMode-safe!)
+let cachedPageLoadSelection: { accent: AccentColor; lanyardStyle: LanyardStyle } | null = null;
+function getReloadRotatedSelection(): { accent: AccentColor; lanyardStyle: LanyardStyle } {
+  if (cachedPageLoadSelection) return cachedPageLoadSelection;
+  let step = 0;
+  try {
+    const raw = localStorage.getItem("katto-reload-rotation");
+    const parsed = raw !== null ? parseInt(raw, 10) : 0;
+    step = Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+    localStorage.setItem("katto-reload-rotation", String(step + 1));
+  } catch {
+    step = 0;
+  }
+  cachedPageLoadSelection = {
+    accent: ACCENT_ROTATION[step % ACCENT_ROTATION.length],
+    lanyardStyle: LANYARD_ROTATION[step % LANYARD_ROTATION.length],
+  };
+  return cachedPageLoadSelection;
+}
 
 type ThemeProviderProps = {
   children: React.ReactNode;
   defaultTheme?: Theme;
   storageKey?: string;
   accentStorageKey?: string;
+  lanyardStorageKey?: string;
 };
 
 type ThemeProviderState = {
-theme: Theme;
-setTheme: (theme: Theme) => void;
-accent: AccentColor;
-setAccent: (accent: AccentColor) => void;
-palette: AccentPalette;
+  theme: Theme;
+  setTheme: (theme: Theme) => void;
+  accent: AccentColor;
+  setAccent: (accent: AccentColor) => void;
+  palette: AccentPalette;
+  lanyardStyle: LanyardStyle;
+  setLanyardStyle: (style: LanyardStyle) => void;
 };
 
 const initialState: ThemeProviderState = {
   theme: "dark",
   setTheme: () => null,
-accent: "blue",
+  accent: "red",
   setAccent: () => null,
-    palette: ACCENT_THEMES.blue,
+  palette: ACCENT_THEMES.red,
+  lanyardStyle: "hcdc",
+  setLanyardStyle: () => null,
 };
 
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
@@ -136,16 +245,18 @@ export function ThemeProvider({
   defaultTheme = "dark",
   storageKey = "vite-ui-theme",
   accentStorageKey = "katto-accent-theme",
+  lanyardStorageKey = "katto-lanyard-style",
   ...props
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(
     () => (localStorage.getItem(storageKey) as Theme) || defaultTheme
   );
 
-  const [accent, setAccentState] = useState<AccentColor>(() => {
-    const saved = localStorage.getItem(accentStorageKey) as AccentColor | null;
-    return saved && saved in ACCENT_THEMES ? saved : "blue";
-  });
+  const [accent, setAccentState] = useState<AccentColor>(() => getReloadRotatedSelection().accent);
+
+  const [lanyardStyle, setLanyardStyleState] = useState<LanyardStyle>(
+    () => getReloadRotatedSelection().lanyardStyle
+  );
 
   useEffect(() => {
     const root = window.document.documentElement;
@@ -213,6 +324,22 @@ const handleSetAccent = useCallback(
   [accentStorageKey]
 );
 
+  const handleSetLanyardStyle = useCallback(
+    (nextStyle: LanyardStyle) => {
+      window.setTimeout(() => {
+        try {
+          localStorage.setItem(lanyardStorageKey, nextStyle);
+        } catch {
+          // ignore storage errors
+        }
+      }, 0);
+      startTransition(() => {
+        setLanyardStyleState(nextStyle);
+      });
+    },
+    [lanyardStorageKey]
+  );
+
 const value = useMemo(
   () => ({
     theme,
@@ -220,9 +347,11 @@ const value = useMemo(
     accent,
     setAccent: handleSetAccent,
     palette: ACCENT_THEMES[accent],
+    lanyardStyle,
+    setLanyardStyle: handleSetLanyardStyle,
   }),
-[theme, handleSetTheme, accent, handleSetAccent]
-  );
+  [theme, handleSetTheme, accent, handleSetAccent, lanyardStyle, handleSetLanyardStyle]
+);
 
 return (
   <ThemeProviderContext.Provider value={value} {...props}>
