@@ -1,56 +1,41 @@
-import { motion } from "framer-motion";
 import { BentoGrid } from "@/components/sections/BentoGrid";
-import TechText from "@/components/ui/TechText";
-import { BlurText } from "@/components/ui/BlurText";
 
 export function Personal() {
   return (
-    <section id="personal" className="py-20 sm:py-28 container max-w-7xl mx-auto px-5 sm:px-6 relative overflow-hidden">
-      {/* Editorial Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 28 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14"
-      >
-        <div className="flex-1 min-w-0">
-          <h1 className="w-full h-[76px] sm:h-[96px] md:h-[110px] text-foreground">
-            <TechText
-              text="PERSONAL PROFILE"
-              fontFamily="'Brier', sans-serif"
-              fontWeight={800}
-              fontSize={72}
-              align="left"
-              accentColor="#38bdf8"
-              reveal="letter"
-              dashLength={4}
-              dashGap={2}
-              specks={15}
-              intro="none"
-              clickKick
-              guides={false}
-            />
-          </h1>
-        </div>
+    <section
+      id="personal"
+      className="py-24 sm:py-32 container max-w-7xl mx-auto px-5 sm:px-6 relative overflow-hidden"
+    >
+      {/* Clean Editorial Section Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-12 border-b border-border/60">
+        <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.94] text-foreground">
+          About<span className="text-blue-500">.</span>
+        </h2>
 
         <p className="text-sm sm:text-base text-muted-foreground max-w-md font-medium leading-relaxed">
-          <BlurText text="Developer by architecture, visual designer by instinct — shipping expressive interfaces and scalable full-stack products from Davao City." />
+          I build maintainable full-stack and AI products with clear architecture, clean implementation, and practical user experience.
         </p>
-      </motion.div>
+      </div>
 
-      <div className="grid gap-6 lg:gap-7 lg:grid-cols-12 items-stretch">
-        {/* Left: Upgraded Bento Grid (8 cols) */}
-        <div className="lg:col-span-8 flex flex-col">
+      <div className="grid gap-10 lg:gap-12 lg:grid-cols-12 items-stretch">
+        {/* Left: Open Editorial About, Core Stack & Tools (8 cols — zero card boxes) */}
+        <div className="lg:col-span-8">
           <BentoGrid />
         </div>
 
-        {/* Right: Invisible Lanyard Dock Slot (4 cols) — holds space for the 3D lanyard with zero box or text behind it */}
-        <div
-          id="personal-lanyard-slot"
-          aria-hidden="true"
-          className="lg:col-span-4 min-h-[420px] sm:min-h-[480px] relative pointer-events-none"
-        />
+        {/* Right: Full-height Lanyard Rail reaching Tools + 3D Chip docked directly underneath */}
+        <div className="lg:col-span-4 flex flex-col items-center pointer-events-none">
+          <div
+            id="personal-lanyard-slot"
+            aria-hidden="true"
+            className="w-full flex-1 min-h-[480px] sm:min-h-[540px] relative"
+          />
+          <div
+            id="tools-logo-slot"
+            aria-hidden="true"
+            className="h-14 w-48 sm:w-56 mt-4 mb-2 shrink-0"
+          />
+        </div>
       </div>
     </section>
   );
