@@ -3,6 +3,7 @@ import { useScroll } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { TopHeader } from "@/components/layout/TopHeader";
 import { VisitorTelemetry } from "@/components/ui/VisitorTelemetry";
+import { ScrollProgressRail } from "@/components/ui/ScrollProgressRail";
 import { BackgroundPatterns } from "@/components/BackgroundPatterns";
 import { Hero } from "@/components/sections/Hero";
 import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
@@ -265,6 +266,7 @@ export default function Home() {
         </Suspense>
       )}
 
+      <ScrollProgressRail />
       <TopHeader onOpenCommand={openCommand} onOpenMenu={openMenu} />
       <Navbar />
       <VisitorTelemetry />
