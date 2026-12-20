@@ -145,7 +145,7 @@ const LazyVideo = memo(({ src }: { src: string }) => {
           video.pause();
         }
       },
-      { rootMargin: "150px" }
+      { rootMargin: "300px" }
     );
     io.observe(video);
     return () => io.disconnect();
@@ -159,7 +159,7 @@ const LazyVideo = memo(({ src }: { src: string }) => {
       loop
       muted
       playsInline
-      preload="metadata"
+      preload="none"
     />
   );
 });
