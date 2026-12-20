@@ -567,8 +567,32 @@ export function drawIdCardBack(g, card, font) {
   g.restore();
 }
 
-export function drawStrapTexture(g, lanyard, font) {
+function applyPolycottonWeave(g, W, H, stitchColor) {
+  g.save();
+  g.strokeStyle = 'rgba(255,255,255,0.038)';
+  g.lineWidth = 1.5;
+  for (let x = -H; x < W; x += 6) {
+    g.beginPath(); g.moveTo(x, H); g.lineTo(x + H, 0); g.stroke();
+  }
+  g.strokeStyle = 'rgba(0,0,0,0.045)';
+  for (let y = 0; y < H; y += 5) {
+    g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
+  }
+  if (stitchColor) {
+    g.strokeStyle = stitchColor;
+    g.lineWidth = 2;
+    g.setLineDash([10, 7]);
+    g.beginPath();
+    g.moveTo(0, 7); g.lineTo(W, 7);
+    g.moveTo(0, H - 7); g.lineTo(W, H - 7);
+    g.stroke();
+  }
+  g.restore();
+}
+
+export function drawStrapTexture(g, lanyard, font, side = 'both') {
   const l = { ...DEFAULT_LANYARD, ...lanyard };
+  const style = l.style || 'collegiate';
   const c1 = l.accentPrimary || '#E60012';
   const c2 = l.accentSecondary || '#7F1D1D';
   const isMono = /^#(18181b|09090b|000000|111111|27272a|f4f4f5|ffffff)$/i.test(c1.trim());
@@ -576,12 +600,366 @@ export function drawStrapTexture(g, lanyard, font) {
   const cream = isMono ? '#F4F4F5' : '#FBF5E8';
   const gold = isMono ? '#D4D4D8' : '#E7BC58';
   const goldSoft = isMono ? 'rgba(228,228,231,0.34)' : 'rgba(231,188,88,0.42)';
-  const serifFont = '"Brier", Georgia, "Times New Roman", serif';
-  const scriptFont = 'italic 600 44px Georgia, "Times New Roman", serif';
   const W = 1536;
   const H = 192;
 
-  /* 1. Painterly base gradient sweep (deep heritage ink -> rich primary -> warm cream editorial panel -> deep accent) */
+  /* Curated multi-font stacks per strap design */
+  const serifFont = '"Brier", Georgia, "Times New Roman", serif';
+  const scriptFont = '"Dancing Script", Georgia, cursive';
+  const racingFont = '"Racing Sans One", "Brier", Impact, sans-serif';
+  const syneFont = '"Syne", "Manrope", sans-serif';
+  const editorialSerif = '"Instrument Serif", Georgia, serif';
+  const orbitronFont = '"Orbitron", "JetBrains Mono", monospace';
+  const antonFont = '"Anton", Impact, sans-serif';
+  const monoFont = '"JetBrains Mono", ui-monospace, monospace';
+  const sansFont = '"Manrope", system-ui, sans-serif';
+
+  /* ==================== STYLE 07: HCDC CLASSIC (Holy Cross of Davao / Ex Fide Ad Veritatem) ==================== */
+  if (style === 'hcdc') {
+    /* Rich portfolio Deep Red matching ACCENT_THEMES.red (#b91c1c) + crisp Royal Blue borders */
+    const hcdcRed = '#b91c1c';
+    const hcdcBlue = '#254edb';
+    const borderH = 18;
+    const hcdcFont = '"Manrope", "Arial Black", Helvetica, Arial, sans-serif';
+
+    /* Deep Red HCDC fabric base */
+    g.fillStyle = hcdcRed;
+    g.fillRect(0, 0, W, H);
+
+    /* Signature Royal Blue top & bottom selvedge borders */
+    g.fillStyle = hcdcBlue;
+    g.fillRect(0, 0, W, borderH);
+    g.fillRect(0, H - borderH, W, borderH);
+
+    /* Subtle vintage printed polycotton speckle & woven grain */
+    const rng = seedRng(1951);
+    g.save();
+    for (let i = 0; i < 1600; i++) {
+      const px = rng() * W;
+      const py = rng() * H;
+      g.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.055)' : 'rgba(20,6,6,0.075)';
+      g.fillRect(px, py, 2 + rng() * 2, 1.5);
+    }
+    g.restore();
+
+    /* Single centered bold uppercase WHITE text block with crisp dark outline (NO looping!) */
+    const drawHcdcLabel = (text, centerX, maxW) => {
+      g.save();
+      g.font = `800 80px ${hcdcFont}`;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.lineJoin = 'round';
+      g.lineWidth = 6.5;
+      g.strokeStyle = '#120b0b';
+      g.strokeText(text, centerX, H * 0.52, maxW);
+      g.fillStyle = '#FFFFFF';
+      g.fillText(text, centerX, H * 0.52, maxW);
+      g.restore();
+    };
+
+    /* Left arm: ONE "HOLY CROSS OF DAVAO" block | Right arm: ONE "EX FIDE AD VERITATEM" block */
+    if (side === 'left') {
+      drawHcdcLabel('HOLY CROSS OF DAVAO', W * 0.56, 980);
+    } else if (side === 'right') {
+      drawHcdcLabel('EX FIDE AD VERITATEM', W * 0.56, 980);
+    } else {
+      drawHcdcLabel('HOLY CROSS OF DAVAO', W * 0.255, 690);
+      drawHcdcLabel('EX FIDE AD VERITATEM', W * 0.745, 690);
+    }
+
+    applyPolycottonWeave(g, W, H, null);
+    return;
+  }
+
+  /* ==================== STYLE 02: SCUDERIA PIT PASS (Racing Sans One + JetBrains Mono) ==================== */
+  if (style === 'scuderia') {
+    const shieldCol = isMono ? '#E4E4E7' : '#FACC15';
+    g.fillStyle = ink;
+    g.fillRect(0, 0, W, H);
+
+    /* Diagonal woven carbon-fiber twill */
+    g.strokeStyle = 'rgba(255,255,255,0.055)';
+    g.lineWidth = 3;
+    for (let x = -H; x < W; x += 14) {
+      g.beginPath(); g.moveTo(x, 0); g.lineTo(x + H, H); g.stroke();
+    }
+
+    /* Bold diagonal racing slash across center */
+    g.fillStyle = isMono ? '#27272A' : c1;
+    g.beginPath();
+    g.moveTo(405, 0); g.lineTo(1070, 0); g.lineTo(995, H); g.lineTo(330, H);
+    g.closePath(); g.fill();
+
+    /* Sharp white speed pinstripe */
+    g.fillStyle = '#FFFFFF';
+    g.beginPath();
+    g.moveTo(372, 0); g.lineTo(392, 0); g.lineTo(317, H); g.lineTo(297, H);
+    g.closePath(); g.fill();
+
+    /* Checkered motorsport flag micro-strip */
+    for (let i = 0; i < 16; i++) {
+      g.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.88)' : 'rgba(11,12,16,0.92)';
+      g.fillRect(1080 + i * 16, 0, 16, 11);
+      g.fillRect(1080 + i * 16, H - 11, 16, 11);
+      g.fillStyle = i % 2 === 1 ? 'rgba(255,255,255,0.88)' : 'rgba(11,12,16,0.92)';
+      g.fillRect(1080 + i * 16, 11, 16, 9);
+      g.fillRect(1080 + i * 16, H - 20, 16, 9);
+    }
+
+    /* Zone A: Scuderia K-shield crest + PADDOCK PASS */
+    const sx = 114, sy = 96;
+    g.save();
+    g.beginPath();
+    g.moveTo(sx - 30, sy - 42); g.lineTo(sx + 30, sy - 42); g.lineTo(sx + 27, sy + 10);
+    g.quadraticCurveTo(sx + 19, sy + 36, sx, sy + 46);
+    g.quadraticCurveTo(sx - 19, sy + 36, sx - 27, sy + 10);
+    g.closePath();
+    g.fillStyle = shieldCol; g.fill();
+    g.strokeStyle = '#09090B'; g.lineWidth = 3; g.stroke();
+    if (!isMono) {
+      g.fillStyle = '#16A34A'; g.fillRect(sx - 25, sy - 38, 50, 4);
+      g.fillStyle = '#FFFFFF'; g.fillRect(sx - 25, sy - 34, 50, 4);
+      g.fillStyle = '#DC2626'; g.fillRect(sx - 25, sy - 30, 50, 4);
+    }
+    drawText(g, racingFont, 'K', sx, sy + 18, 42, 400, '#09090B', 'center');
+    drawText(g, monoFont, 'PADDOCK PASS', 166, 84, 21, 700, '#FFFFFF', 'left', 200);
+    drawText(g, monoFont, 'GRID // 2026', 166, 118, 16, 500, 'rgba(255,255,255,0.62)', 'left', 200);
+    g.restore();
+
+    /* Zone B: Authentic Racing Sans One "KATTO.JSX" + outlined racing #26 */
+    g.save();
+    g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 10; g.shadowOffsetY = 3;
+    drawText(g, racingFont, 'KATTO.JSX', 414, 118, 82, 400, '#FFFFFF', 'left', 440);
+    drawText(g, monoFont, 'CATHERINE ARNADO  //  FULL-STACK · AI', 418, 156, 16, 700, 'rgba(255,255,255,0.88)', 'left', 510);
+    g.font = `400 88px ${racingFont}`;
+    g.textAlign = 'left';
+    g.strokeStyle = '#09090B'; g.lineWidth = 9;
+    g.strokeText('26', 876, 124);
+    g.fillStyle = '#FFFFFF';
+    g.fillText('26', 876, 124);
+    g.restore();
+
+    /* Zone C: Pit telemetry & barcode */
+    drawText(g, racingFont, 'SCUDERIA', 1094, 88, 34, 400, '#FFFFFF', 'left', 240);
+    drawText(g, monoFont, 'DAVAO · PH  //  EST. 23', 1096, 122, 16, 700, isMono ? '#A1A1AA' : c1, 'left', 250);
+    for (let x = 1368; x < 1496; x += 9) {
+      g.fillStyle = 'rgba(255,255,255,0.78)';
+      g.fillRect(x, 60, x % 27 === 0 ? 4.5 : 2, 72);
+    }
+
+    applyPolycottonWeave(g, W, H, 'rgba(255,255,255,0.16)');
+    return;
+  }
+
+  /* ==================== STYLE 03: SWISS EDITORIAL (Syne 800 + Instrument Serif Italic + JetBrains Mono) ==================== */
+  if (style === 'editorial') {
+    const accent = isMono ? '#FFFFFF' : c1;
+    g.fillStyle = '#0A0B0E';
+    g.fillRect(0, 0, W, H);
+
+    /* Subtle architectural hairline grid */
+    g.strokeStyle = 'rgba(255,255,255,0.075)';
+    g.lineWidth = 1;
+    for (let x = 64; x < W; x += 64) {
+      g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke();
+    }
+    g.beginPath(); g.moveTo(0, 38); g.lineTo(W, 38); g.moveTo(0, H - 38); g.lineTo(W, H - 38); g.stroke();
+
+    /* Signature asymmetric accent bars */
+    g.fillStyle = accent;
+    g.fillRect(0, 0, 14, H);
+    g.fillRect(512, 38, 4, H - 76);
+
+    /* Zone A: Minimal editorial coordinates & issue number */
+    drawText(g, monoFont, 'ISSUE 01 // PORTFOLIO', 52, 82, 15, 700, 'rgba(255,255,255,0.52)', 'left', 360);
+    drawText(g, monoFont, '7.1907° N · 125.4553° E', 52, 118, 19, 700, '#FFFFFF', 'left', 400);
+    drawText(g, editorialSerif, 'davao city, philippines', 52, 148, 22, 400, 'rgba(255,255,255,0.58)', 'left', 360);
+
+    /* Zone B: Avant-garde Syne 800 "KATTO." + Instrument Serif Italic editorial tagline */
+    drawText(g, syneFont, 'KATTO', 546, 114, 78, 800, '#FFFFFF', 'left', 340);
+    drawText(g, syneFont, '.', 868, 114, 78, 800, accent, 'left');
+
+    g.save();
+    g.font = `italic 400 40px ${editorialSerif}`;
+    g.fillStyle = 'rgba(255,255,255,0.92)';
+    g.textAlign = 'left';
+    g.fillText('catherine arnado', 928, 92, 290);
+    g.restore();
+    drawText(g, monoFont, 'FULL-STACK  /  APPLIED AI', 930, 126, 15, 700, 'rgba(255,255,255,0.48)', 'left', 290);
+
+    /* Zone C: Crisp studio pill seal */
+    g.strokeStyle = 'rgba(255,255,255,0.28)';
+    g.lineWidth = 2;
+    roundRectPath(g, 1262, 64, 206, 64, 32);
+    g.stroke();
+    g.fillStyle = accent;
+    g.beginPath(); g.arc(1296, 96, 6, 0, Math.PI * 2); g.fill();
+    drawText(g, monoFont, 'EST. 2023', 1318, 103, 20, 700, '#FFFFFF', 'left', 140);
+
+    applyPolycottonWeave(g, W, H, 'rgba(255,255,255,0.14)');
+    return;
+  }
+
+  /* ==================== STYLE 04: DAVAO WEAVE HERITAGE (Brier + Dancing Script + Mindanao Weave) ==================== */
+  if (style === 'heritage') {
+    const bg = g.createLinearGradient(0, 0, W, 0);
+    bg.addColorStop(0, '#09090C');
+    bg.addColorStop(0.25, c2);
+    bg.addColorStop(0.5, isMono ? '#27272A' : c1);
+    bg.addColorStop(0.75, c2);
+    bg.addColorStop(1, '#09090C');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, W, H);
+
+    const drawWeaveRow = (yc) => {
+      g.save();
+      g.strokeStyle = gold;
+      g.lineWidth = 2;
+      g.globalAlpha = 0.75;
+      for (let x = 16; x < W; x += 32) {
+        g.beginPath();
+        g.moveTo(x, yc - 11); g.lineTo(x + 14, yc); g.lineTo(x, yc + 11); g.lineTo(x - 14, yc);
+        g.closePath(); g.stroke();
+        g.fillStyle = cream;
+        g.beginPath(); g.arc(x, yc, 2.2, 0, Math.PI * 2); g.fill();
+      }
+      g.restore();
+    };
+    drawWeaveRow(22);
+    drawWeaveRow(H - 22);
+
+    const drawMedallion = (mx) => {
+      g.save();
+      g.strokeStyle = gold; g.lineWidth = 2.5;
+      g.beginPath(); g.moveTo(mx, 48); g.lineTo(mx + 40, 96); g.lineTo(mx, 144); g.lineTo(mx - 40, 96); g.closePath(); g.stroke();
+      g.globalAlpha = 0.45;
+      g.beginPath(); g.moveTo(mx, 64); g.lineTo(mx + 24, 96); g.lineTo(mx, 128); g.lineTo(mx - 24, 96); g.closePath(); g.stroke();
+      g.restore();
+    };
+    drawMedallion(116);
+    drawMedallion(1420);
+
+    g.save();
+    g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 8; g.shadowOffsetY = 2;
+    drawText(g, scriptFont, 'code · craft · vision', 190, 110, 44, 700, cream, 'left', 340);
+    drawText(g, serifFont, 'KATTO.JSX', W * 0.5, 112, 72, 900, cream, 'center', 440);
+    drawText(g, monoFont, 'CATHERINE ARNADO  •  DAVAO CITY', W * 0.5, 146, 16, 700, gold, 'center', 460);
+    drawText(g, serifFont, 'EST. 2023', 1350, 96, 36, 900, cream, 'right', 220);
+    drawText(g, monoFont, 'FULL-STACK & AI', 1350, 128, 16, 700, gold, 'right', 220);
+    g.restore();
+
+    applyPolycottonWeave(g, W, H, null);
+    return;
+  }
+
+  /* ==================== STYLE 05: NEURAL VISION BLUEPRINT (Orbitron + JetBrains Mono) ==================== */
+  if (style === 'neural') {
+    const accent = isMono ? '#F4F4F5' : c1;
+    g.fillStyle = '#090B0F';
+    g.fillRect(0, 0, W, H);
+
+    /* Blueprint dot matrix */
+    g.fillStyle = 'rgba(255,255,255,0.09)';
+    for (let x = 16; x < W; x += 28) {
+      for (let y = 16; y < H; y += 28) g.fillRect(x, y, 2, 2);
+    }
+
+    /* Neural network graph left & right */
+    const drawNet = (ox) => {
+      const cols = [
+        [[ox, 48], [ox, 96], [ox, 144]],
+        [[ox + 88, 36], [ox + 88, 76], [ox + 88, 116], [ox + 88, 156]],
+        [[ox + 176, 62], [ox + 176, 130]],
+      ];
+      g.save();
+      g.strokeStyle = isMono ? 'rgba(255,255,255,0.22)' : accent;
+      g.globalAlpha = 0.38;
+      g.lineWidth = 1.5;
+      for (let c = 0; c < cols.length - 1; c++) {
+        for (const [x1, y1] of cols[c]) {
+          for (const [x2, y2] of cols[c + 1]) {
+            g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+          }
+        }
+      }
+      g.globalAlpha = 1;
+      for (const col of cols) {
+        for (const [x, y] of col) {
+          g.fillStyle = '#090B0F'; g.beginPath(); g.arc(x, y, 6, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = accent; g.lineWidth = 2; g.stroke();
+        }
+      }
+      g.restore();
+    };
+    drawNet(62);
+    drawNet(1264);
+
+    /* YOLO detection bounding box around Orbitron KATTO.JSX */
+    const bx = 424, by = 46, bw = 548, bh = 112;
+    g.strokeStyle = accent; g.lineWidth = 2.5;
+    g.strokeRect(bx, by, bw, bh);
+    g.lineWidth = 5;
+    const cl = 18;
+    [[bx, by, 1, 1], [bx + bw, by, -1, 1], [bx, by + bh, 1, -1], [bx + bw, by + bh, -1, -1]].forEach(([cx, cy, dx, dy]) => {
+      g.beginPath(); g.moveTo(cx, cy + dy * cl); g.lineTo(cx, cy); g.lineTo(cx + dx * cl, cy); g.stroke();
+    });
+
+    g.fillStyle = accent;
+    g.fillRect(bx, by - 26, 236, 26);
+    drawText(g, monoFont, 'CATHERINE_DEV  0.99', bx + 10, by - 8, 15, 700, '#09090B', 'left', 220);
+
+    drawText(g, orbitronFont, 'KATTO.JSX', bx + bw / 2, by + 68, 56, 900, '#FFFFFF', 'center', 500);
+    drawText(g, monoFont, 'CNN  •  YOLO  •  VLM  •  FULL-STACK', bx + bw / 2, by + 98, 15, 700, 'rgba(255,255,255,0.7)', 'center', 500);
+
+    drawText(g, orbitronFont, 'SYS 26', 1012, 86, 24, 700, '#FFFFFF', 'left', 210);
+    drawText(g, monoFont, 'MODEL: ACTIVE', 1012, 120, 15, 700, accent, 'left', 210);
+
+    applyPolycottonWeave(g, W, H, 'rgba(255,255,255,0.16)');
+    return;
+  }
+
+  /* ==================== STYLE 06: STREETWEAR JACQUARD (Anton + JetBrains Mono) ==================== */
+  if (style === 'streetwear') {
+    const main = isMono ? '#18181B' : c1;
+    const textCol = isMono ? '#FFFFFF' : '#09090B';
+    g.fillStyle = main;
+    g.fillRect(0, 0, W, H);
+
+    /* Heavy ribbed nylon weave */
+    g.fillStyle = 'rgba(0,0,0,0.12)';
+    for (let y = 0; y < H; y += 8) g.fillRect(0, y, W, 3);
+
+    g.fillStyle = ink;
+    g.fillRect(0, 14, W, 10);
+    g.fillRect(0, H - 24, W, 10);
+
+    const drawStripes = (sx, sw) => {
+      g.save();
+      g.beginPath(); g.rect(sx, 24, sw, H - 48); g.clip();
+      g.fillStyle = isMono ? '#E4E4E7' : ink;
+      for (let x = sx - H; x < sx + sw + H; x += 36) {
+        g.beginPath(); g.moveTo(x, 24); g.lineTo(x + 18, 24); g.lineTo(x - 36, H - 24); g.lineTo(x - 54, H - 24); g.closePath(); g.fill();
+      }
+      g.restore();
+    };
+    drawStripes(0, 158);
+    drawStripes(W - 158, 158);
+
+    drawText(g, antonFont, '"KATTO.JSX"', 192, 128, 92, 400, textCol, 'left', 430);
+
+    g.fillStyle = ink;
+    g.fillRect(654, 42, 260, 108);
+    drawText(g, monoFont, 'c/o CATHERINE ARNADO', 670, 74, 17, 700, '#FFFFFF', 'left', 228);
+    drawText(g, monoFont, 'FULL-STACK + AI ENG.', 670, 104, 15, 700, isMono ? '#A1A1AA' : c1, 'left', 228);
+    drawText(g, monoFont, 'DAVAO, PH // EST. 2023', 670, 134, 14, 700, 'rgba(255,255,255,0.68)', 'left', 228);
+
+    drawText(g, antonFont, 'BUILD 2026', 946, 126, 84, 400, textCol, 'left', 390);
+
+    applyPolycottonWeave(g, W, H, null);
+    return;
+  }
+
+  /* ==================== STYLE 01 (DEFAULT): COLLEGIATE PAINTERLY (Brier Serif + Dancing Script + Manrope) ==================== */
   const baseGrad = g.createLinearGradient(0, 0, W, 0);
   baseGrad.addColorStop(0.0, ink);
   baseGrad.addColorStop(0.14, c2);
@@ -594,7 +972,6 @@ export function drawStrapTexture(g, lanyard, font) {
   g.fillStyle = baseGrad;
   g.fillRect(0, 0, W, H);
 
-  /* 2. Organic marbled painterly ribbons & flowing watercolor wave bands (collegiate illustrated style) */
   const drawWaveBand = (yBase, amp, freq, phase, color, thickness, alpha = 1) => {
     g.save();
     g.globalAlpha = alpha;
@@ -618,7 +995,6 @@ export function drawStrapTexture(g, lanyard, font) {
     g.restore();
   };
 
-  /* Left & right illustrated brushstroke contours */
   g.save();
   g.beginPath();
   g.rect(0, 0, 560, H);
@@ -630,7 +1006,6 @@ export function drawStrapTexture(g, lanyard, font) {
   drawWaveBand(152, 18, 0.010, 4.6, cream, 20, 0.24);
   g.restore();
 
-  /* Flowing topographic gold/cream ink linework across the dark illustrated zones */
   g.save();
   g.strokeStyle = goldSoft;
   g.lineWidth = 2.5;
@@ -646,7 +1021,6 @@ export function drawStrapTexture(g, lanyard, font) {
   }
   g.restore();
 
-  /* Subtle organic painterly wash transition into the central cream typography panel */
   const leftWash = g.createLinearGradient(510, 0, 620, 0);
   leftWash.addColorStop(0, 'rgba(251,245,232,0)');
   leftWash.addColorStop(0.55, isMono ? 'rgba(244,244,245,0.85)' : 'rgba(251,245,232,0.88)');
@@ -661,7 +1035,7 @@ export function drawStrapTexture(g, lanyard, font) {
   g.fillStyle = rightWash;
   g.fillRect(950, 0, 110, H);
 
-  /* 3. Zone A (0..520): Illustrated botanical starburst + expressive script motto */
+  /* Zone A: Botanical starburst + Dancing Script expressive calligraphy */
   g.save();
   const cx = 132, cy = 96;
   for (let i = 0; i < 12; i++) {
@@ -682,47 +1056,37 @@ export function drawStrapTexture(g, lanyard, font) {
   g.beginPath(); g.arc(cx, cy, 24, 0, Math.PI * 2); g.stroke();
   drawText(g, serifFont, 'K', cx, cy + 12, 34, 900, cream, 'center');
 
-  /* Expressive italic calligraphy motto over dark painterly zone */
   g.shadowColor = 'rgba(0,0,0,0.65)';
   g.shadowBlur = 10;
   g.shadowOffsetY = 2;
-  g.font = scriptFont;
-  g.fillStyle = cream;
-  g.textAlign = 'left';
-  g.fillText("building what's next", 182, 100, 330);
-  drawText(g, font, 'CODE  •  DESIGN  •  AI', 186, 140, 18, 700, gold, 'left', 320);
+  drawText(g, scriptFont, "building what's next", 182, 102, 48, 700, cream, 'left', 330);
+  drawText(g, monoFont, 'CODE  •  DESIGN  •  AI', 186, 140, 17, 700, gold, 'left', 320);
   g.restore();
 
-  /* 4. Zone B (560..1010): Signature Collegiate Serif Acronym + Stacked Clean Subtitle Lockup */
+  /* Zone B: Brier Serif acronym + Manrope stacked editorial lockup */
   g.save();
-  /* Subtle warm gold hairline framing bars inside the cream panel */
   g.fillStyle = gold;
   g.fillRect(580, 16, 410, 2.5);
   g.fillRect(580, H - 18.5, 410, 2.5);
 
-  /* Bold display serif primary mark ("KATTO") */
   const titleColor = isMono ? '#09090B' : c2;
   const subColor = '#18181B';
   drawText(g, serifFont, (l.label || 'KATTO').replace(/\.JSX$/i, '').toUpperCase(), 586, 122, 82, 900, titleColor, 'left', 228);
 
-  /* Vertical hairline divider */
   g.fillStyle = isMono ? 'rgba(9,9,11,0.28)' : c1;
   g.fillRect(822, 46, 3, 100);
 
-  /* Stacked uppercase editorial details right beside the serif mark */
   const lines = l.lines || DEFAULT_LANYARD.lines;
-  drawText(g, font, (lines[0] || 'CATHERINE ARNADO').toUpperCase(), 838, 74, 21, 800, subColor, 'left', 158);
-  drawText(g, font, (lines[1] || 'FULL-STACK & AI').toUpperCase(), 838, 104, 20, 700, titleColor, 'left', 158);
-  drawText(g, font, (lines[2] || 'DAVAO CITY, PH').toUpperCase(), 838, 134, 18, 700, 'rgba(24,24,27,0.72)', 'left', 158);
+  drawText(g, sansFont, (lines[0] || 'CATHERINE ARNADO').toUpperCase(), 838, 74, 21, 800, subColor, 'left', 158);
+  drawText(g, sansFont, (lines[1] || 'FULL-STACK & AI').toUpperCase(), 838, 104, 20, 700, titleColor, 'left', 158);
+  drawText(g, monoFont, (lines[2] || 'DAVAO CITY, PH').toUpperCase(), 838, 134, 17, 700, 'rgba(24,24,27,0.72)', 'left', 158);
   g.restore();
 
-  /* 5. Zone C (1030..1536): Heritage EST. 2023 Seal + Ornamental Diamond Crest + Monogram */
+  /* Zone C: Heritage EST. 2023 Seal */
   g.save();
   g.shadowColor = 'rgba(0,0,0,0.6)';
   g.shadowBlur = 8;
   g.shadowOffsetY = 2;
-
-  /* Ornamental diamond emblem */
   g.strokeStyle = gold;
   g.lineWidth = 3;
   g.beginPath();
@@ -732,11 +1096,9 @@ export function drawStrapTexture(g, lanyard, font) {
   g.fillStyle = cream;
   g.beginPath(); g.arc(1105, 96, 6, 0, Math.PI * 2); g.fill();
 
-  /* Heritage EST. 2023 + Edition stamp */
   drawText(g, serifFont, 'EST. 2023', 1158, 92, 42, 900, cream, 'left', 210);
-  drawText(g, font, (l.stamp || 'KATTO.JSX  •  2026').toUpperCase(), 1160, 132, 20, 700, gold, 'left', 320);
+  drawText(g, monoFont, (l.stamp || 'KATTO.JSX  •  2026').toUpperCase(), 1160, 132, 18, 700, gold, 'left', 320);
 
-  /* Crisp vertical decorative stitch accent near clip end */
   g.strokeStyle = cream;
   g.globalAlpha = 0.4;
   g.lineWidth = 2;
@@ -745,26 +1107,7 @@ export function drawStrapTexture(g, lanyard, font) {
   g.stroke();
   g.restore();
 
-  /* 6. Matte 1-inch Polycotton Fabric Crosshatch Weave + Stitched Selvedge Edges */
-  g.save();
-  g.strokeStyle = 'rgba(255,255,255,0.038)';
-  g.lineWidth = 1.5;
-  for (let x = -H; x < W; x += 6) {
-    g.beginPath(); g.moveTo(x, H); g.lineTo(x + H, 0); g.stroke();
-  }
-  g.strokeStyle = 'rgba(0,0,0,0.045)';
-  for (let y = 0; y < H; y += 5) {
-    g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
-  }
-  /* Subtle woven stitched border lines */
-  g.strokeStyle = isMono ? 'rgba(255,255,255,0.28)' : 'rgba(251,245,232,0.34)';
-  g.lineWidth = 2;
-  g.setLineDash([10, 7]);
-  g.beginPath();
-  g.moveTo(0, 7); g.lineTo(W, 7);
-  g.moveTo(0, H - 7); g.lineTo(W, H - 7);
-  g.stroke();
-  g.restore();
+  applyPolycottonWeave(g, W, H, isMono ? 'rgba(255,255,255,0.28)' : 'rgba(251,245,232,0.34)');
 }
 
 const CARABINER_FINISHES = {
@@ -1141,8 +1484,12 @@ export class LanyardIdCard {
     this.shadowMesh.renderOrder = -1;
     this.scene.add(this.shadowMesh);
 
-    this.strapTex = this._canvasTex(1536, 192, g => drawStrapTexture(g, this.lanyardData, this.font));
-    this.strapTex.wrapS = TH.RepeatWrapping;
+    const strapWrap = this.lanyardData.style === 'hcdc' ? TH.ClampToEdgeWrapping : TH.RepeatWrapping;
+    this.strapTexLeft = this._canvasTex(1536, 192, g => drawStrapTexture(g, this.lanyardData, this.font, 'left'));
+    this.strapTexLeft.wrapS = strapWrap;
+    this.strapTexRight = this._canvasTex(1536, 192, g => drawStrapTexture(g, this.lanyardData, this.font, 'right'));
+    this.strapTexRight.wrapS = strapWrap;
+    this.strapTex = this.strapTexLeft;
     [0, 1].forEach(n => {
       const g = new TH.BufferGeometry(), ix = [];
       for (let i = 0; i < this.M; i++) { const a = i * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
@@ -1150,7 +1497,7 @@ export class LanyardIdCard {
       g.setAttribute('uv', new TH.BufferAttribute(new Float32Array((this.M + 1) * 4), 2));
       g.setIndex(ix);
       const m = new TH.Mesh(g, new TH.MeshStandardMaterial({
-        map: this.strapTex, color: n ? 0xffffff : 0xd2d2d2,
+        map: n ? this.strapTexRight : this.strapTexLeft, color: n ? 0xffffff : 0xededed,
         roughness: 0.78, metalness: 0.06, envMap: this.env, envMapIntensity: 0.35, side: TH.DoubleSide
       }));
       m.frustumCulled = false;
@@ -1917,7 +2264,8 @@ export class LanyardIdCard {
         len += Math.hypot(ax - P[ob], ay - P[ob + 1], az - P[ob + 2]);
         pos.setXYZ(k * 2, ax + ox, ay + oy, az + oz);
         pos.setXYZ(k * 2 + 1, ax - ox, ay - oy, az - oz);
-        uv.setXY(k * 2, len / 1.6, 1); uv.setXY(k * 2 + 1, len / 1.6, 0);
+        const uvU = this.lanyardData.style === 'hcdc' ? u : len / 1.6;
+        uv.setXY(k * 2, uvU, 1); uv.setXY(k * 2 + 1, uvU, 0);
       }
       pos.needsUpdate = uv.needsUpdate = true;
       mesh.geometry.computeVertexNormals();
@@ -2137,10 +2485,20 @@ export class LanyardIdCard {
 
   updateLanyard(partial) {
     this.lanyardData = { ...this.lanyardData, ...partial };
-    const nextStrap = this._canvasTex(1536, 192, g => drawStrapTexture(g, this.lanyardData, this.font));
-    nextStrap.wrapS = this.THREE.RepeatWrapping;
-    this.strapTex.dispose(); this.strapTex = nextStrap;
-    this.straps.forEach(m => { m.material.map = nextStrap; m.material.needsUpdate = true; });
+    const strapWrap = this.lanyardData.style === 'hcdc' ? this.THREE.ClampToEdgeWrapping : this.THREE.RepeatWrapping;
+    const nextLeft = this._canvasTex(1536, 192, g => drawStrapTexture(g, this.lanyardData, this.font, 'left'));
+    nextLeft.wrapS = strapWrap;
+    const nextRight = this._canvasTex(1536, 192, g => drawStrapTexture(g, this.lanyardData, this.font, 'right'));
+    nextRight.wrapS = strapWrap;
+    if (this.strapTexLeft) this.strapTexLeft.dispose();
+    if (this.strapTexRight) this.strapTexRight.dispose();
+    this.strapTexLeft = nextLeft;
+    this.strapTexRight = nextRight;
+    this.strapTex = nextLeft;
+    this.straps.forEach((m, idx) => {
+      m.material.map = idx ? nextRight : nextLeft;
+      m.material.needsUpdate = true;
+    });
 
     if (partial.carabinerBrand !== undefined) {
       const ns = this._canvasTex(128, 512, g => this._drawSpineCanvas(g));
