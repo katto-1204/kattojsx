@@ -147,8 +147,8 @@ export function TopHeader({
             transition:
               "width 420ms cubic-bezier(0.22, 1, 0.36, 1), padding 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1)",
             boxShadow: isOpen
-              ? `inset 0 -1px 0 rgba(255,255,255,0.12), 0 24px 60px rgba(0,0,0,0.82), 0 0 28px rgba(${palette.glowRgb}, 0.16)`
-              : `inset 0 -1px 0 rgba(255,255,255,0.09), 0 10px 28px rgba(0,0,0,0.65)`,
+              ? `inset 0 -1px 0 rgba(255,255,255,0.1), 0 16px 36px rgba(0,0,0,0.65)`
+              : `inset 0 -1px 0 rgba(255,255,255,0.08), 0 8px 20px rgba(0,0,0,0.5)`,
           }}
         >
           {/* Seamless Left Concave Shoulder Ear (Pure Black) */}
@@ -313,7 +313,7 @@ export function TopHeader({
                       className="w-4 h-4 rounded-full ring-2 ring-white/55 shadow-md"
                       style={{
                         background: `linear-gradient(135deg, ${palette.deep}, ${palette.bright})`,
-                        boxShadow: `0 0 10px rgba(${palette.glowRgb}, 0.55)`,
+                        boxShadow: `0 0 4px rgba(${palette.glowRgb}, 0.22)`,
                       }}
                     />
                   </span>
@@ -375,7 +375,7 @@ export function TopHeader({
                     <span
                       className="relative w-11 h-11 rounded-full bg-primary-gradient flex items-center justify-center text-white transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-105 active:scale-95"
                       style={{
-                        boxShadow: `inset 0 1px 1.5px rgba(255,255,255,0.45), 0 0 20px rgba(${palette.glowRgb}, 0.5)`,
+                        boxShadow: `inset 0 1px 1px rgba(255,255,255,0.32), 0 4px 12px rgba(${palette.glowRgb}, 0.18)`,
                       }}
                     >
                       <Menu className="w-[17px] h-[17px]" />
@@ -466,7 +466,7 @@ export function TopHeader({
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="relative mt-3 w-[304px] sm:w-[332px] rounded-2xl border border-white/12 bg-black p-3 text-white z-50"
               style={{
-                boxShadow: `0 24px 60px rgba(0,0,0,0.85), 0 0 24px rgba(${palette.glowRgb}, 0.16)`,
+                boxShadow: `0 16px 40px rgba(0,0,0,0.72)`,
               }}
             >
               {/* Top callout pointer triangle */}

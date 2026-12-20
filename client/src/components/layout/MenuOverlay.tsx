@@ -119,7 +119,7 @@ export function MenuOverlay({
           {/* Top Bar */}
           <div className="container max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-white/10">
             <div className="flex items-center gap-3">
-              <span className="h-2.5 w-2.5 rounded-full bg-blue-500 shadow-[0_0_12px_rgba(59,130,246,0.9)]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-primary" />
               <span className="font-mono text-xs font-bold uppercase tracking-[0.28em] text-sky-400">
                 KATTO.JSX // DIRECTORY
               </span>
@@ -193,7 +193,7 @@ export function MenuOverlay({
 
             {/* Right Hover Preview Card (Desktop) */}
             <div className="hidden lg:flex lg:col-span-5 flex-col gap-4">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] border border-blue-500/30 bg-zinc-950 shadow-[0_24px_80px_rgba(37,99,235,0.28)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] border border-white/12 bg-zinc-950 shadow-2xl">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={activePreview.preview}

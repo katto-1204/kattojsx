@@ -97,15 +97,15 @@ export function Navbar() {
       <motion.div
         className={cn(
           "relative flex items-center gap-0.5 sm:gap-1 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-full transition-colors duration-200",
-          "bg-white/40 dark:bg-white/[0.08] backdrop-blur-2xl backdrop-saturate-150",
+          "bg-white/45 dark:bg-black/65 backdrop-blur-lg backdrop-saturate-150",
           "border border-white/55 dark:border-white/20",
           "w-auto justify-center"
         )}
         style={{
           boxShadow:
             theme === "dark"
-              ? `inset 0 1px 1px rgba(255,255,255,0.34), inset 0 -1px 2px rgba(0,0,0,0.45), 0 20px 48px rgba(0,0,0,0.55), 0 0 28px rgba(${palette.glowRgb},0.16)`
-              : `inset 0 1px 1.5px rgba(255,255,255,0.85), inset 0 -1px 2px rgba(15,23,42,0.08), 0 16px 40px rgba(${palette.glowRgb},0.22)`,
+              ? `inset 0 1px 1px rgba(255,255,255,0.22), 0 12px 30px rgba(0,0,0,0.48)`
+              : `inset 0 1px 1px rgba(255,255,255,0.8), 0 10px 24px rgba(15,23,42,0.1)`,
         }}
         initial={{ y: 80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -138,7 +138,7 @@ export function Navbar() {
                 isActive
                   ? {
                     minWidth: 0,
-                    boxShadow: `inset 0 1px 1px rgba(255,255,255,0.55), 0 8px 22px rgba(${palette.glowRgb},0.42)`,
+                    boxShadow: `inset 0 1px 1px rgba(255,255,255,0.32), 0 4px 12px rgba(${palette.glowRgb},0.16)`,
                   }
                   : { minWidth: 0 }
               }
