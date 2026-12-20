@@ -15,6 +15,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useState, useEffect, useCallback } from "react";
 import { useTheme } from "@/components/theme-provider";
+import { playTick } from "@/lib/sound";
 
 const navItems = [
   { name: "HOME", icon: Home, href: "#home" },
@@ -127,7 +128,10 @@ export function Navbar() {
               href={item.href}
               data-sfx="custom"
               aria-label={item.name}
-              onClick={(e) => handleNavClick(e, item.name, item.href)}
+              onClick={(e) => {
+                playTick();
+                handleNavClick(e, item.name, item.href);
+              }}
               className={cn(
                 "relative z-10 flex items-center justify-center p-2 sm:px-3 sm:py-2 rounded-full transition-colors duration-200 group min-w-0",
                 isActive
