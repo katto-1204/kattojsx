@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useAnimations } from "@/lib/motion";
 
 interface ParallaxLayerProps {
@@ -10,9 +10,9 @@ interface ParallaxLayerProps {
 }
 
 /**
- * Cinema scroll-linked section transition wrapper:
- * Spring-smoothed GPU-composited y-glide + subtle depth scale + opacity reveal,
- * automatically bypassing motion when reduced-motion or ANIM OFF is active.
+ * Lightweight GPU-composited vertical parallax wrapper:
+ * Uses transform-only `y` directly off scrollYProgress (avoiding double-damping with Lenis
+ * and avoiding full-section scale/opacity texture re-rasterization).
  */
 export function ParallaxLayer({ children, offset = 36, className = "" }: ParallaxLayerProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -25,34 +25,16 @@ export function ParallaxLayer({ children, offset = 36, className = "" }: Paralla
     offset: ["start end", "end start"],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 130,
-    damping: 26,
-    mass: 0.25,
-  });
-
   const y = useTransform(
-    smoothProgress,
-    [0, 0.2, 0.85, 1],
-    disableMotion ? [0, 0, 0, 0] : [offset, 0, -offset * 0.35, -offset * 0.65]
-  );
-
-  const scale = useTransform(
-    smoothProgress,
-    [0, 0.16, 0.86, 1],
-    disableMotion ? [1, 1, 1, 1] : [0.968, 1, 1, 0.985]
-  );
-
-  const opacity = useTransform(
-    smoothProgress,
-    [0, 0.14, 0.88, 1],
-    disableMotion ? [1, 1, 1, 1] : [0.22, 1, 1, 0.65]
+    scrollYProgress,
+    [0, 0.25, 0.85, 1],
+    disableMotion ? [0, 0, 0, 0] : [offset * 0.65, 0, -offset * 0.25, -offset * 0.45]
   );
 
   return (
     <motion.div
       ref={ref}
-      style={disableMotion ? undefined : { y, scale, opacity }}
+      style={disableMotion ? undefined : { y }}
       className={className}
     >
       {children}

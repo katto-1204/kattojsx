@@ -13,10 +13,10 @@ export function BlurText({ text, className = "", delay = 0 }: BlurTextProps) {
       {words.map((word, idx) => (
         <motion.span
           key={`${word}-${idx}`}
-          initial={{ opacity: 0, filter: "blur(10px)", y: 12 }}
-          whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.45, delay: delay + idx * 0.045, ease: "easeOut" }}
+          transition={{ duration: 0.38, delay: delay + idx * 0.03, ease: "easeOut" }}
           className="inline-block"
         >
           {word}
