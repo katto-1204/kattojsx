@@ -41,16 +41,16 @@ const THICKNESS = 0.018;
 const BEVEL = 0.007;
 const JOINTS = 4;
 const NODE_WEIGHT = 1 / 0.05;
-const MAX_STEP = 1 / 960;
+const MAX_STEP = 1 / 360;
 const ITERATIONS = 2;
-const SAMPLES = 72;
+const SAMPLES = 40;
 const FOV = 24;
 const STRAP_WIDTH = 0.36;
 const RING_RADIUS = 0.095;
 const RING_TUBE = 0.0135;
 const EYELET_RADIUS = 0.036;
 const CLAMP_BODY = 0.15;
-const FACE_WIDTH = 1024;
+const FACE_WIDTH = 768;
 
 // Clean glossy / shiny clearcoat finishes (no rainbow holo foil)
 const FINISHES = {
@@ -1353,6 +1353,39 @@ const Lanyard = ({
     let press: { x: number; y: number; time: number; point: THREE.Vector3 } | null = null;
     let imageToken = 0;
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    let cachedScrollY = window.scrollY;
+    let lastCanvasShown = true;
+    let lastStandbyDraw = 0;
+    let docMetrics = {
+      winW: window.innerWidth,
+      winH: window.innerHeight,
+      stickyRunway: window.innerHeight * 1.35,
+      personalDocBottom: null as number | null,
+      slotDocRect: null as { left: number; docTop: number; width: number; height: number } | null,
+    };
+
+    const measureDocMetrics = () => {
+      const winW = window.innerWidth;
+      const winH = window.innerHeight;
+      if (winH <= 0 || winW <= 0) return;
+      const sy = window.scrollY;
+      cachedScrollY = sy;
+      const homeEl = document.getElementById("home");
+      const stickyRunway = homeEl
+        ? Math.max(winH * 0.75, homeEl.offsetHeight - winH)
+        : winH * 1.35;
+      const personalEl = document.getElementById("personal");
+      const personalDocBottom = personalEl ? personalEl.getBoundingClientRect().bottom + sy : null;
+      const slotEl = document.getElementById("personal-lanyard-slot");
+      let slotDocRect: { left: number; docTop: number; width: number; height: number } | null = null;
+      if (slotEl) {
+        const r = slotEl.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          slotDocRect = { left: r.left, docTop: r.top + sy, width: r.width, height: r.height };
+        }
+      }
+      docMetrics = { winW, winH, stickyRunway, personalDocBottom, slotDocRect };
+    };
 
     const paintFaces = () => {
       const s = settingsRef.current;
@@ -1636,72 +1669,62 @@ const Lanyard = ({
     const tick = (now: number) => {
       raf = 0;
       if (!alive) return;
+      const sy = cachedScrollY;
+      const inStandby = sy < 40 && !hovering && !sim.grab && !reducedMotion;
+
+      // Throttle passive standby glow sweep to ~30fps so Hero stays silky without burning GPU
+      if (inStandby && sim.calm > 0.8 && now - lastStandbyDraw < 32) {
+        if (visible) raf = requestAnimationFrame(tick);
+        return;
+      }
+      lastStandbyDraw = now;
+
       const dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000));
       last = now;
       time += dt;
 
-      // Scroll choreography:
-      // 1) First ~2 scrolls (sticky Hero runway): glide X from center -> #personal-lanyard-slot center X.
-      // 2) As Personal Profile rises into view: snap-fit Y cleanly inside #personal-lanyard-slot above the bottom caption,
-      //    so the whole card sits centered inside the Personal Profile box and scrolls cleanly with it!
-      const homeEl = document.getElementById("home");
-      const personalEl = document.getElementById("personal");
-      const slotEl = document.getElementById("personal-lanyard-slot");
-
-      const stickyRunway = homeEl
-        ? Math.max(window.innerHeight * 0.75, homeEl.offsetHeight - window.innerHeight)
-        : window.innerHeight * 1.35;
-      // Break-away completes by 60% of the runway, leaving a full 1-scroll hold (60% -> 100%) to showcase the revealed Hero!
-      const rawStage = clamp(window.scrollY / (stickyRunway * 0.6), 0, 1);
+      // Pure-math scroll choreography from cached document metrics (ZERO forced reflows per frame!)
+      const { winW, winH, stickyRunway, personalDocBottom, slotDocRect } = docMetrics;
+      const rawStage = clamp(sy / (stickyRunway * 0.6), 0, 1);
       const eased = Math.pow(rawStage, 2.15);
 
       let dockedOffsetX = view.worldWidth * 0.38;
       let targetAnchorY = view.baseAnchorY;
       targetCardScale = 1;
 
-      if (slotEl && window.innerWidth >= 1024) {
-        const slotRect = slotEl.getBoundingClientRect();
-        const slotCenterNormX = (slotRect.left + slotRect.width / 2) / window.innerWidth - 0.5;
+      if (slotDocRect && winW >= 1024) {
+        const slotTop = slotDocRect.docTop - sy;
+        const slotCenterNormX = (slotDocRect.left + slotDocRect.width / 2) / winW - 0.5;
         const slotDockX = slotCenterNormX * view.worldWidth;
-        // Sit slightly further right during the Hero showcase so CATHERINE ARNADO stays clear,
-        // then glide seamlessly into the exact #personal-lanyard-slot center as Personal rises
         const heroRightX = Math.max(slotDockX + view.worldWidth * 0.085, view.worldWidth * 0.385);
-        const dockReturnBlend = clamp((window.scrollY - stickyRunway * 0.85) / (window.innerHeight * 0.45), 0, 1);
+        const dockReturnBlend = clamp((sy - stickyRunway * 0.85) / (winH * 0.45), 0, 1);
         const dockReturnEase = dockReturnBlend * dockReturnBlend * (3 - 2 * dockReturnBlend);
         dockedOffsetX = mix(heroRightX, slotDockX, dockReturnEase);
 
-        // Compute exact pixel size of card at scale=1, then target snap-fit scale for #personal-lanyard-slot
-        const baseCardPxW = (layout.width / Math.max(view.worldWidth, 0.001)) * window.innerWidth;
-        const baseCardPxH = (layout.height / Math.max(view.worldHeight, 0.001)) * window.innerHeight;
-        const availW = Math.max(160, slotRect.width - 16);
-        const availH = Math.max(220, slotRect.height - 56);
+        const baseCardPxW = (layout.width / Math.max(view.worldWidth, 0.001)) * winW;
+        const baseCardPxH = (layout.height / Math.max(view.worldHeight, 0.001)) * winH;
+        const availW = Math.max(160, slotDocRect.width - 16);
+        const availH = Math.max(220, slotDocRect.height - 56);
         const fitScale = clamp(Math.min(availW / baseCardPxW, availH / baseCardPxH), 0.88, 1.65);
 
-        // Compute where anchorY would be when the card sits dead-center inside #personal-lanyard-slot
-        const cardTargetPxY = slotRect.top + slotRect.height * 0.52;
-        const cardTargetWorldY = (0.5 - cardTargetPxY / window.innerHeight) * view.worldHeight;
+        const cardTargetPxY = slotTop + slotDocRect.height * 0.52;
+        const cardTargetWorldY = (0.5 - cardTargetPxY / winH) * view.worldHeight;
         const totalStrapLen = sim.rest * JOINTS;
 
-        // Smoothly grow to fitScale as #personal-lanyard-slot rises up to meet the hanging lanyard
         const approachRefAnchorY = cardTargetWorldY + totalStrapLen + layout.hangY * fitScale;
         const approachRange = view.worldHeight * 0.55;
         const rawScaleBlend =
-          window.scrollY > stickyRunway
+          sy > stickyRunway
             ? clamp((approachRefAnchorY - (view.baseAnchorY - approachRange)) / approachRange, 0, 1)
             : 0;
         const scaleEase = rawScaleBlend * rawScaleBlend * (3 - 2 * rawScaleBlend);
         targetCardScale = mix(1, fitScale, scaleEase);
 
-        // ZERO JUMP CONTINUOUS DOCK:
-        // While scrolling down from Hero, dockedAnchorY < baseAnchorY so the lanyard stays at baseAnchorY
-        // and scrolls smoothly WITH YOU. The exact moment #personal-lanyard-slot rises up to meet it
-        // (dockedAnchorY >= baseAnchorY), it catches & stops cleanly inside the slot and moves with Personal Profile!
         const dockedAnchorY = cardTargetWorldY + totalStrapLen + layout.hangY * targetCardScale;
         targetAnchorY = Math.max(view.baseAnchorY, dockedAnchorY);
-      } else if (window.scrollY > stickyRunway) {
-        // Mobile/tablet (< 1024px): scroll the lanyard cleanly up and off-screen once past the Hero runway
-        const extraScrollPx = window.scrollY - stickyRunway;
-        const scrollUpWorld = (extraScrollPx / Math.max(window.innerHeight, 1)) * view.worldHeight;
+      } else if (sy > stickyRunway) {
+        const extraScrollPx = sy - stickyRunway;
+        const scrollUpWorld = (extraScrollPx / Math.max(winH, 1)) * view.worldHeight;
         targetAnchorY = view.baseAnchorY + scrollUpWorld;
       }
 
@@ -1710,18 +1733,19 @@ const Lanyard = ({
       currentCardScale = mix(currentCardScale, targetCardScale, damp);
       if (Math.abs(currentCardScale - targetCardScale) < 0.0015) currentCardScale = targetCardScale;
       sim.anchor.x = mix(sim.anchor.x, targetAnchorX, damp);
-      // Hard invariant: top of the lanyard strap must NEVER drop below the top edge of the viewport
       sim.anchor.y = Math.max(view.baseAnchorY, mix(sim.anchor.y, targetAnchorY, damp));
       sim.nodes[0].x = sim.anchor.x;
       sim.nodes[0].y = Math.max(view.baseAnchorY, sim.anchor.y);
       sim.previous[0].x = sim.anchor.x;
       sim.previous[0].y = sim.nodes[0].y;
 
-      if (personalEl) {
-        const pRect = personalEl.getBoundingClientRect();
-        const shouldShow = pRect.bottom > -320;
+      if (personalDocBottom !== null) {
+        const shouldShow = personalDocBottom - sy > -320;
         visible = shouldShow;
-        canvas.style.visibility = shouldShow ? "visible" : "hidden";
+        if (shouldShow !== lastCanvasShown) {
+          lastCanvasShown = shouldShow;
+          canvas.style.visibility = shouldShow ? "visible" : "hidden";
+        }
       }
 
       const current = physics();
@@ -1731,8 +1755,7 @@ const Lanyard = ({
         sim.grab = null;
         placeHanging(sim, layout, false);
       }
-      // Automatic slow standby shine + VIP name reveal when idle at the top (starts in the first 2 seconds!)
-      const inStandby = window.scrollY < 40 && !hovering && !sim.grab && !reducedMotion;
+      // Automatic slow standby shine + VIP name reveal when idle at the top
       let targetHover = hovering || !!sim.grab || sim.calm > 0.6 ? 1 : 0;
 
       if (inStandby) {
@@ -1904,42 +1927,53 @@ const Lanyard = ({
 
     let scrollWakeRaf = 0;
     const onScrollWake = () => {
+      cachedScrollY = window.scrollY;
       if (scrollWakeRaf) return;
       scrollWakeRaf = requestAnimationFrame(() => {
         scrollWakeRaf = 0;
-        const personalEl = document.getElementById("personal");
-        if (personalEl) {
-          const pRect = personalEl.getBoundingClientRect();
-          const shouldShow = pRect.bottom > -320;
+        if (docMetrics.personalDocBottom === null || docMetrics.slotDocRect === null) {
+          measureDocMetrics();
+        }
+        if (docMetrics.personalDocBottom !== null) {
+          const shouldShow = docMetrics.personalDocBottom - cachedScrollY > -320;
           visible = shouldShow;
-          canvas.style.visibility = shouldShow ? "visible" : "hidden";
+          if (shouldShow !== lastCanvasShown) {
+            lastCanvasShown = shouldShow;
+            canvas.style.visibility = shouldShow ? "visible" : "hidden";
+          }
         }
         if (visible) start();
       });
     };
 
+    const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
     window.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerup", onPointerUp, { passive: true });
     window.addEventListener("pointercancel", onPointerUp, { passive: true });
-    window.addEventListener("touchstart", onTouchStart, { passive: false });
+    if (isTouchDevice) {
+      window.addEventListener("touchstart", onTouchStart, { passive: false });
+    }
     window.addEventListener("scroll", onScrollWake, { passive: true });
 
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
       renderer.setSize(view.width, view.height, false);
       updateCachedRect();
+      measureDocMetrics();
       apply();
       render();
     };
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
+    const bodyResizeObserver = new ResizeObserver(measureDocMetrics);
+    bodyResizeObserver.observe(document.body);
     const intersectionObserver = new IntersectionObserver(([entry]) => {
-      const personalEl = document.getElementById("personal");
-      const withinHeroOrPersonal = personalEl ? personalEl.getBoundingClientRect().bottom > -320 : true;
+      const withinHeroOrPersonal =
+        docMetrics.personalDocBottom !== null ? docMetrics.personalDocBottom - cachedScrollY > -320 : true;
       visible = entry.isIntersecting && withinHeroOrPersonal;
       if (visible) start();
     });
@@ -1959,13 +1993,16 @@ const Lanyard = ({
       if (scrollWakeRaf) cancelAnimationFrame(scrollWakeRaf);
       applyRef.current = null;
       resizeObserver.disconnect();
+      bodyResizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("pointercancel", onPointerUp);
-      window.removeEventListener("touchstart", onTouchStart);
+      if (isTouchDevice) {
+        window.removeEventListener("touchstart", onTouchStart);
+      }
       window.removeEventListener("scroll", onScrollWake);
       setCursor("");
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach((mesh) =>
