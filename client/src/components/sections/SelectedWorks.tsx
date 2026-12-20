@@ -89,6 +89,11 @@ export interface WorkProject {
   github?: string;
   impact: string;
   description: string;
+  caseStudy?: {
+    challenge: string;
+    architecture: string;
+    outcome: string;
+  };
 }
 
 export const SELECTED_WORKS: WorkProject[] = [
@@ -104,6 +109,11 @@ export const SELECTED_WORKS: WorkProject[] = [
     impact: "CNN-based tuna quality grading kiosk",
     description:
       "A CNN-based computer vision kiosk system for automated yellowfin tuna quality assessment and grading in commercial fish landing centers in the Davao Region.",
+    caseStudy: {
+      challenge: "Manual visual grading at Davao fish ports is subjective, slow under high catch volume, and prone to inconsistent freshness scoring.",
+      architecture: "Custom CNN + YOLOv8 eye-ROI detection pipeline paired with a touch-first React PWA kiosk for instant on-site capture and classification.",
+      outcome: "Delivers sub-second freshness grading with repeatable confidence scores and structured catch logs for port operators.",
+    },
   },
   {
     id: 2,
@@ -124,14 +134,18 @@ export const SELECTED_WORKS: WorkProject[] = [
     category: "Academic",
     tags: ["Next.js", "Django REST", "TypeScript", "Tailwind CSS"],
     year: "2025",
-    image:
-      "https://opengraph.githubassets.com/1/katto-1204/CROSSCERT-A-Web-Based-Event-Management-and-Certificate-Automation-Platform",
+    image: "/assets/previews/crosscert-preview.svg",
     link: "https://crosscert.vercel.app",
     github:
       "https://github.com/katto-1204/CROSSCERT-A-Web-Based-Event-Management-and-Certificate-Automation-Platform",
     impact: "End-to-end event & certificate automation",
     description:
       "Web-based event management and automated certification platform built for HCDC OVPAA—streamlining registration, attendance tracking, and verified certificate issuance.",
+    caseStudy: {
+      challenge: "Campus events required manual attendance sheets and weeks of tedious individual certificate formatting and distribution.",
+      architecture: "Next.js + TypeScript frontend integrated with Django REST API, QR check-in validation, and automated verified PDF certificate generation.",
+      outcome: "Eliminated manual spreadsheet reconciliation and enabled near-instant verified certificate delivery after event check-out.",
+    },
   },
   {
     id: 4,
@@ -145,6 +159,11 @@ export const SELECTED_WORKS: WorkProject[] = [
     impact: "500+ verified student ballots · 0 downtime",
     description:
       "Secure, real-time student election platform built for CETSO to eliminate manual ballot delays while guaranteeing one-student-one-vote integrity.",
+    caseStudy: {
+      challenge: "Paper-based student elections created long voting queues, delayed tallies, and verification overhead for student officers.",
+      architecture: "Role-gated voter authentication with single-vote database constraints and real-time ballot tallying dashboard.",
+      outcome: "Processed 500+ verified student ballots live with zero downtime and instant auditable election results.",
+    },
   },
   {
     id: 5,
@@ -219,6 +238,11 @@ export const SELECTED_WORKS: WorkProject[] = [
     impact: "Field camera & dataset labeling PWA for CNN/YOLO",
     description:
       "Offline-capable PWA field capture instrument for assembling labeled tuna datasets with guided framing, bounding-box annotation, IndexedDB storage, and ZIP export.",
+    caseStudy: {
+      challenge: "Collecting clean, consistently framed ML training data in low-connectivity fish landing centers was slow and error-prone.",
+      architecture: "Offline-first React + TypeScript PWA with guided camera framing overlays, touch bounding-box annotation, IndexedDB persistence, and YOLO-ready ZIP export.",
+      outcome: "Accelerated field dataset collection and eliminated hours of post-capture desktop relabeling.",
+    },
   },
   {
     id: 11,
@@ -239,12 +263,17 @@ export const SELECTED_WORKS: WorkProject[] = [
     category: "Academic",
     tags: ["TypeScript", "IndexedDB", "SQLite", "Offline PWA"],
     year: "2026",
-    image: "https://opengraph.githubassets.com/1/katto-1204/precit-2026",
+    image: "/assets/previews/prepcit-preview.svg",
     link: "https://prepcit-2026.netlify.app",
     github: "https://github.com/katto-1204/precit-2026",
     impact: "Personalized 2026 TOPCIT IBT exam simulator",
     description:
       "Offline-first TOPCIT 2026 IBT exam simulator and learning workspace featuring timed mock exams, live SQLite & Python sandboxes, diagram labs, and progressive hints.",
+    caseStudy: {
+      challenge: "IT students preparing for TOPCIT IBT lacked an authentic offline practice environment combining timed exams with hands-on SQL and Python labs.",
+      architecture: "TypeScript PWA powered by browser-native SQLite WASM, IndexedDB attempt persistence, and interactive diagram/coding lab workspaces.",
+      outcome: "Enabled zero-latency offline exam prep with instant query/code feedback across all TOPCIT competency domains.",
+    },
   },
   {
     id: 13,
@@ -252,12 +281,17 @@ export const SELECTED_WORKS: WorkProject[] = [
     category: "Commissions",
     tags: ["React 19", "TypeScript", "Vite", "Retail PWA"],
     year: "2026",
-    image: "https://opengraph.githubassets.com/1/katto-1204/gee-pos",
+    image: "/assets/previews/geepos-preview.svg",
     link: "https://gfrxpos.vercel.app",
     github: "https://github.com/katto-1204/gee-pos",
     impact: "Retail-first jersey POS for Gee Graphics",
     description:
       "Curated point-of-sale PWA built for Gee Graphics with fast jersey catalog filtering, cart checkout, multiple payment modes, customer tracking, and daily revenue insights.",
+    caseStudy: {
+      challenge: "Gee Graphics needed a fast, clutter-free counter POS tailored specifically for custom jersey orders, variants, and daily sales tracking.",
+      architecture: "React 19 + TypeScript + Vite retail PWA with instant catalog filtering, multi-mode payment checkout, and automated daily revenue summaries.",
+      outcome: "Streamlined counter checkout flow and replaced manual order notebooks with clean, real-time sales visibility.",
+    },
   },
   {
     id: 14,
@@ -1122,6 +1156,39 @@ export function SelectedWorks({
                         {selectedProject.tags.join("  ·  ")}
                       </div>
                     </div>
+
+                    {/* 1-Click Case Study Snapshot (Challenge -> Architecture -> Outcome) */}
+                    {selectedProject.caseStudy && (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/[0.07]">
+                        <div className="rounded-lg bg-white/[0.025] border border-white/[0.06] p-3">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+                            01 · Challenge
+                          </span>
+                          <p className="mt-1.5 text-xs text-zinc-300 leading-relaxed">
+                            {selectedProject.caseStudy.challenge}
+                          </p>
+                        </div>
+                        <div className="rounded-lg bg-white/[0.025] border border-white/[0.06] p-3">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+                            02 · Architecture
+                          </span>
+                          <p className="mt-1.5 text-xs text-zinc-300 leading-relaxed">
+                            {selectedProject.caseStudy.architecture}
+                          </p>
+                        </div>
+                        <div className="rounded-lg bg-white/[0.025] border border-white/[0.06] p-3">
+                          <span
+                            className="font-mono text-[10px] uppercase tracking-[0.2em]"
+                            style={{ color: palette.bright }}
+                          >
+                            03 · Outcome
+                          </span>
+                          <p className="mt-1.5 text-xs text-zinc-200 leading-relaxed">
+                            {selectedProject.caseStudy.outcome}
+                          </p>
+                        </div>
+                      </div>
+                    )}
 
                     <div className="pt-4 border-t border-white/[0.07] space-y-2.5">
                       <div className="flex flex-col sm:flex-row gap-2.5">
