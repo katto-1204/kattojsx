@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <rect width="1200" height="675" fill="#09090b"/>
+  <rect x="48" y="44" width="1104" height="587" rx="22" fill="#111115" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+  <text x="92" y="114" fill="#f97316" font-family="ui-monospace, monospace" font-size="16" font-weight="700" letter-spacing="3">GEE GRAPHICS // RETAIL JERSEY POS PWA</text>
+  <text x="92" y="182" fill="#ffffff" font-family="Georgia, serif" font-size="56" font-weight="900">GEE POS</text>
+  <text x="92" y="220" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="20">Fast jersey catalog checkout, multi-mode payments &amp; daily revenue tracking</text>
+  <rect x="92" y="260" width="290" height="320" rx="16" fill="#18181b" stroke="rgba(255,255,255,0.08)"/>
+  <text x="120" y="308" fill="#f97316" font-family="ui-monospace, monospace" font-size="14" font-weight="700">SUBLIMATION #01</text>
+  <text x="120" y="346" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="800">Pro Team Jersey</text>
+  <text x="120" y="382" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="18">PHP 650.00</text>
+  <rect x="120" y="510" width="234" height="44" rx="22" fill="#f97316"/>
+  <text x="237" y="538" fill="#ffffff" font-family="ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">+ ADD TO CART</text>
+  <rect x="406" y="260" width="290" height="320" rx="16" fill="#18181b" stroke="rgba(255,255,255,0.08)"/>
+  <text x="434" y="308" fill="#f97316" font-family="ui-monospace, monospace" font-size="14" font-weight="700">CUSTOM #02</text>
+  <text x="434" y="346" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="800">Full Kit Bundle</text>
+  <text x="434" y="382" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="18">PHP 1,150.00</text>
+  <rect x="434" y="510" width="234" height="44" rx="22" fill="rgba(255,255,255,0.1)"/>
+  <text x="551" y="538" fill="#ffffff" font-family="ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">+ ADD TO CART</text>
+  <rect x="724" y="130" width="388" height="450" rx="18" fill="#141418" stroke="rgba(249,115,22,0.4)"/>
+  <text x="756" y="180" fill="#ffffff" font-family="ui-monospace, monospace" font-size="16" font-weight="700">ACTIVE ORDER · #GG-204</text>
+  <line x1="756" y1="204" x2="1080" y2="204" stroke="rgba(255,255,255,0.1)"/>
+  <text x="756" y="252" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="18">2× Pro Team Jersey</text><text x="1080" y="252" fill="#ffffff" font-family="ui-monospace, monospace" font-size="18" text-anchor="end">₱1,300</text>
+  <text x="756" y="296" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="18">1× Full Kit Bundle</text><text x="1080" y="296" fill="#ffffff" font-family="ui-monospace, monospace" font-size="18" text-anchor="end">₱1,150</text>
+  <line x1="756" y1="430" x2="1080" y2="430" stroke="rgba(255,255,255,0.12)"/>
+  <text x="756" y="476" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="15">TOTAL (GCASH / CASH)</text>
+  <text x="1080" y="476" fill="#f97316" font-family="ui-monospace, monospace" font-size="28" font-weight="800" text-anchor="end">₱2,450</text>
+  <rect x="756" y="508" width="324" height="48" rx="24" fill="#ffffff"/>
+  <text x="918" y="538" fill="#09090b" font-family="ui-monospace, monospace" font-size="15" font-weight="800" text-anchor="middle">COMPLETE CHECKOUT →</text>
+</svg>
