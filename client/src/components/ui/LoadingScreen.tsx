@@ -403,47 +403,40 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
           </g>
 
           {/* ── FLYING PIXEL SQUARES PARTICLE LAYER ── */}
-              <text
-                x="916"
-                y="246"
-                textAnchor="end"
-                fill="#e0f2fe"
-                fontSize="13"
-                fontWeight="600"
-                letterSpacing="0.8"
-              >
-                x 1000 rpm
-              </text>
-            </g>
+          <g ref={particlesLayerRef} />
 
-            {/* ==================== TEMP SUB-BAR ==================== */}
-            <g transform="translate(698, 272)">
-              <g stroke={palette.bright} strokeWidth="1.6" fill="none">
-                <path d="M10 0v12M10 3h4M10 7h4" strokeLinecap="round" />
-                <circle cx="10" cy="14" r="2.6" fill={palette.primary} />
-                <path d="M2 18c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0" strokeLinecap="round" />
-              </g>
-              <text
-                x="42"
-                y="16"
-                fill="#e2e8f0"
-                fontSize="16"
-                fontWeight="600"
-                fontFamily="'Manrope', sans-serif"
-              >
-                60 °C
-              </text>
-              {Array.from({ length: 6 }, (_, idx) => (
-                <rect
-                  key={idx}
-                  ref={(el) => {
-                    tempBarRefs.current[idx] = el;
-                  }}
-                  x={116 + idx * 18}
-                  y="4"
-                  width="13"
-                  height="8"
-                  transform="skewX(-18)"
+          {/* ── BOTTOM ACCENT LINE + LEVEL + 3 STAGE DASHES ── */}
+          <line
+            x1="216"
+            y1="96"
+            x2="518"
+            y2="96"
+            stroke="#FACC15"
+            strokeWidth="1.6"
+            strokeOpacity="0.88"
+          />
+          <text
+            x="530"
+            y="101"
+            fill="#FFFFFF"
+            fontFamily="'JetBrains Mono', monospace"
+            fontSize="13.5"
+            fontWeight="800"
+            letterSpacing="2"
+          >
+            LEVEL26
+          </text>
+
+          <line
+            ref={dash1Ref}
+            x1="612"
+            y1="96"
+            x2="630"
+            y2="96"
+            stroke="rgba(255,255,255,0.22)"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
                   fill="#1e293b"
                 />
               ))}
