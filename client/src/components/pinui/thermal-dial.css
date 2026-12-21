@@ -58,3 +58,63 @@
   --pdial-lead-2: rgba(70, 30, 15, 0.62);
   --pdial-lead-3: rgba(120, 40, 15, 0.14);
   --pdial-main-1: #141414;
+  --pdial-main-2: #3d1a10;
+  --pdial-digit-sep: rgba(255, 255, 255, 0.85);
+  --pdial-wash-op: 0.78;
+  --pdial-hint: rgba(20, 20, 20, 0.5);
+}
+
+.pdial__wrap {
+  position: relative;
+}
+
+.pdial__card {
+  position: relative;
+  width: var(--pdial-w);
+  height: var(--pdial-h);
+  border-radius: calc(var(--pdial-w) * 0.3);
+  background: radial-gradient(130% 80% at 50% 0%, var(--pdial-card-top) 0%, var(--pdial-card-mid) 45%, var(--pdial-card-bot) 100%);
+  box-shadow: var(--pdial-card-shadow);
+  opacity: 0;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.pdial__card[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.pdial__card:focus-visible .pdial__rim {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pdial-ink) 45%, transparent);
+}
+
+/* the hairline rim: lit along the top, warm along the bottom */
+.pdial__rim {
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--pdial-rim-top) 0%,
+    var(--pdial-rim-mid) 22%,
+    var(--pdial-rim-mid) 52%,
+    color-mix(in srgb, var(--pdial-c2) 70%, transparent) 84%,
+    var(--pdial-c3) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.pdial__clip {
