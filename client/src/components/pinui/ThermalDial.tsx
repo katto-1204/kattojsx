@@ -365,3 +365,55 @@ export default function ThermalDial({
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       setTarget(target - Math.sign(e.deltaY));
+    };
+    const onKey = (e: KeyboardEvent) => {
+      const step = e.shiftKey ? 5 : 1;
+      const map: Record<string, number> = {
+        ArrowUp: step,
+        ArrowRight: step,
+        ArrowDown: -step,
+        ArrowLeft: -step,
+      };
+      if (e.key in map) setTarget(target + map[e.key]);
+      else if (e.key === "Home") setTarget(MIN);
+      else if (e.key === "End") setTarget(MAX);
+      else return;
+      e.preventDefault();
+    };
+
+    card.addEventListener("pointerdown", onDown);
+    card.addEventListener("pointermove", onMove);
+    card.addEventListener("pointerup", release);
+    card.addEventListener("pointercancel", release);
+    card.addEventListener("wheel", onWheel, { passive: false });
+    card.addEventListener("keydown", onKey);
+    cleanups.push(() => {
+      card.removeEventListener("pointerdown", onDown);
+      card.removeEventListener("pointermove", onMove);
+      card.removeEventListener("pointerup", release);
+      card.removeEventListener("pointercancel", release);
+      card.removeEventListener("wheel", onWheel);
+      card.removeEventListener("keydown", onKey);
+    });
+
+    return () => {
+      alive = false;
+      cleanups.forEach((fn) => fn());
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [min, max]);
+
+  return (
+    <div
+      ref={rootRef}
+      className="pdial"
+      data-theme={theme}
+      style={{ "--pdial-w": `min(${size}px, 80vw)` } as React.CSSProperties}
+    >
+      <div className="pdial__wrap">
+        <div ref={haloRef} className="pdial__halo" aria-hidden="true" />
+        <div ref={bloomRef} className="pdial__bloom" aria-hidden="true" />
+        <div
+          ref={cardRef}
+          className="pdial__card"
+          tabIndex={0}
