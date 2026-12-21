@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { useTheme } from "@/components/theme-provider";
+import TechText from "@/components/ui/TechText";
 import { useAnimations } from "@/lib/motion";
 
 const ReactMiniIcon = () => (
@@ -296,19 +297,6 @@ export const SELECTED_WORKS: WorkProject[] = [
   {
     id: 14,
     title: "hcdc-msps attendance",
-    category: "Commissions",
-    tags: ["React 19", "TypeScript", "IndexedDB", "Barcode PWA"],
-    year: "2026",
-    image: "https://opengraph.githubassets.com/1/katto-1204/hcdc-msps-attendance",
-    link: "https://hcdcmsps.vercel.app",
-    github: "https://github.com/katto-1204/hcdc-msps-attendance",
-    impact: "High-volume offline barcode attendance PWA",
-    description:
-      "Offline-first student attendance workspace supporting manual ID entry, USB barcode scanning, four daily attendance sessions, roster imports, dashboards, and CSV exports.",
-  },
-  {
-    id: 15,
-    title: "kiesis",
     category: "Personal",
     tags: ["TypeScript", "Python", "Local-First", "Research"],
     year: "2026",
