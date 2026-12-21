@@ -142,32 +142,6 @@ export const LANYARD_STYLES: Record<LanyardStyle, LanyardStyleMeta> = {
     id: "streetwear",
     label: "Streetwear",
     tagline: "Woven nylon · Anton Bold",
-    label: "Scuderia Pit",
-    tagline: "Carbon racing · Racing Sans",
-    badge: "03",
-  },
-  editorial: {
-    id: "editorial",
-    label: "Editorial",
-    tagline: "Obsidian grid · Syne + Serif",
-    badge: "04",
-  },
-  heritage: {
-    id: "heritage",
-    label: "Davao Weave",
-    tagline: "Geometric weave · Gold foil",
-    badge: "05",
-  },
-  neural: {
-    id: "neural",
-    label: "Neural Vision",
-    tagline: "YOLO blueprint · Orbitron",
-    badge: "06",
-  },
-  streetwear: {
-    id: "streetwear",
-    label: "Streetwear",
-    tagline: "Woven nylon · Anton Bold",
     badge: "07",
   },
 };
@@ -216,6 +190,31 @@ type ThemeProviderProps = {
 
 type ThemeProviderState = {
   theme: Theme;
+  setTheme: (theme: Theme) => void;
+  accent: AccentColor;
+  setAccent: (accent: AccentColor) => void;
+  palette: AccentPalette;
+  lanyardStyle: LanyardStyle;
+  setLanyardStyle: (style: LanyardStyle) => void;
+};
+
+const initialState: ThemeProviderState = {
+  theme: "dark",
+  setTheme: () => null,
+  accent: "red",
+  setAccent: () => null,
+  palette: ACCENT_THEMES.red,
+  lanyardStyle: "hcdc",
+  setLanyardStyle: () => null,
+};
+
+const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
+
+export function ThemeProvider({
+  children,
+  defaultTheme = "dark",
+  storageKey = "vite-ui-theme",
+  accentStorageKey = "katto-accent-theme",
   setTheme: (theme: Theme) => void;
   accent: AccentColor;
   setAccent: (accent: AccentColor) => void;
