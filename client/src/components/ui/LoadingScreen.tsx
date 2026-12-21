@@ -369,47 +369,40 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
             d={BAR_OUTLINE_PATH}
             fill="none"
             stroke="#EF4444"
-                      x={p.x - 10}
-                      y={p.yTop - 16}
-                      textAnchor="middle"
-                      fill={palette.bright}
-                      fontSize="20"
-                      fontWeight="700"
-                    >
-                      {lbl.text}
-                    </text>
-                  );
-                }
-                if (lbl.pos === "ramp") {
-                  return (
-                    <text
-                      key={lbl.text}
-                      x={p.x + 28}
-                      y={p.yBot + (lbl.big ? 28 : 22)}
-                      textAnchor="middle"
-                      fill="#e2e8f0"
-                      fontSize={lbl.big ? "26" : "18"}
-                      fontWeight={lbl.big ? "700" : "500"}
-                    >
-                      {lbl.text}
-                    </text>
-                  );
-                }
-                return (
-                  <text
-                    key={lbl.text}
-                    x={p.x + 12}
-                    y={p.yBot + 28}
-                    textAnchor="middle"
-                    fill="#f8fafc"
-                    fontSize="19"
-                    fontWeight="600"
-                  >
-                    {lbl.text}
-                  </text>
-                );
-              })}
+            strokeWidth="2.4"
+            strokeLinejoin="miter"
+          />
 
+          {/* ── CUTOUT NOTCH TEXT: "KATTO" ── */}
+          <text
+            x="286"
+            y="77"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontFamily="'Space Grotesk', 'Inter', sans-serif"
+            fontSize="15.5"
+            fontWeight="900"
+            fontStyle="italic"
+            letterSpacing="2.8"
+          >
+            KATTO
+          </text>
+
+          {/* ── LEADING-EDGE ENERGY SLASH / STARBURST ── */}
+          <g ref={flareGroupRef} opacity="0" filter="url(#hb-glow)">
+            <polygon
+              points="18,-36 5,-4 26,-10 7,6 14,38 -4,8 -22,22 -7,0 -16,-30 2,-6"
+              fill="currentColor"
+              opacity="0.78"
+            />
+            <polygon
+              points="10,-22 3,-3 16,-6 4,4 8,24 -2,5 -12,12 -4,0 -9,-18 1,-4"
+              fill="#FFFFFF"
+              opacity="0.95"
+            />
+          </g>
+
+          {/* ── FLYING PIXEL SQUARES PARTICLE LAYER ── */}
               <text
                 x="916"
                 y="246"
