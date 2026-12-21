@@ -45,29 +45,54 @@ const certifications: CertItem[] = [
   { id: "its", title: "ITS", year: "2025", image: "/assets/certificates/ITS CERT.webp" },
   { id: "gee", title: "Gee Graphics", year: "2025", image: "/assets/certificates/gee graphics cert.webp" },
   { id: "cetso", title: "CETSO", year: "2026", image: "/assets/certificates/CETSO.webp" },
-  year: string;
-  featured?: boolean;
-}
-
-const certifications: CertItem[] = [
-  { id: "bitdegree", title: "BITDEGREE", year: "2023", image: "/assets/certificates/bitdegree.webp", verificationUrl: "https://www.bitdegree.org/certificate/check" },
-  { id: "codechum", title: "CODECHUM", year: "2024", image: "/assets/certificates/codechum cert.webp", verificationUrl: "https://codechum.com/verify" },
-  { id: "psits", title: "PSITS NIKOLODEONS", year: "2024", image: "/assets/certificates/NIKOLODEONS.webp" },
-  { id: "google", title: "GOOGLE DEVELOPER GROUP DAVAO", year: "2025", image: "/assets/certificates/GDG CERT.webp" },
-  { id: "tour", title: "EDUCATIONAL TOUR 2025", year: "2025", image: "/assets/certificates/TOUR CERT.webp" },
-  { id: "its", title: "ITS", year: "2025", image: "/assets/certificates/ITS CERT.webp" },
-  { id: "gee", title: "GEE GRAPHICS", year: "2025", image: "/assets/certificates/gee graphics cert.webp" },
-  { id: "cetso", title: "CETSO", year: "2026", image: "/assets/certificates/CETSO.webp" },
 ];
 
 const awards: AwardItem[] = [
   {
     id: "dice-ds4",
-    title: "DICE DS4 HACKATHON OVERALL CHAMPION",
+    title: "DICE DS4 Hackathon Overall Champion",
     category: "Champion",
     role: "Overall Champion",
     organization: "DICE DS4 Hackathon",
     summary: "Top overall finish delivering an end-to-end working product under competition constraints.",
+    year: "2026",
+    featured: true,
+  },
+  {
+    id: "mcits-pitching",
+    title: "MCITS Pitching Competition",
+    category: "Competition",
+    role: "Official Participant",
+    organization: "MCITS Pitching Competition",
+    summary: "Pitched product architecture, technical feasibility, and real-world impact before industry judges.",
+    year: "2026",
+  },
+  {
+    id: "hcdc-sao",
+    title: "HCDC-SAO Strategic Planning",
+    category: "Leadership",
+    role: "Strategic Planning Implementor",
+    organization: "HCDC Student Affairs Office",
+    summary: "Helped translate institutional student-affairs initiatives into structured campus execution plans.",
+    year: "2026",
+  },
+];
+
+function AwardIcon({ category, color }: { category: AwardItem["category"]; color: string }) {
+  const cls = "w-4 h-4 shrink-0";
+  if (category === "Champion") return <Trophy className={cls} style={{ color }} />;
+  if (category === "Competition") return <Mic className={cls} style={{ color }} />;
+  if (category === "Leadership") return <Compass className={cls} style={{ color }} />;
+  return <Sparkles className={cls} style={{ color }} />;
+}
+
+export function Certifications() {
+  const { palette, theme } = useTheme();
+  const [activeId, setActiveId] = useState(certifications[0].id);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [openAwardId, setOpenAwardId] = useState<string>(awards[0].id);
+
+  const activeIndex = Math.max(0, certifications.findIndex((c) => c.id === activeId));
     year: "2026",
     featured: true,
   },
