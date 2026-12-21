@@ -5,9 +5,7 @@ export type AccentColor =
   | "blue"
   | "red"
   | "bw"
-  | "violet"
-  | "amber"
-  | "lime";
+  | "amber";
 
 export interface AccentPalette {
   id: AccentColor;
@@ -63,15 +61,15 @@ export const ACCENT_THEMES: Record<AccentColor, AccentPalette> = {
     skyBottom: "#ffffff",
     glowRgb: "255, 255, 255",
   },
-  violet: {
-    id: "violet",
-    label: "Cyber Violet",
-    swatch: "#7c3aed",
-    primary: "#7c3aed",
-    deep: "#6d28d9",
-    bright: "#c084fc",
-    darkBg: "#120626",
-    midBg: "#1d0b3b",
+  amber: {
+    id: "amber",
+    label: "Solar Amber",
+    swatch: "#d97706",
+    primary: "#d97706",
+    deep: "#b45309",
+    bright: "#fbbf24",
+    darkBg: "#1f1103",
+    midBg: "#331c05",
     skyTop: "#7c3aed",
     skyBottom: "#c4b5fd",
     glowRgb: "192, 132, 252",
