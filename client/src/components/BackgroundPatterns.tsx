@@ -1,6 +1,5 @@
 import { useTheme } from "@/components/theme-provider";
 import { useAnimations } from "@/lib/motion";
-import { CloudShader } from "@/components/ui/cloud-shader";
 
 const INITIAL_HOURGLASS_PATH =
   "M70,0H1130C1150,170 1100,270 920,358C1100,430 1150,520 1200,700V760H0V700C50,520 100,430 280,358C100,270 50,170 70,0Z";
@@ -9,7 +8,6 @@ export function BackgroundPatterns() {
   const { theme, accent, palette } = useTheme();
   const { enabled: animationsEnabled } = useAnimations();
   const isDark = theme === "dark";
-  const isMonochromeLight = !isDark && accent === "bw";
 
   return (
     <>
@@ -42,6 +40,16 @@ export function BackgroundPatterns() {
           .katto-bg-anim, .katto-horn-anim { animation: none !important; }
         }
       `}</style>
+
+      {/* Shared SVG gradient + corner horn definition */}
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+        <defs>
+          <linearGradient id="katto-horn-dark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#000000" />
+            <stop offset="0.52" stopColor={palette.deep} />
+            <stop offset="1" stopColor={palette.bright} stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="katto-center-dark" x1="0" y1="0" x2="0" y2="1">
 
       {/* Shared SVG gradient + corner horn definition */}
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
