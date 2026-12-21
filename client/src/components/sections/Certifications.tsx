@@ -284,29 +284,53 @@ export function Certifications() {
                   className="overflow-hidden border border-white/15 shadow-[0_28px_60px_rgba(0,0,0,0.55)] cursor-pointer"
                 >
                   <div className="relative w-full h-full bg-zinc-950">
-                    }`}
-                  >
-                    {cert.year}
-                  </span>
-                </button>
-              );
-            })}
+                    <img
+                      src={encodeURI(cert.image)}
+                      alt={cert.title}
+                      loading="eager"
+                      decoding="sync"
+                      className="relative z-10 w-full h-full object-cover block"
+                    />
+                  </div>
+                </Card>
+              ))}
+            </CardSwap>
           </div>
         </div>
+      </div>
 
-        {/* Right Side: Desktop 3D Card Swap + Mobile Preview Card */}
-        <div className="lg:hidden">
-          <div
-            onClick={() => setIsModalOpen(true)}
-            className="rounded-3xl overflow-hidden border border-border/60 shadow-2xl bg-black cursor-pointer"
+      {/* ── AWARDS & ACHIEVEMENTS: Circuit-Connected Trophy Hub ── */}
+      <div id="awards" className="mt-28 sm:mt-36 pt-16 sm:pt-20 border-t border-border/60">
+        <div className="text-center mb-14 sm:mb-16">
+          <h2 className="w-full max-w-4xl mx-auto h-[64px] sm:h-[78px] md:h-[88px] text-foreground">
+            <TechText
+              text="AWARDS & ACHIEVEMENTS."
+              fontFamily="'Brier', sans-serif"
+              fontWeight={800}
+              fontSize={64}
+              align="center"
+              accentColor={palette.bright}
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={14}
+              intro="none"
+              clickKick
+              guides={false}
+            />
+          </h2>
+        </div>
+
+        <div className="relative max-w-6xl mx-auto py-4 sm:py-6">
+          {/* Desktop Circuit / Node-Line Connector Network (core3 style + live signal pulses) */}
+          <svg
+            viewBox="0 0 1000 380"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            className="pointer-events-none hidden lg:block absolute inset-0 w-full h-full z-0 overflow-visible"
           >
-            <div className="relative aspect-[16/11]">
-              <img
-                src={activeCert.image}
-                alt={activeCert.title}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover"
+            <defs>
+              <filter id="award-spark-glow" x="-80%" y="-80%" width="260%" height="260%">
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
