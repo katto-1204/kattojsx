@@ -243,6 +243,8 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
           }}
         >
           {/* Ambient theme top-right glow & hairline accent lip */}
+          <div
+            aria-hidden="true"
             className="pointer-events-none absolute -top-16 -right-16 w-44 h-44 rounded-full opacity-20"
             style={{
               background: `radial-gradient(circle, rgba(${palette.glowRgb}, 0.28) 0%, transparent 70%)`,
@@ -260,10 +262,7 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
           {/* Clean Header */}
           <div className="relative z-10 flex items-center justify-between mb-3.5">
             <div className="flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-              </span>
+              <Radio className="w-3.5 h-3.5 shrink-0" style={{ color: palette.bright }} />
               <span className="text-xs font-bold tracking-tight text-white/95">
                 Live Visitors
               </span>
@@ -282,7 +281,7 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
           <div className="relative z-10 grid grid-cols-2 divide-x divide-white/[0.08] rounded-2xl bg-white/[0.035] border border-white/[0.08] mb-3">
             <div className="px-3.5 py-3">
               <div className="flex items-center gap-1.5 text-[11px] font-medium text-white/55 whitespace-nowrap">
-                <Radio className="w-3 h-3 text-emerald-400 shrink-0" />
+                <Radio className="w-3 h-3 shrink-0" style={{ color: palette.bright }} />
                 <span>Online</span>
               </div>
               <div className="mt-1 font-display text-3xl font-bold leading-none tabular-nums text-white">
@@ -318,7 +317,6 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
                   {locationLabel}
                 </span>
               </div>
-              <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
             </div>
 
             {livePeers.map((peerId, idx) => (
@@ -327,12 +325,14 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
                 className="flex items-center justify-between gap-2 rounded-xl bg-white/[0.025] border border-white/[0.06] px-3 py-2"
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400/90 shrink-0" />
+                  <span
+                    className="w-1.5 h-1.5 rounded-full shrink-0"
+                    style={{ backgroundColor: palette.bright }}
+                  />
                   <span className="text-xs font-medium text-white/80 truncate">
                     Session #{idx + 2}
                   </span>
                 </div>
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/80 shrink-0" />
               </div>
             ))}
           </div>
@@ -350,10 +350,7 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
           boxShadow: `inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 20px rgba(0,0,0,0.45)`,
         }}
       >
-        <span className="relative flex h-1.5 w-1.5 shrink-0">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
-        </span>
+        <Radio className="w-3 h-3 shrink-0" style={{ color: palette.bright }} />
 
         <span className="text-[11px] font-semibold tabular-nums text-white/95">
           {liveCount}
