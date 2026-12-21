@@ -6,6 +6,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Plane, X } from "lucid
 import { BlurText } from "@/components/ui/BlurText";
 import TiltedCard, { TiltedCardLayer } from "@/components/ui/TiltedCard";
 import { useTheme } from "@/components/theme-provider";
+import TechText from "@/components/ui/TechText";
 import { useAnimations } from "@/lib/motion";
 
 type TourFilter = "ALL" | "DAY 1" | "DAY 2" | "DAY 3" | "DAY 4";
@@ -236,19 +237,6 @@ export function ArtifactWall() {
       className={`relative py-16 ${isHorizontalPinned ? "lg:py-0 lg:h-[245vh]" : "lg:py-24"}`}
     >
       <div
-        className={
-          isHorizontalPinned
-            ? "lg:sticky lg:top-0 lg:h-screen flex flex-col justify-center overflow-hidden"
-            : "flex flex-col justify-center"
-        }
-      >
-        {/* Editorial Section Header */}
-        <div className="container max-w-7xl mx-auto px-5 sm:px-6 mb-8 sm:mb-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="flex-1 min-w-0">
-              <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.94] text-foreground">
-                Artifact Wall<span className="text-blue-500">.</span>
-              </h2>
             </div>
 
             <div className="flex flex-col items-start lg:items-end gap-4">
