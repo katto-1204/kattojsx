@@ -35,37 +35,43 @@ const AFFILIATIONS: AffiliationItem[] = [
   {
     acronym: "GDG DAVAO",
     name: "Google Developer Groups Davao",
-    role: "Strategic Planning Implementor",
-    period: "2026",
-    scope: "Inside School",
+    role: "Design Committee",
+    period: "Community",
   },
-];
-
-const OUTSIDE_SCHOOL: AffiliationItem[] = [
   {
     acronym: "FGWB",
     name: "For Girls Who Build PH",
-    role: "Member",
-    period: "FGWB-34799",
-    scope: "Outside School",
-  },
-  {
-    acronym: "GDG DAVAO",
-    name: "Google Developer Groups Davao",
-    role: "Design Committee",
-    period: "Community",
-    scope: "Outside School",
+    role: "Member · FGWB-34799",
+    period: "Mindanao",
+    span: true,
   },
 ];
 
-function AffiliationList({
-  title,
-  items,
-  accentHex,
-}: {
-  title: string;
-  items: AffiliationItem[];
-  accentHex: string;
+export function Affiliations() {
+  const { palette } = useTheme();
+  const [cardMode, setCardMode] = useState<"deck" | "live">("deck");
+  const [frontCard, setFrontCard] = useState<0 | 1>(0);
+
+  return (
+    <section
+      id="affiliations"
+      className="py-24 sm:py-32 container max-w-6xl mx-auto px-5 sm:px-6 relative overflow-hidden"
+    >
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <h2 className="w-full md:w-[460px] h-[64px] sm:h-[78px] md:h-[88px] text-foreground shrink-0">
+          <TechText
+            text="AFFILIATIONS."
+            fontFamily="'Brier', sans-serif"
+            fontWeight={800}
+            fontSize={64}
+            align="left"
+            accentColor={palette.bright}
+            reveal="letter"
+            dashLength={4}
+            dashGap={2}
+            specks={14}
+            intro="none"
+            clickKick
 }) {
   return (
     <div>
