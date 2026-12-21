@@ -31,47 +31,40 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const fillPathRef = useRef<SVGPathElement>(null);
   const borderPathRef = useRef<SVGPathElement>(null);
   const circuitGroupRef = useRef<SVGGElement>(null);
-    const p = sampleRibbon(u);
-    const slantTop = -12;
-    const slantBot = 12;
-    topPts.push(`${i === 0 ? "M" : "L"}${(p.x + slantTop).toFixed(1)},${p.yTop.toFixed(1)}`);
-    botPts.unshift(`L${(p.x + slantBot).toFixed(1)},${p.yBot.toFixed(1)}`);
-  }
+  const flareGroupRef = useRef<SVGGElement>(null);
+  const flashRectRef = useRef<SVGRectElement>(null);
+  const timeDigitsRef = useRef<SVGTextElement>(null);
+  const dash1Ref = useRef<SVGLineElement>(null);
+  const dash2Ref = useRef<SVGLineElement>(null);
+  const dash3Ref = useRef<SVGLineElement>(null);
+  const particlesLayerRef = useRef<SVGGElement>(null);
 
-  return `${topPts.join(" ")} ${botPts.join(" ")} Z`;
-}
+  const finish = useCallback(() => {
+    if (doneRef.current) return;
+    doneRef.current = true;
+    setExiting(true);
+    window.setTimeout(() => {
+      onComplete();
+    }, 440);
+  }, [onComplete]);
 
-const RPM_DIVIDERS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+  useEffect(() => {
+    if (!isAnimationsEnabled()) {
+      if (clipRectRef.current) clipRectRef.current.setAttribute("width", "620");
+      if (fillPathRef.current) fillPathRef.current.setAttribute("fill", "url(#hb-grad-cyan)");
+      if (borderPathRef.current) borderPathRef.current.setAttribute("stroke", "#4ADE80");
+      if (timeDigitsRef.current) timeDigitsRef.current.textContent = "99";
+      const t = window.setTimeout(finish, 380);
+      return () => window.clearTimeout(t);
+    }
 
-const SCALE_LABELS = [
-  { u: 0.0, text: "0", pos: "bottom" as const },
-  { u: 0.1, text: "1", pos: "bottom" as const },
-  { u: 0.2, text: "2", pos: "bottom" as const },
-  { u: 0.3, text: "3", pos: "bottom" as const },
-  { u: 0.4, text: "4", pos: "bottom" as const },
-  { u: 0.495, text: "5", pos: "ramp" as const, big: true },
-  { u: 0.605, text: "6", pos: "ramp" as const },
-  { u: 0.715, text: "7", pos: "ramp" as const },
-  { u: 0.81, text: "8", pos: "top" as const },
-  { u: 0.90, text: "9", pos: "top" as const },
-  { u: 0.985, text: "10", pos: "top" as const },
-];
-
-export function LoadingScreen({ onComplete }: LoadingScreenProps) {
-  const { palette } = useTheme();
-  const [exiting, setExiting] = useState(false);
-
-  // Direct DOM refs for locked 60/120fps sweep with ZERO React re-renders during loading
-  const sweepClipRectRef = useRef<SVGRectElement>(null);
-  const speedTextRef = useRef<SVGTextElement>(null);
-  const avgTextRef = useRef<SVGTSpanElement>(null);
-  const tripTextRef = useRef<SVGTSpanElement>(null);
-  const odoTextRef = useRef<SVGTSpanElement>(null);
-  const gearTextRef = useRef<SVGTextElement>(null);
-  const fuelBarRefs = useRef<(SVGPathElement | null)[]>([]);
-  const tempBarRefs = useRef<(SVGRectElement | null)[]>([]);
-  const overdriveRef = useRef<SVGPathElement>(null);
-
+    const DURATION_MS = 2100;
+    const HOLD_MS = 380;
+    const startTime = performance.now();
+    let rafId = 0;
+    let lastNow = startTime;
+    let spawnAcc = 0;
+    let burstDone = false;
   const timeLabel = useMemo(() => {
     const now = new Date();
     const hh = String(now.getHours()).padStart(2, "0");
