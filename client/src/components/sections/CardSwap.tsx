@@ -90,11 +90,11 @@ const CardSwap: React.FC<CardSwapProps> = ({
     easing === "elastic"
       ? {
           ease: "elastic.out(0.6,0.9)",
-          durDrop: 1.2,
-          durMove: 1.2,
-          durReturn: 1.2,
-          promoteOverlap: 0.9,
-          returnDelay: 0.05,
+          durDrop: 0.72,
+          durMove: 0.72,
+          durReturn: 0.72,
+          promoteOverlap: 0.85,
+          returnDelay: 0.04,
         }
       : {
           ease: "power1.inOut",
@@ -150,6 +150,13 @@ const CardSwap: React.FC<CardSwapProps> = ({
       });
 
       tl.addLabel("promote", `-=${config.durDrop * config.promoteOverlap}`);
+      tl.call(
+        () => {
+          if (rest.length > 0) onActiveChangeRef.current?.(rest[0]);
+        },
+        undefined,
+        "promote",
+      );
 
       rest.forEach((idx, i) => {
         const el = refs[idx].current;
@@ -171,7 +178,6 @@ const CardSwap: React.FC<CardSwapProps> = ({
 
       const backSlot = makeSlot(refs.length - 1, cardDistance, verticalDistance, refs.length);
 
-      tl.addLabel("return", `promote+=${config.durMove * config.returnDelay}`);
       tl.call(
         () => {
           gsap.set(elFront, { zIndex: backSlot.zIndex });
