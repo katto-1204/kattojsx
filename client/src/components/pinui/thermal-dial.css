@@ -239,3 +239,64 @@
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0;
+}
+
+.pdial__slot {
+  position: relative;
+  display: inline-block;
+}
+
+.pdial__slot > span {
+  display: inline-block;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* the tens digit sits a touch larger and lower, sinking into the heat */
+.pdial__lead {
+  z-index: 0;
+  margin-right: -0.07em;
+  transform: translateY(0.1em) scale(1.08);
+  transform-origin: 100% 0;
+}
+
+.pdial__lead > span {
+  background-image: linear-gradient(180deg, var(--pdial-lead-1) 0%, var(--pdial-lead-1) 42%, var(--pdial-lead-2) 70%, var(--pdial-lead-3) 100%);
+}
+
+.pdial__main {
+  z-index: 1;
+  filter: drop-shadow(calc(var(--pdial-w) * -0.006) 0 calc(var(--pdial-w) * 0.012) var(--pdial-digit-sep));
+}
+
+.pdial__main > span {
+  background-image: linear-gradient(180deg, var(--pdial-main-1) 0%, var(--pdial-main-1) 58%, var(--pdial-main-2) 100%);
+}
+
+.pdial__degree {
+  position: absolute;
+  top: 0.13em;
+  right: -0.15em;
+  width: 0.072em;
+  height: 0.072em;
+  border: 0.011em solid var(--pdial-ink);
+  border-radius: 50%;
+  opacity: 0.92;
+}
+
+.pdial__hint {
+  margin: calc(var(--pdial-w) * 0.22) 0 0;
+  color: var(--pdial-hint);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  text-align: center;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdial__card {
+    transition: none;
+  }
+}
