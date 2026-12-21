@@ -760,29 +760,54 @@ export function Certifications() {
                 <motion.div
                   className="bg-zinc-950 border border-white/10 rounded-[2rem] overflow-hidden max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl relative"
                   initial={{ scale: 0.94, opacity: 0, y: 16 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="Close modal"
-                className="absolute top-6 right-6 z-10 bg-white/5 hover:bg-white/10 text-white rounded-full h-12 w-12 border border-white/10"
-                onClick={() => setIsModalOpen(false)}
-              >
-                <X className="w-6 h-6" />
-              </Button>
+                  animate={{ scale: 1, opacity: 1, y: 0 }}
+                  exit={{ scale: 0.94, opacity: 0, y: 16 }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Close modal"
+                    className="absolute top-5 right-5 z-20 bg-black/60 hover:bg-white/15 text-white rounded-full h-11 w-11 border border-white/15"
+                    onClick={() => setIsModalOpen(false)}
+                  >
+                    <X className="w-5 h-5" />
+                  </Button>
 
-              <div className="h-full overflow-auto p-4 lg:p-8 bg-zinc-900/30 no-scrollbar">
-                <img
-                  src={activeCert.image}
-                  alt={activeCert.title}
-                  className="w-full h-auto rounded-3xl shadow-2xl border border-white/10"
-                />
-              </div>
+                  <div className="relative h-full overflow-auto p-4 lg:p-8 bg-zinc-900/30 no-scrollbar flex items-center justify-center">
+                    <button
+                      type="button"
+                      aria-label="Previous certificate"
+                      onClick={() => stepCert(-1)}
+                      className="hidden sm:flex absolute left-4 z-10 h-11 w-11 items-center justify-center rounded-full bg-black/65 hover:bg-white/15 border border-white/15 text-white transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
 
-              <div className="p-8 lg:p-12 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-6 bg-zinc-950">
-                <div className="text-center sm:text-left">
-                  <h3 className="text-3xl font-black text-white uppercase tracking-tight">{activeCert.title}</h3>
+                    <img
+                      key={activeCert.id}
+                      src={activeCert.image}
+                      alt={activeCert.title}
+                      className="w-full max-h-[62vh] object-contain rounded-2xl shadow-2xl border border-white/10"
+                    />
+
+                    <button
+                      type="button"
+                      aria-label="Next certificate"
+                      onClick={() => stepCert(1)}
+                      className="hidden sm:flex absolute right-4 z-10 h-11 w-11 items-center justify-center rounded-full bg-black/65 hover:bg-white/15 border border-white/15 text-white transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                  </div>
+
+                  <div className="p-6 lg:px-10 lg:py-7 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 bg-zinc-950">
+                    <div className="text-center sm:text-left">
+                      <h3 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight">
+                        {activeCert.title}
+                      </h3>
+                      <p className="text-zinc-400 font-mono text-xs mt-1 tabular-nums">
+                        {activeCert.year} · {String(activeIndex + 1).padStart(2, "0")} / {String(certifications.length).padStart(2, "0")}
                   <p className="text-zinc-500 font-bold uppercase tracking-widest text-xs mt-1">
                     ISSUED IN {activeCert.year}
                   </p>
