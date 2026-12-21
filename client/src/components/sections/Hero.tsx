@@ -96,7 +96,6 @@ export function Hero({ scrollProgress: _scrollProgress }: { scrollProgress?: Mot
                 height={1400}
                 fetchPriority="high"
                 decoding="async"
-                style={{
                   filter: `drop-shadow(0 8px 18px rgba(${palette.glowRgb}, 0.14))`,
                 }}
                 className="w-full max-h-[54svh] sm:max-h-[62svh] object-contain hover:scale-[1.03] transition-transform duration-500"
