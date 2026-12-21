@@ -7,7 +7,7 @@ import { ScrollProgressRail } from "@/components/ui/ScrollProgressRail";
 import { BackgroundPatterns } from "@/components/BackgroundPatterns";
 import { Hero } from "@/components/sections/Hero";
 import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
-import { CursorTour } from "@/components/ui/CursorTour";
+import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import { useAnimations } from "@/lib/motion";
 
 // Lazy-load 3D scene, overlays, and below-the-fold sections so first paint is instant
@@ -226,8 +226,8 @@ export default function Home() {
 
   return (
     <div className="min-h-screen text-foreground selection:bg-primary/30 relative">
-      {/* Bryl Lim-style Blurred Prompt + Autonomous Guided Cursor Tour */}
-      {showLoader && <CursorTour onComplete={handleLoaderComplete} />}
+      {/* Pin UI Thermal Dial Loading Screen ("KATTO") */}
+      {showLoader && <LoadingScreen onComplete={handleLoaderComplete} />}
 
       {/* Dynamic GPU-friendly SVG background patterns */}
       <BackgroundPatterns />
