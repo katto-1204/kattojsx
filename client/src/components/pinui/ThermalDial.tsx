@@ -417,3 +417,56 @@ export default function ThermalDial({
           ref={cardRef}
           className="pdial__card"
           tabIndex={0}
+          role="slider"
+          aria-label={label ?? "Temperature"}
+          aria-valuemin={min}
+          aria-valuemax={max}
+          aria-valuenow={defaultValue}
+          aria-valuetext={`${defaultValue}, ${label ?? seasonFor(defaultValue)}`}
+        >
+          <div className="pdial__clip">
+            <div ref={washRef} className="pdial__wash" />
+            <div className="pdial__walls" />
+          </div>
+          <div className="pdial__rim" />
+          <svg ref={svgRef} className="pdial__dial" viewBox="0 0 440 458" aria-hidden="true">
+            <defs>
+              <linearGradient id="pdial-needle" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style={{ stopColor: "var(--pdial-ink)" }} stopOpacity="1" />
+                <stop offset="1" style={{ stopColor: "var(--pdial-ink)" }} stopOpacity=".12" />
+              </linearGradient>
+            </defs>
+            <g ref={ticksRef} className="pdial__ticks" strokeLinecap="round" />
+            <g ref={needleRef} className="pdial__needle">
+              <rect
+                x={CX - 0.9}
+                y={NEEDLE_TOP}
+                width="1.8"
+                height={NEEDLE_LEN}
+                rx=".9"
+                fill="url(#pdial-needle)"
+              />
+            </g>
+          </svg>
+          <h3 ref={seasonRef} className="pdial__season" aria-hidden="true" />
+          <div className="pdial__value" aria-hidden="true">
+            <div className="pdial__num">
+              <span className="pdial__slot pdial__lead">
+                <span ref={leadRef} />
+              </span>
+              <span className="pdial__slot pdial__main">
+                <span ref={mainRef} />
+                {showDegree && <i className="pdial__degree" />}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      {hint && (
+        <p ref={hintRef} className="pdial__hint">
+          Drag around the dial to set the temperature
+        </p>
+      )}
+    </div>
+  );
+}
