@@ -335,47 +335,40 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
           <g clipPath="url(#hb-shape-clip)">
             <g clipPath="url(#hb-progress-clip)">
               <path ref={fillPathRef} d={BAR_OUTLINE_PATH} fill="url(#hb-grad-red)" />
-                d={staticPaths.fullTrack}
-                fill="url(#tft-blue-white)"
-                clipPath="url(#tft-ribbon-clip)"
-              />
+
+              {/* Geometric Hero-Blocks circuit pattern inside the bar */}
+              <g ref={circuitGroupRef} opacity="0.08" stroke="#FFFFFF" strokeWidth="1.5" fill="none">
+                <path d="M 385 38 H 430 V 50 H 460 V 34 H 510" />
+                <path d="M 410 66 H 475 V 54 H 535 V 68 H 590" />
+                <path d="M 550 34 H 615 V 48 H 665 V 38 H 705" />
+                <rect x="442" y="39" width="12" height="12" fill="rgba(255,255,255,0.22)" stroke="none" />
+                <rect x="520" y="54" width="16" height="10" fill="rgba(255,255,255,0.18)" stroke="none" />
+                <rect x="602" y="34" width="14" height="14" fill="rgba(255,255,255,0.2)" stroke="none" />
+                <rect x="652" y="52" width="22" height="12" fill="rgba(255,255,255,0.16)" stroke="none" />
+              </g>
+
+              {/* Top glass sheen */}
+              <path d={BAR_OUTLINE_PATH} fill="url(#hb-sheen)" />
             </g>
 
-            <path
-              ref={overdriveRef}
-              d={staticPaths.overdriveCap}
-              fill="url(#tft-overdrive)"
-              opacity={0.3}
+            {/* Full-charge impact white flash */}
+            <rect
+              ref={flashRectRef}
+              x="120"
+              y="20"
+              width="620"
+              height="66"
+              fill="#FFFFFF"
+              opacity="0"
             />
+          </g>
 
-            <path
-              d="M668,182 L916,182"
-              stroke="url(#tft-overdrive)"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-            />
-
-            <g stroke="#000000" strokeWidth="3.2">
-              {staticPaths.dividerLines.map((ln, idx) => (
-                <line key={idx} x1={ln.x1} y1={ln.y1} x2={ln.x2} y2={ln.y2} />
-              ))}
-            </g>
-
-            <path
-              d="M60,420 L446,420 L692,262 L940,262"
-              fill="none"
-              stroke={`rgba(${palette.glowRgb}, 0.55)`}
-              strokeWidth="1.5"
-            />
-
-            {/* ==================== RPM SCALE NUMBERS (0..10) ==================== */}
-            <g fontFamily="'Manrope', sans-serif" fontStyle="italic">
-              {SCALE_LABELS.map((lbl) => {
-                const p = sampleRibbon(lbl.u);
-                if (lbl.pos === "top") {
-                  return (
-                    <text
-                      key={lbl.text}
+          {/* Crisp glowing outer border */}
+          <path
+            ref={borderPathRef}
+            d={BAR_OUTLINE_PATH}
+            fill="none"
+            stroke="#EF4444"
                       x={p.x - 10}
                       y={p.yTop - 16}
                       textAnchor="middle"
