@@ -195,16 +195,6 @@ export function GatewaySection() {
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
-                    variant="outline"
-                    className="rounded-full h-12 sm:h-14 px-8 sm:px-10 border-blue-500/30 hover:bg-primary-gradient hover:border-none hover:text-white transition-all text-xs sm:text-sm font-black uppercase tracking-widest shadow-xl"
-                  >
-                    See Creative <ArrowRight className="ml-3 w-4 h-4 sm:w-5 sm:h-5" />
-                  </Button>
-
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
                       handleNavigate("creative", "hotwheels-hall-of-fame");
                     }}
                     className="inline-flex items-center gap-2 rounded-full border border-blue-500/45 bg-blue-600/12 dark:bg-blue-600/20 px-4 py-2 font-mono text-[10px] sm:text-[11px] font-black tracking-[0.18em] uppercase text-blue-600 dark:text-sky-300 hover:bg-primary-gradient hover:text-white hover:border-transparent transition-colors shadow-sm cursor-pointer"
@@ -248,8 +238,41 @@ export function GatewaySection() {
                   />
                 </div>
 
-                <h2 className="text-5xl sm:text-7xl xl:text-9xl font-display font-black tracking-tighter mb-4 sm:mb-6 group-hover:text-primary-gradient transition-all duration-500 uppercase leading-[0.82] text-foreground dark:text-white">
-                  IN<br />CODE
+                <h2 className="w-full max-w-[460px] mb-4 sm:mb-6 flex flex-col items-center lg:items-start text-foreground dark:text-white">
+                  <span className="w-full h-[64px] sm:h-[88px] xl:h-[108px] block">
+                    <TechText
+                      text="IN"
+                      fontFamily="'Brier', sans-serif"
+                      fontWeight={800}
+                      fontSize={92}
+                      align="left"
+                      accentColor={palette.bright}
+                      reveal="letter"
+                      dashLength={4}
+                      dashGap={2}
+                      specks={16}
+                      intro="none"
+                      clickKick
+                      guides={false}
+                    />
+                  </span>
+                  <span className="w-full h-[64px] sm:h-[88px] xl:h-[108px] -mt-2 sm:-mt-3 block">
+                    <TechText
+                      text="CODE"
+                      fontFamily="'Brier', sans-serif"
+                      fontWeight={800}
+                      fontSize={92}
+                      align="left"
+                      accentColor={palette.bright}
+                      reveal="letter"
+                      dashLength={4}
+                      dashGap={2}
+                      specks={16}
+                      intro="none"
+                      clickKick
+                      guides={false}
+                    />
+                  </span>
                 </h2>
                 <p className="text-muted-foreground text-base sm:text-xl mb-8 sm:mb-10 font-medium max-w-sm">
                   Websites, systems, interfaces, and applications I build.
