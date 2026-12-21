@@ -92,8 +92,6 @@ export function TldrDrawer({ open, onClose }: { open: boolean; onClose: () => vo
           </button>
         </div>
 
-        </div>
-
         {/* Clean Bio */}
         <p className="text-sm sm:text-[15px] text-zinc-300 leading-relaxed">
           I build maintainable full-stack and applied AI products with clear architecture, clean implementation, and practical UX. Freelance engineer with experience across mobile apps, FastAPI/Next.js backends, and CNN/YOLO computer vision pipelines.
@@ -172,8 +170,11 @@ export function TldrDrawer({ open, onClose }: { open: boolean; onClose: () => vo
             </Link>
             <a
               href="mailto:arnadocatherine2@gmail.com"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono font-bold text-white transition-opacity hover:opacity-90"
-              style={{ backgroundColor: palette.primary }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono font-bold transition-opacity hover:opacity-90"
+              style={{
+                backgroundColor: palette.primary,
+                color: theme !== "light" && palette.id === "bw" ? "#09090B" : "#FFFFFF",
+              }}
             >
               <Mail className="w-3.5 h-3.5" />
               EMAIL CATHERINE
