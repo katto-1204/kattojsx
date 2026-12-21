@@ -155,3 +155,55 @@ export default function ThermalDial({
       seasonEl.replaceChildren(
         ...Array.from(word).map((ch) =>
           Object.assign(document.createElement("span"), { textContent: ch })
+        )
+      );
+      return seasonEl.querySelectorAll("span");
+    }
+    function lettersIn(word: string) {
+      const fresh = letters(word);
+      if (reduce) return;
+      animate(
+        fresh,
+        { y: [14, 0], scale: [0.9, 1] },
+        { type: "spring", stiffness: 420, damping: 26, delay: stagger(0.03) }
+      );
+      animate(
+        fresh,
+        { opacity: [0, 1], filter: ["blur(8px)", "blur(0px)"] },
+        { duration: 0.35, delay: stagger(0.03), ease: "easeOut" }
+      );
+    }
+    function setSeason(name: string) {
+      if (name === seasonName) return;
+      const first = seasonName === null;
+      seasonName = name;
+      clearTimeout(seasonTimer);
+      if (first || reduce) return lettersIn(name);
+      const old = seasonEl.querySelectorAll("span");
+      animate(
+        old,
+        { y: -10, opacity: 0, filter: "blur(6px)" },
+        { duration: OUT_MS / 1000, delay: stagger(0.015), ease: "easeIn" }
+      );
+      seasonTimer = setTimeout(() => {
+        if (alive && seasonName === name) lettersIn(name);
+      }, OUT_MS + old.length * 15);
+    }
+    cleanups.push(() => clearTimeout(seasonTimer));
+
+    /* ── the reading: a hand-rolled spring, and a free-running wave clock ── */
+    let target = reduce ? START : MIN;
+    let cur = target;
+    let vel = 0;
+    let wave = 0;
+    let lastColorAt: number | null = null;
+    let sweepStarted = reduce;
+    let settledFired = false;
+    const glowIn = motionValue(reduce ? 1 : 0);
+
+    function render() {
+      const f = clamp((cur - MIN) / (MAX - MIN), 0, 1);
+      if (lastColorAt === null || Math.abs(f - lastColorAt) > 0.001) {
+        root.style.setProperty("--pdial-c1", c1(f));
+        root.style.setProperty("--pdial-c2", c2(f));
+        root.style.setProperty("--pdial-c3", c3(f));
