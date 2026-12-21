@@ -184,37 +184,43 @@ export function Affiliations() {
                     <motion.button
                       key={card.id}
                       type="button"
-                onClick={() => setCardMode("live")}
-                className={`transition-colors cursor-pointer ${
-                  cardMode === "live"
-                    ? "text-foreground font-semibold underline underline-offset-4"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                live embed
-              </button>
-            </div>
+                      onClick={() => {
+                        playTick();
+                        setFrontCard(card.id === 0 ? 1 : 0);
+                      }}
+                      animate={{
+                        x: isFront ? -14 : 34,
+                        y: isFront ? -4 : 14,
+                        rotate: isFront ? -3 : 6,
+                        scale: isFront ? 1 : 0.92,
+                        zIndex: isFront ? 20 : 10,
+                      }}
+                      whileHover={{
+                        scale: isFront ? 1.03 : 0.96,
+                        rotate: isFront ? -1.5 : 8,
+                        y: isFront ? -10 : 8,
+                      }}
+                      transition={{ type: "spring", stiffness: 280, damping: 24 }}
+                      className="absolute w-[220px] sm:w-[245px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/15 bg-[#121214] shadow-[0_24px_50px_rgba(0,0,0,0.45)] cursor-pointer text-left focus:outline-none"
+                      aria-label={`Focus ${card.caption}`}
+                    >
+                      <img
+                        src={card.src}
+                        alt={card.alt}
+                        loading="lazy"
+                        className="w-full h-full object-cover block"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/20"
+                      />
+                    </motion.button>
+                  );
+                })}
+              </div>
 
-            <a
-              href="https://forgirlswhobuild.com/card/FGWB-34799"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <span>open card</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-
-          {cardMode === "cards" ? (
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl overflow-hidden border border-border/50 dark:border-white/10 bg-[#121214]">
-                <img
-                  src="/assets/fgwb-builder-card.png"
-                  alt="KAT Builder — For Girls Who Build PH card"
-                  loading="lazy"
-                  className="w-full h-full object-cover block"
-                />
+              <div className="flex items-center justify-between pt-2 font-mono text-[11px] text-muted-foreground">
+                <span>FGWB-34799 · Mindanao</span>
               </div>
               <div className="rounded-xl overflow-hidden border border-border/50 dark:border-white/10 bg-[#121214]">
                 <img
