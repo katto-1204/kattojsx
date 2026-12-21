@@ -197,12 +197,6 @@ const mainStack: MainSkillItem[] = [
   { name: "Tailwind CSS", sub: "Design Systems", badge: "TW", icon: <TailwindIcon /> },
   { name: "PostgreSQL", sub: "Relational DB", badge: "PG", icon: <PostgresIcon /> },
   { name: "FastAPI", sub: "Python APIs", badge: "FA", icon: <FastAPIIcon /> },
-  { name: "Python", sub: "Backend & AI", badge: "PY", icon: <PythonIcon /> },
-  { name: "CNN & YOLO", sub: "Computer Vision", badge: "ML", icon: <ScanEye className="w-4 h-4" /> },
-];
-
-export const techStack: TechItem[] = [
-  // Frontend
   { name: "TypeScript", category: "frontend", badge: "TS", icon: <TSIcon /> },
   { name: "React", category: "frontend", badge: "RC", icon: <ReactIconSVG /> },
   { name: "Next.js", category: "frontend", badge: "NX", icon: <NextJSIcon /> },
