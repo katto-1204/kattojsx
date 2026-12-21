@@ -234,47 +234,40 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
     <div
       role="status"
       aria-label="Loading Katto portfolio"
-              fontWeight="500"
-              letterSpacing="1.2"
-              fontFamily="'Manrope', sans-serif"
-              style={{ fontVariantNumeric: "tabular-nums" }}
-            >
-              <tspan fill="#94a3b8" fontSize="16" fontWeight="600">
-                ODO{"  "}
-              </tspan>
-              <tspan ref={odoTextRef}>000000</tspan>
-              <tspan fill="#cbd5e1" fontSize="16">
-                {" "}km
-              </tspan>
-            </text>
+      className={`fixed inset-0 z-[300] flex flex-col items-center justify-center bg-[#040406] text-white select-none px-4 transition-all duration-500 ease-out ${
+        exiting ? "opacity-0 scale-[1.03] pointer-events-none" : "opacity-100 scale-100"
+      }`}
+    >
+      {/* Arcade Player LifeBar HUD */}
+      <div className="w-full max-w-[780px]">
+        <svg
+          viewBox="0 0 760 142"
+          className="w-full h-auto overflow-visible"
+          aria-hidden="true"
+        >
+          <defs>
+            {/* Stage 1: Critical Red */}
+            <linearGradient id="hb-grad-red" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#991B1B" />
+              <stop offset="45%" stopColor="#EF4444" />
+              <stop offset="100%" stopColor="#FCA5A5" />
+            </linearGradient>
 
-            {/* ==================== HERO SPEED READOUT ==================== */}
-            <g transform="skewX(-8)">
-              <text
-                ref={speedTextRef}
-                x="412"
-                y="246"
-                textAnchor="end"
-                fill="#ffffff"
-                fontSize="136"
-                fontWeight="500"
-                letterSpacing="-3"
-                fontFamily="'Brier', 'Manrope', sans-serif"
-                style={{ fontVariantNumeric: "tabular-nums" }}
-              >
-                0
-              </text>
-              <text
-                x="430"
-                y="174"
-                textAnchor="start"
-                fill={palette.bright}
-                fontSize="22"
-                fontWeight="500"
-                letterSpacing="1"
-                fontFamily="'Manrope', sans-serif"
-              >
-                km/h
+            {/* Stage 2: Charging Gold */}
+            <linearGradient id="hb-grad-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#B45309" />
+              <stop offset="50%" stopColor="#F59E0B" />
+              <stop offset="100%" stopColor="#FEF08A" />
+            </linearGradient>
+
+            {/* Stage 3: Full Charge Electric Cyan -> Neon Green */}
+            <linearGradient id="hb-grad-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#1D4ED8" />
+              <stop offset="35%" stopColor="#0284C7" />
+              <stop offset="72%" stopColor="#06B6D4" />
+              <stop offset="100%" stopColor="#4ADE80" />
+            </linearGradient>
+
               </text>
             </g>
 
