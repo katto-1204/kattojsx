@@ -93,29 +93,54 @@ export function Certifications() {
   const [openAwardId, setOpenAwardId] = useState<string>(awards[0].id);
 
   const activeIndex = Math.max(0, certifications.findIndex((c) => c.id === activeId));
-    year: "2026",
-    featured: true,
-  },
-  {
-    id: "mcits-pitching",
-    title: "MCITS PITCHING COMPETITION",
-    category: "Competition",
-    role: "Official Participant",
-    organization: "MCITS Pitching Competition",
-    summary: "Pitched product architecture, technical feasibility, and real-world impact before industry judges.",
-    year: "2026",
-  },
-  {
-    id: "hcdc-sao",
-    title: "HCDC-SAO STRATEGIC PLANNING",
-    category: "Leadership",
-    role: "Strategic Planning Implementor",
-    organization: "HCDC Student Affairs Office",
-    summary: "Helped translate institutional student-affairs initiatives into structured campus execution plans.",
-    year: "2026",
-  },
-];
+  const activeCert = certifications[activeIndex] || certifications[0];
+  const isLight = theme === "light";
+  const useDarkOnAccent = !isLight && palette.id === "bw";
 
+  const stepCert = (dir: -1 | 1) => {
+    playTick();
+    const nextIdx = (activeIndex + dir + certifications.length) % certifications.length;
+    setActiveId(certifications[nextIdx].id);
+  };
+
+  useEffect(() => {
+    if (!isModalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsModalOpen(false);
+      else if (e.key === "ArrowRight") stepCert(1);
+      else if (e.key === "ArrowLeft") stepCert(-1);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
+  const activeAward = awards.find((a) => a.id === openAwardId) || awards[0];
+  const leftAwards = awards.slice(0, 2);
+  const rightAward = awards[2];
+
+  // Circuit-tree connector colors (inspired by core3 node-line diagrams)
+  const idleStroke = isLight ? "rgba(0,0,0,0.22)" : "rgba(255,255,255,0.26)";
+  const nodeBg = isLight ? "#FAFAFA" : "#09090B";
+
+  const renderAwardCard = (award: AwardItem) => {
+    const isSelected = openAwardId === award.id;
+    return (
+      <motion.button
+        key={award.id}
+        type="button"
+        whileHover={{ y: -2 }}
+        transition={{ duration: 0.18 }}
+        onClick={() => {
+          playTick();
+          setOpenAwardId(award.id);
+        }}
+        onMouseEnter={() => setOpenAwardId(award.id)}
+        style={
+          isSelected
+            ? {
+                background: useDarkOnAccent
+                  ? "linear-gradient(135deg, #FFFFFF, #D4D4D8)"
+                  : `linear-gradient(135deg, ${palette.bright}, ${palette.deep})`,
 function AwardIcon({ category, color }: { category: AwardItem["category"]; color: string }) {
   const cls = "w-4 h-4 shrink-0";
   if (category === "Champion") return <Trophy className={cls} style={{ color }} />;
