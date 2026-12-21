@@ -251,6 +251,7 @@ function ExperienceMilestoneCard({
 }
 
 export function Experience() {
+  const { palette } = useTheme();
   const containerRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [reachedMilestone, setReachedMilestone] = useState(0);
@@ -311,7 +312,7 @@ export function Experience() {
             fontWeight={800}
             fontSize={72}
             align="center"
-            accentColor="#5b7cfa"
+            accentColor={palette.bright}
             reveal="letter"
             dashLength={4}
             dashGap={2}
