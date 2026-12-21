@@ -214,6 +214,15 @@ export default function InCode() {
                   </div>
                                   </button>
                                 );
+                              })}
+                            </div>
+
+                                    {/* Right: Live Interactive Preview Panel */}
+                                    <div className="lg:col-span-6 lg:sticky lg:top-24">
+                                      <div className="rounded-3xl overflow-hidden bg-zinc-950 text-white border border-white/10 shadow-2xl">
+                                        {/* Screenshot / Visual Header */}
+                                        <div className="relative aspect-video bg-gradient-to-br from-blue-950 via-slate-900 to-sky-950 overflow-hidden">
+                                          {selectedProject.image ? (
                                             <img
                                               key={selectedProject.id}
                                               src={selectedProject.image}
@@ -233,22 +242,11 @@ export default function InCode() {
                                             </div>
                 )}
                                         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent" />
-                                        <div className="absolute top-4 left-4 flex items-center gap-2">
-                                          <span className="px-3 py-1 rounded-full bg-primary-gradient text-white text-[10px] font-black uppercase tracking-widest shadow">
-                                            {selectedProject.category}
-                                          </span>
-                                          <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-sm border border-white/15 text-[10px] font-mono uppercase">
-                                            {selectedProject.year}
-                                          </span>
-                                        </div>
                                       </div>
 
                                       {/* Project Details */}
                                       <div className="p-7 md:p-8 space-y-6">
                                         <div>
-                                          <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-sky-400 mb-1">
-                                            {selectedProject.impact}
-                                          </p>
                                           <h3 className="text-2xl md:text-3xl font-display font-black uppercase tracking-tight">
                                             {selectedProject.title}
                                           </h3>
@@ -257,21 +255,16 @@ export default function InCode() {
                                           </p>
                                         </div>
 
-                                        <div>
-                                          <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-500 mb-3">
-                                            Stack &amp; Focus
-                                          </p>
-                                          <div className="flex flex-wrap gap-2">
-                                            {selectedProject.tags.map((tag) => (
-                                              <span
-                                                key={tag}
-                                                className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-zinc-200 flex items-center gap-2"
-                                              >
-                                                <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                                                {tag}
-                                              </span>
-                                            ))}
-                                          </div>
+                                        <div className="flex flex-wrap gap-2">
+                                          {selectedProject.tags.map((tag) => (
+                                            <span
+                                              key={tag}
+                                              className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-zinc-200 flex items-center gap-2"
+                                            >
+                                              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+                                              {tag}
+                                            </span>
+                                          ))}
                                         </div>
 
                                         <div className="flex flex-col sm:flex-row gap-3 pt-2">
