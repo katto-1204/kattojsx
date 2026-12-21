@@ -179,3 +179,63 @@
 }
 
 .pdial__halo {
+  inset: 45% -4% -2% -4%;
+  background: radial-gradient(60% 50% at 50% 80%, color-mix(in srgb, var(--pdial-c2) 45%, transparent), transparent 70%);
+  filter: blur(calc(var(--pdial-w) * 0.08));
+}
+
+.pdial__dial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pdial__ticks {
+  stroke: var(--pdial-ink);
+}
+
+.pdial__season {
+  position: absolute;
+  top: 15.5%;
+  right: 0;
+  left: 0;
+  margin: 0;
+  font-family: var(--pdial-font-head);
+  font-size: calc(var(--pdial-w) * 0.094);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.09em;
+  /* balances the trailing letter-space so the word sits centred */
+  text-indent: 0.09em;
+  text-align: center;
+}
+
+.pdial__season span {
+  display: inline-block;
+  margin: -0.1em 0 -0.24em;
+  padding: 0.1em 0 0.24em;
+  background: linear-gradient(180deg, var(--pdial-label-top) 30%, var(--pdial-label-bot) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  will-change: transform, filter, opacity;
+}
+
+.pdial__value {
+  position: absolute;
+  top: 46%;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.pdial__num {
+  display: flex;
+  align-items: flex-start;
+  font-family: var(--pdial-font-head);
+  font-size: calc(var(--pdial-w) * 0.45);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
