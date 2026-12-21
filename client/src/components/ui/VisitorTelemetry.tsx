@@ -120,9 +120,6 @@ function fetchViewerGeo(): Promise<ViewerGeo> {
         return geo;
       }
     } catch {
-      // ignore adblocker / offline
-    }
-
     return getTimezoneFallbackGeo();
   })();
 
