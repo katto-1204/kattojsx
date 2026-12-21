@@ -287,6 +287,8 @@ export default function BeyondCode() {
                                           <span
                                             className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${isSelected ? "bg-blue-600 text-white" : "bg-white/10 text-white/80 group-hover:bg-blue-600"
                                               }`}
+                                          >
+                                            <ArrowUpRight className="w-4 h-4" />
                                           </span>
                                         </div>
                                         <div>
@@ -394,10 +396,7 @@ export default function BeyondCode() {
                                           <section className="space-y-8 pt-6 border-t border-border/60">
                                             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                                               <div>
-                                                <span className="text-xs font-mono uppercase tracking-[0.3em] text-blue-500">
-                                                  Selected Archive
-                                                </span>
-                                                  <h2 className="text-3xl md:text-5xl font-display font-black uppercase tracking-tight mt-1">
+                                                  <h2 className="text-3xl md:text-5xl font-display font-black uppercase tracking-tight">
                                                     {activeCategory.title}
                                                   </h2>
                                                   <p className="text-sm text-muted-foreground mt-1">{activeCategory.desc}</p>
@@ -542,10 +541,7 @@ export default function BeyondCode() {
                                                   <X className="w-5 h-5" />
                                                 </button>
 
-                                                <span className="text-[10px] font-mono tracking-[0.35em] text-blue-500 uppercase">
-                                                  Personal Vault // Collector Notes
-                                                </span>
-                                                <h3 className="text-3xl md:text-4xl font-display font-black uppercase mt-2">
+                                                <h3 className="text-3xl md:text-4xl font-display font-black uppercase">
                                                   Hotwheels Collection
                                                 </h3>
                                                 <p className="text-zinc-400 text-sm md:text-base leading-relaxed mt-4">
