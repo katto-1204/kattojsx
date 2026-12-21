@@ -4,8 +4,11 @@ import { ArrowRight, Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
+import { useTheme } from "@/components/theme-provider";
+import TechText from "@/components/ui/TechText";
 
 export function GatewaySection() {
+  const { palette } = useTheme();
   const [hoveredSide, setHoveredSide] = useState<"code" | "creative" | null>(null);
   const [transitioning, setTransitioning] = useState<"code" | "creative" | null>(null);
   const [, setLocation] = useLocation();
@@ -73,6 +76,26 @@ export function GatewaySection() {
               style={{
                 WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 85%, transparent 100%)",
                 maskImage: "linear-gradient(to bottom, black 0%, black 85%, transparent 100%)",
+              }}
+            />
+          </div>
+        </motion.div>
+
+        {/* In Code (Right Face) */}
+        <motion.div
+          initial={{ opacity: 0, x: 160 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute -top-48 bottom-0 -right-32 md:-right-56 lg:-right-80 w-[45%] md:w-[35%] lg:w-[30%] pointer-events-none"
+        >
+          <div
+            className="w-full h-full transition-transform duration-700 ease-out"
+            style={{
+              transform:
+                hoveredSide === "code"
+                  ? "translate3d(-60px, 0, 0) scale(1.05)"
+                  : "translate3d(0, 0, 0) scale(1)",
               }}
             />
           </div>
