@@ -197,6 +197,12 @@ const mainStack: MainSkillItem[] = [
   { name: "Tailwind CSS", sub: "Design Systems", badge: "TW", icon: <TailwindIcon /> },
   { name: "PostgreSQL", sub: "Relational DB", badge: "PG", icon: <PostgresIcon /> },
   { name: "FastAPI", sub: "Python APIs", badge: "FA", icon: <FastAPIIcon /> },
+  { name: "Python", sub: "Backend & AI", badge: "PY", icon: <PythonIcon /> },
+  { name: "CNN & YOLO", sub: "Computer Vision", badge: "ML", icon: <ScanEye className="w-4 h-4" /> },
+];
+
+export const techStack: TechItem[] = [
+  // Frontend
   { name: "TypeScript", category: "frontend", badge: "TS", icon: <TSIcon /> },
   { name: "React", category: "frontend", badge: "RC", icon: <ReactIconSVG /> },
   { name: "Next.js", category: "frontend", badge: "NX", icon: <NextJSIcon /> },
@@ -243,14 +249,6 @@ const tools = [
   { name: "CapCut", role: "Video", icon: <CapcutIcon /> },
 ];
 
-const focusAreas = [
-  "Full-Stack Engineering",
-  "Machine Learning (CNN, YOLO & VLMs)",
-  "Mobile App Development",
-  "UI / UX Design",
-  "Graphic & Brand Design",
-];
-
 const categoryTabs: { id: TechCategory; label: string }[] = [
   { id: "all", label: "all" },
   { id: "frontend", label: "frontend" },
@@ -269,7 +267,7 @@ export const BentoGrid = () => {
 
   return (
     <div className="space-y-10">
-      {/* 1. Open Editorial Bio + Inline Focus Areas */}
+      {/* 1. Open Editorial Bio */}
       <div>
         <p className="text-xl sm:text-2xl md:text-[1.7rem] font-medium text-foreground leading-[1.35] tracking-tight">
           Building since <span className="text-primary-gradient font-bold">2023</span> — an{" "}
@@ -277,10 +275,6 @@ export const BentoGrid = () => {
           maintainable <span className="text-primary-gradient font-bold">full-stack &amp; ML products</span>{" "}
           (CNN, YOLO &amp; VLMs) with clear architecture, clean implementation, and practical user
           experience.
-        </p>
-
-        <p className="mt-5 font-mono text-xs text-muted-foreground leading-relaxed">
-          {focusAreas.join("  ·  ")}
         </p>
       </div>
 
