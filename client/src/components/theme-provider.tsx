@@ -215,31 +215,6 @@ export function ThemeProvider({
   defaultTheme = "dark",
   storageKey = "vite-ui-theme",
   accentStorageKey = "katto-accent-theme",
-  setTheme: (theme: Theme) => void;
-  accent: AccentColor;
-  setAccent: (accent: AccentColor) => void;
-  palette: AccentPalette;
-  lanyardStyle: LanyardStyle;
-  setLanyardStyle: (style: LanyardStyle) => void;
-};
-
-const initialState: ThemeProviderState = {
-  theme: "dark",
-  setTheme: () => null,
-  accent: "red",
-  setAccent: () => null,
-  palette: ACCENT_THEMES.red,
-  lanyardStyle: "hcdc",
-  setLanyardStyle: () => null,
-};
-
-const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
-
-export function ThemeProvider({
-  children,
-  defaultTheme = "dark",
-  storageKey = "vite-ui-theme",
-  accentStorageKey = "katto-accent-theme",
   lanyardStorageKey = "katto-lanyard-style",
   ...props
 }: ThemeProviderProps) {
@@ -289,6 +264,29 @@ export function ThemeProvider({
       startTransition(() => {
         setTheme(nextTheme);
       });
+    },
+    [storageKey]
+  );
+
+const handleSetAccent = useCallback(
+  (nextAccent: AccentColor) => {
+    // Apply CSS attribute immediately so all Tailwind utilities recolor on the very next paint
+    const root = window.document.documentElement;
+    if (nextAccent === "blue") {
+      root.removeAttribute("data-accent");
+    } else {
+      root.setAttribute("data-accent", nextAccent);
+    }
+    if (nextAccent === "bw") {
+      handleSetTheme("dark");
+    }
+    window.setTimeout(() => {
+      try {
+        localStorage.setItem(accentStorageKey, nextAccent);
+      } catch {
+        // ignore storage errors
+      }
+    }, 0);
     },
     [storageKey]
   );
