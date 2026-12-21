@@ -50,3 +50,55 @@ const c3 = transform(stops, ["#bfdbfe", "#a5f3fc", "#fde68a", "#ffc24a", "#ffb34
 export default function ThermalDial({
   defaultValue = 38,
   min = -9,
+  max = 70,
+  size = 340,
+  theme = "dark",
+  hint = true,
+  label,
+  showDegree = true,
+  onChange,
+  onSettled,
+}: ThermalDialProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const ticksRef = useRef<SVGGElement>(null);
+  const needleRef = useRef<SVGGElement>(null);
+  const washRef = useRef<HTMLDivElement>(null);
+  const bloomRef = useRef<HTMLDivElement>(null);
+  const haloRef = useRef<HTMLDivElement>(null);
+  const seasonRef = useRef<HTMLHeadingElement>(null);
+  const leadRef = useRef<HTMLSpanElement>(null);
+  const mainRef = useRef<HTMLSpanElement>(null);
+  const hintRef = useRef<HTMLParagraphElement>(null);
+
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+  const onSettledRef = useRef(onSettled);
+  onSettledRef.current = onSettled;
+  const labelRef = useRef(label);
+  labelRef.current = label;
+
+  const glowK = useRef(theme === "light" ? 0.5 : 1);
+  useEffect(() => {
+    glowK.current = theme === "light" ? 0.5 : 1;
+  }, [theme]);
+
+  useEffect(() => {
+    const root = rootRef.current!;
+    const card = cardRef.current!;
+    const dial = svgRef.current!;
+    const ticksG = ticksRef.current!;
+    const needle = needleRef.current!;
+    const wash = washRef.current!;
+    const bloom = bloomRef.current!;
+    const halo = haloRef.current!;
+    const seasonEl = seasonRef.current!;
+    const leadDigit = leadRef.current!;
+    const mainDigit = mainRef.current!;
+    const hintEl = hintRef.current;
+
+    const MIN = min;
+    const MAX = max;
+    const START = Math.min(MAX, Math.max(MIN, defaultValue));
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
