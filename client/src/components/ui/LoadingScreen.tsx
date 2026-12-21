@@ -268,47 +268,40 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               <stop offset="100%" stopColor="#4ADE80" />
             </linearGradient>
 
-              </text>
-            </g>
+            {/* Specular top-edge sheen */}
+            <linearGradient id="hb-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.34" />
+              <stop offset="38%" stopColor="#FFFFFF" stopOpacity="0.06" />
+              <stop offset="100%" stopColor="#000000" stopOpacity="0.22" />
+            </linearGradient>
 
-            {/* ==================== AVG / TRIP / FUEL BAR ==================== */}
-            <text
-              x="72"
-              y="304"
-              fill="#94a3b8"
-              fontSize="15"
-              fontWeight="600"
-              fontFamily="'Manrope', sans-serif"
-            >
-              AVG
-            </text>
-            <text
-              x="266"
-              y="304"
-              textAnchor="end"
-              fill="#e2e8f0"
-              fontSize="16"
-              fontWeight="500"
-              fontFamily="'Manrope', sans-serif"
-              style={{ fontVariantNumeric: "tabular-nums" }}
-            >
-              <tspan ref={avgTextRef}>0</tspan>{" "}
-              <tspan fill="#94a3b8" fontSize="12">
-                km/h
-              </tspan>
-            </text>
+            {/* Soft glow filter for energy slash & border */}
+            <filter id="hb-glow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
 
-            <path d="M68,312 L318,312 L300,336 L68,336 Z" fill="url(#tft-trip-grad)" />
+            {/* Shape clip for the slanted bar */}
+            <clipPath id="hb-shape-clip">
+              <path d={BAR_OUTLINE_PATH} />
+            </clipPath>
+
+            {/* Dynamic charge progress clip */}
+            <clipPath id="hb-progress-clip">
+              <rect ref={clipRectRef} x="120" y="20" width="0" height="66" />
+            </clipPath>
+          </defs>
+
+          {/* ── LEFT TIME BLOCK + 3 SLANTED WEDGE BARS ── */}
+          <g>
             <text
-              x="76"
-              y="330"
-              fill="#ffffff"
-              fontSize="15"
-              fontWeight="700"
-              fontFamily="'Manrope', sans-serif"
-            >
-              TRIP
-            </text>
+              ref={timeDigitsRef}
+              x="24"
+              y="56"
+              fill="#FACC15"
             <text
               x="284"
               y="330"
