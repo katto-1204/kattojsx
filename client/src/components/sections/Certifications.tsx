@@ -379,29 +379,54 @@ export function Certifications() {
             />
             <rect
               x="373"
-              cardDistance={70}
-              verticalDistance={80}
-              delay={4000}
-              pauseOnHover={true}
-              onCardClick={handleCardClick}
-              skewAmount={4}
-            >
-              {certifications.map((cert) => (
-                <Card key={cert.id} className="overflow-hidden border border-white/10 shadow-2xl bg-zinc-950">
-                  <div className="relative w-full h-full">
-                    <img
-                      src={cert.image}
-                      alt={cert.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                    <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between gap-3">
-                      <div>
-                        <p className="text-[10px] font-black text-white/60 tracking-[0.3em] uppercase mb-1">
-                          Certification
-                        </p>
+              y="18"
+              width="10"
+              height="10"
+              rx="2"
+              fill={openAwardId === "dice-ds4" ? palette.bright : idleStroke}
+              className="transition-colors duration-300"
+            />
+            {openAwardId === "dice-ds4" && (
+              <motion.circle
+                cx="378"
+                cy="88"
+                r="5"
+                fill="none"
+                stroke={palette.bright}
+                strokeWidth="1.5"
+                initial={{ scale: 1, opacity: 0.85 }}
+                animate={{ scale: 2.6, opacity: 0 }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+                style={{ transformOrigin: "378px 88px" }}
+              />
+            )}
+            <circle
+              cx="378"
+              cy="88"
+              r="5"
+              fill={openAwardId === "dice-ds4" ? palette.bright : idleStroke}
+              className="transition-colors duration-300"
+            />
+            <polygon
+              points="436,155 443,162 436,169 429,162"
+              fill={nodeBg}
+              stroke={openAwardId === "dice-ds4" ? palette.bright : idleStroke}
+              strokeWidth="1.8"
+              className="transition-colors duration-300"
+            />
+
+            {/* Path 2: Bottom-Left Award (MCITS) -> Center Trophy */}
+            <path
+              id="award-path-mcits"
+              d="M 335 274 H 392 Q 412 274 412 254 V 222 Q 412 202 432 202 H 462"
+              fill="none"
+              stroke={idleStroke}
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+            {openAwardId === "mcits-pitching" && (
+              <>
+                <motion.path
                         <h3 className="text-xl font-black text-white leading-tight uppercase tracking-tight">
                           {cert.title}
                         </h3>
