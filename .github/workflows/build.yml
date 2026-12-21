@@ -34,6 +34,5 @@ jobs:
     
     - name: Verify dist output
       run: |
-        test -f dist/index.cjs || exit 1
-        test -d dist/public || exit 1
-        test -f dist/public/index.html || exit 1
+        test -f dist/index.html || exit 1
+        test -d dist/assets || exit 1
