@@ -133,47 +133,39 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
         flareColor = "#4ADE80";
       } else if (p >= 0.34) {
         gradId = "url(#hb-grad-gold)";
-    const duration = 1750;
-    const start = performance.now();
-
-    const tick = (now: number) => {
-      const raw = Math.min(1, (now - start) / duration);
-      // Silky cubic ease-in-out acceleration & soft settle
-      const eased = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
-      applyFrame(eased);
-
-      if (raw < 1) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        holdTimer = window.setTimeout(() => {
-          setExiting(true);
-          doneTimer = window.setTimeout(onComplete, 520);
-        }, 200);
+        borderHex = "#FACC15";
+        sparkColor = "#FDE047";
+        flareColor = "#FACC15";
       }
-    };
 
-    rafId = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.clearTimeout(holdTimer);
-      window.clearTimeout(doneTimer);
-    };
-  }, [onComplete, palette.bright]);
+      if (fillPathRef.current) fillPathRef.current.setAttribute("fill", gradId);
+      if (borderPathRef.current) borderPathRef.current.setAttribute("stroke", borderHex);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
-        setExiting(true);
-        window.setTimeout(onComplete, 260);
+      // Show geometric circuit blocks texture inside the bar when in high-charge cyan/green state
+      if (circuitGroupRef.current) {
+        const circuitOp = p >= 0.72 ? Math.min(0.45, (p - 0.72) / 0.16) : p >= 0.34 ? 0.12 : 0.06;
+        circuitGroupRef.current.setAttribute("opacity", circuitOp.toFixed(3));
       }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onComplete]);
 
-  const handleEnterClick = () => {
-    setExiting(true);
-    window.setTimeout(onComplete, 280);
+      // Update arcade TIME digits (counts 00 -> 99)
+      if (timeDigitsRef.current) {
+        const val = Math.min(99, Math.round(p * 99));
+        timeDigitsRef.current.textContent = String(val).padStart(2, "0");
+      }
+
+      // Light up the 3 right-side stage dashes sequentially
+      if (dash1Ref.current) dash1Ref.current.setAttribute("stroke", p > 0.05 ? "#FACC15" : "rgba(255,255,255,0.22)");
+      if (dash2Ref.current) dash2Ref.current.setAttribute("stroke", p >= 0.34 ? "#FACC15" : "rgba(255,255,255,0.22)");
+      if (dash3Ref.current) dash3Ref.current.setAttribute("stroke", p >= 0.72 ? "#4ADE80" : "rgba(255,255,255,0.22)");
+
+      // Leading-edge energy slash + pixel burst (like the 4th reference bar!)
+      if (flareGroupRef.current) {
+        const active = rawT > 0.03 && rawT < 0.99;
+        const pulse = 0.86 + Math.sin(elapsed * 0.035) * 0.18;
+        flareGroupRef.current.setAttribute(
+          "transform",
+          `translate(${headX.toFixed(1)}, 52) scale(${pulse.toFixed(3)})`
+        );
   };
 
   return (
