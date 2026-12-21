@@ -99,47 +99,40 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
       if (t < 0.28) return (t / 0.28) * 0.31;
       if (t < 0.68) {
         const u = (t - 0.28) / 0.4;
-        speedTextRef.current.textContent = String(Math.round(p * 180));
+        return 0.31 + (u * u * (3 - 2 * u)) * 0.41;
       }
-      if (avgTextRef.current) {
-        avgTextRef.current.textContent = String(Math.round(p * 325));
-      }
-      if (tripTextRef.current) {
-        tripTextRef.current.textContent = (p * 9999.9).toFixed(1);
-      }
-      if (odoTextRef.current) {
-        odoTextRef.current.textContent = String(Math.round(p * 999999)).padStart(6, "0");
-      }
-      if (gearTextRef.current) {
-        gearTextRef.current.textContent = p < 0.25 ? "1" : p < 0.55 ? "2" : p < 0.8 ? "3" : "T";
-      }
-      if (overdriveRef.current) {
-        overdriveRef.current.setAttribute("opacity", (0.3 + p * 0.7).toFixed(2));
-      }
-      const litFuel = Math.round(p * 6);
-      for (let i = 0; i < 6; i++) {
-        const el = fuelBarRefs.current[i];
-        if (el) el.setAttribute("fill", i < litFuel ? (i >= 4 ? "#ffffff" : palette.bright) : "#1e293b");
-      }
-      const litTemp = Math.round(p * 5);
-      for (let i = 0; i < 6; i++) {
-        const el = tempBarRefs.current[i];
-        if (el) el.setAttribute("fill", i < litTemp ? (i >= 4 ? "#ffffff" : palette.bright) : "#1e293b");
-      }
+      const u = (t - 0.68) / 0.32;
+      return 0.72 + (1 - Math.pow(1 - u, 3)) * 0.28;
     };
 
-    if (!isAnimationsEnabled()) {
-      applyFrame(1);
-      const t = window.setTimeout(() => {
-        setExiting(true);
-        window.setTimeout(onComplete, 320);
-      }, 280);
-      return () => window.clearTimeout(t);
-    }
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - lastNow) / 1000);
+      lastNow = now;
+      const elapsed = now - startTime;
+      const rawT = Math.min(1, elapsed / DURATION_MS);
+      const p = easeCharge(rawT);
 
-    let rafId = 0;
-    let holdTimer = 0;
-    let doneTimer = 0;
+      // Bar fill X range: 120 -> 732 (width 612)
+      const fillWidth = Math.max(0, p * 612);
+      const headX = 120 + fillWidth;
+
+      if (clipRectRef.current) {
+        clipRectRef.current.setAttribute("width", fillWidth.toFixed(1));
+      }
+
+      // 3-Stage Color Mode (Red -> Gold -> Cyan/Green)
+      let gradId = "url(#hb-grad-red)";
+      let borderHex = "#EF4444";
+      let sparkColor = "#FCA5A5";
+      let flareColor = "#FF4D4D";
+
+      if (p >= 0.72) {
+        gradId = "url(#hb-grad-cyan)";
+        borderHex = "#38F2B8";
+        sparkColor = "#67E8F9";
+        flareColor = "#4ADE80";
+      } else if (p >= 0.34) {
+        gradId = "url(#hb-grad-gold)";
     const duration = 1750;
     const start = performance.now();
 
