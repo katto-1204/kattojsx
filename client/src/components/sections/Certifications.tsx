@@ -236,29 +236,54 @@ export function Certifications() {
                 key={activeCert.id}
                 initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  key={cert.id}
-                  type="button"
-                  onClick={() => {
-                    startTransition(() => {
-                      setActiveId(cert.id);
-                      setIsModalOpen(true);
-                    });
-                  }}
-                  onMouseEnter={() => setActiveId(cert.id)}
-                  className="group w-full py-5 px-2 text-left flex justify-between items-center gap-4 cursor-pointer transition-colors"
+                exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="flex flex-col items-start gap-1"
+              >
+                <span
+                  className="font-mono text-xs sm:text-sm font-bold tabular-nums"
+                  style={{ color: palette.bright }}
                 >
-                  <h3
-                    className={`text-base sm:text-lg font-semibold tracking-tight leading-snug transition-colors ${
-                      isActive
-                        ? "text-blue-500"
-                        : "text-foreground group-hover:text-blue-500"
-                    }`}
-                  >
-                    {cert.title}
-                  </h3>
-                  <span
-                    className={`font-mono text-xs tabular-nums shrink-0 transition-colors ${
-                      isActive ? "text-blue-500 font-semibold" : "text-muted-foreground"
+                  {activeCert.year}
+                </span>
+                <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight leading-[1.02] text-foreground">
+                  {activeCert.title}
+                </h3>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Centered Clean 3D CardSwap Deck (no permanent text stamped on cards) */}
+          <div className="w-full flex items-center justify-center mt-10 sm:mt-16 pr-10 sm:pr-20">
+            <CardSwap
+              width="min(84vw, 520px)"
+              height={320}
+              cardDistance={46}
+              verticalDistance={44}
+              delay={2000}
+              pauseOnHover={true}
+              centered={true}
+              skewAmount={4}
+              onActiveChange={(idx) => {
+                const next = certifications[idx];
+                if (next) setActiveId(next.id);
+              }}
+              onCardClick={(idx) => {
+                const clicked = certifications[idx];
+                if (!clicked) return;
+                playTick();
+                startTransition(() => {
+                  setActiveId(clicked.id);
+                  setIsModalOpen(true);
+                });
+              }}
+            >
+              {certifications.map((cert) => (
+                <Card
+                  key={cert.id}
+                  className="overflow-hidden border border-white/15 shadow-[0_28px_60px_rgba(0,0,0,0.55)] cursor-pointer"
+                >
+                  <div className="relative w-full h-full bg-zinc-950">
                     }`}
                   >
                     {cert.year}
