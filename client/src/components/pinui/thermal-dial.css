@@ -118,3 +118,64 @@
 }
 
 .pdial__clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* heat rising from the floor, kept to the lower third */
+.pdial__wash {
+  position: absolute;
+  inset: 0;
+  opacity: var(--pdial-wash-op);
+  background:
+    radial-gradient(62% 22% at 50% 102%, #fff3d2 0%, color-mix(in srgb, var(--pdial-c3) 80%, transparent) 40%, transparent 80%),
+    linear-gradient(
+      0deg,
+      var(--pdial-c3) 0%,
+      var(--pdial-c2) 8%,
+      var(--pdial-c1) 19%,
+      color-mix(in srgb, var(--pdial-c1) 38%, transparent) 29%,
+      transparent 40%
+    );
+  filter: blur(calc(var(--pdial-w) * 0.016));
+  transform-origin: 50% 100%;
+}
+
+/* daylight: the same heat, a touch softer and warmer so dark digits stay crisp */
+.pdial[data-theme="light"] .pdial__wash {
+  filter: blur(calc(var(--pdial-w) * 0.02)) saturate(0.88) brightness(1.1);
+}
+
+/* the lower side walls catch the light too */
+.pdial__walls {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--pdial-wash-op);
+  box-shadow:
+    inset 0 calc(var(--pdial-w) * -0.02) calc(var(--pdial-w) * 0.04) calc(var(--pdial-w) * -0.012) color-mix(in srgb, var(--pdial-c3) 80%, white),
+    inset calc(var(--pdial-w) * 0.016) calc(var(--pdial-w) * -0.05) calc(var(--pdial-w) * 0.05) calc(var(--pdial-w) * -0.03) color-mix(in srgb, var(--pdial-c2) 80%, transparent),
+    inset calc(var(--pdial-w) * -0.016) calc(var(--pdial-w) * -0.05) calc(var(--pdial-w) * 0.05) calc(var(--pdial-w) * -0.03) color-mix(in srgb, var(--pdial-c2) 80%, transparent);
+}
+
+.pdial__bloom,
+.pdial__halo {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pdial__bloom {
+  right: 8%;
+  bottom: calc(var(--pdial-h) * -0.08);
+  left: 8%;
+  height: calc(var(--pdial-h) * 0.22);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--pdial-c3) 85%, white), color-mix(in srgb, var(--pdial-c2) 80%, transparent) 55%, transparent);
+  filter: blur(calc(var(--pdial-w) * 0.07));
+}
+
+.pdial__halo {
