@@ -65,47 +65,40 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
     let lastNow = startTime;
     let spawnAcc = 0;
     let burstDone = false;
-  const timeLabel = useMemo(() => {
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, "0");
-    const mm = String(now.getMinutes()).padStart(2, "0");
-    return `${hh}:${mm}`;
-  }, []);
 
-  const staticPaths = useMemo(() => {
-    const fullTrack = buildRibbonSegment(0, 1);
-    const overdriveCap = buildRibbonSegment(0.955, 1);
+    const SVGNS = "http://www.w3.org/2000/svg";
+    const sparks: { data: PixelSpark; el: SVGRectElement }[] = [];
 
-    const dividerLines = RPM_DIVIDERS.map((u) => {
-      const p = sampleRibbon(u);
-      return {
-        x1: p.x - 12,
-        y1: p.yTop - 1,
-        x2: p.x + 12,
-        y2: p.yBot + 1,
+    const spawnSpark = (x: number, y: number, color: string, intense = false) => {
+      const layer = particlesLayerRef.current;
+      if (!layer) return;
+      const rect = document.createElementNS(SVGNS, "rect");
+      const size = intense ? 5 + Math.random() * 11 : 3.5 + Math.random() * 8.5;
+      const angle = -Math.PI * 0.65 + Math.random() * Math.PI * 1.1;
+      const speed = (intense ? 90 : 48) + Math.random() * (intense ? 170 : 105);
+      const data: PixelSpark = {
+        x: x + (Math.random() - 0.5) * 14,
+        y: y + (Math.random() - 0.5) * 32,
+        vx: Math.cos(angle) * speed + 35,
+        vy: Math.sin(angle) * speed - 18,
+        size,
+        life: 0,
+        maxLife: 0.36 + Math.random() * 0.42,
+        color,
       };
-    });
+      rect.setAttribute("width", size.toFixed(1));
+      rect.setAttribute("height", size.toFixed(1));
+      rect.setAttribute("rx", "1");
+      rect.setAttribute("fill", color);
+      layer.appendChild(rect);
+      sparks.push({ data, el: rect });
+    };
 
-    const fuelMicroBars = Array.from({ length: 6 }, (_, i) => {
-      const u0 = 0.415 + i * 0.044;
-      const u1 = u0 + 0.036;
-      const p0 = sampleRibbon(u0);
-      const p1 = sampleRibbon(u1);
-      const yOff = -16;
-      const h = 8;
-      return `M${(p0.x - 10).toFixed(1)},${(p0.yTop + yOff).toFixed(1)} L${(p1.x - 10).toFixed(1)},${(p1.yTop + yOff).toFixed(1)} L${(p1.x - 6).toFixed(1)},${(p1.yTop + yOff + h).toFixed(1)} L${(p0.x - 6).toFixed(1)},${(p0.yTop + yOff + h).toFixed(1)} Z`;
-    });
-
-    return { fullTrack, overdriveCap, dividerLines, fuelMicroBars };
-  }, []);
-
-  // Locked 60/120fps direct-DOM telemetry sweep (zero React state churn = silky smooth!)
-  useEffect(() => {
-    const applyFrame = (p: number) => {
-      if (sweepClipRectRef.current) {
-        sweepClipRectRef.current.setAttribute("width", (p * 945).toFixed(2));
-      }
-      if (speedTextRef.current) {
+    // Punchy arcade ease-out-in-out curve with energetic mid-surge
+    const easeCharge = (t: number) => {
+      if (t < 0.28) return (t / 0.28) * 0.31;
+      if (t < 0.68) {
+        const u = (t - 0.28) / 0.4;
         speedTextRef.current.textContent = String(Math.round(p * 180));
       }
       if (avgTextRef.current) {
