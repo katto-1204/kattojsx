@@ -665,30 +665,54 @@ export function Certifications() {
                       x="54"
                       y="178"
                       width="112"
-                  </span>
-                </div>
+                      height="74"
+                      rx="6"
+                      fill="url(#pedestalGrad)"
+                      stroke="rgba(255,255,255,0.10)"
+                      strokeWidth="1.2"
+                    />
+                    <rect x="48" y="248" width="124" height="8" rx="3" fill="#09090B" />
 
-                <div>
-                  <h3 className="font-display text-xl sm:text-2xl font-black uppercase tracking-tight leading-[1.04] text-foreground transition-transform duration-200 group-hover:translate-x-0.5">
-                    {award.title}
-                  </h3>
-                  <p className="mt-1.5 font-mono text-xs uppercase tracking-wider text-foreground/75">
-                    {award.role}
-                  </p>
-                </div>
+                    {/* Engraved Plaque */}
+                    <rect
+                      x="72"
+                      y="196"
+                      width="76"
+                      height="36"
+                      rx="5"
+                      fill="rgba(255,255,255,0.05)"
+                      stroke="rgba(255,255,255,0.14)"
+                      strokeWidth="1"
+                    />
+                    <text
+                      x="110"
+                      y="212"
+                      textAnchor="middle"
+                      fill="#FFFFFF"
+                      fontSize="12"
+                      fontFamily="monospace"
+                      fontWeight="700"
+                      letterSpacing="2"
+                    >
+                      {activeAward.year}
+                    </text>
+                    <text
+                      x="110"
+                      y="224"
+                      textAnchor="middle"
+                      fill={palette.bright}
+                      fontSize="7.5"
+                      fontFamily="monospace"
+                      fontWeight="700"
+                      letterSpacing="1.6"
+                    >
+                      {activeAward.category.toUpperCase()}
+                    </text>
+                  </svg>
+                </motion.div>
+              </motion.div>
+            </div>
 
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  {award.summary}
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-border/50 flex items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
-                <span className="truncate">{award.organization}</span>
-                <span
-                  aria-hidden="true"
-                  className="w-1.5 h-1.5 rounded-full shrink-0 opacity-70 group-hover:opacity-100 transition-opacity"
-                  style={{ backgroundColor: palette.bright }}
-                />
               </div>
             </div>
           ))}
