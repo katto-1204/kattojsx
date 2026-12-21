@@ -96,26 +96,6 @@ export function GatewaySection() {
                 hoveredSide === "code"
                   ? "translate3d(-60px, 0, 0) scale(1.05)"
                   : "translate3d(0, 0, 0) scale(1)",
-              }}
-            />
-          </div>
-        </motion.div>
-
-        {/* In Code (Right Face) */}
-        <motion.div
-          initial={{ opacity: 0, x: 160 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute -top-48 bottom-0 -right-32 md:-right-56 lg:-right-80 w-[45%] md:w-[35%] lg:w-[30%] pointer-events-none"
-        >
-          <div
-            className="w-full h-full transition-transform duration-700 ease-out"
-            style={{
-              transform:
-                hoveredSide === "code"
-                  ? "translate3d(-60px, 0, 0) scale(1.05)"
-                  : "translate3d(0, 0, 0) scale(1)",
             }}
           >
             <img
@@ -163,8 +143,41 @@ export function GatewaySection() {
                   />
                 </div>
 
-                <h2 className="text-5xl sm:text-7xl xl:text-9xl font-display font-black tracking-tighter mb-4 sm:mb-6 group-hover:text-primary-gradient transition-all duration-500 uppercase leading-[0.82] text-foreground dark:text-white">
-                  BEYOND<br />CODE
+                <h2 className="w-full max-w-[460px] mb-4 sm:mb-6 flex flex-col items-center lg:items-end text-foreground dark:text-white">
+                  <span className="w-full h-[64px] sm:h-[88px] xl:h-[108px] block">
+                    <TechText
+                      text="BEYOND"
+                      fontFamily="'Brier', sans-serif"
+                      fontWeight={800}
+                      fontSize={92}
+                      align="right"
+                      accentColor={palette.bright}
+                      reveal="letter"
+                      dashLength={4}
+                      dashGap={2}
+                      specks={16}
+                      intro="none"
+                      clickKick
+                      guides={false}
+                    />
+                  </span>
+                  <span className="w-full h-[64px] sm:h-[88px] xl:h-[108px] -mt-2 sm:-mt-3 block">
+                    <TechText
+                      text="CODE"
+                      fontFamily="'Brier', sans-serif"
+                      fontWeight={800}
+                      fontSize={92}
+                      align="right"
+                      accentColor={palette.bright}
+                      reveal="letter"
+                      dashLength={4}
+                      dashGap={2}
+                      specks={16}
+                      intro="none"
+                      clickKick
+                      guides={false}
+                    />
+                  </span>
                 </h2>
                 <p className="text-muted-foreground text-base sm:text-xl mb-8 sm:mb-10 font-medium max-w-sm">
                   Visual craft, hobbies, creative culture, and life outside the terminal.
@@ -172,6 +185,16 @@ export function GatewaySection() {
 
                 <div className="flex flex-col gap-3.5 sm:gap-4 items-center lg:items-end">
                   <Button
+                    variant="outline"
+                    className="rounded-full h-12 sm:h-14 px-8 sm:px-10 border-blue-500/30 hover:bg-primary-gradient hover:border-none hover:text-white transition-all text-xs sm:text-sm font-black uppercase tracking-widest shadow-xl"
+                  >
+                    See Creative <ArrowRight className="ml-3 w-4 h-4 sm:w-5 sm:h-5" />
+                  </Button>
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
                     variant="outline"
                     className="rounded-full h-12 sm:h-14 px-8 sm:px-10 border-blue-500/30 hover:bg-primary-gradient hover:border-none hover:text-white transition-all text-xs sm:text-sm font-black uppercase tracking-widest shadow-xl"
                   >
