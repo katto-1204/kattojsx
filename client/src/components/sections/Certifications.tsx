@@ -713,29 +713,53 @@ export function Certifications() {
               </motion.div>
             </div>
 
+            {/* Right Column */}
+            <div className="flex flex-col gap-7 sm:gap-8">
+              {rightAward && renderAwardCard(rightAward)}
+
+              {/* Connected Active Award Readout */}
+              <div className="relative z-10 rounded-2xl border border-border/75 bg-background/90 backdrop-blur-xs p-6 sm:p-8 min-h-[148px] flex flex-col justify-center">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeAward.id}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.18 }}
+                    className="space-y-2.5"
+                  >
+                    <p
+                      className="text-sm font-semibold"
+                      style={{ color: palette.bright }}
+                    >
+                      {activeAward.role}
+                    </p>
+                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                      {activeAward.summary}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </div>
-          ))}
+          </motion.div>
         </div>
       </div>
 
-      {/* Modal — portaled to document.body so ParallaxLayer/cv-section never offsets fixed positioning */}
+      {/* Certificate Lightbox Modal with Prev / Next Navigation */}
       {typeof document !== "undefined" &&
         createPortal(
           <AnimatePresence>
             {isModalOpen && (
-          <motion.div
-            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/90 backdrop-blur-md p-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setIsModalOpen(false)}
-          >
-            <motion.div
-              className="bg-zinc-950 border border-white/10 rounded-[2.5rem] overflow-hidden max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl relative"
-              initial={{ scale: 0.94, opacity: 0, y: 16 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.94, opacity: 0, y: 16 }}
+              <motion.div
+                className="fixed inset-0 z-[200] flex items-center justify-center bg-black/90 backdrop-blur-md p-4"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setIsModalOpen(false)}
+              >
+                <motion.div
+                  className="bg-zinc-950 border border-white/10 rounded-[2rem] overflow-hidden max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl relative"
+                  initial={{ scale: 0.94, opacity: 0, y: 16 }}
               onClick={(e) => e.stopPropagation()}
             >
               <Button
