@@ -187,28 +187,34 @@
   }
 }
 
-/* LIGHT MODE — Dominant Royal Blue with Crisp Black & White Text */
+/* LIGHT MODE — Pure Minimalist White with Crisp Charcoal Ink */
 :root {
-  --background: 224 85% 91%;
-  --foreground: 0 0% 4%;
+  --background: 0 0% 100%;
+  --foreground: 240 10% 6%;
 
-  --card: 224 100% 97%;
-  --card-foreground: 0 0% 5%;
+  --card: 0 0% 98%;
+  --card-foreground: 240 10% 6%;
 
-  --popover: 224 100% 98%;
-  --popover-foreground: 0 0% 5%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 6%;
 
   --primary: 227 74% 46%;
-  /* Dominant Royal Blue */
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 225 75% 84%;
-  --secondary-foreground: 0 0% 5%;
+  --secondary: 240 5% 95%;
+  --secondary-foreground: 240 10% 8%;
 
-  --muted: 225 72% 86%;
-  --muted-foreground: 228 45% 20%;
+  --muted: 240 5% 95%;
+  --muted-foreground: 240 4% 42%;
 
   --accent: 226 82% 58%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 240 6% 88%;
+  --input: 240 6% 88%;
   --accent-foreground: 0 0% 100%;
 
   --destructive: 0 84.2% 60.2%;
