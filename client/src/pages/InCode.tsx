@@ -106,6 +106,13 @@ export default function InCode() {
                   Tour &amp; Journal
                 </Link>
                 <button
+                  aria-label="Toggle theme"
+                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                  className="w-9 h-9 rounded-full border border-border/60 flex items-center justify-center hover:bg-muted transition-colors"
+                >
+                  {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                </button>
+              </div>
             </div>
           </div>
 
@@ -113,9 +120,6 @@ export default function InCode() {
           <ParallaxLayer offset={24}>
             <header className="container mx-auto px-6 md:px-10 pt-12 pb-12 border-b border-border/60 flex flex-col md:flex-row md:justify-between md:items-end gap-8">
             <div>
-              <span className="text-xs font-mono tracking-[0.3em] text-blue-500 uppercase mb-3 block">
-                Technical Portfolio // 2024 – 2026
-              </span>
               <motion.h1
                 initial={{ y: 24, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -188,17 +192,14 @@ export default function InCode() {
                                       }`}
                                   >
                                       <div className="min-w-0">
-                                        <div className="flex items-center gap-2 mb-1">
-                                          <span className="text-[10px] font-mono text-blue-500 uppercase tracking-widest">
-                                            {String(i + 1).padStart(2, "0")} // {project.category}
-                                          </span>
-                                          <span className="text-[10px] font-mono text-muted-foreground">
-                                            • {project.year}
+                                        <div className="flex items-center gap-2.5">
+                                          <h3 className="text-lg font-bold tracking-tight truncate group-hover:text-blue-500 transition-colors">
+                                            {project.title}
+                                          </h3>
+                                          <span className="text-xs font-mono text-muted-foreground shrink-0">
+                                            {project.year}
                                           </span>
                                         </div>
-                                        <h3 className="text-lg font-bold tracking-tight truncate group-hover:text-blue-500 transition-colors">
-                                          {project.title}
-                                        </h3>
                                       </div>
 
                   <div className="flex flex-wrap gap-1.5 shrink-0">
@@ -213,15 +214,6 @@ export default function InCode() {
                   </div>
                                   </button>
                                 );
-                              })}
-                            </div>
-
-                                    {/* Right: Live Interactive Preview Panel */}
-                                    <div className="lg:col-span-6 lg:sticky lg:top-24">
-                                      <div className="rounded-3xl overflow-hidden bg-zinc-950 text-white border border-white/10 shadow-2xl">
-                                        {/* Screenshot / Visual Header */}
-                                        <div className="relative aspect-video bg-gradient-to-br from-blue-950 via-slate-900 to-sky-950 overflow-hidden">
-                                          {selectedProject.image ? (
                                             <img
                                               key={selectedProject.id}
                                               src={selectedProject.image}
