@@ -200,47 +200,40 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
       // Update pixel particles
       for (let i = sparks.length - 1; i >= 0; i--) {
         const sp = sparks[i];
-                <stop offset="22%" stopColor={palette.bright} stopOpacity="0.85" />
-                <stop offset="50%" stopColor="#ffffff" stopOpacity="0.95" />
-                <stop offset="78%" stopColor={palette.bright} stopOpacity="0.85" />
-                <stop offset="100%" stopColor={palette.deep} stopOpacity="0" />
-              </linearGradient>
+        sp.data.life += dt;
+        if (sp.data.life >= sp.data.maxLife) {
+          sp.el.remove();
+          sparks.splice(i, 1);
+          continue;
+        }
+        sp.data.x += sp.data.vx * dt;
+        sp.data.y += sp.data.vy * dt;
+        sp.data.vx *= 0.95;
+        sp.data.vy *= 0.95;
+        const alpha = 1 - sp.data.life / sp.data.maxLife;
+        sp.el.setAttribute("x", sp.data.x.toFixed(1));
+        sp.el.setAttribute("y", sp.data.y.toFixed(1));
+        sp.el.setAttribute("opacity", alpha.toFixed(3));
+      }
 
-              <linearGradient id="tft-trip-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor={palette.deep} />
-                <stop offset="55%" stopColor={palette.primary} />
-                <stop offset="100%" stopColor={palette.bright} />
-              </linearGradient>
+      if (elapsed < DURATION_MS + HOLD_MS) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        finish();
+      }
+    };
 
-              <linearGradient id="tft-overdrive" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="50%" stopColor={palette.bright} />
-                <stop offset="100%" stopColor={palette.primary} />
-              </linearGradient>
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      sparks.forEach((s) => s.el.remove());
+    };
+  }, [finish]);
 
-              <clipPath id="tft-ribbon-clip">
-                <path d={staticPaths.fullTrack} />
-              </clipPath>
-
-              <clipPath id="tft-sweep-clip">
-                <rect
-                  ref={sweepClipRectRef}
-                  x="48"
-                  y="160"
-                  width="0"
-                  height="280"
-                  transform="skewX(-10)"
-                />
-              </clipPath>
-            </defs>
-
-            {/* ==================== TOP HEADER BAR ==================== */}
-            <text
-              x="934"
-              y="56"
-              textAnchor="end"
-              fill="#f8fafc"
-              fontSize="22"
+  return (
+    <div
+      role="status"
+      aria-label="Loading Katto portfolio"
               fontWeight="500"
               letterSpacing="1.2"
               fontFamily="'Manrope', sans-serif"
