@@ -221,32 +221,39 @@ export function Affiliations() {
 
               <div className="flex items-center justify-between pt-2 font-mono text-[11px] text-muted-foreground">
                 <span>FGWB-34799 · Mindanao</span>
-              </div>
-              <div className="rounded-xl overflow-hidden border border-border/50 dark:border-white/10 bg-[#121214]">
-                <img
-                  src="/assets/fgwb-member-card.jpg"
-                  alt="Catherine Arnado — For Girls Who Build PH Member card"
-                  loading="lazy"
-                  className="w-full h-full object-cover block"
-                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTick();
+                    setFrontCard((prev) => (prev === 0 ? 1 : 0));
+                  }}
+                  className="inline-flex items-center gap-2 hover:text-foreground transition-colors cursor-pointer"
+                >
+                  <span
+                    className="w-1.5 h-1.5 rounded-full"
+                    style={{ backgroundColor: palette.bright }}
+                  />
+                  <span>swap card</span>
+                </button>
               </div>
             </div>
           ) : (
-            <iframe
-              src="https://forgirlswhobuild.com/card/FGWB-34799"
-              width="420"
-              height="560"
-              style={{ border: 0, borderRadius: "14px" }}
-              title="Catherine Arnado's FGWB PH membership card"
-              loading="lazy"
-              className="w-full max-w-[420px] h-[560px] mx-auto block bg-black/40"
-            />
+            <div className="space-y-2">
+              <iframe
+                src="https://forgirlswhobuild.com/card/FGWB-34799"
+                width="420"
+                height="560"
+                style={{ border: 0, borderRadius: "14px" }}
+                title="Catherine Arnado's FGWB PH membership card"
+                loading="lazy"
+                className="w-full max-w-[420px] h-[560px] mx-auto block bg-black/40"
+              />
+              <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground pt-1">
+                <span>FGWB-34799 · Mindanao</span>
+                <span>For Girls Who Build PH</span>
+              </div>
+            </div>
           )}
-
-          <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground pt-1">
-            <span>FGWB-34799 · Mindanao</span>
-            <span>For Girls Who Build PH</span>
-          </div>
         </div>
       </div>
     </section>
