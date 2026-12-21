@@ -215,13 +215,6 @@
 
   --border: 240 6% 88%;
   --input: 240 6% 88%;
-  --accent-foreground: 0 0% 100%;
-
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 0 0% 98%;
-
-  --border: 226 68% 72%;
-  --input: 225 72% 84%;
   --ring: 227 74% 46%;
 
   --radius: 0.75rem;
@@ -427,6 +420,18 @@
   --background: 0 0% 0%;
   --border: 36 36% 20%;
   --primary: 38 92% 54%;
+  --ring: 38 92% 54%;
+}
+
+:root[data-accent="cyan"] {
+  --primary: 192 91% 36%;
+  --accent: 188 94% 48%;
+  --ring: 192 91% 36%;
+  --border: 190 68% 68%;
+  --background: 188 86% 90%;
+  --secondary: 188 76% 84%;
+  --muted: 188 66% 86%;
+  --color-blue-50: #ecfeff;
   --ring: 38 92% 54%;
 }
 
