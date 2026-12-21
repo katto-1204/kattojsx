@@ -1,33 +1,40 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
+import { playTick } from "@/lib/sound";
+import TechText from "@/components/ui/TechText";
 
 interface AffiliationItem {
   acronym: string;
   name: string;
   role: string;
   period: string;
-  scope: "Inside School" | "Outside School";
+  span?: boolean;
 }
 
-const INSIDE_SCHOOL: AffiliationItem[] = [
+const AFFILIATIONS: AffiliationItem[] = [
   {
     acronym: "ITS",
     name: "Information Technology Society",
     role: "Creatives Head",
     period: "2024 – Present",
-    scope: "Inside School",
   },
   {
     acronym: "CETSO",
-    name: "College of Engineering and Technology Students Organization",
+    name: "College of Engineering & Technology Students Org.",
     role: "Creatives Manager",
     period: "2024 – Present",
-    scope: "Inside School",
   },
   {
     acronym: "HCDC-SAO",
     name: "Student Affairs Office",
+    role: "Strategic Planning Implementor",
+    period: "2026",
+  },
+  {
+    acronym: "GDG DAVAO",
+    name: "Google Developer Groups Davao",
     role: "Strategic Planning Implementor",
     period: "2026",
     scope: "Inside School",
