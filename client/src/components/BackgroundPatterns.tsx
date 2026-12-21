@@ -208,15 +208,15 @@ export function BackgroundPatterns() {
         style={{
           width: "clamp(54px, 13vw, 210px)",
           transform: "scaleX(-1)",
-        className="fixed top-0 right-0 pointer-events-none z-[5]"
-        style={{ width: "clamp(54px, 13vw, 210px)", transform: "scaleX(-1)" }}
+          opacity: isDark ? 1 : accent === "bw" ? 0.34 : 0.48,
+        }}
       >
         <svg viewBox="0 0 100 110" className="w-full h-auto origin-top-left">
           <use
             href="#katto-horn"
             fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"}
-            stroke={isDark ? `rgba(${palette.glowRgb}, 0.34)` : "none"}
-            strokeWidth={isDark ? "0.9" : "0"}
+            stroke={isDark ? `rgba(${palette.glowRgb}, 0.34)` : `rgba(${palette.glowRgb}, 0.25)`}
+            strokeWidth="0.9"
           />
         </svg>
       </div>
@@ -224,14 +224,18 @@ export function BackgroundPatterns() {
       <div
         aria-hidden="true"
         className="fixed bottom-0 left-0 pointer-events-none z-[5]"
-        style={{ width: "clamp(54px, 13vw, 210px)", transform: "scaleY(-1)" }}
+        style={{
+          width: "clamp(54px, 13vw, 210px)",
+          transform: "scaleY(-1)",
+          opacity: isDark ? 1 : accent === "bw" ? 0.34 : 0.48,
+        }}
       >
         <svg viewBox="0 0 100 110" className="w-full h-auto origin-top-left">
           <use
             href="#katto-horn"
             fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"}
-            stroke={isDark ? `rgba(${palette.glowRgb}, 0.34)` : "none"}
-            strokeWidth={isDark ? "0.9" : "0"}
+            stroke={isDark ? `rgba(${palette.glowRgb}, 0.34)` : `rgba(${palette.glowRgb}, 0.25)`}
+            strokeWidth="0.9"
           />
         </svg>
       </div>
@@ -239,14 +243,18 @@ export function BackgroundPatterns() {
       <div
         aria-hidden="true"
         className="fixed bottom-0 right-0 pointer-events-none z-[5]"
-        style={{ width: "clamp(54px, 13vw, 210px)", transform: "scale(-1, -1)" }}
+        style={{
+          width: "clamp(54px, 13vw, 210px)",
+          transform: "scale(-1, -1)",
+          opacity: isDark ? 1 : accent === "bw" ? 0.34 : 0.48,
+        }}
       >
         <svg viewBox="0 0 100 110" className="w-full h-auto origin-top-left">
           <use
             href="#katto-horn"
             fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"}
-            stroke={isDark ? `rgba(${palette.glowRgb}, 0.34)` : "none"}
-            strokeWidth={isDark ? "0.9" : "0"}
+            stroke={isDark ? `rgba(${palette.glowRgb}, 0.34)` : `rgba(${palette.glowRgb}, 0.25)`}
+            strokeWidth="0.9"
           />
         </svg>
       </div>
