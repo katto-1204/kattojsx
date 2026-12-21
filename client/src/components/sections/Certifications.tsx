@@ -331,30 +331,54 @@ export function Certifications() {
           >
             <defs>
               <filter id="award-spark-glow" x="-80%" y="-80%" width="260%" height="260%">
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
-                <div>
-                  <p className="text-[10px] font-black text-white/60 tracking-[0.25em] uppercase mb-1">
-                    Tap to inspect
-                  </p>
-                  <h3 className="text-lg font-black text-white uppercase tracking-tight">
-                    {activeCert.title}
-                  </h3>
-                </div>
-                <span className="px-3 py-1 rounded-full bg-primary-gradient text-white text-[10px] font-black tracking-widest shrink-0">
-                  {activeCert.year}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
+                <feGaussianBlur stdDeviation="3.2" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
 
-        <div className="hidden lg:flex h-[500px] relative items-center justify-center">
-          <div style={{ height: "100%", position: "relative" }} className="w-full max-w-xl">
-            <CardSwap
-              width="100%"
-              height={320}
+            {/* Path 1: Top-Left Award (DICE DS4) -> Center Trophy */}
+            <path
+              id="award-path-dice"
+              d="M 335 88 H 392 Q 412 88 412 108 V 142 Q 412 162 432 162 H 462"
+              fill="none"
+              stroke={idleStroke}
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+            {openAwardId === "dice-ds4" && (
+              <>
+                <motion.path
+                  key="trace-dice"
+                  d="M 335 88 H 392 Q 412 88 412 108 V 142 Q 412 162 432 162 H 462"
+                  fill="none"
+                  stroke={palette.bright}
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0, opacity: 0.4 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <circle r="4" fill="#FFFFFF" filter="url(#award-spark-glow)">
+                  <animateMotion dur="1.9s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1">
+                    <mpath href="#award-path-dice" />
+                  </animateMotion>
+                </circle>
+              </>
+            )}
+            {/* Decorative upper vertical spur from Path 1 */}
+            <path
+              d="M 378 88 V 24"
+              fill="none"
+              stroke={openAwardId === "dice-ds4" ? palette.bright : idleStroke}
+              strokeWidth="1.25"
+              strokeOpacity="0.65"
+              className="transition-colors duration-300"
+            />
+            <rect
+              x="373"
               cardDistance={70}
               verticalDistance={80}
               delay={4000}
