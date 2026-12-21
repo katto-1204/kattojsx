@@ -437,44 +437,37 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
             strokeWidth="2.4"
             strokeLinecap="round"
           />
-                  fill="#1e293b"
-                />
-              ))}
-            </g>
-
-            {/* ==================== GEAR / TRACK MODE BOX ==================== */}
-            <g transform="translate(822, 344)">
-              <rect
-                x="0"
-                y="0"
-                width="82"
-                height="86"
-                rx="8"
-                fill={palette.darkBg}
-                stroke={palette.bright}
-                strokeWidth="2.4"
-              />
-              <text
-                ref={gearTextRef}
-                x="41"
-                y="65"
-                textAnchor="middle"
-                fill="#ffffff"
-                fontSize="60"
-                fontWeight="700"
-                fontFamily="'Brier', 'Manrope', sans-serif"
-              >
-                1
-              </text>
-            </g>
-
-          </svg>
-        </div>
+          <line
+            ref={dash2Ref}
+            x1="640"
+            y1="96"
+            x2="658"
+            y2="96"
+            stroke="rgba(255,255,255,0.22)"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <line
+            ref={dash3Ref}
+            x1="668"
+            y1="96"
+            x2="686"
+            y2="96"
+            stroke="rgba(255,255,255,0.22)"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+        </svg>
       </div>
 
-      <span className="fixed bottom-4 right-5 font-mono text-[10px] tracking-[0.24em] uppercase text-sky-300/55">
-        CLICK TO ENTER
-      </span>
+      {/* Subtle Skip Control */}
+      <button
+        type="button"
+        onClick={finish}
+        className="fixed bottom-7 right-7 font-mono text-[10px] uppercase tracking-[0.24em] text-white/35 hover:text-white/80 transition-colors cursor-pointer"
+      >
+        skip
+      </button>
     </div>
   );
 }
