@@ -178,6 +178,7 @@ const CardSwap: React.FC<CardSwapProps> = ({
 
       const backSlot = makeSlot(refs.length - 1, cardDistance, verticalDistance, refs.length);
 
+      tl.addLabel("return", `promote+=${config.durMove * config.returnDelay}`);
       tl.call(
         () => {
           gsap.set(elFront, { zIndex: backSlot.zIndex });
@@ -256,7 +257,11 @@ const CardSwap: React.FC<CardSwapProps> = ({
   );
 
   return (
-    <div ref={container} className="card-swap-container" style={{ width, height }}>
+    <div
+      ref={container}
+      className={`card-swap-container${centered ? " card-swap-centered" : ""}`}
+      style={{ width, height }}
+    >
       {rendered}
     </div>
   );
