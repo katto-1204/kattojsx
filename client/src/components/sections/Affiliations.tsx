@@ -147,37 +147,43 @@ export function Affiliations() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-        <div className="lg:col-span-7 space-y-10">
-          <AffiliationList
-            title="Inside School"
-            items={INSIDE_SCHOOL}
-            accentHex={palette.bright}
-          />
-
-          <AffiliationList
-            title="Outside School"
-            items={OUTSIDE_SCHOOL}
-            accentHex={palette.bright}
-          />
-        </div>
-
-        {/* Right: Clean Unboxed FGWB Cards + Live Embed Toggle (5 cols) */}
-        <div className="lg:col-span-5 space-y-4">
-          <div className="flex items-center justify-between gap-3 pb-3 border-b border-border/60">
-            <div className="flex items-center gap-4 font-mono text-xs">
-              <button
-                type="button"
-                onClick={() => setCardMode("cards")}
-                className={`transition-colors cursor-pointer ${
-                  cardMode === "cards"
-                    ? "text-foreground font-semibold underline underline-offset-4"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                fgwb cards
+                live embed
               </button>
-              <button
-                type="button"
+            </div>
+
+            <a
+              href="https://forgirlswhobuild.com/card/FGWB-34799"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <span>open card</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          {cardMode === "deck" ? (
+            <div className="relative pt-2 pb-2">
+              <div className="relative h-[340px] sm:h-[370px] w-full flex items-center justify-center">
+                {[
+                  {
+                    id: 0 as const,
+                    src: "/assets/fgwb-builder-card.png",
+                    alt: "KAT Builder — For Girls Who Build PH card",
+                    caption: "Builder Card",
+                  },
+                  {
+                    id: 1 as const,
+                    src: "/assets/fgwb-member-card.jpg",
+                    alt: "Catherine Arnado — For Girls Who Build PH Member card",
+                    caption: "Member Pass",
+                  },
+                ].map((card) => {
+                  const isFront = frontCard === card.id;
+                  return (
+                    <motion.button
+                      key={card.id}
+                      type="button"
                 onClick={() => setCardMode("live")}
                 className={`transition-colors cursor-pointer ${
                   cardMode === "live"
