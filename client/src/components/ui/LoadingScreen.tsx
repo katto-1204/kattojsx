@@ -166,47 +166,40 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
           "transform",
           `translate(${headX.toFixed(1)}, 52) scale(${pulse.toFixed(3)})`
         );
-  };
+        flareGroupRef.current.setAttribute("opacity", active ? "0.95" : "0");
+        flareGroupRef.current.style.color = flareColor;
+      }
 
-  return (
-    <div
-      role="status"
-      aria-label="Loading Katto.jsx Portfolio"
-      onClick={handleEnterClick}
-      style={{
-        transition:
-          "opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1)",
-      }}
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#02040a] text-white select-none cursor-pointer overflow-hidden will-change-[opacity,transform] ${exiting ? "opacity-0 scale-[1.025] pointer-events-none" : "opacity-100 scale-100"
-        }`}
-    >
-      {/* Subtle atmospheric accent-white studio glow behind the TFT bezel */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: `radial-gradient(ellipse 68% 54% at 50% 48%, rgba(${palette.glowRgb}, 0.22) 0%, rgba(${palette.glowRgb}, 0.08) 42%, rgba(2, 4, 10, 0) 76%)`,
-        }}
-      />
+      // Spawn flying pixel squares along the charge head
+      if (rawT > 0.04 && rawT < 0.98) {
+        spawnAcc += dt * 42;
+        while (spawnAcc >= 1) {
+          spawnAcc -= 1;
+          spawnSpark(headX, 52, sparkColor, false);
+        }
+      }
 
-      {/* Sleek TFT Instrument Bezel Container */}
-      <div
-        className="relative w-[94vw] max-w-[960px] rounded-[24px] p-[2px] bg-gradient-to-b from-white/20 via-blue-500/25 to-white/10"
-        style={{ boxShadow: `0 30px 110px rgba(${palette.glowRgb}, 0.28)` }}
-      >
-        <div className="relative w-full aspect-[1000/560] rounded-[22px] bg-black overflow-hidden border border-white/10">
-          <svg viewBox="0 0 1000 560" className="w-full h-full" aria-hidden="true">
-            <defs>
-              <linearGradient id="tft-blue-white" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor={palette.deep} />
-                <stop offset="32%" stopColor={palette.primary} />
-                <stop offset="68%" stopColor={palette.bright} />
-                <stop offset="92%" stopColor="#e2e8f0" />
-                <stop offset="100%" stopColor="#ffffff" />
-              </linearGradient>
+      // Trigger final 100% impact flash + pixel burst once
+      if (rawT >= 1 && !burstDone) {
+        burstDone = true;
+        for (let k = 0; k < 18; k++) {
+          spawnSpark(712, 52, k % 2 === 0 ? "#4ADE80" : "#67E8F9", true);
+        }
+      }
 
-              <linearGradient id="tft-divider" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor={palette.deep} stopOpacity="0" />
+      if (flashRectRef.current) {
+        if (burstDone) {
+          const sinceBurst = Math.max(0, elapsed - DURATION_MS);
+          const flashOp = Math.max(0, 0.72 * (1 - sinceBurst / 260));
+          flashRectRef.current.setAttribute("opacity", flashOp.toFixed(3));
+        } else {
+          flashRectRef.current.setAttribute("opacity", "0");
+        }
+      }
+
+      // Update pixel particles
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
                 <stop offset="22%" stopColor={palette.bright} stopOpacity="0.85" />
                 <stop offset="50%" stopColor="#ffffff" stopOpacity="0.95" />
                 <stop offset="78%" stopColor={palette.bright} stopOpacity="0.85" />
