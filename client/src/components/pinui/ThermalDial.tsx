@@ -207,3 +207,56 @@ export default function ThermalDial({
         root.style.setProperty("--pdial-c1", c1(f));
         root.style.setProperty("--pdial-c2", c2(f));
         root.style.setProperty("--pdial-c3", c3(f));
+        lastColorAt = f;
+      }
+
+      const amp = reduce ? 0 : 0.8 + f * 1.6;
+      for (let i = 0; i < N; i++) {
+        const tk = ticks[i];
+        const on = tk.tf <= f + 0.001;
+        const behind = f - tk.tf;
+        const comet = on && behind < 0.12 ? (1 - behind / 0.12) * 7 : 0;
+        const undulate = on ? Math.sin(wave + i * 0.5) * amp : 0;
+        const len = (on ? 12 : 9) + comet + undulate;
+        const op = ((on ? 0.42 + (1 - clamp(behind * 2.2, 0, 1)) * 0.58 : 0.26) * tk.edge).toFixed(3);
+        if (Math.abs(len - tk.len) > 0.04) {
+          tk.el.setAttribute("y2", (CY - R - len).toFixed(2));
+          tk.len = len;
+        }
+        if (op !== tk.op) {
+          tk.el.setAttribute("stroke-opacity", op);
+          tk.op = op;
+        }
+      }
+
+      needle.setAttribute("transform", `rotate(${toAngle(cur).toFixed(2)} ${CX} ${CY})`);
+
+      const breathe = reduce ? 1 : 1 + Math.sin(wave * 0.5) * 0.015;
+      wash.style.transform = `scaleY(${(mix(0.62, 1.05, f) * breathe).toFixed(4)})`;
+      const g = glowIn.get() * glowK.current;
+      bloom.style.opacity = (g * mix(0.4, 0.95, f) * breathe).toFixed(3);
+      halo.style.opacity = (g * mix(0.2, 0.6, f)).toFixed(3);
+
+      const r = Math.round(cur);
+      if (r !== shownInt) {
+        const dir = shownInt === null ? 0 : Math.sign(r - shownInt);
+        shownInt = r;
+        setDigits(r, dir);
+        const name = labelFor(r);
+        setSeason(name);
+        card.setAttribute("aria-valuenow", String(r));
+        card.setAttribute("aria-valuetext", `${r}, ${name}`);
+      }
+    }
+
+    let raf = 0;
+    let last = performance.now();
+    function tick(now: number) {
+      let frames = Math.min(60, (now - last) / 16.67);
+      last = now;
+      wave += frames * 0.055;
+      if (reduce) {
+        cur = target;
+      } else {
+        const k = 0.16;
+        const d = 0.76;
