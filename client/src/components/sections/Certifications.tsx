@@ -808,24 +808,48 @@ export function Certifications() {
                       </h3>
                       <p className="text-zinc-400 font-mono text-xs mt-1 tabular-nums">
                         {activeCert.year} · {String(activeIndex + 1).padStart(2, "0")} / {String(certifications.length).padStart(2, "0")}
-                  <p className="text-zinc-500 font-bold uppercase tracking-widest text-xs mt-1">
-                    ISSUED IN {activeCert.year}
-                  </p>
-                </div>
-                {activeCert.verificationUrl && (
-                  <Button
-                    className="bg-primary-gradient hover:opacity-90 text-white rounded-full px-10 h-14 font-black tracking-widest text-xs"
-                    asChild
-                  >
-                    <a href={activeCert.verificationUrl} target="_blank" rel="noreferrer">
-                      VERIFY CREDENTIAL <ExternalLink className="ml-3 w-4 h-4" />
-                    </a>
-                  </Button>
-                )}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="flex sm:hidden items-center gap-2">
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          onClick={() => stepCert(-1)}
+                          aria-label="Previous certificate"
+                          className="rounded-full h-10 w-10 border-white/15"
+                        >
+                          <ChevronLeft className="w-4 h-4" />
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          onClick={() => stepCert(1)}
+                          aria-label="Next certificate"
+                          className="rounded-full h-10 w-10 border-white/15"
+                        >
+                          <ChevronRight className="w-4 h-4" />
+                        </Button>
+                      </div>
+                      {activeCert.verificationUrl && (
+                        <Button
+                          className="rounded-full px-7 h-11 font-mono font-bold tracking-widest text-xs"
+                          style={{
+                            backgroundColor: palette.bright,
+                            color: useDarkOnAccent ? "#09090B" : "#FFFFFF",
+                          }}
+                          asChild
+                        >
+                          <a href={activeCert.verificationUrl} target="_blank" rel="noreferrer">
+                            VERIFY CREDENTIAL <ExternalLink className="ml-2 w-3.5 h-3.5" />
+                          </a>
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
           </AnimatePresence>,
           document.body
         )}
