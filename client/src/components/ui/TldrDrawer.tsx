@@ -44,7 +44,7 @@ const AWARDS = [
 ];
 
 export function TldrDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { palette } = useTheme();
+  const { palette, theme } = useTheme();
 
   useEffect(() => {
     if (!open) return;
@@ -90,6 +90,8 @@ export function TldrDrawer({ open, onClose }: { open: boolean; onClose: () => vo
           >
             <X className="w-4 h-4" />
           </button>
+        </div>
+
         </div>
 
         {/* Clean Bio */}
