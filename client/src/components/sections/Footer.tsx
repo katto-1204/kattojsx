@@ -34,8 +34,6 @@ const PIXEL_ROWS: string[] = [
 // Determine outer frame background, frame text ink, card accent, and CTA ink per palette
 function getFooterPalette(accent: AccentColor, primary: string, bright: string) {
   switch (accent) {
-    case "lime":
-      return { frameBg: "#d2ff1f", frameInk: "#0c0d0c", cardAccent: "#d2ff1f", ctaInk: "#0c0d0c" };
     case "bw":
       return { frameBg: "#f4f4f5", frameInk: "#09090b", cardAccent: "#ffffff", ctaInk: "#09090b" };
     case "amber":
