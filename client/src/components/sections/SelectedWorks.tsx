@@ -597,6 +597,31 @@ export function SelectedWorks({
       );
     },
     [filteredProjects, selectedProject]
+  );
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedProject(null);
+      else if (e.key === "ArrowRight") stepModal(1);
+      else if (e.key === "ArrowLeft") stepModal(-1);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedProject, stepModal]);
+
+  const selectedModalIdx = selectedProject
+    ? filteredProjects.findIndex((p) => p.id === selectedProject.id)
+    : -1;
+
+  const isSettledAll = useStackStage && activeIdx >= filteredProjects.length;
+
+  return (
+    <section
+      id="works"
+      ref={runwayRef}
+      className={useStackStage ? "relative md:h-[400svh]" : "py-24 sm:py-32 relative"}
+    >
       <div
         className={
           useStackStage
@@ -605,66 +630,25 @@ export function SelectedWorks({
         }
       >
         <div className="container max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 w-full">
-          {/* Clean Minimal Header + Step Indicator */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 sm:pb-5">
-            <div className="flex items-baseline gap-3.5">
-              <h2 className="font-display text-4xl sm:text-5xl md:text-[3.1rem] font-black uppercase tracking-tight leading-[0.94] text-foreground">
-                Selected Works<span style={{ color: palette.bright }}>.</span>
-              </h2>
-              <span className="font-mono text-xs sm:text-sm text-muted-foreground tabular-nums">
-                {useStackStage && !isSettledAll
-                  ? `0${activeIdx + 1} / 0${filteredProjects.length}`
-                  : `0${filteredProjects.length} / ${SELECTED_WORKS.length}`}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-5">
-              {useStackStage && (
-                <div className="hidden sm:flex items-center gap-1.5" aria-label="Featured project progress">
-                  {filteredProjects.map((p, i) => {
-                    const active = !isSettledAll && i === activeIdx;
-                    const revealed = isSettledAll || i <= activeIdx;
-                    return (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => jumpToStageIndex(i)}
-                        aria-label={`Jump to ${p.title}`}
-                        className="h-1.5 rounded-full transition-all duration-300 cursor-pointer"
-                        style={{
-                          width: active ? "22px" : "8px",
-                          backgroundColor: active
-                            ? palette.bright
-                            : revealed
-                            ? "rgba(255,255,255,0.42)"
-                            : "rgba(255,255,255,0.14)",
-                        }}
-                      />
-                    );
-                  })}
-                  <button
-                    type="button"
-                    onClick={() => jumpToStageIndex(filteredProjects.length)}
-                    aria-label="View all 6 lined up"
-                    className="ml-1 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border transition-colors cursor-pointer"
-                    style={{
-                      borderColor: isSettledAll ? palette.bright : "rgba(255,255,255,0.18)",
-                      color: isSettledAll ? palette.bright : "rgba(255,255,255,0.5)",
-                    }}
-                  >
-                    all
-                  </button>
-                </div>
-              )}
-
-              <Link
-                href="/works"
-                className="group inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <span>view all {SELECTED_WORKS.length} works</span>
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </Link>
-            </div>
+          {/* Clean Minimal Header */}
+          <div className="pb-4 sm:pb-5">
+            <h2 className="w-full max-w-[540px] h-[58px] sm:h-[70px] md:h-[76px] text-foreground">
+              <TechText
+                text="SELECTED WORKS."
+                fontFamily="'Brier', sans-serif"
+                fontWeight={800}
+                fontSize={58}
+                align="left"
+                accentColor={palette.bright}
+                reveal="letter"
+                dashLength={4}
+                dashGap={2}
+                specks={14}
+                intro="none"
+                clickKick
+                guides={false}
+              />
+            </h2>
           </div>
 
           {/* One-by-One Zoom-In -> Stack & Blur -> Final Clean Lined-Up Editorial List */}
@@ -699,12 +683,12 @@ export function SelectedWorks({
                   }}
                   className={`group relative flex flex-col justify-center cursor-pointer origin-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isSpotlight
-                      ? "py-6 sm:py-8 lg:py-9 opacity-100 blur-0 scale-[1.025] z-10"
+                      ? "py-6 sm:py-8 lg:py-9 opacity-100 scale-[1.025] z-10"
                       : isStacked
-                      ? "py-2.5 lg:py-3 opacity-35 blur-[2.5px] scale-[0.975] hover:opacity-100 hover:blur-0 hover:scale-[0.995]"
+                      ? "py-2.5 lg:py-3 opacity-45 scale-[0.98] hover:opacity-100 hover:scale-[0.995]"
                       : isSettledAll
-                      ? "py-4 sm:py-5 lg:py-5 opacity-100 blur-0 scale-100"
-                      : "py-10 sm:py-12 lg:py-14 opacity-100 blur-0 scale-100"
+                      ? "py-4 sm:py-5 lg:py-5 opacity-100 scale-100"
+                      : "py-10 sm:py-12 lg:py-14 opacity-100 scale-100"
                   }`}
                 >
                   {/* Active spotlight subtle accent edge indicator */}
@@ -908,6 +892,10 @@ export function SelectedWorks({
                       <div
                         className="flex md:flex-col items-center md:items-end justify-between md:self-stretch md:py-3 gap-5 font-mono text-xs sm:text-sm uppercase tracking-wider"
                         onClick={(e) => e.stopPropagation()}
+                      >
+                        {project.link ? (
+                          <a
+                            href={project.link}
                       >
                         {project.link ? (
                           <a
