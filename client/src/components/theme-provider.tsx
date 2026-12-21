@@ -70,35 +70,9 @@ export const ACCENT_THEMES: Record<AccentColor, AccentPalette> = {
     bright: "#fbbf24",
     darkBg: "#1f1103",
     midBg: "#331c05",
-    skyTop: "#7c3aed",
-    skyBottom: "#c4b5fd",
-    glowRgb: "192, 132, 252",
-  },
-  amber: {
-    id: "amber",
-    label: "Solar Amber",
-    swatch: "#d97706",
-    primary: "#d97706",
-    deep: "#b45309",
-    bright: "#fbbf24",
-    darkBg: "#1f1103",
-    midBg: "#331c05",
     skyTop: "#d97706",
     skyBottom: "#fde68a",
     glowRgb: "251, 191, 36",
-  },
-  lime: {
-    id: "lime",
-    label: "Acid Lime",
-    swatch: "#65a30d",
-    primary: "#65a30d",
-    deep: "#4d7c0f",
-    bright: "#a3e635",
-    darkBg: "#0d1a03",
-    midBg: "#182e06",
-    skyTop: "#65a30d",
-    skyBottom: "#d9f99d",
-    glowRgb: "163, 230, 53",
   },
 };
 
@@ -107,8 +81,6 @@ export const ACCENT_ROTATION: AccentColor[] = [
   "bw",
   "blue",
   "amber",
-  "violet",
-  "lime",
 ];
 
 export const ACCENT_LIST: AccentPalette[] = ACCENT_ROTATION.map((id) => ACCENT_THEMES[id]);
@@ -144,6 +116,32 @@ export const LANYARD_STYLES: Record<LanyardStyle, LanyardStyleMeta> = {
   },
   scuderia: {
     id: "scuderia",
+    label: "Scuderia Pit",
+    tagline: "Carbon racing · Racing Sans",
+    badge: "03",
+  },
+  editorial: {
+    id: "editorial",
+    label: "Editorial",
+    tagline: "Obsidian grid · Syne + Serif",
+    badge: "04",
+  },
+  heritage: {
+    id: "heritage",
+    label: "Davao Weave",
+    tagline: "Geometric weave · Gold foil",
+    badge: "05",
+  },
+  neural: {
+    id: "neural",
+    label: "Neural Vision",
+    tagline: "YOLO blueprint · Orbitron",
+    badge: "06",
+  },
+  streetwear: {
+    id: "streetwear",
+    label: "Streetwear",
+    tagline: "Woven nylon · Anton Bold",
     label: "Scuderia Pit",
     tagline: "Carbon racing · Racing Sans",
     badge: "03",
