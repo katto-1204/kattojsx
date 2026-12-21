@@ -50,16 +50,6 @@ export function BackgroundPatterns() {
             <stop offset="1" stopColor={palette.bright} stopOpacity="0" />
           </linearGradient>
           <linearGradient id="katto-center-dark" x1="0" y1="0" x2="0" y2="1">
-
-      {/* Shared SVG gradient + corner horn definition */}
-      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
-        <defs>
-          <linearGradient id="katto-horn-dark" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#000000" />
-            <stop offset="0.52" stopColor={palette.deep} />
-            <stop offset="1" stopColor={palette.bright} stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="katto-center-dark" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#000000" />
             <stop offset="0.55" stopColor={palette.darkBg} />
             <stop offset="1" stopColor={palette.midBg} />
@@ -94,6 +84,25 @@ export function BackgroundPatterns() {
             style={{
               background:
                 accent === "bw"
+                  ? "linear-gradient(180deg, #050507 0%, #18181b 28%, #3f3f46 50%, #27272a 74%, #09090b 100%)"
+                  : `linear-gradient(180deg, #020617 0%, ${palette.deep} 28%, ${palette.bright} 50%, ${palette.primary} 74%, ${palette.darkBg} 100%)`,
+              animation: animationsEnabled ? "kattoRailSlide 16s ease-in-out infinite" : "none",
+            }}
+          />
+
+          {/* Static GPU-composited accent blooms (zero per-frame animation overhead) */}
+          <div
+            className="absolute -left-[16%] top-[10%] w-[44vw] h-[68vh] rounded-full"
+            style={{
+              background: `radial-gradient(circle, rgba(${palette.glowRgb},0.22) 0%, rgba(${palette.glowRgb},0.08) 38%, rgba(2,6,23,0) 70%)`,
+            }}
+          />
+          <div
+            className="absolute -right-[16%] bottom-[8%] w-[44vw] h-[68vh] rounded-full"
+            style={{
+              background: `radial-gradient(circle, rgba(${palette.glowRgb},0.2) 0%, rgba(${palette.glowRgb},0.07) 38%, rgba(2,6,23,0) 70%)`,
+            }}
+          />
                   ? "linear-gradient(180deg, #050507 0%, #18181b 28%, #3f3f46 50%, #27272a 74%, #09090b 100%)"
                   : `linear-gradient(180deg, #020617 0%, ${palette.deep} 28%, ${palette.bright} 50%, ${palette.primary} 74%, ${palette.darkBg} 100%)`,
               animation: animationsEnabled ? "kattoRailSlide 16s ease-in-out infinite" : "none",
