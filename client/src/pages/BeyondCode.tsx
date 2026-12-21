@@ -214,9 +214,6 @@ export default function BeyondCode() {
           <ParallaxLayer offset={24}>
             <header className="container mx-auto px-6 md:px-10 pt-12 pb-12 border-b border-border/60 flex flex-col md:flex-row md:justify-between md:items-end gap-8">
             <div>
-              <span className="text-xs font-mono tracking-[0.3em] text-blue-500 uppercase mb-3 block">
-                Creative Direction // 2023 – 2026
-              </span>
               <motion.h1
                 initial={{ y: 24, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -290,8 +287,6 @@ export default function BeyondCode() {
                                           <span
                                             className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${isSelected ? "bg-blue-600 text-white" : "bg-white/10 text-white/80 group-hover:bg-blue-600"
                                               }`}
-                                          >
-                                            <ArrowUpRight className="w-4 h-4" />
                                           </span>
                                         </div>
                                         <div>
