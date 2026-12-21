@@ -1,9 +1,20 @@
 import { startTransition, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ExternalLink, Trophy, Mic, Compass, Sparkles } from "lucide-react";
+import {
+  X,
+  ExternalLink,
+  Trophy,
+  Mic,
+  Compass,
+  Sparkles,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
+import { playTick } from "@/lib/sound";
+import TechText from "@/components/ui/TechText";
 import CardSwap, { Card } from "./CardSwap";
 
 interface CertItem {
@@ -21,6 +32,19 @@ interface AwardItem {
   role: string;
   organization: string;
   summary: string;
+  year: string;
+  featured?: boolean;
+}
+
+const certifications: CertItem[] = [
+  { id: "bitdegree", title: "BitDegree", year: "2023", image: "/assets/certificates/bitdegree.webp", verificationUrl: "https://www.bitdegree.org/certificate/check" },
+  { id: "codechum", title: "CodeChum", year: "2024", image: "/assets/certificates/codechum cert.webp", verificationUrl: "https://codechum.com/verify" },
+  { id: "psits", title: "PSITS Nikolodeons", year: "2024", image: "/assets/certificates/NIKOLODEONS.webp" },
+  { id: "google", title: "GDG Davao", year: "2025", image: "/assets/certificates/GDG CERT.webp" },
+  { id: "tour", title: "Educational Tour", year: "2025", image: "/assets/certificates/TOUR CERT.webp" },
+  { id: "its", title: "ITS", year: "2025", image: "/assets/certificates/ITS CERT.webp" },
+  { id: "gee", title: "Gee Graphics", year: "2025", image: "/assets/certificates/gee graphics cert.webp" },
+  { id: "cetso", title: "CETSO", year: "2026", image: "/assets/certificates/CETSO.webp" },
   year: string;
   featured?: boolean;
 }
