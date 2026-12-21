@@ -155,50 +155,59 @@ export function BackgroundPatterns() {
               animation: animationsEnabled ? "kattoRailSlide 16s ease-in-out infinite" : "none",
             }}
           />
+
+          {/* Crisp pure-white vector hourglass carving out the center canvas */}
+          <div className="absolute inset-0 w-full h-full">
+            <svg
+              viewBox="0 0 1200 760"
+              preserveAspectRatio="none"
+              className="w-full h-full"
+            >
+              <path
+                fill="#ffffff"
+                stroke={`rgba(${palette.glowRgb}, 0.28)`}
+                strokeWidth="1.4"
+                d={INITIAL_HOURGLASS_PATH}
+              />
+            </svg>
+          </div>
+
+          {/* Gentle center readability veil so foreground typography over spikes stays ultra-crisp */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(90deg, rgba(2,4,10,0.08) 0%, rgba(2,4,10,0.68) 10%, rgba(2,4,10,0.88) 20%, rgba(2,4,10,0.88) 80%, rgba(2,4,10,0.68) 90%, rgba(2,4,10,0.08) 100%)",
+                "linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.58) 11%, rgba(255,255,255,0.92) 22%, rgba(255,255,255,0.92) 78%, rgba(255,255,255,0.58) 89%, rgba(255,255,255,0.04) 100%)",
             }}
-          />
-        </div>
-      ) : isMonochromeLight ? null : (
-        /* LIGHT MODE: Live WebGL Accent Sky & Drifting Clouds Shader */
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
-          style={{ contain: "strict" }}
-        >
-          <CloudShader
-            className="h-full w-full"
-            speed={0.9}
-            count={6}
-            cloudColor="#fbf8f2"
-            skyTopColor={palette.skyTop}
-            skyBottomColor={palette.skyBottom}
           />
         </div>
       )}
 
-      {/* Four crisp mirrored corner accent patterns (static — zero per-frame SVG repaint overhead) */}
+      {/* Four crisp mirrored corner accent horns (full strength in dark mode, softened in light mode) */}
       <div
         aria-hidden="true"
         className="fixed top-0 left-0 pointer-events-none z-[5]"
-        style={{ width: "clamp(54px, 13vw, 210px)" }}
+        style={{
+          width: "clamp(54px, 13vw, 210px)",
+          opacity: isDark ? 1 : accent === "bw" ? 0.34 : 0.48,
+        }}
       >
         <svg viewBox="0 0 100 110" className="w-full h-auto origin-top-left">
           <use
             href="#katto-horn"
             fill={isDark ? "url(#katto-horn-dark)" : "url(#katto-horn-light)"}
-            stroke={isDark ? `rgba(${palette.glowRgb}, 0.34)` : "none"}
-            strokeWidth={isDark ? "0.9" : "0"}
+            stroke={isDark ? `rgba(${palette.glowRgb}, 0.34)` : `rgba(${palette.glowRgb}, 0.25)`}
+            strokeWidth="0.9"
           />
         </svg>
       </div>
 
       <div
         aria-hidden="true"
+        className="fixed top-0 right-0 pointer-events-none z-[5]"
+        style={{
+          width: "clamp(54px, 13vw, 210px)",
+          transform: "scaleX(-1)",
         className="fixed top-0 right-0 pointer-events-none z-[5]"
         style={{ width: "clamp(54px, 13vw, 210px)", transform: "scaleX(-1)" }}
       >
