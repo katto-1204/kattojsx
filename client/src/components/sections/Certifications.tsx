@@ -474,30 +474,54 @@ export function Certifications() {
               />
             )}
             <circle
-          </div>
-          <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-muted-foreground tabular-nums">
-            <span>0{awards.length} Honors &amp; Distinctions</span>
-            <span className="h-3 w-px bg-border" />
-            <span style={{ color: palette.bright }}>2026</span>
-          </div>
-        </div>
-
-        {/* 01 · Featured Overall Champion Banner */}
-        {featuredAward && (
-          <div className="group relative overflow-hidden rounded-2xl border border-border/70 bg-card/40 backdrop-blur-xs p-6 sm:p-8 lg:p-10 mb-6 transition-colors duration-300 hover:border-foreground/30">
-            {/* Subtle theme accent left rail */}
-            <span
-              aria-hidden="true"
-              className="absolute left-0 top-6 bottom-6 w-[3px] rounded-r-full"
-              style={{ backgroundColor: palette.bright }}
+              cx="412"
+              cy="226"
+              r="5"
+              fill={openAwardId === "mcits-pitching" ? palette.bright : idleStroke}
+              className="transition-colors duration-300"
             />
 
-            {/* Subtle oversized background ghost year */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none select-none hidden md:block absolute right-6 top-1/2 -translate-y-1/2 font-display text-[8.5rem] lg:text-[10.5rem] font-black leading-none tracking-tighter text-foreground/[0.035]"
-            >
-              {featuredAward.year}
+            {/* Path 3: Top-Right Award (HCDC-SAO) -> Center Trophy */}
+            <path
+              id="award-path-sao"
+              d="M 665 88 H 608 Q 588 88 588 108 V 142 Q 588 162 568 162 H 538"
+              fill="none"
+              stroke={idleStroke}
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+            {openAwardId === "hcdc-sao" && (
+              <>
+                <motion.path
+                  key="trace-sao"
+                  d="M 665 88 H 608 Q 588 88 588 108 V 142 Q 588 162 568 162 H 538"
+                  fill="none"
+                  stroke={palette.bright}
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0, opacity: 0.4 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <circle r="4" fill="#FFFFFF" filter="url(#award-spark-glow)">
+                  <animateMotion dur="1.9s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1">
+                    <mpath href="#award-path-sao" />
+                  </animateMotion>
+                </circle>
+              </>
+            )}
+            <path
+              d="M 622 88 V 34 Q 622 20 638 20 H 674"
+              fill="none"
+              stroke={openAwardId === "hcdc-sao" ? palette.bright : idleStroke}
+              strokeWidth="1.25"
+              strokeOpacity="0.6"
+              className="transition-colors duration-300"
+            />
+            {openAwardId === "hcdc-sao" && (
+              <motion.circle
+                cx="622"
+                cy="44"
             </span>
 
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
