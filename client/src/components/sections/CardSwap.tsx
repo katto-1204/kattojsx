@@ -21,6 +21,8 @@ export interface CardSwapProps {
   delay?: number;
   pauseOnHover?: boolean;
   onCardClick?: (idx: number) => void;
+  onActiveChange?: (idx: number) => void;
+  centered?: boolean;
   skewAmount?: number;
   easing?: "linear" | "elastic";
   children: ReactNode;
@@ -76,10 +78,14 @@ const CardSwap: React.FC<CardSwapProps> = ({
   delay = 5000,
   pauseOnHover = false,
   onCardClick,
+  onActiveChange,
+  centered = false,
   skewAmount = 6,
   easing = "elastic",
   children,
 }) => {
+  const onActiveChangeRef = useRef(onActiveChange);
+  onActiveChangeRef.current = onActiveChange;
   const config =
     easing === "elastic"
       ? {
