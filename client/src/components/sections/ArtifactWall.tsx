@@ -237,51 +237,39 @@ export function ArtifactWall() {
       className={`relative py-16 ${isHorizontalPinned ? "lg:py-0 lg:h-[245vh]" : "lg:py-24"}`}
     >
       <div
+        className={
+          isHorizontalPinned
+            ? "lg:sticky lg:top-0 lg:h-screen flex flex-col justify-center overflow-hidden"
+            : "flex flex-col justify-center"
+        }
+      >
+        {/* Editorial Section Header */}
+        <div className="container max-w-7xl mx-auto px-5 sm:px-6 mb-8 sm:mb-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="flex-1 min-w-0">
+              <h2 className="w-full sm:w-[460px] h-[64px] sm:h-[78px] md:h-[88px] text-foreground">
+                <TechText
+                  text="ARTIFACT WALL."
+                  fontFamily="'Brier', sans-serif"
+                  fontWeight={800}
+                  fontSize={64}
+                  align="left"
+                  accentColor={palette.bright}
+                  reveal="letter"
+                  dashLength={4}
+                  dashGap={2}
+                  specks={14}
+                  intro="none"
+                  clickKick
+                  guides={false}
+                />
+              </h2>
             </div>
 
             <div className="flex flex-col items-start lg:items-end gap-4">
               <p className="text-sm sm:text-base text-muted-foreground max-w-md lg:text-right font-medium leading-relaxed">
                 <BlurText text="Scroll through the 2025 Cebu & Bohol Educational Tour filmstrip — click any frame to inspect." />
               </p>
-
-              {/* Filter Strip + Hardware-Glass "Board Tour Flight" CTA */}
-              <div className="flex flex-wrap items-center justify-start lg:justify-end gap-2">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {FILTERS.map((cat) => {
-                    const isActive = activeFilter === cat.id;
-                    return (
-                      <button
-                        key={cat.id}
-                        type="button"
-                        onClick={() => {
-                          setActiveFilter(cat.id);
-                          setSelectedIndex(null);
-                        }}
-                        className={`px-3 py-1.5 rounded-full text-[10px] font-mono font-bold tracking-[0.14em] uppercase transition-all cursor-pointer ${isActive
-                          ? "bg-primary-gradient text-white shadow-md"
-                          : "bg-card/80 dark:bg-black/80 border border-border/60 dark:border-white/12 text-muted-foreground hover:text-foreground hover:border-blue-500/50"
-                          }`}
-                      >
-                        {cat.label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <Link
-                  href="/tour-journal"
-                  className="group inline-flex items-center gap-2 h-9 px-4 rounded-full bg-primary-gradient btn-hw-primary text-white text-[10px] font-mono font-bold uppercase tracking-[0.16em] transition-transform duration-200 hover:scale-[1.04] active:scale-[0.97] whitespace-nowrap"
-                  style={{
-                    boxShadow: `inset 0 1px 1px rgba(255,255,255,0.28), 0 4px 12px rgba(${palette.glowRgb}, 0.14)`,
-                  }}
-                >
-                  <span className="flex items-center justify-center w-5 h-5 rounded-full bg-white/18 shrink-0">
-                    <Plane className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </span>
-                  <span>Board Tour</span>
-                  <ArrowUpRight className="h-3 w-3 opacity-85" />
-                </Link>
-              </div>
             </div>
           </div>
         </div>
