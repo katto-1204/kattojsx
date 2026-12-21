@@ -102,3 +102,56 @@ export default function ThermalDial({
     const MAX = max;
     const START = Math.min(MAX, Math.max(MIN, defaultValue));
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let alive = true;
+    const cleanups: (() => void)[] = [];
+
+    const clamp = (v: number, a = MIN, b = MAX) => Math.min(b, Math.max(a, v));
+    const toAngle = (v: number) => A0 + ((v - MIN) / (MAX - MIN)) * (A1 - A0);
+    const labelFor = (v: number) => labelRef.current ?? seasonFor(v);
+
+    /* ── the tick ring ── */
+    ticksG.replaceChildren();
+    const ticks: { el: SVGLineElement; tf: number; edge: number; len: number; op: string }[] = [];
+    for (let i = 0; i < N; i++) {
+      const tf = i / (N - 1);
+      const a = A0 + tf * (A1 - A0);
+      const line = document.createElementNS(SVGNS, "line");
+      line.setAttribute("x1", String(CX));
+      line.setAttribute("x2", String(CX));
+      line.setAttribute("y1", String(CY - R));
+      line.setAttribute("stroke-width", "1.2");
+      line.setAttribute("transform", `rotate(${a.toFixed(2)} ${CX} ${CY})`);
+      ticksG.appendChild(line);
+      const edge = 1 - Math.pow(Math.abs(a) / 120, 4);
+      ticks.push({ el: line, tf, edge, len: -1, op: "" });
+    }
+
+    /* ── digits: each slot rolls on its own ── */
+    let shownInt: number | null = null;
+    function roll(el: HTMLElement, ch: string, dir: number) {
+      if (el.textContent === ch) return;
+      el.textContent = ch;
+      if (reduce || !dir) return;
+      animate(el, { y: [dir * 22, 0] }, { type: "spring", stiffness: 600, damping: 34 });
+      animate(
+        el,
+        { opacity: [0.35, 1], filter: ["blur(5px)", "blur(0px)"] },
+        { duration: 0.24, ease: "easeOut" }
+      );
+    }
+    function setDigits(n: number, dir: number) {
+      const s = String(Math.abs(n));
+      const lead = (n < 0 ? "−" : "") + s.slice(0, -1);
+      roll(leadDigit, lead, dir);
+      roll(mainDigit, s[s.length - 1], dir);
+    }
+
+    /* ── the top label / season: letters stagger in and out through a blur ── */
+    let seasonName: string | null = null;
+    let seasonTimer: ReturnType<typeof setTimeout> | undefined;
+    const OUT_MS = 160;
+
+    function letters(word: string) {
+      seasonEl.replaceChildren(
+        ...Array.from(word).map((ch) =>
+          Object.assign(document.createElement("span"), { textContent: ch })
