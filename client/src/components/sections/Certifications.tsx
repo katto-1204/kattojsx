@@ -522,29 +522,54 @@ export function Certifications() {
               <motion.circle
                 cx="622"
                 cy="44"
-            </span>
+                r="5"
+                fill="none"
+                stroke={palette.bright}
+                strokeWidth="1.5"
+                initial={{ scale: 1, opacity: 0.85 }}
+                animate={{ scale: 2.6, opacity: 0 }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+                style={{ transformOrigin: "622px 44px" }}
+              />
+            )}
+            <circle
+              cx="622"
+              cy="44"
+              r="5"
+              fill={openAwardId === "hcdc-sao" ? palette.bright : idleStroke}
+              className="transition-colors duration-300"
+            />
+            <polygon
+              points="564,155 571,162 564,169 557,162"
+              fill={nodeBg}
+              stroke={openAwardId === "hcdc-sao" ? palette.bright : idleStroke}
+              strokeWidth="1.8"
+              className="transition-colors duration-300"
+            />
 
-            <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <div className="space-y-4 max-w-2xl">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="font-mono text-[11px] text-muted-foreground tabular-nums">01</span>
-                  <span
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wider border"
-                    style={{
-                      borderColor: `rgba(${palette.glowRgb}, 0.35)`,
-                      color: palette.bright,
-                      backgroundColor: `rgba(${palette.glowRgb}, 0.08)`,
-                    }}
-                  >
-                    <Trophy className="w-3.5 h-3.5" />
-                    {featuredAward.role}
-                  </span>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                    {featuredAward.organization}
-                  </span>
-                </div>
-
-                <h3 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] font-black uppercase tracking-tight leading-[0.98] text-foreground">
+            {/* Path 4: Center Trophy Pedestal -> Bottom-Right Readout Card */}
+            <path
+              id="award-path-readout"
+              d="M 538 232 H 568 Q 588 232 588 252 V 264 Q 588 284 608 284 H 665"
+              fill="none"
+              stroke={palette.bright}
+              strokeWidth="1.9"
+              strokeOpacity="0.82"
+              strokeLinecap="round"
+            />
+            <circle r="3.4" fill="#FFFFFF" filter="url(#award-spark-glow)">
+              <animateMotion
+                dur="2.3s"
+                begin="0.45s"
+                repeatCount="indefinite"
+                keyPoints="0;1"
+                keyTimes="0;1"
+              >
+                <mpath href="#award-path-readout" />
+              </animateMotion>
+            </circle>
+            <circle cx="588" cy="258" r="5" fill={palette.bright} />
+            <path
                   {featuredAward.title}
                 </h3>
 
