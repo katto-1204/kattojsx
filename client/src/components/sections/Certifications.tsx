@@ -141,30 +141,53 @@ export function Certifications() {
                 background: useDarkOnAccent
                   ? "linear-gradient(135deg, #FFFFFF, #D4D4D8)"
                   : `linear-gradient(135deg, ${palette.bright}, ${palette.deep})`,
-function AwardIcon({ category, color }: { category: AwardItem["category"]; color: string }) {
-  const cls = "w-4 h-4 shrink-0";
-  if (category === "Champion") return <Trophy className={cls} style={{ color }} />;
-  if (category === "Competition") return <Mic className={cls} style={{ color }} />;
-  if (category === "Leadership") return <Compass className={cls} style={{ color }} />;
-  return <Sparkles className={cls} style={{ color }} />;
-}
-
-export function Certifications() {
-  const { palette } = useTheme();
-  const [activeId, setActiveId] = useState(certifications[0].id);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [featuredAward, ...otherAwards] = awards;
-
-  const activeCert = certifications.find((c) => c.id === activeId) || certifications[0];
-
-  useEffect(() => {
-    if (!isModalOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsModalOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isModalOpen]);
+                borderColor: palette.bright,
+              }
+            : undefined
+        }
+        className={`group relative z-10 w-full text-left rounded-2xl border p-6 sm:p-7 transition-all duration-250 cursor-pointer ${
+          isSelected
+            ? `${useDarkOnAccent ? "text-zinc-950" : "text-white"} shadow-[0_20px_44px_rgba(0,0,0,0.3)]`
+            : "bg-background/90 backdrop-blur-xs border-border/75 text-foreground hover:border-foreground/35"
+        }`}
+      >
+        <div className="flex items-start gap-4 sm:gap-5">
+          <div
+            className={`mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border transition-colors ${
+              isSelected
+                ? useDarkOnAccent
+                  ? "bg-black/10 border-black/20 text-zinc-950"
+                  : "bg-white/15 border-white/25 text-white"
+                : "bg-foreground/[0.04] border-border/60"
+            }`}
+          >
+            <AwardIcon
+              category={award.category}
+              color={isSelected ? (useDarkOnAccent ? "#09090B" : "#FFFFFF") : palette.bright}
+            />
+          </div>
+          <div className="min-w-0 space-y-1.5">
+            <h3
+              className={`text-base sm:text-lg md:text-[1.2rem] font-bold leading-snug tracking-tight ${
+                isSelected
+                  ? useDarkOnAccent
+                    ? "text-zinc-950"
+                    : "text-white"
+                  : "text-foreground"
+              }`}
+            >
+              {award.title}
+            </h3>
+            <p
+              className={`font-mono text-xs tabular-nums ${
+                isSelected
+                  ? useDarkOnAccent
+                    ? "text-zinc-900/80"
+                    : "text-white/85"
+                  : "text-muted-foreground"
+              }`}
+            >
+              {award.year} · {award.role}
 
   const handleCardClick = (index: number) => {
     const cert = certifications[index];
