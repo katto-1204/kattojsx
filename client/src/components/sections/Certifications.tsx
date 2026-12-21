@@ -570,29 +570,53 @@ export function Certifications() {
             </circle>
             <circle cx="588" cy="258" r="5" fill={palette.bright} />
             <path
-                  {featuredAward.title}
-                </h3>
+              d="M 622 284 V 342"
+              fill="none"
+              stroke={idleStroke}
+              strokeWidth="1.25"
+              strokeOpacity="0.6"
+            />
+            <rect x="617" y="340" width="10" height="10" rx="2" fill={idleStroke} />
+          </svg>
 
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
-                  {featuredAward.summary}
-                </p>
-              </div>
-
-              <div className="flex items-center lg:flex-col lg:items-end justify-between gap-2 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-border/50">
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-                  Top Recognition
-                </span>
-                <span
-                  className="font-mono text-sm sm:text-base font-bold tabular-nums"
-                  style={{ color: palette.bright }}
-                >
-                  {featuredAward.year}
-                </span>
-              </div>
+          {/* 3-Column Layout sitting cleanly on top of the circuit network */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_340px_1fr] gap-7 lg:gap-12 items-center"
+          >
+            {/* Left Column */}
+            <div className="flex flex-col gap-7 sm:gap-8">
+              {leftAwards.map(renderAwardCard)}
             </div>
-          </div>
-        )}
 
+            {/* Center Sculpted Trophy Hub with gentle levitation */}
+            <div className="flex flex-col items-center justify-center py-6 lg:py-0 order-first lg:order-none">
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
+                className="relative w-52 sm:w-60 lg:w-64 select-none flex items-center justify-center"
+              >
+                <motion.div
+                  key={activeAward.id}
+                  initial={{ scale: 0.94, opacity: 0.85 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ type: "spring", stiffness: 280, damping: 20 }}
+                  className="relative z-10 w-52 sm:w-56 lg:w-60"
+                >
+                  <svg
+                    viewBox="0 0 220 264"
+                    className="w-full h-auto drop-shadow-[0_18px_28px_rgba(0,0,0,0.34)]"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id="trophyCupGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor={palette.bright} />
+                        <stop offset="100%" stopColor={palette.deep} />
+                      </linearGradient>
+                      <linearGradient id="pedestalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
         {/* 02–03 · 2-Column Editorial Honors Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 border-y border-border/70 divide-y md:divide-y-0 md:divide-x divide-border/70">
           {otherAwards.map((award, i) => (
