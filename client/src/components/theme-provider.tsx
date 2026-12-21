@@ -287,29 +287,6 @@ const handleSetAccent = useCallback(
         // ignore storage errors
       }
     }, 0);
-    },
-    [storageKey]
-  );
-
-const handleSetAccent = useCallback(
-  (nextAccent: AccentColor) => {
-    // Apply CSS attribute immediately so all Tailwind utilities recolor on the very next paint
-    const root = window.document.documentElement;
-    if (nextAccent === "blue") {
-      root.removeAttribute("data-accent");
-    } else {
-      root.setAttribute("data-accent", nextAccent);
-    }
-    if (nextAccent === "bw") {
-      handleSetTheme("dark");
-    }
-    window.setTimeout(() => {
-      try {
-        localStorage.setItem(accentStorageKey, nextAccent);
-      } catch {
-        // ignore storage errors
-      }
-    }, 0);
     startTransition(() => {
       setAccentState(nextAccent);
     });
@@ -333,18 +310,40 @@ const handleSetAccent = useCallback(
     [lanyardStorageKey]
   );
 
-const value = useMemo(
-  () => ({
-    theme,
-    setTheme: handleSetTheme,
-    accent,
-    setAccent: handleSetAccent,
-    palette: ACCENT_THEMES[accent],
-    lanyardStyle,
-    setLanyardStyle: handleSetLanyardStyle,
-  }),
-  [theme, handleSetTheme, accent, handleSetAccent, lanyardStyle, handleSetLanyardStyle]
-);
+  const resolvedPalette = useMemo<AccentPalette>(() => {
+    const base = ACCENT_THEMES[accent];
+    const isLight = theme === "light";
+    if (!isLight) return base;
+    if (accent === "bw") {
+      return {
+        ...base,
+        primary: "#09090b",
+        deep: "#27272a",
+        bright: "#09090b",
+        glowRgb: "9, 9, 11",
+      };
+    }
+    if (accent === "amber") {
+      return {
+        ...base,
+        bright: "#d97706",
+      };
+    }
+    return base;
+  }, [accent, theme]);
+
+  const value = useMemo(
+    () => ({
+      theme,
+      setTheme: handleSetTheme,
+      accent,
+      setAccent: handleSetAccent,
+      palette: resolvedPalette,
+      lanyardStyle,
+      setLanyardStyle: handleSetLanyardStyle,
+    }),
+    [theme, handleSetTheme, accent, handleSetAccent, resolvedPalette, lanyardStyle, handleSetLanyardStyle]
+  );
 
 return (
   <ThemeProviderContext.Provider value={value} {...props}>
