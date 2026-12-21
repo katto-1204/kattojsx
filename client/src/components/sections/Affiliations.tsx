@@ -72,37 +72,43 @@ export function Affiliations() {
             specks={14}
             intro="none"
             clickKick
-}) {
-  return (
-    <div>
-      <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground pb-3">
-        {title}
+            guides={false}
+          />
+        </h2>
+
+        <p className="text-sm sm:text-base text-muted-foreground max-w-md font-medium leading-relaxed">
+          Student leadership inside campus paired with builder &amp; design communities outside school.
+        </p>
       </div>
 
-      <div className="border-y border-border/60 divide-y divide-border/60">
-        {items.map((item) => (
-          <div
-            key={item.acronym}
-            className="py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6"
-          >
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-baseline gap-2.5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Left: Swiss Plaque Crest Grid (7 cols — distinct from list sections) */}
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {AFFILIATIONS.map((item) => (
+            <motion.div
+              key={item.acronym}
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.18 }}
+              className={`group relative rounded-2xl border border-border/60 bg-card/35 hover:bg-card/70 hover:border-foreground/25 p-5 sm:p-6 flex flex-col justify-between gap-5 transition-colors ${
+                item.span ? "sm:col-span-2" : ""
+              }`}
+            >
+              <div className="flex items-start justify-between gap-3">
                 <span
-                  className="font-display text-lg sm:text-xl font-black uppercase tracking-tight"
-                  style={{ color: accentHex }}
+                  className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight leading-none"
+                  style={{ color: palette.bright }}
                 >
                   {item.acronym}
                 </span>
-                <span className="text-sm sm:text-base font-semibold text-foreground leading-snug">
-                  {item.name}
+                <span className="font-mono text-[11px] text-muted-foreground tabular-nums shrink-0">
+                  {item.period}
                 </span>
               </div>
-              <div className="mt-1 text-xs sm:text-sm text-muted-foreground">
-                {item.role}
-              </div>
-            </div>
 
-            <span className="font-mono text-[11px] text-muted-foreground shrink-0 tabular-nums">
+              <div>
+                <p className="text-sm sm:text-base font-semibold text-foreground leading-snug">
+                  {item.name}
+                </p>
               {item.period}
             </span>
           </div>
