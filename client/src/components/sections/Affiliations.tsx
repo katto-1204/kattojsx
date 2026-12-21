@@ -109,37 +109,44 @@ export function Affiliations() {
                 <p className="text-sm sm:text-base font-semibold text-foreground leading-snug">
                   {item.name}
                 </p>
-              {item.period}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+                <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
+                  {item.role}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
 
-export function Affiliations() {
-  const { palette } = useTheme();
-  const [cardMode, setCardMode] = useState<"cards" | "live">("cards");
-
-  return (
-    <section
-      id="affiliations"
-      className="py-24 sm:py-32 container max-w-6xl mx-auto px-5 sm:px-6 relative overflow-hidden"
-    >
-      {/* Clean Editorial Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10 mb-12 border-b border-border/60">
-        <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.94] text-foreground">
-          Affiliations<span className="text-blue-500">.</span>
-        </h2>
-
-        <p className="text-sm sm:text-base text-muted-foreground max-w-md font-medium leading-relaxed">
-          Student leadership inside campus paired with builder &amp; design communities outside school.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
-        {/* Left: Open Hairline Lists (7 cols — zero boxes) */}
+        {/* Right: Interactive 3D Fanned Collector Card Deck + Live Embed Toggle (5 cols) */}
+        <div className="lg:col-span-5 space-y-5">
+          <div className="flex items-center justify-between gap-3 pb-3 border-b border-border/60">
+            <div className="flex items-center gap-4 font-mono text-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  playTick();
+                  setCardMode("deck");
+                }}
+                className={`transition-colors cursor-pointer ${
+                  cardMode === "deck"
+                    ? "text-foreground font-semibold underline underline-offset-4"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                collector deck
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  playTick();
+                  setCardMode("live");
+                }}
+                className={`transition-colors cursor-pointer ${
+                  cardMode === "live"
+                    ? "text-foreground font-semibold underline underline-offset-4"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
         <div className="lg:col-span-7 space-y-10">
           <AffiliationList
             title="Inside School"
