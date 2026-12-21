@@ -896,10 +896,6 @@ export function SelectedWorks({
                         {project.link ? (
                           <a
                             href={project.link}
-                      >
-                        {project.link ? (
-                          <a
-                            href={project.link}
                             target="_blank"
                             rel="noreferrer"
                             className="inline-flex items-center gap-1.5 px-2.5 py-1 -mr-2.5 rounded-full bg-background/55 backdrop-blur-xs text-foreground hover:underline underline-offset-4 transition-colors font-semibold"
@@ -960,15 +956,7 @@ export function SelectedWorks({
           </div>
 
           {/* Bottom View All Projects CTA right after the last project */}
-          <div className="pt-5 sm:pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="font-mono text-xs text-muted-foreground">
-              {useStackStage && activeIdx < filteredProjects.length - 1
-                ? `Scroll to reveal project 0${activeIdx + 2} of 0${filteredProjects.length}`
-                : useStackStage && !isSettledAll
-                ? `Scroll once more to view all 0${filteredProjects.length} lined up`
-                : `Showing 0${filteredProjects.length} featured of ${SELECTED_WORKS.length} total projects`}
-            </p>
-
+          <div className="pt-5 sm:pt-6 flex justify-end">
             <Link
               href="/works"
               className="group inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-foreground/25 hover:border-foreground/60 bg-background/60 hover:bg-foreground hover:text-background backdrop-blur-xs text-foreground font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold transition-all duration-200"
