@@ -297,6 +297,19 @@ export const SELECTED_WORKS: WorkProject[] = [
   {
     id: 14,
     title: "hcdc-msps attendance",
+    category: "Commissions",
+    tags: ["React 19", "TypeScript", "IndexedDB", "Barcode PWA"],
+    year: "2026",
+    image: "https://opengraph.githubassets.com/1/katto-1204/hcdc-msps-attendance",
+    link: "https://hcdcmsps.vercel.app",
+    github: "https://github.com/katto-1204/hcdc-msps-attendance",
+    impact: "High-volume offline barcode attendance PWA",
+    description:
+      "Offline-first student attendance workspace supporting manual ID entry, USB barcode scanning, four daily attendance sessions, roster imports, dashboards, and CSV exports.",
+  },
+  {
+    id: 15,
+    title: "kiesis",
     category: "Personal",
     tags: ["TypeScript", "Python", "Local-First", "Research"],
     year: "2026",
@@ -584,31 +597,6 @@ export function SelectedWorks({
       );
     },
     [filteredProjects, selectedProject]
-  );
-
-  useEffect(() => {
-    if (!selectedProject) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedProject(null);
-      else if (e.key === "ArrowRight") stepModal(1);
-      else if (e.key === "ArrowLeft") stepModal(-1);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedProject, stepModal]);
-
-  const selectedModalIdx = selectedProject
-    ? filteredProjects.findIndex((p) => p.id === selectedProject.id)
-    : -1;
-
-  const isSettledAll = useStackStage && activeIdx >= filteredProjects.length;
-
-  return (
-    <section
-      id="works"
-      ref={runwayRef}
-      className={useStackStage ? "relative md:h-[400svh]" : "py-24 sm:py-32 relative"}
-    >
       <div
         className={
           useStackStage
