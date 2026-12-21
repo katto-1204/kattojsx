@@ -312,3 +312,56 @@ export default function ThermalDial({
         { opacity: [0, 1], filter: ["blur(18px)", "blur(0px)"] },
         { duration: 0.65, ease: "easeOut" }
       );
+      animate(
+        ticks.map((t) => t.el),
+        { opacity: [0, 1] },
+        { duration: 0.3, delay: stagger(0.006, { startDelay: 0.2, from: "center" }) }
+      );
+      animate(needle, { opacity: [0, 1] }, { duration: 0.4, delay: 0.45 });
+      animate(glowIn, 1, { duration: 1.4, delay: 0.3, ease: "easeOut" });
+      if (hintEl) {
+        animate(hintEl, { opacity: [0, 1], y: [6, 0] }, { duration: 0.6, delay: 1.4, ease: "easeOut" });
+      }
+      introTimer = setTimeout(() => {
+        if (alive) {
+          sweepStarted = true;
+          target = START;
+        }
+      }, 380);
+    }
+    cleanups.push(() => {
+      clearTimeout(introTimer);
+      clearTimeout(reduceTimer);
+    });
+
+    void Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 700))]).then(intro);
+
+    /* ── drag round the ring ── */
+    let dragging = false;
+    function valueFromPointer(e: PointerEvent) {
+      const b = dial.getBoundingClientRect();
+      const x = ((e.clientX - b.left) / b.width) * 440 - CX;
+      const y = ((e.clientY - b.top) / b.height) * 458 - CY;
+      let a = (Math.atan2(x, -y) * 180) / Math.PI;
+      if (a > A1) a = a < A1 + GAP_HALF ? A1 : A0;
+      if (a < A0) a = a > A0 - GAP_HALF ? A0 : A1;
+      return MIN + ((a - A0) / (A1 - A0)) * (MAX - MIN);
+    }
+    const onDown = (e: PointerEvent) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      dragging = true;
+      card.dataset.dragging = "true";
+      card.setPointerCapture(e.pointerId);
+      setTarget(valueFromPointer(e));
+    };
+    const onMove = (e: PointerEvent) => {
+      if (dragging) setTarget(valueFromPointer(e));
+    };
+    const release = () => {
+      if (!dragging) return;
+      dragging = false;
+      card.dataset.dragging = "false";
+    };
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      setTarget(target - Math.sign(e.deltaY));
