@@ -120,6 +120,9 @@ function fetchViewerGeo(): Promise<ViewerGeo> {
         return geo;
       }
     } catch {
+      // ignore adblocker / offline
+    }
+
     return getTimezoneFallbackGeo();
   })();
 
@@ -216,10 +219,7 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
   if (variant === "inline") {
     return (
       <div className="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] opacity-90">
-        <span className="relative flex h-2 w-2 shrink-0">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-        </span>
+        <Radio className="w-3 h-3 shrink-0" style={{ color: palette.bright }} />
         <span>{liveCount} LIVE</span>
         <span aria-hidden="true" className="opacity-45">
           ·
@@ -243,8 +243,6 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
           }}
         >
           {/* Ambient theme top-right glow & hairline accent lip */}
-          <div
-            aria-hidden="true"
             className="pointer-events-none absolute -top-16 -right-16 w-44 h-44 rounded-full opacity-20"
             style={{
               background: `radial-gradient(circle, rgba(${palette.glowRgb}, 0.28) 0%, transparent 70%)`,
