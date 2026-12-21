@@ -302,47 +302,39 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               x="24"
               y="56"
               fill="#FACC15"
-            <text
-              x="284"
-              y="330"
-              textAnchor="end"
-              fill="#ffffff"
-              fontSize="16"
-              fontWeight="700"
-              fontFamily="'Manrope', sans-serif"
-              style={{ fontVariantNumeric: "tabular-nums" }}
+              fontFamily="'JetBrains Mono', 'Orbitron', monospace"
+              fontSize="40"
+              fontWeight="900"
+              letterSpacing="-1"
             >
-              <tspan ref={tripTextRef}>0.0</tspan>{" "}
-              <tspan fill="#e0f2fe" fontSize="12">
-                km
-              </tspan>
+              00
+            </text>
+            <text
+              x="26"
+              y="76"
+              fill="#FACC15"
+              fontFamily="'JetBrains Mono', monospace"
+              fontSize="14.5"
+              fontWeight="900"
+              letterSpacing="1.6"
+            >
+              TIME
             </text>
 
-            {/* Fuel Pump Icon */}
-            <g transform="translate(328, 308)" fill="none" stroke={palette.bright} strokeWidth="1.8">
-              <rect x="0" y="2" width="14" height="20" rx="2" fill={palette.primary} fillOpacity="0.35" />
-              <rect x="3" y="5" width="8" height="6" rx="1" fill="#ffffff" />
-              <path d="M14 7h3a2 2 0 0 1 2 2v8a2 2 0 0 0 2 2v-7l-2-2" />
-            </g>
+            {/* 3 stacked slanted yellow trapezoid bars */}
+            <polygon points="94,28 124,28 119,37 94,37" fill="#FACC15" />
+            <polygon points="94,42 116,42 110,55 94,55" fill="#FACC15" />
+            <polygon points="94,60 107,60 98,76 94,76" fill="#FACC15" />
+          </g>
 
-            {/* Fuel Micro-Ticks */}
-            {staticPaths.fuelMicroBars.map((d, idx) => (
-              <path
-                key={idx}
-                ref={(el) => {
-                  fuelBarRefs.current[idx] = el;
-                }}
-                d={d}
-                fill="#1e293b"
-              />
-            ))}
+          {/* ── MAIN LIFEBAR CONTAINER ── */}
+          {/* Dark interior track */}
+          <path d={BAR_OUTLINE_PATH} fill="#0A0A0E" />
 
-            {/* ==================== ANGLED TACHOMETER RAMP ==================== */}
-            <path d={staticPaths.fullTrack} fill="#111827" stroke="#334155" strokeWidth="2" />
-
-            {/* Locked 60/120fps GPU clip sweep */}
-            <g clipPath="url(#tft-sweep-clip)">
-              <path
+          {/* Animated gradient fill clipped to bar shape AND live progress */}
+          <g clipPath="url(#hb-shape-clip)">
+            <g clipPath="url(#hb-progress-clip)">
+              <path ref={fillPathRef} d={BAR_OUTLINE_PATH} fill="url(#hb-grad-red)" />
                 d={staticPaths.fullTrack}
                 fill="url(#tft-blue-white)"
                 clipPath="url(#tft-ribbon-clip)"
