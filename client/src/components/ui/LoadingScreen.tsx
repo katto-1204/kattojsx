@@ -1,44 +1,36 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useTheme } from "@/components/theme-provider";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { isAnimationsEnabled } from "@/lib/motion";
 
 interface LoadingScreenProps {
   onComplete: () => void;
 }
 
-interface RampPoint {
+// Exact slanted parallelogram lifebar silhouette with the bottom-left cutout notch for "KATTO"
+// viewBox: 0 0 760 150
+// Main bar bounds: x ~ 128 -> 736, y: 28 -> 76
+const BAR_OUTLINE_PATH =
+  "M 148 28 L 732 28 L 704 76 L 352 76 L 362 59 L 214 59 L 204 76 L 120 76 Z";
+
+interface PixelSpark {
   x: number;
-  yTop: number;
-  yBot: number;
+  y: number;
+  vx: number;
+  vy: number;
+  size: number;
+  life: number;
+  maxLife: number;
+  color: string;
 }
 
-// Piece-wise linear spine for top & bottom edges of the tachometer ribbon (viewBox 1000 x 560)
-function sampleRibbon(u: number): RampPoint {
-  const rpm = u * 10;
-  if (rpm <= 4) {
-    const t = rpm / 4;
-    const x = 72 + t * 360;
-    return { x, yTop: 344, yBot: 416 };
-  }
-  if (rpm <= 7.8) {
-    const t = (rpm - 4) / 3.8;
-    const x = 432 + t * 248;
-    const yTop = 344 - t * 158;
-    const yBot = 416 - t * 158;
-    return { x, yTop, yBot };
-  }
-  const t = (rpm - 7.8) / 2.2;
-  const x = 680 + t * 248;
-  return { x, yTop: 186, yBot: 258 };
-}
+export function LoadingScreen({ onComplete }: LoadingScreenProps) {
+  const [exiting, setExiting] = useState(false);
+  const doneRef = useRef(false);
 
-function buildRibbonSegment(uStart: number, uEnd: number): string {
-  const steps = 20;
-  const topPts: string[] = [];
-  const botPts: string[] = [];
-
-  for (let i = 0; i <= steps; i++) {
-    const u = uStart + ((uEnd - uStart) * i) / steps;
+  // Direct DOM refs for 60/120fps zero-churn animation
+  const clipRectRef = useRef<SVGRectElement>(null);
+  const fillPathRef = useRef<SVGPathElement>(null);
+  const borderPathRef = useRef<SVGPathElement>(null);
+  const circuitGroupRef = useRef<SVGGElement>(null);
     const p = sampleRibbon(u);
     const slantTop = -12;
     const slantBot = 12;
