@@ -103,25 +103,6 @@ export function BackgroundPatterns() {
               background: `radial-gradient(circle, rgba(${palette.glowRgb},0.2) 0%, rgba(${palette.glowRgb},0.07) 38%, rgba(2,6,23,0) 70%)`,
             }}
           />
-                  ? "linear-gradient(180deg, #050507 0%, #18181b 28%, #3f3f46 50%, #27272a 74%, #09090b 100%)"
-                  : `linear-gradient(180deg, #020617 0%, ${palette.deep} 28%, ${palette.bright} 50%, ${palette.primary} 74%, ${palette.darkBg} 100%)`,
-              animation: animationsEnabled ? "kattoRailSlide 16s ease-in-out infinite" : "none",
-            }}
-          />
-
-          {/* Static GPU-composited accent blooms (zero per-frame animation overhead) */}
-          <div
-            className="absolute -left-[16%] top-[10%] w-[44vw] h-[68vh] rounded-full"
-            style={{
-              background: `radial-gradient(circle, rgba(${palette.glowRgb},0.22) 0%, rgba(${palette.glowRgb},0.08) 38%, rgba(2,6,23,0) 70%)`,
-            }}
-          />
-          <div
-            className="absolute -right-[16%] bottom-[8%] w-[44vw] h-[68vh] rounded-full"
-            style={{
-              background: `radial-gradient(circle, rgba(${palette.glowRgb},0.2) 0%, rgba(${palette.glowRgb},0.07) 38%, rgba(2,6,23,0) 70%)`,
-            }}
-          />
 
           {/* Static vector hourglass (no fullscreen SVG re-rasterization per frame) */}
           <div className="absolute inset-0 w-full h-full">
@@ -147,6 +128,33 @@ export function BackgroundPatterns() {
           </div>
 
           {/* Smooth dark-mode center readability veil — keeps glowing hourglass edges visible while ensuring all foreground text over the spikes stays crisp */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(2,4,10,0.08) 0%, rgba(2,4,10,0.68) 10%, rgba(2,4,10,0.88) 20%, rgba(2,4,10,0.88) 80%, rgba(2,4,10,0.68) 90%, rgba(2,4,10,0.08) 100%)",
+            }}
+          />
+        </div>
+      ) : (
+        /* LIGHT MODE: Pure White Center + Softened Signature Hourglass Side-Rails */
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-white"
+          style={{ contain: "strict" }}
+        >
+          {/* Softened GPU-composited sliding side-rail gradient */}
+          <div
+            className="katto-bg-anim absolute inset-x-0 top-0 h-[200%] will-change-transform"
+            style={{
+              opacity: accent === "bw" ? 0.26 : 0.42,
+              background:
+                accent === "bw"
+                  ? "linear-gradient(180deg, #d4d4d8 0%, #71717a 32%, #18181b 52%, #71717a 76%, #e4e4e7 100%)"
+                  : `linear-gradient(180deg, #ffffff 0%, ${palette.bright} 28%, ${palette.primary} 52%, ${palette.deep} 76%, #ffffff 100%)`,
+              animation: animationsEnabled ? "kattoRailSlide 16s ease-in-out infinite" : "none",
+            }}
+          />
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
