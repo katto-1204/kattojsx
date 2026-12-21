@@ -260,3 +260,55 @@ export default function ThermalDial({
       } else {
         const k = 0.16;
         const d = 0.76;
+        while (frames > 0) {
+          const dt = Math.min(1, frames);
+          frames -= dt;
+          vel += (target - cur) * k * dt;
+          vel *= Math.pow(d, dt);
+          cur += vel * dt;
+        }
+        if (Math.abs(target - cur) < 0.02 && Math.abs(vel) < 0.02) {
+          cur = target;
+          vel = 0;
+          if (sweepStarted && !settledFired && cur === START) {
+            settledFired = true;
+            onSettledRef.current?.();
+          }
+        }
+      }
+      render();
+      raf = requestAnimationFrame(tick);
+    }
+    cleanups.push(() => cancelAnimationFrame(raf));
+
+    let reported = START;
+    const setTarget = (v: number) => {
+      target = clamp(Math.round(v));
+      if (target !== reported) {
+        reported = target;
+        onChangeRef.current?.(target, labelFor(target));
+      }
+    };
+
+    /* ── the intro: the card arrives, and the reading sweeps up from the bottom ── */
+    let introTimer: ReturnType<typeof setTimeout> | undefined;
+    let reduceTimer: ReturnType<typeof setTimeout> | undefined;
+    function intro() {
+      if (!alive) return;
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+      if (reduce) {
+        card.style.opacity = "1";
+        if (hintEl) hintEl.style.opacity = "1";
+        if (!settledFired) {
+          settledFired = true;
+          reduceTimer = setTimeout(() => onSettledRef.current?.(), 360);
+        }
+        return;
+      }
+      animate(card, { scale: [0.88, 1], y: [36, 0] }, { type: "spring", stiffness: 140, damping: 18 });
+      animate(
+        card,
+        { opacity: [0, 1], filter: ["blur(18px)", "blur(0px)"] },
+        { duration: 0.65, ease: "easeOut" }
+      );
