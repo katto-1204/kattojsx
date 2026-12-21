@@ -427,29 +427,53 @@ export function Certifications() {
             {openAwardId === "mcits-pitching" && (
               <>
                 <motion.path
-                        <h3 className="text-xl font-black text-white leading-tight uppercase tracking-tight">
-                          {cert.title}
-                        </h3>
-                      </div>
-                      <span className="px-4 py-1.5 rounded-full bg-primary-gradient text-white text-[10px] font-black tracking-widest border border-white/20 shrink-0">
-                        {cert.year}
-                      </span>
-                    </div>
-                  </div>
-                </Card>
-              ))}
-            </CardSwap>
-          </div>
-        </div>
-      </div>
-
-      {/* Dedicated Editorial Awards & Honors Showcase */}
-      <div id="awards" className="mt-28 sm:mt-36 pt-16 sm:pt-20 border-t border-border/60">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
-          <div>
-            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.94] text-foreground">
-              Awards<span style={{ color: palette.bright }}>.</span>
-            </h2>
+                  key="trace-mcits"
+                  d="M 335 274 H 392 Q 412 274 412 254 V 222 Q 412 202 432 202 H 462"
+                  fill="none"
+                  stroke={palette.bright}
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0, opacity: 0.4 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <circle r="4" fill="#FFFFFF" filter="url(#award-spark-glow)">
+                  <animateMotion dur="1.9s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1">
+                    <mpath href="#award-path-mcits" />
+                  </animateMotion>
+                </circle>
+              </>
+            )}
+            <path
+              d="M 382 274 V 346 Q 382 362 402 362 H 468"
+              fill="none"
+              stroke={openAwardId === "mcits-pitching" ? palette.bright : idleStroke}
+              strokeWidth="1.25"
+              strokeOpacity="0.55"
+              className="transition-colors duration-300"
+            />
+            <polygon
+              points="382,267 389,274 382,281 375,274"
+              fill={nodeBg}
+              stroke={openAwardId === "mcits-pitching" ? palette.bright : idleStroke}
+              strokeWidth="1.8"
+              className="transition-colors duration-300"
+            />
+            {openAwardId === "mcits-pitching" && (
+              <motion.circle
+                cx="412"
+                cy="226"
+                r="5"
+                fill="none"
+                stroke={palette.bright}
+                strokeWidth="1.5"
+                initial={{ scale: 1, opacity: 0.85 }}
+                animate={{ scale: 2.6, opacity: 0 }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+                style={{ transformOrigin: "412px 226px" }}
+              />
+            )}
+            <circle
           </div>
           <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-muted-foreground tabular-nums">
             <span>0{awards.length} Honors &amp; Distinctions</span>
