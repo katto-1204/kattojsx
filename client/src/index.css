@@ -432,18 +432,6 @@
   --secondary: 188 76% 84%;
   --muted: 188 66% 86%;
   --color-blue-50: #ecfeff;
-  --ring: 38 92% 54%;
-}
-
-:root[data-accent="cyan"] {
-  --primary: 192 91% 36%;
-  --accent: 188 94% 48%;
-  --ring: 192 91% 36%;
-  --border: 190 68% 68%;
-  --background: 188 86% 90%;
-  --secondary: 188 76% 84%;
-  --muted: 188 66% 86%;
-  --color-blue-50: #ecfeff;
   --color-blue-100: #cffafe;
   --color-blue-200: #a5f3fc;
   --color-blue-300: #67e8f9;
@@ -623,6 +611,29 @@
 }
 
 /* Prevent light-mode pastel --muted/--secondary from leaking into dark mode on non-blue accents */
+/* Keep every light-mode accent palette on a crisp pure-white editorial canvas */
+:root:not(.dark)[data-accent] {
+  --background: 0 0% 100%;
+  --foreground: 240 10% 6%;
+  --card: 0 0% 98%;
+  --card-foreground: 240 10% 6%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 6%;
+  --secondary: 240 5% 95%;
+  --secondary-foreground: 240 10% 8%;
+  --muted: 240 5% 95%;
+  --muted-foreground: 240 4% 42%;
+  --border: 240 6% 88%;
+  --input: 240 6% 88%;
+}
+
+:root:not(.dark)[data-accent="bw"] {
+  --color-blue-400: #27272a;
+  --color-blue-500: #18181b;
+  --color-sky-400: #27272a;
+  --color-sky-500: #18181b;
+}
+
 :root.dark[data-accent] {
   --secondary: 222 18% 11%;
   --muted: 222 16% 12%;
@@ -638,12 +649,6 @@
   body {
     overflow-x: clip;
     max-width: 100%;
-  }
-
-  body {
-    @apply font-sans antialiased bg-background text-foreground;
-    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
-    position: relative;
   }
 
   h1,
