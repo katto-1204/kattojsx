@@ -188,29 +188,54 @@ export function Certifications() {
               }`}
             >
               {award.year} · {award.role}
-
-  const handleCardClick = (index: number) => {
-    const cert = certifications[index];
-    if (!cert) return;
-    startTransition(() => {
-      setActiveId(cert.id);
-      setIsModalOpen(true);
-    });
+            </p>
+            <p
+              className={`text-xs sm:text-sm truncate ${
+                isSelected
+                  ? useDarkOnAccent
+                    ? "text-zinc-900/75"
+                    : "text-white/75"
+                  : "text-muted-foreground/80"
+              }`}
+            >
+              {award.organization}
+            </p>
+          </div>
+        </div>
+      </motion.button>
+    );
   };
 
   return (
-    <section id="certification" className="py-24 container mx-auto px-4">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        {/* Left Side: Clean Minimalist List */}
-        <div>
-          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.94] mb-8 sm:mb-10 text-foreground">
-            Certifications<span className="text-blue-500">.</span>
-          </h2>
-          <div className="border-y border-border/60 divide-y divide-border/60">
-            {certifications.map((cert) => {
-              const isActive = activeId === cert.id;
-              return (
-                <button
+    <section id="certification" className="py-24 sm:py-32 container max-w-6xl mx-auto px-5 sm:px-6">
+      {/* ── CERTIFICATIONS: Centered 3D CardSwap + Top-Left Active Turn Readout ── */}
+      <div>
+        <h2 className="w-full max-w-[560px] h-[64px] sm:h-[78px] md:h-[88px] text-foreground mb-10 sm:mb-12">
+          <TechText
+            text="CERTIFICATIONS."
+            fontFamily="'Brier', sans-serif"
+            fontWeight={800}
+            fontSize={64}
+            align="left"
+            accentColor={palette.bright}
+            reveal="letter"
+            dashLength={4}
+            dashGap={2}
+            specks={14}
+            intro="none"
+            clickKick
+            guides={false}
+          />
+        </h2>
+
+        <div className="relative min-h-[430px] sm:min-h-[500px] flex flex-col items-center justify-center pt-16 sm:pt-12 pb-6">
+          {/* Top-Left Active Certificate Name & Year (updates live on each card's turn) */}
+          <div className="absolute top-0 left-0 z-20 max-w-xs sm:max-w-sm pointer-events-none">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeCert.id}
+                initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   key={cert.id}
                   type="button"
                   onClick={() => {
