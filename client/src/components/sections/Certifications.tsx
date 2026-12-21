@@ -617,29 +617,54 @@ export function Certifications() {
                         <stop offset="100%" stopColor={palette.deep} />
                       </linearGradient>
                       <linearGradient id="pedestalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-        {/* 02–03 · 2-Column Editorial Honors Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 border-y border-border/70 divide-y md:divide-y-0 md:divide-x divide-border/70">
-          {otherAwards.map((award, i) => (
-            <div
-              key={award.id}
-              className="group py-7 md:py-8 md:px-6 first:md:pl-2 last:md:pr-2 flex flex-col justify-between gap-6 transition-colors duration-200 hover:bg-foreground/[0.02]"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-[11px] text-muted-foreground/75 tabular-nums">
-                      {String(i + 2).padStart(2, "0")}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                      <AwardIcon category={award.category} color={palette.bright} />
-                      {award.category}
-                    </span>
-                  </div>
-                  <span
-                    className="font-mono text-[11px] font-semibold tabular-nums"
-                    style={{ color: palette.bright }}
-                  >
-                    {award.year}
+                        <stop offset="0%" stopColor="#27272A" />
+                        <stop offset="100%" stopColor="#121215" />
+                      </linearGradient>
+                    </defs>
+
+                    {/* Left & Right Sculpted Handles */}
+                    <path
+                      d="M66 44 C32 44, 32 104, 72 108"
+                      fill="none"
+                      stroke={palette.bright}
+                      strokeWidth="8.5"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M154 44 C188 44, 188 104, 148 108"
+                      fill="none"
+                      stroke={palette.deep}
+                      strokeWidth="8.5"
+                      strokeLinecap="round"
+                    />
+
+                    {/* Main Trophy Cup */}
+                    <path
+                      d="M62 28 H158 L150 96 C147 122, 130 136, 110 136 C90 136, 73 122, 70 96 Z"
+                      fill="url(#trophyCupGrad)"
+                    />
+                    <rect x="59" y="24" width="102" height="6" rx="3" fill={palette.bright} />
+                    <path
+                      d="M78 36 H92 L88 94 C87 109, 93 120, 102 126 C87 121, 78 109, 76 94 Z"
+                      fill="rgba(255,255,255,0.20)"
+                    />
+
+                    {/* Center Star Emblem */}
+                    <path
+                      d="M110 58 L114.8 70.5 L128 71.2 L117.8 79.4 L121.2 92 L110 84.8 L98.8 92 L102.2 79.4 L92 71.2 L105.2 70.5 Z"
+                      fill="rgba(0,0,0,0.24)"
+                    />
+
+                    {/* Stem & Collar */}
+                    <rect x="103" y="134" width="14" height="28" rx="3" fill={palette.deep} />
+                    <path d="M84 168 C84 157, 136 157, 136 168 Z" fill={palette.bright} />
+
+                    {/* Two-Tier Architectural Pedestal */}
+                    <rect x="64" y="168" width="92" height="10" rx="2.5" fill="#2E2E33" />
+                    <rect
+                      x="54"
+                      y="178"
+                      width="112"
                   </span>
                 </div>
 
