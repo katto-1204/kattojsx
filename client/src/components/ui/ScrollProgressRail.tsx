@@ -1,21 +1,9 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "@/components/theme-provider";
 
-const CHAPTERS = [
-  { id: "home", num: "01", label: "HERO" },
-  { id: "personal", num: "02", label: "ABOUT" },
-  { id: "experience", num: "03", label: "EXPERIENCE" },
-  { id: "works", num: "04", label: "WORKS" },
-  { id: "affiliations", num: "05", label: "AFFILIATIONS" },
-  { id: "certification", num: "06", label: "CERTS" },
-  { id: "awards", num: "07", label: "AWARDS" },
-  { id: "contact", num: "08", label: "CONTACT" },
-];
-
 export function ScrollProgressRail() {
   const { palette } = useTheme();
   const [progress, setProgress] = useState(0);
-  const [chapter, setChapter] = useState(CHAPTERS[0]);
 
   useEffect(() => {
     let raf = 0;
@@ -24,20 +12,14 @@ export function ScrollProgressRail() {
       const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const p = Math.min(1, Math.max(0, window.scrollY / docH));
       setProgress(p);
-
-      const midY = window.innerHeight * 0.42;
-      let active = CHAPTERS[0];
-      for (const ch of CHAPTERS) {
-        const el = document.getElementById(ch.id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= midY) active = ch;
-      }
-      setChapter(active);
     };
 
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
