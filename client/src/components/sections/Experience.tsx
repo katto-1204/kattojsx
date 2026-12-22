@@ -56,6 +56,16 @@ const experiences: ExperienceItem[] = [
       "Oversaw creative direction, apparel drops, and organizational branding across College of Engineering & Technology student initiatives.",
     skills: ["Merch & Apparel", "Visual Systems", "Publications"],
   },
+  {
+    index: "05",
+    role: "DESIGN COMMITTEE",
+    period: "2026 – Present",
+    company: "GOOGLE DEVELOPER GROUPS DAVAO",
+    location: "Davao City, PH",
+    description:
+      "Designed the official swag merchandise and event shirt for DevFest 2026.",
+    skills: ["DevFest 2026", "Swag Merch", "Official Shirt", "Brand Design"],
+  },
 ];
 
 function ExperienceMilestoneCard({

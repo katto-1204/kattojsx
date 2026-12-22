@@ -44,9 +44,6 @@ export function HelmetGarageModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-zinc-400">
-            HELMET GARAGE // 360° TELEMETRY INSPECTOR
-          </p>
           <h2 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">
             Scuderia MX-26<span style={{ color: palette.bright }}>.</span>
           </h2>
@@ -67,12 +64,12 @@ export function HelmetGarageModal({
 
       {/* 360° Interactive Three.js Stage */}
       <div
-        className="relative w-full max-w-4xl flex-1 min-h-[340px] cursor-grab active:cursor-grabbing"
+        className="relative w-full flex-1 min-h-[380px] cursor-grab active:cursor-grabbing"
         onClick={(e) => e.stopPropagation()}
       >
         <Canvas
           dpr={[1, 1.5]}
-          camera={{ position: [0, 0.3, 4.4], fov: 36 }}
+          camera={{ position: [0, 0.25, 7.8], fov: 38 }}
           gl={{ alpha: true, antialias: true }}
         >
           <ambientLight intensity={0.85} />
@@ -81,7 +78,7 @@ export function HelmetGarageModal({
           <Suspense fallback={null}>
             <Environment preset="studio" resolution={32} />
             <Logo3D
-              scale={1.15}
+              scale={0.92}
               garageMode
               garageWireframe={wireframe}
               garageVisorOpen={visorOpen}
@@ -90,8 +87,8 @@ export function HelmetGarageModal({
           <OrbitControls
             enablePan={false}
             enableZoom={true}
-            minDistance={2.8}
-            maxDistance={6.5}
+            minDistance={4.8}
+            maxDistance={12}
             autoRotate={autoSpin}
             autoRotateSpeed={1.6}
           />

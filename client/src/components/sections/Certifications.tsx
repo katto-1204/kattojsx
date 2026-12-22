@@ -69,9 +69,9 @@ const awards: AwardItem[] = [
   },
   {
     id: "hcdc-sao",
-    title: "HCDC-SAO Strategic Planning",
+    title: "HCDC-SAO BSIT Strategic Plan Implementor",
     category: "Leadership",
-    role: "Strategic Planning Implementor",
+    role: "BSIT Strategic Plan Implementor",
     organization: "HCDC Student Affairs Office",
     summary: "Helped translate institutional student-affairs initiatives into structured campus execution plans.",
     year: "2026",

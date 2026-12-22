@@ -40,7 +40,7 @@ const CORE_STACK = [
 const AWARDS = [
   "DICE DS4 Hackathon Overall Champion (2026)",
   "Participant, MCITS Pitching Competition (2026)",
-  "HCDC-SAO Strategic Planning Implementor (2026)",
+  "HCDC-SAO BSIT Strategic Plan Implementor (2026)",
 ];
 
 export function TldrDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {

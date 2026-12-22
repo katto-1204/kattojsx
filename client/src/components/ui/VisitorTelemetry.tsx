@@ -8,10 +8,22 @@ interface ViewerGeo {
   countryCode: string;
 }
 
+interface PresencePeer {
+  id: string;
+  location: string;
+}
+
+interface PresencePayload {
+  online: number;
+  visits: number;
+  peers: PresencePeer[];
+}
+
 const VISIT_COUNT_CACHE_KEY = "katto-visit-count";
 const VISIT_COUNTED_SESSION_KEY = "katto-visit-counted";
+const SESSION_ID_KEY = "katto-presence-id";
 const VIEWER_GEO_SESSION_KEY = "katto-viewer-geo";
-const COUNTER_BASE = "https://api.counterapi.dev/v1/kattojsx-portfolio/visits";
+const HEARTBEAT_MS = 8_000;
 
 function getTimezoneFallbackGeo(): ViewerGeo {
   try {
@@ -20,6 +32,18 @@ function getTimezoneFallbackGeo(): ViewerGeo {
     return { city: cityRaw, country: "Local", countryCode: "" };
   } catch {
     return { city: "Visitor", country: "Online", countryCode: "" };
+  }
+}
+
+function getOrCreateSessionId(): string {
+  try {
+    const existing = window.sessionStorage.getItem(SESSION_ID_KEY);
+    if (existing) return existing;
+    const id = `v-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    window.sessionStorage.setItem(SESSION_ID_KEY, id);
+    return id;
+  } catch {
+    return `v-${Math.random().toString(36).slice(2, 10)}`;
   }
 }
 
@@ -39,54 +63,7 @@ function formatVisits(n: number | null): string {
   return n.toLocaleString();
 }
 
-// Shared singleton fetch so floating + inline instances never double-hit the API
-let sharedCountPromise: Promise<number> | null = null;
 let sharedGeoPromise: Promise<ViewerGeo> | null = null;
-
-function fetchGlobalVisitCount(): Promise<number> {
-  if (sharedCountPromise) return sharedCountPromise;
-
-  sharedCountPromise = (async () => {
-    const cached = readCachedCount();
-    let alreadyCounted = false;
-    try {
-      alreadyCounted = window.sessionStorage.getItem(VISIT_COUNTED_SESSION_KEY) === "1";
-    } catch {
-      // ignore
-    }
-
-    const endpoint = alreadyCounted ? `${COUNTER_BASE}/` : `${COUNTER_BASE}/up`;
-
-    try {
-      const res = await fetch(endpoint, { mode: "cors", cache: "no-store" });
-      if (res.ok) {
-        const data = (await res.json()) as { count?: number };
-        if (typeof data.count === "number" && data.count > 0) {
-          try {
-            window.localStorage.setItem(VISIT_COUNT_CACHE_KEY, String(data.count));
-            window.sessionStorage.setItem(VISIT_COUNTED_SESSION_KEY, "1");
-          } catch {
-            // ignore
-          }
-          return data.count;
-        }
-      }
-    } catch {
-      // network/adblocker fallback below
-    }
-
-    const fallback = alreadyCounted ? (cached ?? 1) : (cached ?? 0) + 1;
-    try {
-      window.localStorage.setItem(VISIT_COUNT_CACHE_KEY, String(fallback));
-      window.sessionStorage.setItem(VISIT_COUNTED_SESSION_KEY, "1");
-    } catch {
-      // ignore
-    }
-    return fallback;
-  })();
-
-  return sharedCountPromise;
-}
 
 function fetchViewerGeo(): Promise<ViewerGeo> {
   if (sharedGeoPromise) return sharedGeoPromise;
@@ -134,19 +111,23 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
   const [visits, setVisits] = useState<number | null>(() =>
     typeof window !== "undefined" ? readCachedCount() : null
   );
-  const [livePeers, setLivePeers] = useState<string[]>([]);
+  const [onlineCount, setOnlineCount] = useState<number>(1);
+  const [otherPeers, setOtherPeers] = useState<PresencePeer[]>([]);
   const [geo, setGeo] = useState<ViewerGeo>(() =>
-    typeof window !== "undefined" ? getTimezoneFallbackGeo() : { city: "Visitor", country: "Online", countryCode: "" }
+    typeof window !== "undefined"
+      ? getTimezoneFallbackGeo()
+      : { city: "Visitor", country: "Online", countryCode: "" }
   );
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // 1. Fetch persistent global visitor count & viewer city/country
+  const locationLabel = geo.countryCode ? `${geo.city}, ${geo.countryCode}` : geo.city;
+  const locationRef = useRef(locationLabel);
+  locationRef.current = locationLabel;
+
+  // 1. Resolve viewer city/country
   useEffect(() => {
     let active = true;
-    fetchGlobalVisitCount().then((count) => {
-      if (active) setVisits(count);
-    });
     fetchViewerGeo().then((g) => {
       if (active) setGeo(g);
     });
@@ -155,40 +136,91 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
     };
   }, []);
 
-  // 2. Real-time multi-tab presence via BroadcastChannel
+  // 2. Real cross-device presence + visit count via /api/presence heartbeat
   useEffect(() => {
-    if (typeof window === "undefined" || typeof BroadcastChannel === "undefined") return;
-    const tabId = `tab-${Math.random().toString(36).slice(2, 9)}`;
-    const channel = new BroadcastChannel("katto-live-presence");
-    const peers = new Set<string>();
+    if (typeof window === "undefined") return;
+    let active = true;
+    const sessionId = getOrCreateSessionId();
 
-    const sync = () => setLivePeers(Array.from(peers));
+    const ping = async (isInitial: boolean) => {
+      let newVisit = false;
+      if (isInitial) {
+        try {
+          newVisit = window.sessionStorage.getItem(VISIT_COUNTED_SESSION_KEY) !== "1";
+        } catch {
+          newVisit = false;
+        }
+      }
 
-    channel.onmessage = (event: MessageEvent<{ type: string; id: string }>) => {
-      const msg = event.data;
-      if (!msg || msg.id === tabId) return;
-      if (msg.type === "hello") {
-        peers.add(msg.id);
-        sync();
-        channel.postMessage({ type: "ack", id: tabId });
-      } else if (msg.type === "ack") {
-        peers.add(msg.id);
-        sync();
-      } else if (msg.type === "bye") {
-        peers.delete(msg.id);
-        sync();
+      try {
+        const res = await fetch("/api/presence", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          cache: "no-store",
+          body: JSON.stringify({
+            id: sessionId,
+            location: locationRef.current,
+            newVisit,
+          }),
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as PresencePayload;
+        if (!active) return;
+
+        if (typeof data.online === "number" && data.online >= 1) {
+          setOnlineCount(data.online);
+        }
+        if (typeof data.visits === "number" && data.visits >= 1) {
+          setVisits(data.visits);
+          try {
+            window.localStorage.setItem(VISIT_COUNT_CACHE_KEY, String(data.visits));
+            window.sessionStorage.setItem(VISIT_COUNTED_SESSION_KEY, "1");
+          } catch {
+            // ignore
+          }
+        }
+        if (Array.isArray(data.peers)) {
+          setOtherPeers(data.peers.filter((p) => p.id !== sessionId));
+        }
+      } catch {
+        // offline fallback: keep cached count
+        if (isInitial) {
+          const cached = readCachedCount();
+          if (active && cached === null) setVisits(1);
+        }
       }
     };
 
-    channel.postMessage({ type: "hello", id: tabId });
+    void ping(true);
+    const intervalId = window.setInterval(() => {
+      if (!document.hidden) void ping(false);
+    }, HEARTBEAT_MS);
 
-    const onUnload = () => channel.postMessage({ type: "bye", id: tabId });
-    window.addEventListener("beforeunload", onUnload);
+    const onVisibility = () => {
+      if (!document.hidden) void ping(false);
+    };
+
+    const sendLeave = () => {
+      try {
+        const payload = JSON.stringify({ id: sessionId, action: "leave" });
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon("/api/presence", new Blob([payload], { type: "application/json" }));
+        }
+      } catch {
+        // ignore
+      }
+    };
+
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", sendLeave);
+    window.addEventListener("beforeunload", sendLeave);
 
     return () => {
-      window.removeEventListener("beforeunload", onUnload);
-      channel.postMessage({ type: "bye", id: tabId });
-      channel.close();
+      active = false;
+      window.clearInterval(intervalId);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", sendLeave);
+      window.removeEventListener("beforeunload", sendLeave);
     };
   }, []);
 
@@ -212,15 +244,12 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
     };
   }, [open]);
 
-  const liveCount = 1 + livePeers.length;
-  const locationLabel = geo.countryCode ? `${geo.city}, ${geo.countryCode}` : geo.city;
-
   // Compact inline badge
   if (variant === "inline") {
     return (
       <div className="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] opacity-90">
         <Radio className="w-3 h-3 shrink-0" style={{ color: palette.bright }} />
-        <span>{liveCount} LIVE</span>
+        <span>{onlineCount} LIVE</span>
         <span aria-hidden="true" className="opacity-45">
           ·
         </span>
@@ -234,7 +263,7 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
       ref={containerRef}
       className="fixed bottom-5 left-4 xl:left-5 z-40 hidden lg:flex flex-col items-start"
     >
-      {/* Upgraded Sleek Obsidian Glass Visitor Card */}
+      {/* Sleek Obsidian Glass Visitor Card */}
       {open && (
         <div
           className="relative mb-2.5 w-72 overflow-hidden rounded-[22px] bg-[#07090f]/95 text-white border border-white/[0.12] backdrop-blur-md p-4 animate-in fade-in slide-in-from-bottom-2 duration-200"
@@ -242,7 +271,6 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
             boxShadow: `inset 0 1px 0 rgba(255,255,255,0.1), 0 16px 38px rgba(0,0,0,0.65)`,
           }}
         >
-          {/* Ambient theme top-right glow & hairline accent lip */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-16 -right-16 w-44 h-44 rounded-full opacity-20"
@@ -285,7 +313,7 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
                 <span>Online</span>
               </div>
               <div className="mt-1 font-display text-3xl font-bold leading-none tabular-nums text-white">
-                {liveCount}
+                {onlineCount}
               </div>
             </div>
 
@@ -300,7 +328,7 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
             </div>
           </div>
 
-          {/* Clean Location Row (zero eyebrows / breadcrumbs) */}
+          {/* Active Devices / Locations */}
           <div className="relative z-10 space-y-1.5 max-h-28 overflow-y-auto no-scrollbar">
             <div className="flex items-center justify-between gap-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] px-3 py-2.5">
               <div className="flex items-center gap-2.5 min-w-0">
@@ -319,9 +347,9 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
               </div>
             </div>
 
-            {livePeers.map((peerId, idx) => (
+            {otherPeers.map((peer, idx) => (
               <div
-                key={peerId}
+                key={peer.id}
                 className="flex items-center justify-between gap-2 rounded-xl bg-white/[0.025] border border-white/[0.06] px-3 py-2"
               >
                 <div className="flex items-center gap-2 min-w-0">
@@ -330,7 +358,7 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
                     style={{ backgroundColor: palette.bright }}
                   />
                   <span className="text-xs font-medium text-white/80 truncate">
-                    Session #{idx + 2}
+                    {peer.location || `Visitor #${idx + 2}`}
                   </span>
                 </div>
               </div>
@@ -353,7 +381,7 @@ export function VisitorTelemetry({ variant = "floating" }: { variant?: "floating
         <Radio className="w-3 h-3 shrink-0" style={{ color: palette.bright }} />
 
         <span className="text-[11px] font-semibold tabular-nums text-white/95">
-          {liveCount}
+          {onlineCount}
         </span>
 
         <span aria-hidden="true" className="w-px h-3 bg-white/15" />

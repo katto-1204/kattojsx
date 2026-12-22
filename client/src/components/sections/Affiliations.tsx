@@ -29,7 +29,7 @@ const AFFILIATIONS: AffiliationItem[] = [
   {
     acronym: "HCDC-SAO",
     name: "Student Affairs Office",
-    role: "Strategic Planning Implementor",
+    role: "BSIT Strategic Plan Implementor",
     period: "2026",
   },
   {
