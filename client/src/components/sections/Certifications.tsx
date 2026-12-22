@@ -112,7 +112,7 @@ export function Certifications() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  });
+  }, [isModalOpen, activeIndex]);
 
   const activeAward = awards.find((a) => a.id === openAwardId) || awards[0];
   const leftAwards = awards.slice(0, 2);

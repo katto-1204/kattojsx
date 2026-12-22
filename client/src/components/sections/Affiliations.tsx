@@ -55,7 +55,7 @@ export function Affiliations() {
   return (
     <section
       id="affiliations"
-      className="py-24 sm:py-32 container max-w-6xl mx-auto px-5 sm:px-6 relative overflow-hidden"
+      className="py-24 sm:py-32 container max-w-6xl mx-auto px-5 sm:px-6 relative overflow-hidden cv-section"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
         <h2 className="w-full md:w-[460px] h-[64px] sm:h-[78px] md:h-[88px] text-foreground shrink-0">
@@ -201,14 +201,14 @@ export function Affiliations() {
                         y: isFront ? -10 : 8,
                       }}
                       transition={{ type: "spring", stiffness: 280, damping: 24 }}
-                      className="absolute w-[220px] sm:w-[245px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/15 bg-[#121214] shadow-[0_24px_50px_rgba(0,0,0,0.45)] cursor-pointer text-left focus:outline-none"
+                      className="absolute w-[220px] sm:w-[245px] rounded-2xl overflow-hidden border border-white/15 bg-[#121214] shadow-[0_24px_50px_rgba(0,0,0,0.45)] cursor-pointer text-left focus:outline-none"
                       aria-label={`Focus ${card.caption}`}
                     >
                       <img
                         src={card.src}
                         alt={card.alt}
                         loading="lazy"
-                        className="w-full h-full object-cover block"
+                        className="w-full h-auto object-contain block"
                       />
                       <div
                         aria-hidden="true"

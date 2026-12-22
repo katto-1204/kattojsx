@@ -2274,8 +2274,13 @@ export class LanyardIdCard {
 
   _loop() {
     if (this.destroyed) return;
+    if (!this._isVisible) {
+      this._raf = 0;
+      this.lastTime = performance.now();
+      return;
+    }
     this._raf = requestAnimationFrame(() => this._loop());
-    if (document.hidden || !this._isVisible || !this.chain.length) { this.lastTime = performance.now(); return; }
+    if (document.hidden || !this.chain.length) { this.lastTime = performance.now(); return; }
 
     const STEP = 1 / 120;
     const now = performance.now();
@@ -2546,8 +2551,16 @@ export class LanyardIdCard {
     if (this._isVisible === next) return;
     this._isVisible = next;
     this.canvas.style.visibility = next ? 'visible' : 'hidden';
-    if (!next && this._setCursor) this._setCursor('');
-    if (next) this.lastTime = performance.now();
+    if (!next) {
+      if (this._setCursor) this._setCursor('');
+      if (this._raf) {
+        cancelAnimationFrame(this._raf);
+        this._raf = 0;
+      }
+      return;
+    }
+    this.lastTime = performance.now();
+    if (!this._raf && !this.destroyed) this._loop();
   }
 
   setDynamicAnchor(ax, ayExtra = 0, scaleFactor = 1) {

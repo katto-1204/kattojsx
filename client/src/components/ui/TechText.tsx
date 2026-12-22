@@ -1138,10 +1138,13 @@ const TechText = ({
       document.fonts.addEventListener("loadingdone", invalidateLayout);
     }
 
-    resize();
+    const initRaf = requestAnimationFrame(() => {
+      if (alive) resize();
+    });
 
     return () => {
       alive = false;
+      cancelAnimationFrame(initRaf);
       cancelAnimationFrame(raf);
       wakeRef.current = () => {};
       resizeObserver.disconnect();

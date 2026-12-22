@@ -1,8 +1,38 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isAnimationsEnabled } from "@/lib/motion";
+import { TftLoadingScreen } from "@/components/ui/TftLoadingScreen";
 
 interface LoadingScreenProps {
   onComplete: () => void;
+}
+
+const LOADER_STORAGE_KEY = "katto-loader-variant";
+let sessionLoaderVariant: "arcade" | "tft" | null = null;
+
+function getAlternatingLoader(): "arcade" | "tft" {
+  if (sessionLoaderVariant) return sessionLoaderVariant;
+  if (typeof window === "undefined") return "arcade";
+
+  try {
+    const prev = window.localStorage.getItem(LOADER_STORAGE_KEY);
+    const next: "arcade" | "tft" = prev === "arcade" ? "tft" : "arcade";
+    window.localStorage.setItem(LOADER_STORAGE_KEY, next);
+    sessionLoaderVariant = next;
+    return next;
+  } catch {
+    sessionLoaderVariant = "arcade";
+    return "arcade";
+  }
+}
+
+export function LoadingScreen({ onComplete }: LoadingScreenProps) {
+  const [variant] = useState<"arcade" | "tft">(() => getAlternatingLoader());
+
+  if (variant === "tft") {
+    return <TftLoadingScreen onComplete={onComplete} />;
+  }
+
+  return <ArcadeLoadingScreen onComplete={onComplete} />;
 }
 
 // Exact slanted parallelogram lifebar silhouette with the bottom-left cutout notch for "KATTO"
@@ -22,7 +52,7 @@ interface PixelSpark {
   color: string;
 }
 
-export function LoadingScreen({ onComplete }: LoadingScreenProps) {
+function ArcadeLoadingScreen({ onComplete }: LoadingScreenProps) {
   const [exiting, setExiting] = useState(false);
   const doneRef = useRef(false);
 

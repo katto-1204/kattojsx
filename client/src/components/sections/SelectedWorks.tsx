@@ -453,21 +453,23 @@ export function SelectedWorks({
     [useStackStage, filteredProjects.length]
   );
 
+  const scrollCooldownUntilRef = useRef(0);
+
+  const isInsideList = useCallback((x: number, y: number) => {
+    const listEl = listRef.current;
+    if (!listEl) return false;
+    const rect = listEl.getBoundingClientRect();
+    if (rect.bottom <= 40 || rect.top >= window.innerHeight - 40) return false;
+    return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+  }, []);
+
   const clearHover = useCallback(() => {
-    if (!hoveringRef.current) return;
     hoveringRef.current = false;
-    setHoveredProject(null);
+    setHoveredProject((prev) => (prev === null ? null : null));
   }, []);
 
   useEffect(() => {
     let rafId = 0;
-
-    const isInsideList = (x: number, y: number) => {
-      const listEl = listRef.current;
-      if (!listEl) return false;
-      const rect = listEl.getBoundingClientRect();
-      return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
-    };
 
     const tick = () => {
       rafId = 0;
@@ -524,26 +526,28 @@ export function SelectedWorks({
     };
 
     const onScrollOrWheel = () => {
-      if (hoveringRef.current) clearHover();
+      scrollCooldownUntilRef.current = performance.now() + 260;
+      clearHover();
     };
 
-    const sectionEl = runwayRef.current;
+    const listEl = listRef.current;
     const io =
-      sectionEl && typeof IntersectionObserver !== "undefined"
+      listEl && typeof IntersectionObserver !== "undefined"
         ? new IntersectionObserver(
             (entries) => {
-              if (!entries[0]?.isIntersecting && hoveringRef.current) {
+              if (!entries[0]?.isIntersecting) {
                 clearHover();
               }
             },
-            { threshold: 0.02 }
+            { threshold: 0.05 }
           )
         : null;
-    if (io && sectionEl) io.observe(sectionEl);
+    if (io && listEl) io.observe(listEl);
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("scroll", onScrollOrWheel, { passive: true });
     window.addEventListener("wheel", onScrollOrWheel, { passive: true });
+    window.addEventListener("touchmove", onScrollOrWheel, { passive: true });
     window.addEventListener("blur", clearHover);
     document.addEventListener("mouseleave", clearHover);
     return () => {
@@ -551,14 +555,17 @@ export function SelectedWorks({
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("scroll", onScrollOrWheel);
       window.removeEventListener("wheel", onScrollOrWheel);
+      window.removeEventListener("touchmove", onScrollOrWheel);
       window.removeEventListener("blur", clearHover);
       document.removeEventListener("mouseleave", clearHover);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [clearHover]);
+  }, [clearHover, isInsideList]);
 
   const handleRowEnter = (project: WorkProject, e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "touch") return;
+    if (performance.now() < scrollCooldownUntilRef.current) return;
+    if (!isInsideList(e.clientX, e.clientY)) return;
     lastPointerRef.current.x = e.clientX;
     lastPointerRef.current.y = e.clientY;
     const previewW = 420;
