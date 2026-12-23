@@ -21,18 +21,18 @@ const AllWorks = lazy(() => import("@/pages/AllWorks"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 const ROUTE_TITLES: Record<string, string> = {
-  "/": "Katto.jsx — Catherine Arnado | Full-Stack & AI Engineer",
-  "/works": "All Works — Katto.jsx",
-  "/bentolio": "Bentolio — Katto.jsx",
-  "/bento": "Bentolio — Katto.jsx",
-  "/win98": "Katto98.exe — Retro Desktop",
-  "/cv": "Resume / CV — Catherine Arnado",
-  "/resume": "Resume / CV — Catherine Arnado",
-  "/tour-journal": "Educ Tour & Journal — Katto.jsx",
-  "/cebu": "Cebu Journal — Katto.jsx",
-  "/bohol": "Bohol Journal — Katto.jsx",
-  "/incode": "In Code — Katto.jsx",
-  "/beyondcode": "Beyond Code — Katto.jsx",
+  "/": "Catherine Arnado — Full-Stack Developer, AI Engineer & Visual Designer | Katto.jsx",
+  "/works": "Catherine Arnado — Selected Works & Projects | Katto.jsx",
+  "/bentolio": "Catherine Arnado — Bentolio | Katto.jsx",
+  "/bento": "Catherine Arnado — Bentolio | Katto.jsx",
+  "/win98": "Catherine Arnado — Windows 98 Portfolio | Katto98.exe",
+  "/cv": "Catherine Arnado — Resume & Curriculum Vitae",
+  "/resume": "Catherine Arnado — Resume & Curriculum Vitae",
+  "/tour-journal": "Catherine Arnado — Educational Tour & Journal | Katto.jsx",
+  "/cebu": "Catherine Arnado — Cebu Tour Journal | Katto.jsx",
+  "/bohol": "Catherine Arnado — Bohol Tour Journal | Katto.jsx",
+  "/incode": "Catherine Arnado — In Code Engineering Projects | Katto.jsx",
+  "/beyondcode": "Catherine Arnado — Beyond Code Visual Design | Katto.jsx",
 };
 
 function PageFallback() {
@@ -48,7 +48,13 @@ function Router() {
   const [crtFlash, setCrtFlash] = useState(false);
 
   useEffect(() => {
-    document.title = ROUTE_TITLES[location] || "Katto.jsx — Catherine Arnado";
+    document.title =
+      ROUTE_TITLES[location] ||
+      "Catherine Arnado — Full-Stack Developer & Visual Designer | Katto.jsx";
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      canonical.href = `https://kattojsx.vercel.app${location === "/" ? "/" : location}`;
+    }
     if (location === "/win98") {
       setCrtFlash(true);
       const id = window.setTimeout(() => setCrtFlash(false), 320);

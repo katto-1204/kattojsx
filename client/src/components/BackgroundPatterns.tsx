@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useTheme } from "@/components/theme-provider";
 import { useAnimations } from "@/lib/motion";
 
@@ -9,6 +10,82 @@ export function BackgroundPatterns() {
   const { enabled: animationsEnabled } = useAnimations();
   const isDark = theme === "dark";
 
+  const hourglassDarkRef = useRef<HTMLDivElement>(null);
+  const hourglassLightRef = useRef<HTMLDivElement>(null);
+  const hornTLRef = useRef<HTMLDivElement>(null);
+  const hornTRRef = useRef<HTMLDivElement>(null);
+  const hornBLRef = useRef<HTMLDivElement>(null);
+  const hornBRRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!animationsEnabled) return;
+
+    let rafId = 0;
+    let smoothScroll = window.scrollY || 0;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      if (!document.hidden) {
+        const targetScroll = window.scrollY || 0;
+        smoothScroll += (targetScroll - smoothScroll) * 0.14;
+
+        const t = (now - start) * 0.001;
+        const vh = Math.max(window.innerHeight || 800, 1);
+        const homeEl = document.getElementById("home");
+        const heroBottom = homeEl ? homeEl.offsetHeight : vh * 1.4;
+        const inHeroWeight = Math.max(0.25, Math.min(1, 1 - smoothScroll / heroBottom));
+
+        // 1. Hourglass side-rails & center spikes:
+        // Automatic living breathe in Hero + responsive wave/pinch on scroll
+        const scrollWave = Math.sin(smoothScroll * 0.0032);
+        const scrollTilt = Math.cos(smoothScroll * 0.0022);
+        const heroBreathe = Math.sin(t * 1.15) * inHeroWeight;
+        const heroDriftY = Math.cos(t * 0.85) * 14 * inHeroWeight;
+
+        const hgScaleX = 1 + heroBreathe * 0.032 + scrollWave * 0.048;
+        const hgScaleY = 1.04 + Math.abs(scrollTilt) * 0.035;
+        const hgY = heroDriftY + scrollTilt * 18;
+        const hgTransform = `translate3d(0, ${hgY.toFixed(2)}px, 0) scale(${hgScaleX.toFixed(4)}, ${hgScaleY.toFixed(4)})`;
+
+        if (hourglassDarkRef.current) hourglassDarkRef.current.style.transform = hgTransform;
+        if (hourglassLightRef.current) hourglassLightRef.current.style.transform = hgTransform;
+
+        // 2. Four corner horns:
+        // Automatic sweep in Hero + dynamic flare/rotate as you scroll
+        const hornAutoX = Math.sin(t * 1.35) * 8 * inHeroWeight;
+        const hornAutoY = Math.cos(t * 1.1) * 10 * inHeroWeight;
+        const hornAutoRot = Math.sin(t * 0.9) * 3.2 * inHeroWeight;
+
+        const scrollShiftX = Math.sin(smoothScroll * 0.0042) * 14;
+        const scrollShiftY = Math.cos(smoothScroll * 0.0036) * 16;
+        const scrollRot = Math.sin(smoothScroll * 0.003) * 8;
+        const hornScale = 1 + Math.sin(t * 1.2) * 0.045 * inHeroWeight + Math.abs(scrollWave) * 0.06;
+
+        const dx = hornAutoX + scrollShiftX;
+        const dy = hornAutoY + scrollShiftY;
+        const deg = hornAutoRot + scrollRot;
+
+        if (hornTLRef.current) {
+          hornTLRef.current.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) rotate(${deg.toFixed(2)}deg) scale(${hornScale.toFixed(4)})`;
+        }
+        if (hornTRRef.current) {
+          hornTRRef.current.style.transform = `scaleX(-1) translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) rotate(${deg.toFixed(2)}deg) scale(${hornScale.toFixed(4)})`;
+        }
+        if (hornBLRef.current) {
+          hornBLRef.current.style.transform = `scaleY(-1) translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) rotate(${deg.toFixed(2)}deg) scale(${hornScale.toFixed(4)})`;
+        }
+        if (hornBRRef.current) {
+          hornBRRef.current.style.transform = `scale(-1, -1) translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) rotate(${deg.toFixed(2)}deg) scale(${hornScale.toFixed(4)})`;
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [animationsEnabled]);
+
   return (
     <>
       <style>{`
@@ -16,28 +93,8 @@ export function BackgroundPatterns() {
           0%, 100% { transform: translate3d(0, 0, 0); }
           50% { transform: translate3d(0, -50%, 0); }
         }
-        @keyframes kattoGlowFloatLeft {
-          0%, 100% { transform: translate3d(0, -6%, 0) scale(1); opacity: 0.52; }
-          50% { transform: translate3d(5%, 10%, 0) scale(1.12); opacity: 0.82; }
-        }
-        @keyframes kattoGlowFloatRight {
-          0%, 100% { transform: translate3d(0, 8%, 0) scale(1.04); opacity: 0.48; }
-          50% { transform: translate3d(-5%, -8%, 0) scale(0.96); opacity: 0.78; }
-        }
-        @keyframes kattoHourglassBreathe {
-          0%, 100% { transform: scale3d(1, 1, 1); }
-          50% { transform: scale3d(1.018, 1.004, 1); }
-        }
-        @keyframes kattoEdgePulseOpacity {
-          0%, 100% { opacity: 0.25; }
-          50% { opacity: 0.78; }
-        }
-        @keyframes kattoHornBreathe {
-          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-          50% { transform: translate3d(3px, 4px, 0) scale(1.04); }
-        }
         @media (prefers-reduced-motion: reduce) {
-          .katto-bg-anim, .katto-horn-anim { animation: none !important; }
+          .katto-bg-anim { animation: none !important; }
         }
       `}</style>
 
@@ -72,13 +129,13 @@ export function BackgroundPatterns() {
       </svg>
 
       {isDark ? (
-        /* DARK MODE: 100% GPU-composited Black & Accent Gradient (zero CPU SVG repaints / zero background-position jank) */
+        /* DARK MODE: 100% GPU-composited Black & Accent Gradient */
         <div
           aria-hidden="true"
           className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#020617]"
           style={{ contain: "strict" }}
         >
-          {/* GPU-composited sliding side-rail gradient (transform-only, never repaints) */}
+          {/* GPU-composited sliding side-rail gradient */}
           <div
             className="katto-bg-anim absolute inset-x-0 top-0 h-[200%] will-change-transform"
             style={{
@@ -90,7 +147,7 @@ export function BackgroundPatterns() {
             }}
           />
 
-          {/* Static GPU-composited accent blooms (zero per-frame animation overhead) */}
+          {/* Accent blooms */}
           <div
             className="absolute -left-[16%] top-[10%] w-[44vw] h-[68vh] rounded-full"
             style={{
@@ -104,8 +161,11 @@ export function BackgroundPatterns() {
             }}
           />
 
-          {/* Static vector hourglass (no fullscreen SVG re-rasterization per frame) */}
-          <div className="absolute inset-0 w-full h-full">
+          {/* Scroll + Hero animated vector hourglass */}
+          <div
+            ref={hourglassDarkRef}
+            className="absolute inset-0 w-full h-full will-change-transform origin-center"
+          >
             <svg
               viewBox="0 0 1200 760"
               preserveAspectRatio="none"
@@ -127,7 +187,7 @@ export function BackgroundPatterns() {
             </svg>
           </div>
 
-          {/* Smooth dark-mode center readability veil — keeps glowing hourglass edges visible while ensuring all foreground text over the spikes stays crisp */}
+          {/* Smooth dark-mode center readability veil */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
@@ -156,8 +216,11 @@ export function BackgroundPatterns() {
             }}
           />
 
-          {/* Crisp pure-white vector hourglass carving out the center canvas */}
-          <div className="absolute inset-0 w-full h-full">
+          {/* Scroll + Hero animated pure-white vector hourglass */}
+          <div
+            ref={hourglassLightRef}
+            className="absolute inset-0 w-full h-full will-change-transform origin-center"
+          >
             <svg
               viewBox="0 0 1200 760"
               preserveAspectRatio="none"
@@ -172,7 +235,7 @@ export function BackgroundPatterns() {
             </svg>
           </div>
 
-          {/* Gentle center readability veil so foreground typography over spikes stays ultra-crisp */}
+          {/* Gentle center readability veil */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
@@ -183,10 +246,11 @@ export function BackgroundPatterns() {
         </div>
       )}
 
-      {/* Four crisp mirrored corner accent horns (full strength in dark mode, softened in light mode) */}
+      {/* Four crisp mirrored corner accent horns (move automatically in Hero + react on scroll) */}
       <div
+        ref={hornTLRef}
         aria-hidden="true"
-        className="fixed top-0 left-0 pointer-events-none z-[5]"
+        className="fixed top-0 left-0 pointer-events-none z-[5] will-change-transform origin-top-left"
         style={{
           width: "clamp(54px, 13vw, 210px)",
           opacity: isDark ? 1 : accent === "bw" ? 0.34 : 0.48,
@@ -203,8 +267,9 @@ export function BackgroundPatterns() {
       </div>
 
       <div
+        ref={hornTRRef}
         aria-hidden="true"
-        className="fixed top-0 right-0 pointer-events-none z-[5]"
+        className="fixed top-0 right-0 pointer-events-none z-[5] will-change-transform origin-top-right"
         style={{
           width: "clamp(54px, 13vw, 210px)",
           transform: "scaleX(-1)",
@@ -222,8 +287,9 @@ export function BackgroundPatterns() {
       </div>
 
       <div
+        ref={hornBLRef}
         aria-hidden="true"
-        className="fixed bottom-0 left-0 pointer-events-none z-[5]"
+        className="fixed bottom-0 left-0 pointer-events-none z-[5] will-change-transform origin-bottom-left"
         style={{
           width: "clamp(54px, 13vw, 210px)",
           transform: "scaleY(-1)",
@@ -241,8 +307,9 @@ export function BackgroundPatterns() {
       </div>
 
       <div
+        ref={hornBRRef}
         aria-hidden="true"
-        className="fixed bottom-0 right-0 pointer-events-none z-[5]"
+        className="fixed bottom-0 right-0 pointer-events-none z-[5] will-change-transform origin-bottom-right"
         style={{
           width: "clamp(54px, 13vw, 210px)",
           transform: "scale(-1, -1)",
